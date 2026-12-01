@@ -41,6 +41,7 @@ export function MessageGuidelineAnatomyStage() {
           showPinnedSavedIndicators
           avatarSrc={avatars[post.userId]}
           avatarAlt={name}
+          status="online"
           username={name}
           timestamp={post.timestamp}
           linkPreview={

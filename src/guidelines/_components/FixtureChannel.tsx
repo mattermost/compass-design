@@ -5,6 +5,7 @@ import { MessageSeparator } from '@mattermost/compass-ui/components/message-sepa
 import { PermalinkPreview } from '@mattermost/compass-ui/components/permalink-preview';
 import { ReactionsRow } from '@mattermost/compass-ui/components/reactions-row';
 import { ThreadFooter } from '@mattermost/compass-ui/components/thread-footer';
+import type { UserAvatarProps } from '@mattermost/compass-ui/components/user-avatar';
 import {
   CallCard,
   ChannelBanner,
@@ -114,10 +115,13 @@ export function FixturePostMessage({
   post,
   channels,
   onOpenThread,
+  status,
 }: {
   post: FixturePost;
   channels: readonly FixtureChannel[];
   onOpenThread?: (rootId: string) => void;
+  /** Presence badge on the author's avatar (`Message` never shows it for bots). */
+  status?: UserAvatarProps['status'];
 }) {
   const author = getWorkspaceUser(post.userId);
   const webhook = post.webhook;
@@ -234,6 +238,7 @@ export function FixturePostMessage({
         (webhook && integrationIcons[webhook.iconId]) || avatars[post.userId]
       }
       avatarAlt={username}
+      status={status}
       username={username}
       timestamp={post.timestamp}
       isBot={Boolean(webhook) || author?.isBot}
