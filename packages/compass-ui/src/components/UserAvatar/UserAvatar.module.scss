@@ -70,6 +70,14 @@
     background-color: var(--color-orange-500);
   }
 
+  // Ring that separates the badge from the avatar. StatusBadge's glyph fills its box (it renders
+  // an Icon), so the badge background no longer leaves a ring; draw one outside the badge box in
+  // the surface colour (same property the badge background follows).
+  &__badge {
+    box-shadow: 0 0 0 var(--spacing-xxxxs)
+      var(--status-badge-bg, var(--center-channel-bg));
+  }
+
   // Status badge slot (positions StatusBadge component at bottom-right)
   &__status {
     position: absolute;
