@@ -73,7 +73,7 @@
   // Ring that separates the badge from the avatar. StatusBadge's glyph fills its box (it renders
   // an Icon), so the badge background no longer leaves a ring; draw one outside the badge box in
   // the surface colour (same property the badge background follows).
-  // The ring is 2px by default and 1px on the smallest avatars (20–28px), where 2px would
+  // The ring is 2px by default and 1px on the smallest avatars (12–28px), where 2px would
   // dominate the badge.
   &__badge {
     box-shadow: 0 0 0 var(--user-avatar-status-ring, var(--spacing-xxxxs))
@@ -129,7 +129,7 @@
         }
       }
 
-      @if $size >= 20 and $size <= 28 {
+      @if $size <= 28 {
         --user-avatar-status-ring: 1px;
       }
 
