@@ -113,12 +113,12 @@
   $mid-ring-min: 48;
   $mid-ring-max: 72;
   // Per-size right/bottom offsets (px) for the larger avatars.
-  // Badges keep their centre where the previous, larger badge had it: 56–72px (was a 20px medium
-  // box at 0), 96px (large at 0), 120px (large at 3) and 128px (x-large at 2). 48 and 50px use the
-  // same small badge and offset as 56px.
+  // Badges keep their centre where the previous badge had it: 48 and 50px (small box at -2, as
+  // before), 56–72px (was a 20px medium box at 0, so the 16px small box sits at 2), 96px (large at
+  // 0), 120px (large at 3) and 128px (x-large at 2).
   $status-offsets: (
-    48: 2,
-    50: 2,
+    48: -2,
+    50: -2,
     56: 2,
     64: 2,
     72: 2,
