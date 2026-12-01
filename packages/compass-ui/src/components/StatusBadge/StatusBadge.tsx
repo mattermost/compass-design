@@ -4,7 +4,7 @@ import CircleOutlineIcon from '@mattermost/compass-icons/components/circle-outli
 import ClockIcon from '@mattermost/compass-icons/components/clock';
 import MinusCircleIcon from '@mattermost/compass-icons/components/minus-circle';
 import { toKebab } from '@/utils/string';
-import { SVG_SIZE_MAP } from '../Icon/Icon';
+import Icon from '../Icon/Icon';
 import type { IconSize } from '../Icon/Icon';
 import styles from './StatusBadge.module.scss';
 
@@ -36,9 +36,9 @@ export interface StatusBadgeProps {
 }
 
 /**
- * Glyph container size (Icon scale) per StatusBadge size — Figma. The SVG is drawn at
- * `SVG_SIZE_MAP[size]`, like `Icon`, so the circle's visible diameter equals the container
- * size instead of being inset by the compass-icons clear-space padding.
+ * `Icon` container size per StatusBadge size — Figma. The badge renders a real `Icon`, as the
+ * Figma Status Badge does, so the glyph gets Icon's SVG sizing and the circle's visible
+ * diameter equals the container size.
  */
 const BADGE_GLYPH_SIZE: Record<StatusBadgeSize, IconSize> = {
   'xx-small': '10',
@@ -73,14 +73,11 @@ export default function StatusBadge({
     .filter(Boolean)
     .join(' ');
 
-  const iconSizePx = SVG_SIZE_MAP[BADGE_GLYPH_SIZE[size]];
   const GlyphIcon = GLYPH_COMPONENT[status];
 
   return (
     <span className={rootClass} role="img" aria-label={label ?? status}>
-      <span className={styles['status-badge__glyph']}>
-        <GlyphIcon size={iconSizePx} />
-      </span>
+      <Icon glyph={<GlyphIcon />} size={BADGE_GLYPH_SIZE[size]} />
     </span>
   );
 }
