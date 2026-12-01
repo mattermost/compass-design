@@ -101,9 +101,10 @@
   // USER_AVATAR_TO_BADGE_SIZE in UserAvatar.tsx.
   $medium-badge-min: 56;
   $medium-badge-max: 80;
-  // Sizes that use the XX-Small status badge (12–20px); keep in sync with
-  // USER_AVATAR_TO_BADGE_SIZE in UserAvatar.tsx.
-  $xx-small-badge-max: 20;
+  // Sizes that use the XX-Small status badge (12–28px) and the X-Small badge (32–50px); keep in
+  // sync with USER_AVATAR_TO_BADGE_SIZE in UserAvatar.tsx.
+  $xx-small-badge-max: 28;
+  $x-small-badge-max: 50;
   // Avatars up to this size get the 1px status ring; larger ones keep the 2px default.
   $thin-ring-max: 50;
   // Per-size right/bottom offsets (px) for the larger avatars.
@@ -134,7 +135,7 @@
         }
       }
 
-      // XX-Small badges (12–20px avatars) have a 12px box around a 10px glyph, which leaves a
+      // XX-Small badges (12–28px avatars) have a 12px box around a 10px glyph, which leaves a
       // 1px margin of badge background; drop it so the box is the 10px glyph and the ring below
       // is the only separator.
       @if $size <= $xx-small-badge-max {
@@ -153,13 +154,10 @@
           // Inset from the avatar corner, nudged up/left of the default.
           right: #{map.get($status-offsets, $size)}px;
           bottom: #{map.get($status-offsets, $size)}px;
-        } @else if $size <= $xx-small-badge-max {
-          // 10px box (was 12px at -1px): 0 keeps the badge centre in place.
+        } @else if $size <= $x-small-badge-max {
+          // XX-Small (10px box) and X-Small (12px box) badges sit flush with the avatar corner.
           right: 0;
           bottom: 0;
-        } @else if $size <= 28 {
-          right: -1px;
-          bottom: -1px;
         } @else if $size >= $medium-badge-min and $size <= $medium-badge-max {
           // 20px box (was 24px at -2px): 0 keeps the badge centre in place.
           right: 0;

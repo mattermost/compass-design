@@ -2,6 +2,7 @@ import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@/test-utils/render';
 import UserAvatar from './UserAvatar';
+import type { UserAvatarSize } from './UserAvatar';
 
 function fireError(img: Element) {
   act(() => {
@@ -40,19 +41,21 @@ describe('UserAvatar image failure', () => {
 });
 
 describe('UserAvatar status badge size', () => {
-  const badgeClass = (
-    size: '16' | '20' | '24' | '80' | '96' | '120' | '128',
-  ) => {
+  const badgeClass = (size: UserAvatarSize) => {
     const { container } = render(
       <UserAvatar alt="Sofia Bauer" size={size} status="online" />,
     );
     return container.querySelector('[class*="status-badge--size-"]')?.className;
   };
 
-  it('maps avatar size to badge size (xx-small, x-small, medium, large, x-large)', () => {
-    expect(badgeClass('16')).toMatch(/size-xx-small/);
-    expect(badgeClass('20')).toMatch(/size-xx-small/);
-    expect(badgeClass('24')).toMatch(/size-x-small/);
+  it('uses xx-small up to 28px, x-small at 32–50px, then medium, large and x-large', () => {
+    for (const size of ['12', '16', '20', '24', '28'] as const) {
+      expect(badgeClass(size)).toMatch(/size-xx-small/);
+    }
+    for (const size of ['32', '36', '40', '48', '50'] as const) {
+      expect(badgeClass(size)).toMatch(/size-x-small/);
+    }
+    expect(badgeClass('56')).toMatch(/size-medium/);
     expect(badgeClass('80')).toMatch(/size-medium/);
     expect(badgeClass('96')).toMatch(/size-large/);
     expect(badgeClass('120')).toMatch(/size-large/);

@@ -91,20 +91,21 @@ const FALLBACK_COLORS: readonly UserAvatarFallbackColor[] = [
 ];
 
 /**
- * Map UserAvatar size to StatusBadge size (Figma scale). `medium` covers
- * 56–80px, `large` is 96–120px and `x-large` is 128px.
+ * Map UserAvatar size to StatusBadge size (Figma scale). Avatars up to 28px use the smallest
+ * badge (`xx-small`), 32–50px use `x-small`, `medium` covers 56–80px, `large` is 96–120px and
+ * `x-large` is 128px.
  */
 const USER_AVATAR_TO_BADGE_SIZE: Record<UserAvatarSize, StatusBadgeSize> = {
   '12': 'xx-small',
   '16': 'xx-small',
   '20': 'xx-small',
-  '24': 'x-small',
-  '28': 'x-small',
-  '32': 'small',
-  '36': 'small',
-  '40': 'small',
-  '48': 'small',
-  '50': 'small',
+  '24': 'xx-small',
+  '28': 'xx-small',
+  '32': 'x-small',
+  '36': 'x-small',
+  '40': 'x-small',
+  '48': 'x-small',
+  '50': 'x-small',
   '56': 'medium',
   '64': 'medium',
   '72': 'medium',
