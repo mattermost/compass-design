@@ -59,14 +59,14 @@ describe('UserAvatar status badge size', () => {
     }
   });
 
-  it('uses xx-small at 20–28px, x-small at 32–48px, small at 50–72px, medium at 80–120px and large at 128px', () => {
+  it('uses xx-small at 20–28px, x-small at 32–40px, small at 48–72px, medium at 80–120px and large at 128px', () => {
     for (const size of ['20', '24', '28'] as const) {
       expect(badgeClass(size)).toMatch(/size-xx-small/);
     }
-    for (const size of ['32', '36', '40', '48'] as const) {
+    for (const size of ['32', '36', '40'] as const) {
       expect(badgeClass(size)).toMatch(/size-x-small/);
     }
-    for (const size of ['50', '56', '64', '72'] as const) {
+    for (const size of ['48', '50', '56', '64', '72'] as const) {
       expect(badgeClass(size)).toMatch(/size-small/);
     }
     for (const size of ['80', '96', '120'] as const) {

@@ -73,7 +73,7 @@
   // Ring that separates the badge from the avatar. StatusBadge's glyph fills its box (it renders
   // an Icon), so the badge background no longer leaves a ring; draw one outside the badge box in
   // the surface colour (same property the badge background follows).
-  // The ring is 2px by default, 1.5px on 50–72px avatars and 1px on avatars up to 48px, where
+  // The ring is 2px by default, 1.5px on 48–72px avatars and 1px on avatars up to 40px, where
   // 2px would dominate the badge.
   &__badge {
     box-shadow: 0 0 0 var(--user-avatar-status-ring, var(--spacing-xxxxs))
@@ -101,22 +101,23 @@
   // USER_AVATAR_TO_BADGE_SIZE in UserAvatar.tsx.
   $medium-badge-min: 80;
   $medium-badge-max: 120;
-  // Sizes that use the XX-Small status badge (20–28px) and the X-Small badge (32–48px); keep in
+  // Sizes that use the XX-Small status badge (20–28px) and the X-Small badge (32–40px); keep in
   // sync with USER_AVATAR_TO_BADGE_SIZE in UserAvatar.tsx.
   $xx-small-badge-max: 28;
   // Avatars under this size (12, 16) show no status badge; see USER_AVATAR_TO_BADGE_SIZE.
   $status-badge-min: 20;
-  $x-small-badge-max: 48;
-  // Avatars up to this size get the 1px status ring; 50–72px get a 1.5px ring; larger ones keep
+  $x-small-badge-max: 40;
+  // Avatars up to this size get the 1px status ring; 48–72px get a 1.5px ring; larger ones keep
   // the 2px default.
-  $thin-ring-max: 48;
-  $mid-ring-min: 50;
+  $thin-ring-max: 40;
+  $mid-ring-min: 48;
   $mid-ring-max: 72;
   // Per-size right/bottom offsets (px) for the larger avatars.
   // Badges keep their centre where the previous, larger badge had it: 56–72px (was a 20px medium
-  // box at 0), 96px (large at 0), 120px (large at 3) and 128px (x-large at 2). 50px uses the same
-  // small badge and offset as 56px.
+  // box at 0), 96px (large at 0), 120px (large at 3) and 128px (x-large at 2). 48 and 50px use the
+  // same small badge and offset as 56px.
   $status-offsets: (
+    48: 2,
     50: 2,
     56: 2,
     64: 2,
