@@ -97,10 +97,10 @@
   // the Figma spec (e.g. 22.4px at 48px, 14.93px at 32px).
   // ---------------------------------------------------------------------------
   $sizes: 12, 16, 20, 24, 28, 32, 36, 40, 48, 50, 56, 64, 72, 80, 96, 120, 128;
-  // Sizes that use the Medium status badge; keep in sync with
+  // Sizes that use the Medium status badge (56–120px); keep in sync with
   // USER_AVATAR_TO_BADGE_SIZE in UserAvatar.tsx.
   $medium-badge-min: 56;
-  $medium-badge-max: 80;
+  $medium-badge-max: 120;
   // Sizes that use the XX-Small status badge (12–28px) and the X-Small badge (32–50px); keep in
   // sync with USER_AVATAR_TO_BADGE_SIZE in UserAvatar.tsx.
   $xx-small-badge-max: 28;
@@ -108,11 +108,13 @@
   // Avatars up to this size get the 1px status ring; larger ones keep the 2px default.
   $thin-ring-max: 50;
   // Per-size right/bottom offsets (px) for the larger avatars.
+  // 96, 120 and 128px keep the badge centre where the larger badge had it (96: large at 0, 120:
+  // large at 3, 128: x-large at 2), now that their badges are one size smaller.
   $status-offsets: (
     80: 1,
-    96: 0,
-    120: 3,
-    128: 2,
+    96: 4,
+    120: 7,
+    128: 4,
   );
 
   @each $size in $sizes {
@@ -125,7 +127,7 @@
         font-size: #{$size * 0.467}px;
       }
 
-      // Badge box is locked to the avatar size. 56–80px use the Medium badge,
+      // Badge box is locked to the avatar size. 56–120px use the Medium badge,
       // whose 24px box leaves a 2px ring; drop it so the box is the 20px glyph.
       // Scoped to the avatar; standalone StatusBadge is unchanged.
       @if $size >= $medium-badge-min and $size <= $medium-badge-max {

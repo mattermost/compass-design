@@ -48,18 +48,17 @@ describe('UserAvatar status badge size', () => {
     return container.querySelector('[class*="status-badge--size-"]')?.className;
   };
 
-  it('uses xx-small up to 28px, x-small at 32–50px, then medium, large and x-large', () => {
+  it('uses xx-small up to 28px, x-small at 32–50px, medium at 56–120px and large at 128px', () => {
     for (const size of ['12', '16', '20', '24', '28'] as const) {
       expect(badgeClass(size)).toMatch(/size-xx-small/);
     }
     for (const size of ['32', '36', '40', '48', '50'] as const) {
       expect(badgeClass(size)).toMatch(/size-x-small/);
     }
-    expect(badgeClass('56')).toMatch(/size-medium/);
-    expect(badgeClass('80')).toMatch(/size-medium/);
-    expect(badgeClass('96')).toMatch(/size-large/);
-    expect(badgeClass('120')).toMatch(/size-large/);
-    expect(badgeClass('128')).toMatch(/size-x-large/);
+    for (const size of ['56', '64', '72', '80', '96', '120'] as const) {
+      expect(badgeClass(size)).toMatch(/size-medium/);
+    }
+    expect(badgeClass('128')).toMatch(/size-large/);
   });
 });
 
