@@ -40,14 +40,19 @@ describe('UserAvatar image failure', () => {
 });
 
 describe('UserAvatar status badge size', () => {
-  const badgeClass = (size: '80' | '96' | '120' | '128') => {
+  const badgeClass = (
+    size: '16' | '20' | '24' | '80' | '96' | '120' | '128',
+  ) => {
     const { container } = render(
       <UserAvatar alt="Sofia Bauer" size={size} status="online" />,
     );
     return container.querySelector('[class*="status-badge--size-"]')?.className;
   };
 
-  it('uses medium up to 80px, large at 96 and 120px, and x-large at 128px', () => {
+  it('maps avatar size to badge size (xx-small, x-small, medium, large, x-large)', () => {
+    expect(badgeClass('16')).toMatch(/size-xx-small/);
+    expect(badgeClass('20')).toMatch(/size-xx-small/);
+    expect(badgeClass('24')).toMatch(/size-x-small/);
     expect(badgeClass('80')).toMatch(/size-medium/);
     expect(badgeClass('96')).toMatch(/size-large/);
     expect(badgeClass('120')).toMatch(/size-large/);

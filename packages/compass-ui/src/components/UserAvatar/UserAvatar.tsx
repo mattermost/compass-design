@@ -97,7 +97,7 @@ const FALLBACK_COLORS: readonly UserAvatarFallbackColor[] = [
 const USER_AVATAR_TO_BADGE_SIZE: Record<UserAvatarSize, StatusBadgeSize> = {
   '12': 'xx-small',
   '16': 'xx-small',
-  '20': 'x-small',
+  '20': 'xx-small',
   '24': 'x-small',
   '28': 'x-small',
   '32': 'small',
