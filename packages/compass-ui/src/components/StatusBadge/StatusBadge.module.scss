@@ -13,11 +13,20 @@
   overflow: hidden;
 
   // Element
+  // The SVG is rendered larger than the glyph box (SVG_SIZE_MAP, as in Icon) and centred;
+  // the badge's own overflow clips anything past the pill.
   &__glyph {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
     flex-shrink: 0;
+
+    > * {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: block;
+      max-width: none;
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -78,10 +87,8 @@
     height: var(--icon-size-32);
 
     .status-badge__glyph {
-      width: 36px;
-      height: 36px;
-      /* center 36px icon in 32px container */
-      margin: calc(-1 * var(--spacing-xxxxs));
+      width: var(--icon-size-32);
+      height: var(--icon-size-32);
     }
   }
 

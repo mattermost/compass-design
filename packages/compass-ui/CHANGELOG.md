@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Fixed
 
+- **`StatusBadge` glyph size matches `Icon`:** the glyph SVG is now drawn at `SVG_SIZE_MAP[size]` (10→12, 12→14, 16→18, 20→24, 28→32, 32→36) and centred, as `Icon` does, so the visible circle matches the badge's glyph size instead of being about 17% smaller from the compass-icons clear-space padding. Badge dimensions, props and default markup are unchanged; the glyph now bleeds slightly past its box and the badge's pill clips it. `x-large` renders as before.
 - **`PopoverMenu` transform origin:** transition uses `transform-origin: var(--popover-transform-origin, top left)` so hosts that end-align or flip a menu can set the origin toward the trigger (e.g. `top right` / `bottom right`) on the portaled layer. Default remains `top left`.
 
 ## [0.1.0-alpha.36] - 2026-11-20
