@@ -68,7 +68,8 @@ export interface UserAvatarProps extends Omit<
   /**
    * Status badge shown on the avatar: `online`, `away`, `do-not-disturb` or `offline`.
    * Omit (or `false`) to hide it. `true` is kept for backwards compatibility and
-   * means `online`. The badge size follows the avatar `size`.
+   * means `online`. The badge size follows the avatar `size`. Never shown on avatars
+   * smaller than 20px (sizes `12` and `16`), whatever the value.
    */
   status?: boolean | StatusBadgeStatus;
   /** Accessible name for the status badge. Defaults to the status value; pass a translated string. */
@@ -91,12 +92,16 @@ const FALLBACK_COLORS: readonly UserAvatarFallbackColor[] = [
 ];
 
 /**
- * Map UserAvatar size to StatusBadge size (Figma scale). Avatars up to 28px use the smallest
- * badge (`xx-small`), 32–50px use `x-small`, 56–120px use `medium` and 128px uses `large`.
+ * Map UserAvatar size to StatusBadge size (Figma scale). Avatars under 20px (`12`, `16`) have no
+ * status badge. 20–28px use the smallest badge (`xx-small`), 32–50px use `x-small`, 56–72px use
+ * `small`, 80–120px use `medium` and 128px uses `large`.
  */
-const USER_AVATAR_TO_BADGE_SIZE: Record<UserAvatarSize, StatusBadgeSize> = {
-  '12': 'xx-small',
-  '16': 'xx-small',
+const USER_AVATAR_TO_BADGE_SIZE: Record<
+  UserAvatarSize,
+  StatusBadgeSize | undefined
+> = {
+  '12': undefined,
+  '16': undefined,
   '20': 'xx-small',
   '24': 'xx-small',
   '28': 'xx-small',
@@ -105,9 +110,9 @@ const USER_AVATAR_TO_BADGE_SIZE: Record<UserAvatarSize, StatusBadgeSize> = {
   '40': 'x-small',
   '48': 'x-small',
   '50': 'x-small',
-  '56': 'medium',
-  '64': 'medium',
-  '72': 'medium',
+  '56': 'small',
+  '64': 'small',
+  '72': 'small',
   '80': 'medium',
   '96': 'medium',
   '120': 'medium',
@@ -167,9 +172,13 @@ const UserAvatar = forwardRef<HTMLDivElement, UserAvatarProps>(
       ? styles[`user-avatar__fallback--${toKebab(color)}`]
       : '';
 
-    const badgeStatus: StatusBadgeStatus | undefined =
-      status === true ? 'online' : status || undefined;
+    // No badge on avatars under 20px (they have no badge size).
     const badgeSize = USER_AVATAR_TO_BADGE_SIZE[size];
+    const badgeStatus: StatusBadgeStatus | undefined = badgeSize
+      ? status === true
+        ? 'online'
+        : status || undefined
+      : undefined;
 
     return (
       <div
