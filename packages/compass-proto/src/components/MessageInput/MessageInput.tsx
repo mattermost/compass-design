@@ -136,7 +136,7 @@ export interface MessageInputProps extends Omit<
   onStop?: () => void;
   /**
    * Called when a `+` menu row (or the matching formatting bar button) is chosen.
-   * Emoji, Message priority and AI rewrite also open their own popover or menu
+   * Emoji, Message priority and AI actions also open their own popover or menu
    * from the same control; the other rows leave what happens next to the host.
    */
   onMenuAction?: (action: MessageInputMenuAction) => void;
@@ -529,7 +529,7 @@ export default function MessageInput({
     restoreFocus();
   };
 
-  // Emoji, priority and AI rewrite open their own surface from the control
+  // Emoji, priority and AI actions open their own surface from the control
   // that was used: the + button for the + menu rows, the bar button otherwise.
   const openTool = (
     kind: 'emoji' | 'priority' | 'ai',
@@ -631,7 +631,7 @@ export default function MessageInput({
     </WithTooltip>
   );
 
-  // Emoji, priority, burn-on-read and AI rewrite sit in the formatting bar while
+  // Emoji, priority, burn-on-read and AI actions sit in the formatting bar while
   // it is open, and in the + menu while it is closed.
   // Only the wide bar has those buttons, and only when it is wide enough to
   // show them all; otherwise the rows stay in the menu.
@@ -779,7 +779,7 @@ export default function MessageInput({
             {!agentMode && !toolsInBar && (
               <MenuItem
                 role="menuitem"
-                label="AI rewrite"
+                label="AI actions"
                 leadingVisual={<Icon glyph={<CreationOutlineIcon />} />}
                 onClick={() => act('ai-rewrite')}
               />
@@ -1038,7 +1038,7 @@ export default function MessageInput({
                         )}
                       {!agentMode &&
                         barButton(
-                          'AI rewrite',
+                          'AI actions',
                           <CreationOutlineIcon />,
                           (e) => toggleTool('ai', e.currentTarget),
                           barActive('ai'),

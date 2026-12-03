@@ -284,7 +284,7 @@ describe('MessageInput', () => {
         'Add attributes',
         'Message priority',
         'Burn-on-read',
-        'AI rewrite',
+        'AI actions',
         'Show formatting',
       ]);
       act(() =>
@@ -323,7 +323,7 @@ describe('MessageInput', () => {
       expect(rows()).toEqual([
         'Attach files',
         'Emoji',
-        'AI rewrite',
+        'AI actions',
         'Show formatting',
       ]);
     });
@@ -523,7 +523,7 @@ describe('MessageInput', () => {
       click(container.querySelector('button[aria-label="Message options"]'));
       click(
         Array.from(document.body.querySelectorAll('[role="menu"] button')).find(
-          (b) => b.textContent === 'AI rewrite',
+          (b) => b.textContent === 'AI actions',
         ) ?? null,
       );
       expect(menuLabels()).toContain('Fix spelling and grammar');
