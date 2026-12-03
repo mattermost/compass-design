@@ -7,6 +7,7 @@ import {
   type CSSProperties,
   type HTMLAttributes,
   type KeyboardEvent,
+  type MouseEvent,
   type TextareaHTMLAttributes,
   type ReactNode,
 } from 'react';
@@ -17,7 +18,6 @@ import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizo
 import CodeTagsIcon from '@mattermost/compass-icons/components/code-tags';
 import CreationOutlineIcon from '@mattermost/compass-icons/components/creation-outline';
 import EmoticonHappyOutlineIcon from '@mattermost/compass-icons/components/emoticon-happy-outline';
-import EyeOutlineIcon from '@mattermost/compass-icons/components/eye-outline';
 import FireIcon from '@mattermost/compass-icons/components/fire';
 import FormatBoldIcon from '@mattermost/compass-icons/components/format-bold';
 import FormatHeaderIcon from '@mattermost/compass-icons/components/format-header';
@@ -46,7 +46,12 @@ import {
 import { Tag } from '@mattermost/compass-ui/components/tag';
 import { AttachmentCard } from '@mattermost/compass-ui/components/attachment-card';
 import { useOutsideClose } from '@mattermost/compass-ui/hooks/use-outside-close';
+import EmojiPopover from '../EmojiPopover/EmojiPopover';
 import { WithTooltip } from '../WithTooltip';
+import MessagePriorityPopover, {
+  STANDARD_PRIORITY,
+  type MessagePriorityValue,
+} from './MessagePriorityPopover';
 import styles from './MessageInput.module.scss';
 
 export type MessageInputWidth = 'wide' | 'narrow';
@@ -63,7 +68,32 @@ export type MessageInputMenuAction =
 /** Rows of the schedule menu (the Send chevron), reported to `onSchedule`. */
 export type MessageInputScheduleOption = 'tomorrow' | 'monday' | 'custom';
 
-type OpenMenu = 'plus' | 'schedule' | 'overflow' | null;
+/** Rows of the AI actions menu, reported to `onAiAction`. */
+export type MessageInputAiAction =
+  | 'improve-writing'
+  | 'fix-spelling'
+  | 'shorten'
+  | 'elaborate'
+  | 'simplify'
+  | 'summarize';
+
+const AI_ACTIONS: Array<{ id: MessageInputAiAction; label: string }> = [
+  { id: 'improve-writing', label: 'Improve writing' },
+  { id: 'fix-spelling', label: 'Fix spelling and grammar' },
+  { id: 'shorten', label: 'Shorten' },
+  { id: 'elaborate', label: 'Elaborate' },
+  { id: 'simplify', label: 'Simplify' },
+  { id: 'summarize', label: 'Summarize' },
+];
+
+type OpenMenu =
+  | 'plus'
+  | 'schedule'
+  | 'overflow'
+  | 'emoji'
+  | 'priority'
+  | 'ai'
+  | null;
 
 export interface MessageInputProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -82,7 +112,7 @@ export interface MessageInputProps extends Omit<
   /**
    * Agent chat composer. Starts with the formatting bar closed, leaves out the
    * channel-only controls (scheduled send, message priority, burn-on-read, post
-   * attributes, preview) and uses a 32 × 32 send button. Mirrors the webapp's
+   * attributes) and uses a 32 × 32 send button. Mirrors the webapp's
    * `agentMode`.
    */
   agentMode?: boolean;
@@ -94,7 +124,8 @@ export interface MessageInputProps extends Omit<
   onStop?: () => void;
   /**
    * Called when a `+` menu row (or the matching formatting bar button) is chosen.
-   * The prototype does not open pickers or dialogs itself.
+   * Emoji, Message priority and AI rewrite also open their own popover or menu
+   * from the same control; the other rows leave what happens next to the host.
    */
   onMenuAction?: (action: MessageInputMenuAction) => void;
   /**
@@ -103,11 +134,19 @@ export interface MessageInputProps extends Omit<
    */
   onSchedule?: (option: MessageInputScheduleOption) => void;
   /**
-   * With `showPriorityIndicator`, shows a small remove button beside the badge
-   * while the row is hovered or focused. The host owns the priority; clear it
-   * here.
+   * Called when the priority label is removed with the small x beside it
+   * (shown while its row is hovered or focused). The label clears itself; this
+   * lets the host clear its own state too.
    */
   onRemovePriority?: () => void;
+  /**
+   * Called with the priority chosen in the Message priority popover (Apply).
+   * `priority: 'standard'` means no priority. The label shows for Important and
+   * Urgent; `showPriorityIndicator` starts the composer with Important.
+   */
+  onPriorityChange?: (value: MessagePriorityValue) => void;
+  /** Called with the AI action chosen from the AI actions menu. */
+  onAiAction?: (action: MessageInputAiAction) => void;
   /**
    * Called with the trimmed text when the user sends: the Send button, or
    * Enter (without Shift, Ctrl, Cmd or Alt) in the text area. Without `onSend`,
@@ -158,6 +197,10 @@ interface PlusMenuLayerProps {
   onClose: () => void;
   /** Which edge of the trigger the menu lines up with. */
   align?: 'start' | 'end';
+  /** The content brings its own surface (a popover), not a menu. */
+  bare?: boolean;
+  /** Changes when the layer switches content, so it re-places and refocuses. */
+  kind?: string | null;
   children: ReactNode;
 }
 
@@ -171,6 +214,8 @@ function PlusMenuLayer({
   layerRef,
   onClose,
   align = 'start',
+  bare = false,
+  kind = null,
   children,
 }: PlusMenuLayerProps) {
   const [style, setStyle] = useState<CSSProperties>({ visibility: 'hidden' });
@@ -216,22 +261,33 @@ function PlusMenuLayer({
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
     };
-  }, [open, anchorRef, layerRef, align]);
+  }, [open, anchorRef, layerRef, align, kind]);
 
   useEffect(() => {
     if (!open) return undefined;
     const frame = requestAnimationFrame(() => {
-      layerRef.current?.querySelector<HTMLElement>('button')?.focus();
+      layerRef.current
+        ?.querySelector<HTMLElement>(bare ? 'input, button' : 'button')
+        ?.focus();
     });
     return () => cancelAnimationFrame(frame);
-  }, [open, layerRef]);
+  }, [open, layerRef, bare, kind]);
+
+  const focusTrigger = () => {
+    const anchor = anchorRef.current;
+    if (!anchor) return;
+    (anchor.matches('button')
+      ? anchor
+      : anchor.querySelector<HTMLElement>('[aria-haspopup]')
+    )?.focus();
+  };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Tab') {
+    if (e.key === 'Tab' && !bare) {
       // Close and put focus on the trigger; the browser's Tab then moves on
       // from there in the pressed direction.
       onClose();
-      anchorRef.current?.querySelector<HTMLElement>('[aria-haspopup]')?.focus();
+      focusTrigger();
       return;
     }
     if (e.key === 'Escape') {
@@ -239,10 +295,10 @@ function PlusMenuLayer({
       e.preventDefault();
       e.stopPropagation();
       onClose();
-      anchorRef.current?.querySelector<HTMLElement>('[aria-haspopup]')?.focus();
+      focusTrigger();
       return;
     }
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (bare || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return;
     const items = Array.from(
       layerRef.current?.querySelectorAll<HTMLElement>('button') ?? [],
     );
@@ -264,9 +320,13 @@ function PlusMenuLayer({
       style={style}
       onKeyDown={onKeyDown}
     >
-      <PopoverMenu open={open} role="menu">
-        {children}
-      </PopoverMenu>
+      {bare ? (
+        children
+      ) : (
+        <PopoverMenu open={open} role="menu">
+          {children}
+        </PopoverMenu>
+      )}
     </div>,
     document.body,
   );
@@ -287,6 +347,8 @@ export default function MessageInput({
   onMenuAction,
   onSchedule,
   onRemovePriority,
+  onPriorityChange,
+  onAiAction,
   onSend,
   suggestions,
   textareaProps,
@@ -305,9 +367,22 @@ export default function MessageInput({
   const menuOpen = openMenu === 'plus';
   const setMenuOpen = (open: boolean) => setOpenMenu(open ? 'plus' : null);
   const [wrapped, setWrapped] = useState(false);
+  // Set by the Message priority popover; undefined until then, null when cleared.
+  const [priorityValue, setPriorityValue] = useState<
+    MessagePriorityValue | null | undefined
+  >(undefined);
+  const activePriority: MessagePriorityValue | null =
+    priorityValue !== undefined
+      ? priorityValue
+      : showPriorityIndicator
+        ? { ...STANDARD_PRIORITY, priority: 'important' }
+        : null;
+  const showPriorityLabel =
+    activePriority !== null && activePriority.priority !== 'standard';
   const internalRef = useRef<HTMLTextAreaElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const plusRef = useRef<HTMLDivElement>(null);
+  const toolAnchorRef = useRef<HTMLElement | null>(null);
   const scheduleRef = useRef<HTMLButtonElement>(null);
   const overflowRef = useRef<HTMLSpanElement>(null);
   const menuLayerRef = useRef<HTMLDivElement>(null);
@@ -397,7 +472,6 @@ export default function MessageInput({
   // Priority, burn-on-read and attributes are for channel posts: not in agent
   // chat, and not in replies (the narrow, right-sidebar layout).
   const channelControls = !agentMode && width === 'wide';
-  const showPreview = channelControls && formattingOpen;
   const isNarrow = width === 'narrow';
   const expanded = formattingOpen || wrapped || showAttachments;
 
@@ -413,10 +487,49 @@ export default function MessageInput({
     restoreFocus();
   };
 
+  // Emoji, priority and AI rewrite open their own surface from the control
+  // that was used: the + button for the + menu rows, the bar button otherwise.
+  const openTool = (
+    kind: 'emoji' | 'priority' | 'ai',
+    anchor: HTMLElement | null,
+  ) => {
+    toolAnchorRef.current =
+      anchor ?? plusRef.current?.querySelector<HTMLElement>('button') ?? null;
+    setOpenMenu(kind);
+  };
+
   const act = (action: MessageInputMenuAction) => {
-    setMenuOpen(false);
     onMenuAction?.(action);
+    if (
+      action === 'emoji' ||
+      action === 'priority' ||
+      action === 'ai-rewrite'
+    ) {
+      openTool(action === 'ai-rewrite' ? 'ai' : action, null);
+      return;
+    }
+    setMenuOpen(false);
     restoreFocus();
+  };
+
+  const insertEmoji = (emoji: string) => {
+    const el = internalRef.current;
+    const start = el?.selectionStart ?? text.length;
+    const end = el?.selectionEnd ?? start;
+    setText(text.slice(0, start) + emoji + text.slice(end));
+    setOpenMenu(null);
+    const caret = start + emoji.length;
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(caret, caret);
+    });
+  };
+
+  const applyPriority = (next: MessagePriorityValue) => {
+    setPriorityValue(next.priority === 'standard' ? null : next);
+    onPriorityChange?.(next);
+    setOpenMenu(null);
+    internalRef.current?.focus();
   };
 
   // The selected row unmounts with the menu; put focus back in the composer
@@ -433,7 +546,11 @@ export default function MessageInput({
   };
 
   const tabIndex = formattingOpen ? 0 : -1;
-  const barButton = (label: string, glyph: ReactNode, onClick?: () => void) => (
+  const barButton = (
+    label: string,
+    glyph: ReactNode,
+    onClick?: (e: MouseEvent<HTMLButtonElement>) => void,
+  ) => (
     <WithTooltip label={label}>
       <IconButton
         icon={<Icon glyph={glyph} />}
@@ -458,12 +575,45 @@ export default function MessageInput({
           ? scheduleRef
           : openMenu === 'overflow'
             ? overflowRef
-            : plusRef
+            : openMenu === 'emoji' ||
+                openMenu === 'priority' ||
+                openMenu === 'ai'
+              ? toolAnchorRef
+              : plusRef
       }
       layerRef={menuLayerRef}
       onClose={closeMenu}
       align={openMenu === 'schedule' ? 'end' : 'start'}
+      bare={openMenu === 'emoji' || openMenu === 'priority'}
+      kind={openMenu}
     >
+      {openMenu === 'emoji' && <EmojiPopover onEmojiSelect={insertEmoji} />}
+      {openMenu === 'priority' && (
+        <MessagePriorityPopover
+          value={activePriority ?? STANDARD_PRIORITY}
+          onApply={applyPriority}
+          onCancel={() => {
+            setOpenMenu(null);
+            internalRef.current?.focus();
+          }}
+        />
+      )}
+      {openMenu === 'ai' && (
+        <PopoverMenuGroup>
+          {AI_ACTIONS.map(({ id, label }) => (
+            <MenuItem
+              key={id}
+              role="menuitem"
+              label={label}
+              onClick={() => {
+                onAiAction?.(id);
+                setOpenMenu(null);
+                restoreFocus();
+              }}
+            />
+          ))}
+        </PopoverMenuGroup>
+      )}
       {openMenu === 'schedule' && (
         <PopoverMenuGroup>
           <MenuItem
@@ -650,44 +800,30 @@ export default function MessageInput({
           expanded && 'message-input__container--expanded',
         )}
       >
-        {/* Preview button — fades in when formatting is open (channel composers) */}
-        {channelControls && (
-          <button
-            type="button"
-            className={cls(
-              'message-input__preview-btn',
-              showPreview ? 'message-input__preview-btn--visible' : '',
-            )}
-            aria-label="Preview"
-            tabIndex={showPreview ? 0 : -1}
-          >
-            <Icon glyph={<EyeOutlineIcon />} size="16" />
-          </button>
-        )}
-
-        {showPriorityIndicator && (
+        {showPriorityLabel && (
           <div className={styles['message-input__priority-row']}>
             <Tag
-              label="IMPORTANT"
-              type="info"
+              label={
+                activePriority?.priority === 'urgent' ? 'URGENT' : 'IMPORTANT'
+              }
+              type={activePriority?.priority === 'urgent' ? 'danger' : 'info'}
               size="x-small"
               casing="all-caps"
               leadingIcon={
                 <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
               }
             />
-            {onRemovePriority && (
-              <IconButton
-                className={styles['message-input__priority-remove']}
-                icon={<Icon glyph={<CloseIcon />} />}
-                size="x-small"
-                aria-label="Remove priority"
-                onClick={() => {
-                  onRemovePriority();
-                  internalRef.current?.focus();
-                }}
-              />
-            )}
+            <IconButton
+              className={styles['message-input__priority-remove']}
+              icon={<Icon glyph={<CloseIcon />} />}
+              size="x-small"
+              aria-label="Remove priority"
+              onClick={() => {
+                setPriorityValue(null);
+                onRemovePriority?.();
+                internalRef.current?.focus();
+              }}
+            />
           </div>
         )}
 
@@ -695,9 +831,8 @@ export default function MessageInput({
         <div
           className={cls(
             'message-input__body',
-            showPriorityIndicator && 'message-input__body--with-priority',
+            showPriorityLabel && 'message-input__body--with-priority',
             expanded && 'message-input__body--expanded',
-            showPreview && 'message-input__body--preview',
           )}
         >
           <textarea
@@ -795,23 +930,28 @@ export default function MessageInput({
                   aria-hidden
                 />
                 <div className={styles['message-input__toolbar-group']}>
-                  {barButton('Emoji', <EmoticonHappyOutlineIcon />, () =>
-                    onMenuAction?.('emoji'),
-                  )}
+                  {barButton('Emoji', <EmoticonHappyOutlineIcon />, (e) => {
+                    onMenuAction?.('emoji');
+                    openTool('emoji', e.currentTarget);
+                  })}
                   {channelControls &&
                     barButton(
                       'Message priority',
                       <AlertCircleOutlineIcon />,
-                      () => onMenuAction?.('priority'),
+                      (e) => {
+                        onMenuAction?.('priority');
+                        openTool('priority', e.currentTarget);
+                      },
                     )}
                   {channelControls &&
                     barButton('Burn-on-read', <FireIcon />, () =>
                       onMenuAction?.('burn-on-read'),
                     )}
                   {!agentMode &&
-                    barButton('AI rewrite', <CreationOutlineIcon />, () =>
-                      onMenuAction?.('ai-rewrite'),
-                    )}
+                    barButton('AI rewrite', <CreationOutlineIcon />, (e) => {
+                      onMenuAction?.('ai-rewrite');
+                      openTool('ai', e.currentTarget);
+                    })}
                 </div>
               </>
             )}

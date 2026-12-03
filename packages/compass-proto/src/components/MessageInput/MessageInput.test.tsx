@@ -444,11 +444,66 @@ describe('MessageInput', () => {
       expect(onRemovePriority).toHaveBeenCalledTimes(1);
     });
 
-    it('has no remove button without onRemovePriority', () => {
+    it('clears the priority label itself when removed', () => {
       const { container } = render(<MessageInput showPriorityIndicator />);
-      expect(
-        container.querySelector('button[aria-label="Remove priority"]'),
-      ).toBeNull();
+      click(container.querySelector('button[aria-label="Remove priority"]'));
+      expect(container.textContent).not.toContain('IMPORTANT');
+    });
+
+    it('opens the emoji popover from the + menu Emoji row and inserts the emoji', () => {
+      const { container } = render(<MessageInput />);
+      click(container.querySelector('button[aria-label="Message options"]'));
+      click(
+        Array.from(document.body.querySelectorAll('[role="menu"] button')).find(
+          (b) => b.textContent === 'Emoji',
+        ) ?? null,
+      );
+      expect(document.body.querySelector('input')).not.toBeNull();
+    });
+
+    it('opens the priority popover and applies Urgent', () => {
+      const onPriorityChange = vi.fn();
+      const { container } = render(
+        <MessageInput onPriorityChange={onPriorityChange} />,
+      );
+      click(container.querySelector('button[aria-label="Message options"]'));
+      click(
+        Array.from(document.body.querySelectorAll('[role="menu"] button')).find(
+          (b) => b.textContent === 'Message priority',
+        ) ?? null,
+      );
+      click(
+        Array.from(document.body.querySelectorAll('label'))
+          .find((l) => l.textContent === 'Urgent')
+          ?.querySelector('input') ?? null,
+      );
+      click(
+        Array.from(document.body.querySelectorAll('button')).find(
+          (b) => b.textContent === 'Apply',
+        ) ?? null,
+      );
+      expect(onPriorityChange).toHaveBeenCalledWith(
+        expect.objectContaining({ priority: 'urgent' }),
+      );
+      expect(container.textContent).toContain('URGENT');
+    });
+
+    it('opens the AI actions menu and reports the action', () => {
+      const onAiAction = vi.fn();
+      const { container } = render(<MessageInput onAiAction={onAiAction} />);
+      click(container.querySelector('button[aria-label="Message options"]'));
+      click(
+        Array.from(document.body.querySelectorAll('[role="menu"] button')).find(
+          (b) => b.textContent === 'AI rewrite',
+        ) ?? null,
+      );
+      expect(menuLabels()).toContain('Fix spelling and grammar');
+      click(
+        Array.from(document.body.querySelectorAll('[role="menu"] button')).find(
+          (b) => b.textContent === 'Shorten',
+        ) ?? null,
+      );
+      expect(onAiAction).toHaveBeenCalledWith('shorten');
     });
   });
 });

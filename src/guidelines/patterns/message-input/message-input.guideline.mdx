@@ -80,6 +80,24 @@ schedule menu.
 
 <Divider />
 
+## Emoji, priority and AI popovers
+
+Each of these opens from the control that was used: the **+** button when chosen
+from the [plus menu](#plus-menu), or the formatting bar button when the bar is
+open. They open above the control (below if there is no room) and close on an
+outside press or Escape.
+
+- **Emoji** — the [Emoji Popover](/components/emoji-popover). Choosing an emoji
+  inserts it at the caret and returns focus to the text.
+- **Message priority** — a popover with **Standard**, **Important** and
+  **Urgent** radios. Important and Urgent add **Request acknowledgement**;
+  Urgent also adds **Send persistent notifications**. **Cancel** closes it and
+  **Apply** sets the priority, which shows as the [priority label](#priority-label).
+- **AI rewrite** — a menu of **Improve writing**, **Fix spelling and
+  grammar**, **Shorten**, **Elaborate**, **Simplify** and **Summarize**.
+
+<Divider />
+
 ## Priority label
 
 A set message priority shows as an **IMPORTANT** label at the top left of the
@@ -112,7 +130,6 @@ When the formatting bar is open, the following controls are available:
 - Numbered lists
 - Emoji, Message priority, Burn-on-read and AI rewrite (moved out of the **+** menu while the bar is open and wide enough to show them)
 - Help — opens current message-formatting help in a new window
-- Preview — toggles a rendered preview of the Markdown (see [Preview button](#preview-button))
 
 In narrow composers (replies) the bar shows Bold, Italic, Add link and a **More
 formatting options** (•••) button. It opens a [Popover Menu](/components/popover-menu)
@@ -128,9 +145,7 @@ bar. The **+** button overlays its left end and Send its right end.
 
 ### Formatting bar open
 
-When open, users get quick access to standard Markdown formatting. A **Preview**
-control (eye icon) is available to preview formatted output (similar to the
-existing experimental preview behavior).
+When open, users get quick access to standard Markdown formatting.
 
 ### Remembering open and closed state
 
@@ -141,11 +156,6 @@ close it easily.
 ### Default state
 
 When the feature ships, the formatting bar is **open by default**.
-
-### Preview button
-
-The Preview control appears while the formatting bar is open. Activating it
-toggles a preview of how the Markdown will render.
 
 <Divider />
 
@@ -206,8 +216,7 @@ content.
 
 The composer for agent chats. It starts with the formatting bar closed, and the
 formatting toggle only affects this composer. It leaves out the channel-only
-controls — scheduled send, message priority, burn-on-read, post attributes and
-preview — and its **+** menu lists **Attach files**, **Emoji** and **Show
+controls — scheduled send, message priority, burn-on-read, post attributes — and its **+** menu lists **Attach files**, **Emoji** and **Show
 formatting**. Send is a bare 32px button.
 
 While the agent is responding, the host swaps Send for a 32px **Stop** button.

@@ -50,35 +50,6 @@
     }
   }
 
-  &__preview-btn {
-    position: absolute;
-    top: var(--spacing-xxs);
-    right: var(--spacing-xxs);
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--spacing-xs);
-    border-radius: var(--radius-s);
-    border: none;
-    background: none;
-    cursor: pointer;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-quick) var(--ease-entrance);
-
-    &--visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    &:hover {
-      background-color: rgba(var(--center-channel-color-rgb), 0.08);
-      color: var(--center-channel-color);
-    }
-  }
-
   // One line: room beside the + (left) and Send (right). Expanded: full width,
   // the buttons sit on the footer row under the text.
   &__body {
@@ -92,11 +63,6 @@
     &--expanded {
       // stylelint-disable-next-line declaration-property-value-disallowed-list -- the footer row below already has its own inset
       padding: 14px var(--spacing-l) var(--spacing-xxxs);
-    }
-
-    // Leave room for the Preview button at the top right.
-    &--preview {
-      padding-right: var(--spacing-xxxxxl);
     }
   }
 
@@ -239,6 +205,34 @@
       ):not([class*='icon-button--toggled']) {
       background-color: rgba(var(--center-channel-color-rgb), 0.12);
     }
+  }
+
+  // Message priority popover, portaled in `__menu-layer`.
+  &__priority-popover {
+    box-sizing: border-box;
+    width: 320px;
+    padding: var(--spacing-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    background-color: var(--center-channel-bg);
+    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+    border-radius: var(--radius-m);
+    box-shadow: var(--elevation-4);
+    color: var(--center-channel-color);
+  }
+
+  &__priority-popover-title {
+    margin: 0;
+    font-size: var(--font-size-100);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-100);
+  }
+
+  &__priority-popover-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-xs);
   }
 
   &__menu-layer {
