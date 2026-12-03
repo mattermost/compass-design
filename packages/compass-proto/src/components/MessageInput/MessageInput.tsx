@@ -651,7 +651,7 @@ export default function MessageInput({
       bare={shown === 'emoji' || shown === 'priority'}
       kind={shown}
     >
-      {shown === 'emoji' && <EmojiPopover onEmojiSelect={insertEmoji} />}
+      {openMenu === 'emoji' && <EmojiPopover onEmojiSelect={insertEmoji} />}
       {openMenu === 'priority' && (
         <MessagePriorityPopover
           value={activePriority ?? STANDARD_PRIORITY}

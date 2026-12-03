@@ -523,6 +523,23 @@ describe('MessageInput', () => {
       expect(plusButton?.getAttribute('aria-expanded')).toBe('false');
     });
 
+    it('removes the Emoji Popover when it closes', () => {
+      const { container } = render(<MessageInput />);
+      click(container.querySelector('button[aria-label="Message options"]'));
+      click(
+        Array.from(document.body.querySelectorAll('[role="menu"] button')).find(
+          (b) => b.textContent === 'Emoji',
+        ) ?? null,
+      );
+      expect(document.body.querySelector('input')).not.toBeNull();
+      act(() => {
+        container
+          .querySelector('textarea')!
+          .dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      });
+      expect(document.body.querySelector('input')).toBeNull();
+    });
+
     it('closes on a press in the text area, which is outside the surface', () => {
       const { container } = render(<MessageInput />);
       const plusButton = container.querySelector(
