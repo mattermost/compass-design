@@ -100,13 +100,15 @@
     }
   }
 
-  // The badge sits top left of the box, never indented for the + beside the text.
+  // The badge sits top left of the box, 7px in from the top and left (the + sits 7px
+  // in from the bottom and left), never indented for the + beside the text.
   // The remove button appears to the right of it while the row is hovered or focused.
   &__priority-row {
     display: flex;
     align-items: center;
     gap: var(--spacing-xxxs);
-    padding: var(--spacing-m) var(--spacing-l) 0;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px, the same inset the + has from the bottom left
+    padding: 7px 7px 0;
   }
 
   &__priority-remove {
