@@ -463,12 +463,18 @@ export default function MessageInput({
       {openMenu === 'schedule' && (
         <PopoverMenuGroup>
           <MenuItem
+            role="menuitem"
             label="Tomorrow at 9:00 AM"
             onClick={() => pick('tomorrow')}
           />
-          <MenuItem label="Monday at 9:00 AM" onClick={() => pick('monday')} />
+          <MenuItem
+            role="menuitem"
+            label="Monday at 9:00 AM"
+            onClick={() => pick('monday')}
+          />
           <PopoverMenuDivider />
           <MenuItem
+            role="menuitem"
             label="Custom time"
             leadingVisual={<Icon glyph={<ClockOutlineIcon />} />}
             onClick={() => pick('custom')}
@@ -479,6 +485,7 @@ export default function MessageInput({
         <PopoverMenuGroup>
           {OVERFLOW_FORMATS.map(({ label, Glyph }) => (
             <MenuItem
+              role="menuitem"
               key={label}
               label={label}
               leadingVisual={<Icon glyph={<Glyph />} />}
@@ -494,12 +501,14 @@ export default function MessageInput({
         <>
           <PopoverMenuGroup>
             <MenuItem
+              role="menuitem"
               label="Attach files"
               leadingVisual={<Icon glyph={<PaperclipIcon />} />}
               onClick={() => act('attach')}
             />
             {!toolsInBar && (
               <MenuItem
+                role="menuitem"
                 label="Emoji"
                 leadingVisual={<Icon glyph={<EmoticonHappyOutlineIcon />} />}
                 onClick={() => act('emoji')}
@@ -507,6 +516,7 @@ export default function MessageInput({
             )}
             {channelControls && (
               <MenuItem
+                role="menuitem"
                 label="Add attributes"
                 leadingVisual={<Icon glyph={<PlusBoxOutlineIcon />} />}
                 onClick={() => act('attributes')}
@@ -515,11 +525,13 @@ export default function MessageInput({
             {channelControls && !toolsInBar && (
               <>
                 <MenuItem
+                  role="menuitem"
                   label="Message priority"
                   leadingVisual={<Icon glyph={<AlertCircleOutlineIcon />} />}
                   onClick={() => act('priority')}
                 />
                 <MenuItem
+                  role="menuitem"
                   label="Burn-on-read"
                   leadingVisual={<Icon glyph={<FireIcon />} />}
                   onClick={() => act('burn-on-read')}
@@ -528,6 +540,7 @@ export default function MessageInput({
             )}
             {!agentMode && !toolsInBar && (
               <MenuItem
+                role="menuitem"
                 label="AI rewrite"
                 leadingVisual={<Icon glyph={<CreationOutlineIcon />} />}
                 onClick={() => act('ai-rewrite')}
@@ -537,6 +550,7 @@ export default function MessageInput({
           <PopoverMenuDivider />
           <PopoverMenuGroup>
             <MenuItem
+              role="menuitem"
               label={formattingOpen ? 'Hide formatting' : 'Show formatting'}
               leadingVisual={<Icon glyph={<FormatLetterCaseIcon />} />}
               onClick={() => {
