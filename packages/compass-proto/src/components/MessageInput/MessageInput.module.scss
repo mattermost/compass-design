@@ -132,7 +132,7 @@
   // Under the labels the body starts 16px down: the text sits 16px below the
   // badge, and the + (whose top is 6px below the text line's) keeps a 10px gap under it.
   &__body--with-priority {
-    padding-top: var(--spacing-m);
+    padding-top: var(--spacing-l);
   }
 
   &__textarea {
