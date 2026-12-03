@@ -489,6 +489,34 @@ describe('MessageInput', () => {
       expect(container.textContent).toContain('URGENT');
     });
 
+    it('focuses the selected priority when the popover reopens', async () => {
+      const { container } = render(<MessageInput />);
+      const openPriority = () => {
+        click(container.querySelector('button[aria-label="Message options"]'));
+        click(
+          Array.from(
+            document.body.querySelectorAll('[role="menu"] button'),
+          ).find((b) => b.textContent === 'Message priority') ?? null,
+        );
+      };
+      openPriority();
+      click(
+        Array.from(document.body.querySelectorAll('button')).find(
+          (b) => b.textContent === 'Urgent',
+        ) ?? null,
+      );
+      click(
+        Array.from(document.body.querySelectorAll('button')).find(
+          (b) => b.textContent === 'Apply',
+        ) ?? null,
+      );
+      openPriority();
+      await act(async () => {
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+      });
+      expect(document.activeElement?.textContent).toBe('Urgent');
+    });
+
     it('opens the AI actions menu and reports the action', () => {
       const onAiAction = vi.fn();
       const { container } = render(<MessageInput onAiAction={onAiAction} />);

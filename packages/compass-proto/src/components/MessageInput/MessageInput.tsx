@@ -278,13 +278,15 @@ function PlusMenuLayer({
   useEffect(() => {
     if (!open) return undefined;
     const frame = requestAnimationFrame(() => {
-      layerRef.current
-        ?.querySelector<HTMLElement>(
-          bare
-            ? '[role="radio"][aria-checked="true"], input, button'
-            : 'button',
-        )
-        ?.focus();
+      const layer = layerRef.current;
+      // querySelector returns the first match in document order, so look for
+      // the checked radio on its own before falling back.
+      const target = bare
+        ? (layer?.querySelector<HTMLElement>(
+            '[role="radio"][aria-checked="true"]',
+          ) ?? layer?.querySelector<HTMLElement>('input, button'))
+        : layer?.querySelector<HTMLElement>('button');
+      target?.focus();
     });
     return () => cancelAnimationFrame(frame);
   }, [open, layerRef, bare, kind]);
