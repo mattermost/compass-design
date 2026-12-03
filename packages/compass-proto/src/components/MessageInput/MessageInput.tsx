@@ -549,6 +549,23 @@ export default function MessageInput({
     setOpenMenu(kind);
   };
 
+  // A small x inside a label badge; it shows while the badge is hovered or focused.
+  const removeInBadge = (label: string, onRemove: () => void) => (
+    <WithTooltip label={label}>
+      <button
+        type="button"
+        className={styles['message-input__label-remove']}
+        aria-label={label}
+        onClick={() => {
+          onRemove();
+          internalRef.current?.focus();
+        }}
+      >
+        <Icon glyph={<CloseIcon />} size="10" />
+      </button>
+    </WithTooltip>
+  );
+
   const barActive = (kind: 'emoji' | 'priority' | 'ai') =>
     openMenu === kind && toolOrigin === 'bar';
 
@@ -899,9 +916,15 @@ export default function MessageInput({
               <div className={styles['message-input__label-group']}>
                 <Tag
                   label={
-                    activePriority?.priority === 'urgent'
-                      ? 'URGENT'
-                      : 'IMPORTANT'
+                    <>
+                      {activePriority?.priority === 'urgent'
+                        ? 'URGENT'
+                        : 'IMPORTANT'}
+                      {removeInBadge('Remove priority', () => {
+                        setPriorityValue(null);
+                        onRemovePriority?.();
+                      })}
+                    </>
                   }
                   type={
                     activePriority?.priority === 'urgent' ? 'danger' : 'info'
@@ -912,42 +935,24 @@ export default function MessageInput({
                     <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
                   }
                 />
-                <WithTooltip label="Remove priority">
-                  <IconButton
-                    className={styles['message-input__priority-remove']}
-                    icon={<Icon glyph={<CloseIcon />} />}
-                    size="x-small"
-                    aria-label="Remove priority"
-                    onClick={() => {
-                      setPriorityValue(null);
-                      onRemovePriority?.();
-                      internalRef.current?.focus();
-                    }}
-                  />
-                </WithTooltip>
               </div>
             )}
             {burnOnRead && (
               <div className={styles['message-input__label-group']}>
                 <Tag
-                  label={`BURN ON READ (${burnOnReadDurationMinutes}m)`}
+                  label={
+                    <>
+                      {`BURN ON READ (${burnOnReadDurationMinutes}m)`}
+                      {removeInBadge('Remove burn-on-read', () =>
+                        setBurnOnRead(false),
+                      )}
+                    </>
+                  }
                   type="danger"
                   size="x-small"
                   casing="all-caps"
                   leadingIcon={<Icon glyph={<FireIcon />} size="10" />}
                 />
-                <WithTooltip label="Remove burn-on-read">
-                  <IconButton
-                    className={styles['message-input__priority-remove']}
-                    icon={<Icon glyph={<CloseIcon />} />}
-                    size="x-small"
-                    aria-label="Remove burn-on-read"
-                    onClick={() => {
-                      setBurnOnRead(false);
-                      internalRef.current?.focus();
-                    }}
-                  />
-                </WithTooltip>
               </div>
             )}
           </div>

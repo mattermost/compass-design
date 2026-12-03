@@ -1,5 +1,5 @@
 // The composer box. A single `+` menu sits bottom left and Send bottom right.
-// Both overlay the box (absolutely positioned on its 48px footer row), so the
+// Both overlay the box (absolutely positioned on its 46px footer row), so the
 // text can use the full width once it wraps, the formatting bar opens, or
 // attachments are staged.
 .message-input {
@@ -8,6 +8,10 @@
   max-width: 100%;
   min-width: 0;
   background-color: var(--center-channel-bg);
+  // One row: a 32px button with 7px above and below it, so the + and Send have
+  // equal space on every side. The formatting bar and the text line are sized from it.
+  // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px + 32px + 7px
+  --message-input-row-height: 46px;
 
   &__suggestions {
     margin-bottom: var(--spacing-xs);
@@ -42,7 +46,7 @@
     }
 
     &--expanded {
-      padding-bottom: var(--spacing-xxxxxl);
+      padding-bottom: var(--message-input-row-height);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -57,8 +61,13 @@
     min-width: 0;
     flex-direction: column;
     justify-content: center;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 14px top/bottom centers one 20px line in the 48px row; the sides reserve the + (46px) and Send (67px)
-    padding: 14px 67px 14px 46px;
+    // The line is centered in the row; the sides reserve the + (46px) and Send (67px).
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the + and Send widths
+    padding: calc(
+        (var(--message-input-row-height) - var(--line-height-100)) / 2
+      )
+      67px calc((var(--message-input-row-height) - var(--line-height-100)) / 2)
+      46px;
     // The text moves with the box instead of jumping when the bar opens.
     transition: padding var(--duration-moderate) var(--ease-transition);
 
@@ -67,8 +76,11 @@
     }
 
     &--expanded {
-      // stylelint-disable-next-line declaration-property-value-disallowed-list -- the footer row below already has its own inset
-      padding: 14px var(--spacing-l) var(--spacing-xxxs);
+      // The footer row below already has its own inset.
+      padding: calc(
+          (var(--message-input-row-height) - var(--line-height-100)) / 2
+        )
+        var(--spacing-l) var(--spacing-xxxs);
     }
   }
 
@@ -91,13 +103,36 @@
     gap: var(--spacing-xxxs);
   }
 
-  &__priority-remove {
+  // The x inside a badge. It takes the badge's text color, and shows while the
+  // badge is hovered or focused (its space is always kept, so the badge doesn't resize).
+  &__label-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-s);
+    height: var(--spacing-s);
+    margin-left: var(--spacing-xxxs);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-xs);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    vertical-align: middle;
     opacity: 0;
     transition: opacity var(--duration-quick) var(--ease-transition);
 
     .message-input__label-group:hover &,
     &:focus-visible {
       opacity: 1;
+    }
+
+    &:hover {
+      background: color-mix(in srgb, currentcolor 20%, transparent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
     }
   }
 
@@ -171,7 +206,7 @@
       opacity var(--duration-moderate) var(--ease-transition);
 
     &--open {
-      height: var(--spacing-xxxxxl);
+      height: var(--message-input-row-height);
       opacity: 1;
     }
 
