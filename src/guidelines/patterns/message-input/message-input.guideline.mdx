@@ -33,7 +33,7 @@ The Message Input is comprised of the following elements:
   supported when sending.
 - <Num>4</Num> **+ menu** — a 32px circular [Icon Button](/components/icon-button)
   on the left that opens a [Popover Menu](/components/popover-menu) (see
-  [+ menu](#plus-menu)). It replaces the separate attachment, emoji and
+  [plus menu](#plus-menu)). It replaces the separate attachment, emoji and
   formatting-toggle buttons.
 - <Num>5</Num> **Formatting bar** — when open, exposes quick Markdown actions
   (see [Formatting bar](#formatting-bar)).
@@ -46,7 +46,7 @@ The Message Input is comprised of the following elements:
 
 <Divider />
 
-## + menu
+## Plus menu
 
 Every composer — channel, thread reply, and the inline edit — has one **+**
 menu on the left. Rows that do not apply are omitted.
@@ -87,7 +87,7 @@ Refer to detailed specs for interaction specifics per control.
 
 ### Formatting bar closed
 
-Choose **Show formatting** in the [+ menu](#plus-menu) to open the formatting
+Choose **Show formatting** in the [plus menu](#plus-menu) to open the formatting
 bar. The **+** button overlays its left end and Send its right end.
 
 ### Formatting bar open
@@ -117,8 +117,8 @@ toggles a preview of how the Markdown will render.
 
 ### Tooltips
 
-Each icon control in the Message Input and formatting bar, including the **+**
-button, uses the [Tooltip](/components/tooltip) component on hover.
+The **+** button and each formatting bar icon button use the
+[Tooltip](/components/tooltip) component on hover. Send and Stop do not.
 
 ### User typing indicator
 

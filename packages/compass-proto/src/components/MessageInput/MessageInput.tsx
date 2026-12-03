@@ -121,6 +121,9 @@ export interface MessageInputProps extends Omit<
 /** One line of text at the composer's line height. */
 const SINGLE_LINE_MAX_HEIGHT = 30;
 
+/** Narrowest composer width at which the wide formatting bar shows every button. */
+const WIDE_BAR_MIN_WIDTH = 560;
+
 interface PlusMenuLayerProps {
   open: boolean;
   anchorRef: React.RefObject<HTMLElement | null>;
@@ -163,6 +166,8 @@ function PlusMenuLayer({
       setStyle({
         top: Math.max(margin, top),
         left,
+        maxHeight: window.innerHeight - margin * 2,
+        overflowY: 'auto',
         ['--popover-transform-origin' as string]: `${fitsAbove ? 'bottom' : 'top'} left`,
       });
     };
@@ -187,7 +192,14 @@ function PlusMenuLayer({
   }, [open, layerRef]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Escape' || e.key === 'Tab') {
+    if (e.key === 'Tab') {
+      // Close and put focus on the trigger; the browser's Tab then moves on
+      // from there in the pressed direction.
+      onClose();
+      anchorRef.current?.querySelector<HTMLElement>('button')?.focus();
+      return;
+    }
+    if (e.key === 'Escape') {
       // Escape closes only the menu (and not a surrounding Modal).
       e.preventDefault();
       e.stopPropagation();
@@ -277,10 +289,6 @@ export default function MessageInput({
     el.style.height = `${el.scrollHeight}px`;
   }, []);
 
-  useEffect(() => {
-    handleInput();
-  }, [text, handleInput]);
-
   // Leave room beside the + and Send until the text takes more than one line;
   // then the text uses the full width and the buttons sit on the row under it.
   // Sticky until the draft is emptied, so widening the text area can't flip it back.
@@ -293,6 +301,18 @@ export default function MessageInput({
     }
     if (el.scrollHeight > SINGLE_LINE_MAX_HEIGHT) setWrapped(true);
   }, [text, width]);
+
+  const [barFits, setBarFits] = useState(true);
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(([entry]) => {
+      const w = entry.contentRect.width;
+      setBarFits(w === 0 || w >= WIDE_BAR_MIN_WIDTH);
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   const stopActive = agentMode && Boolean(onStop);
   const hasSendValue = text.trim().length > 0;
@@ -340,9 +360,29 @@ export default function MessageInput({
   const isNarrow = width === 'narrow';
   const expanded = formattingOpen || wrapped || showAttachments;
 
+  // Re-measure when the text or the available width changes (opening or closing
+  // the formatting bar changes the insets).
+  useEffect(() => {
+    handleInput();
+  }, [text, expanded, formattingOpen, handleInput]);
+
   const act = (action: MessageInputMenuAction) => {
     setMenuOpen(false);
     onMenuAction?.(action);
+    restoreFocus();
+  };
+
+  // The selected row unmounts with the menu; put focus back in the composer
+  // unless the host callback already moved it somewhere else (e.g. a picker).
+  const restoreFocus = () => {
+    const active = document.activeElement;
+    if (
+      !active ||
+      active === document.body ||
+      menuLayerRef.current?.contains(active)
+    ) {
+      internalRef.current?.focus();
+    }
   };
 
   const tabIndex = formattingOpen ? 0 : -1;
@@ -360,7 +400,9 @@ export default function MessageInput({
 
   // Emoji, priority, burn-on-read and AI rewrite sit in the formatting bar while
   // it is open, and in the + menu while it is closed.
-  const toolsInBar = formattingOpen;
+  // Only the wide bar has those buttons, and only when it is wide enough to
+  // show them all; otherwise the rows stay in the menu.
+  const toolsInBar = formattingOpen && !isNarrow && barFits;
   const menu = (
     <PlusMenuLayer
       open={menuOpen}
@@ -418,6 +460,7 @@ export default function MessageInput({
           onClick={() => {
             setMenuOpen(false);
             setFormattingOpen((prev) => !prev);
+            restoreFocus();
           }}
         />
       </PopoverMenuGroup>

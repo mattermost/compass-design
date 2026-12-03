@@ -88,7 +88,7 @@
 
     &--expanded {
       // stylelint-disable-next-line declaration-property-value-disallowed-list -- the footer row below already has its own inset
-      padding: 14px var(--spacing-l) 4px;
+      padding: 14px var(--spacing-l) var(--spacing-xxxs);
     }
 
     // Leave room for the Preview button at the top right.
@@ -325,8 +325,7 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--button-bg);
-      outline-offset: 2px;
+      @include focus-ring;
     }
   }
 
@@ -334,7 +333,7 @@
   &--agent {
     .message-input__body {
       // stylelint-disable-next-line declaration-property-value-disallowed-list -- clears the + (46px) and the 32px Send (48px)
-      padding-right: 48px;
+      padding-right: var(--spacing-xxxxxl);
 
       &--expanded {
         padding-right: var(--spacing-l);
@@ -343,7 +342,7 @@
 
     .message-input__formatting-bar {
       // stylelint-disable-next-line declaration-property-value-disallowed-list -- clears the + (46px) and the 32px Send (48px)
-      padding-right: 48px;
+      padding-right: var(--spacing-xxxxxl);
     }
   }
 
