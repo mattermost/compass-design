@@ -321,9 +321,11 @@ function PlusMenuLayer({
       onKeyDown={onKeyDown}
     >
       {bare ? (
-        children
+        <div key={kind} className={styles['message-input__popover-enter']}>
+          {children}
+        </div>
       ) : (
-        <PopoverMenu open={open} role="menu">
+        <PopoverMenu key={kind} open={open} role="menu">
           {children}
         </PopoverMenu>
       )}
@@ -567,27 +569,29 @@ export default function MessageInput({
   // Only the wide bar has those buttons, and only when it is wide enough to
   // show them all; otherwise the rows stay in the menu.
   const toolsInBar = formattingOpen && !isNarrow && barFits;
+  // Keep the last menu's content mounted while it animates out.
+  const lastMenu = useRef<OpenMenu>(null);
+  if (openMenu) lastMenu.current = openMenu;
+  const shown = openMenu ?? lastMenu.current;
   const menu = (
     <PlusMenuLayer
       open={openMenu !== null}
       anchorRef={
-        openMenu === 'schedule'
+        shown === 'schedule'
           ? scheduleRef
-          : openMenu === 'overflow'
+          : shown === 'overflow'
             ? overflowRef
-            : openMenu === 'emoji' ||
-                openMenu === 'priority' ||
-                openMenu === 'ai'
+            : shown === 'emoji' || shown === 'priority' || shown === 'ai'
               ? toolAnchorRef
               : plusRef
       }
       layerRef={menuLayerRef}
       onClose={closeMenu}
-      align={openMenu === 'schedule' ? 'end' : 'start'}
-      bare={openMenu === 'emoji' || openMenu === 'priority'}
-      kind={openMenu}
+      align={shown === 'schedule' ? 'end' : 'start'}
+      bare={shown === 'emoji' || shown === 'priority'}
+      kind={shown}
     >
-      {openMenu === 'emoji' && <EmojiPopover onEmojiSelect={insertEmoji} />}
+      {shown === 'emoji' && <EmojiPopover onEmojiSelect={insertEmoji} />}
       {openMenu === 'priority' && (
         <MessagePriorityPopover
           value={activePriority ?? STANDARD_PRIORITY}
@@ -598,7 +602,7 @@ export default function MessageInput({
           }}
         />
       )}
-      {openMenu === 'ai' && (
+      {shown === 'ai' && (
         <PopoverMenuGroup>
           {AI_ACTIONS.map(({ id, label }) => (
             <MenuItem
@@ -614,7 +618,7 @@ export default function MessageInput({
           ))}
         </PopoverMenuGroup>
       )}
-      {openMenu === 'schedule' && (
+      {shown === 'schedule' && (
         <PopoverMenuGroup>
           <MenuItem
             role="menuitem"
@@ -635,7 +639,7 @@ export default function MessageInput({
           />
         </PopoverMenuGroup>
       )}
-      {openMenu === 'overflow' && (
+      {shown === 'overflow' && (
         <PopoverMenuGroup>
           {OVERFLOW_FORMATS.map(({ label, Glyph }) => (
             <MenuItem
@@ -651,7 +655,7 @@ export default function MessageInput({
           ))}
         </PopoverMenuGroup>
       )}
-      {openMenu === 'plus' && (
+      {shown === 'plus' && (
         <>
           <PopoverMenuGroup>
             <MenuItem
