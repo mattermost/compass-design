@@ -928,50 +928,52 @@ export default function MessageInput({
           )}
           aria-hidden={!showLabels || undefined}
         >
-          <div className={styles['message-input__priority-row']}>
-            {(showPriorityLabel || (shownPriority && !showLabels)) && (
-              <div className={styles['message-input__label-group']}>
-                <Tag
-                  label={
-                    <>
-                      {shownPriority?.priority === 'urgent'
-                        ? 'URGENT'
-                        : 'IMPORTANT'}
-                      {removeInBadge('Remove priority', () => {
-                        setPriorityValue(null);
-                        onRemovePriority?.();
-                      })}
-                    </>
-                  }
-                  type={
-                    shownPriority?.priority === 'urgent' ? 'danger' : 'info'
-                  }
-                  size="x-small"
-                  casing="all-caps"
-                  leadingIcon={
-                    <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
-                  }
-                />
-              </div>
-            )}
-            {(burnOnRead || (burnShown && !showLabels)) && (
-              <div className={styles['message-input__label-group']}>
-                <Tag
-                  label={
-                    <>
-                      {`BURN ON READ (${burnOnReadDurationMinutes}m)`}
-                      {removeInBadge('Remove burn-on-read', () =>
-                        setBurnOnRead(false),
-                      )}
-                    </>
-                  }
-                  type="danger"
-                  size="x-small"
-                  casing="all-caps"
-                  leadingIcon={<Icon glyph={<FireIcon />} size="10" />}
-                />
-              </div>
-            )}
+          <div className={styles['message-input__priority-clip']}>
+            <div className={styles['message-input__priority-row']}>
+              {(showPriorityLabel || (shownPriority && !showLabels)) && (
+                <div className={styles['message-input__label-group']}>
+                  <Tag
+                    label={
+                      <>
+                        {shownPriority?.priority === 'urgent'
+                          ? 'URGENT'
+                          : 'IMPORTANT'}
+                        {removeInBadge('Remove priority', () => {
+                          setPriorityValue(null);
+                          onRemovePriority?.();
+                        })}
+                      </>
+                    }
+                    type={
+                      shownPriority?.priority === 'urgent' ? 'danger' : 'info'
+                    }
+                    size="x-small"
+                    casing="all-caps"
+                    leadingIcon={
+                      <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
+                    }
+                  />
+                </div>
+              )}
+              {(burnOnRead || (burnShown && !showLabels)) && (
+                <div className={styles['message-input__label-group']}>
+                  <Tag
+                    label={
+                      <>
+                        {`BURN ON READ (${burnOnReadDurationMinutes}m)`}
+                        {removeInBadge('Remove burn-on-read', () =>
+                          setBurnOnRead(false),
+                        )}
+                      </>
+                    }
+                    type="danger"
+                    size="x-small"
+                    casing="all-caps"
+                    leadingIcon={<Icon glyph={<FireIcon />} size="10" />}
+                  />
+                </div>
+              )}
+            </div>
           </div>
         </div>
 

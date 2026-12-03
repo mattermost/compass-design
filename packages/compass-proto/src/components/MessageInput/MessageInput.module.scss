@@ -96,6 +96,7 @@
       grid-template-rows var(--duration-moderate) var(--ease-transition),
       opacity var(--duration-moderate) var(--ease-transition);
 
+    // The clip has no padding of its own, so the collapsed row is 0px tall.
     > * {
       min-height: 0;
       overflow: hidden;
@@ -109,6 +110,11 @@
     @media (prefers-reduced-motion: reduce) {
       transition: none;
     }
+  }
+
+  &__priority-clip {
+    min-height: 0;
+    overflow: hidden;
   }
 
   &__priority-row {
