@@ -379,4 +379,76 @@ describe('MessageInput', () => {
       expect(sendButton(container)).not.toBeNull();
     });
   });
+
+  describe('schedule menu, overflow menu and priority', () => {
+    const click = (el: Element | null) =>
+      act(() => (el as HTMLElement).click());
+    const menuLabels = () =>
+      Array.from(document.body.querySelectorAll('[role="menu"] button')).map(
+        (b) => b.textContent,
+      );
+
+    it('opens the schedule menu from the chevron and reports the choice', () => {
+      const onSchedule = vi.fn();
+      const { container } = render(<MessageInput onSchedule={onSchedule} />);
+      type(container.querySelector('textarea')!, 'hello');
+      const chevron = container.querySelector(
+        'button[aria-label="Send options"]',
+      );
+      click(chevron);
+      expect(chevron?.getAttribute('aria-expanded')).toBe('true');
+      expect(menuLabels()).toEqual([
+        'Tomorrow at 9:00 AM',
+        'Monday at 9:00 AM',
+        'Custom time',
+      ]);
+      click(
+        Array.from(document.body.querySelectorAll('[role="menu"] button')).find(
+          (b) => b.textContent === 'Monday at 9:00 AM',
+        ) ?? null,
+      );
+      expect(onSchedule).toHaveBeenCalledWith('monday');
+    });
+
+    it('has no schedule menu in agent mode', () => {
+      const { container } = render(<MessageInput agentMode />);
+      expect(
+        container.querySelector('button[aria-label="Send options"]'),
+      ).toBeNull();
+    });
+
+    it('opens the remaining formats from the narrow ••• button', () => {
+      const { container } = render(<MessageInput width="narrow" />);
+      click(
+        container.querySelector('button[aria-label="More formatting options"]'),
+      );
+      expect(menuLabels()).toEqual([
+        'Strikethrough',
+        'Heading',
+        'Code',
+        'Quote',
+        'Bulleted list',
+        'Numbered list',
+      ]);
+    });
+
+    it('removes the priority label with the remove button', () => {
+      const onRemovePriority = vi.fn();
+      const { container } = render(
+        <MessageInput
+          showPriorityIndicator
+          onRemovePriority={onRemovePriority}
+        />,
+      );
+      click(container.querySelector('button[aria-label="Remove priority"]'));
+      expect(onRemovePriority).toHaveBeenCalledTimes(1);
+    });
+
+    it('has no remove button without onRemovePriority', () => {
+      const { container } = render(<MessageInput showPriorityIndicator />);
+      expect(
+        container.querySelector('button[aria-label="Remove priority"]'),
+      ).toBeNull();
+    });
+  });
 });

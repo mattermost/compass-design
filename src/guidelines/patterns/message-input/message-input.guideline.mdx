@@ -31,16 +31,19 @@ The Message Input is comprised of the following elements:
 - <Num>3</Num> **Message text** — the text area where the user types. Content
   appears as plain text while editing; standard Markdown formatting is
   supported when sending.
-- <Num>4</Num> **+ menu** — a 32px circular [Icon Button](/components/icon-button)
+- <Num>4</Num> **+ menu** — a 32px [Icon Button](/components/icon-button)
   on the left that opens a [Popover Menu](/components/popover-menu) (see
   [plus menu](#plus-menu)). It replaces the separate attachment, emoji and
   formatting-toggle buttons.
 - <Num>5</Num> **Formatting bar** — when open, exposes quick Markdown actions
   (see [Formatting bar](#formatting-bar)).
 - <Num>6</Num> **Send button** — on the right. In a channel it is a split
-  button (send, with a chevron for scheduled send); a bare 32px button in the
-  [agent variant](#agent-variant).
-- <Num>7</Num> **Attachment cards** — when files are attached to the draft,
+  button (send, with a chevron that opens the [schedule menu](#schedule-menu));
+  a bare 32px button in the [agent variant](#agent-variant).
+- <Num>7</Num> **Priority label** — when a message priority is set, the label
+  sits at the top left of the box, in line with the box's own inset (never
+  indented for the **+**), above the text. See [Priority label](#priority-label).
+- <Num>8</Num> **Attachment cards** — when files are attached to the draft,
   [Attachment Card](/components/attachment-card) rows appear below the input
   container.
 
@@ -62,8 +65,35 @@ menu on the left. Rows that do not apply are omitted.
 Priority and burn-on-read are not offered in replies or when editing. When the
 formatting bar is open and wide enough to show every button, **Emoji**,
 **Message priority**, **Burn-on-read** and **AI rewrite** move into the bar and
-leave the menu. In replies and in narrow composers they stay in the menu. The
+leave the menu. In replies and in narrow composers, the applicable ones stay in the menu. The
 **+** button stays pressed while the menu is open.
+
+<Divider />
+
+## Schedule menu
+
+The chevron beside Send opens a [Popover Menu](/components/popover-menu) above
+it, lined up with Send's right edge: **Tomorrow at 9:00 AM**, **Monday at 9:00
+AM**, then a [Divider](/components/divider) and **Custom time**. The chevron
+stays pressed while the menu is open. The agent variant has no chevron, so no
+schedule menu.
+
+<Divider />
+
+## Priority label
+
+A set message priority shows as an **IMPORTANT** label at the top left of the
+box, with a small gap above the text. Hovering or focusing the label's row shows
+a small remove button to the right of the label; choosing it clears the priority
+and returns focus to the text.
+
+<Divider />
+
+## Box states
+
+The box has a 1px border and a soft shadow at rest. On hover the border darkens;
+on focus it darkens further and the shadow lifts a little. These match the
+webapp composer.
 
 <Divider />
 
@@ -83,6 +113,11 @@ When the formatting bar is open, the following controls are available:
 - Emoji, Message priority, Burn-on-read and AI rewrite (moved out of the **+** menu while the bar is open and wide enough to show them)
 - Help — opens current message-formatting help in a new window
 - Preview — toggles a rendered preview of the Markdown (see [Preview button](#preview-button))
+
+In narrow composers (replies) the bar shows Bold, Italic, Add link and a **More
+formatting options** (•••) button. It opens a [Popover Menu](/components/popover-menu)
+with the rest: Strikethrough, Heading, Code, Quote, Bulleted list and Numbered
+list. The button stays pressed while the menu is open.
 
 Refer to detailed specs for interaction specifics per control.
 

@@ -29,6 +29,8 @@ import FormatQuoteOpenIcon from '@mattermost/compass-icons/components/format-quo
 import FormatStrikethroughVariantIcon from '@mattermost/compass-icons/components/format-strikethrough-variant';
 import LinkVariantIcon from '@mattermost/compass-icons/components/link-variant';
 import PaperclipIcon from '@mattermost/compass-icons/components/paperclip';
+import CloseIcon from '@mattermost/compass-icons/components/close';
+import ClockOutlineIcon from '@mattermost/compass-icons/components/clock-outline';
 import PlusIcon from '@mattermost/compass-icons/components/plus';
 import SquareIcon from '@mattermost/compass-icons/components/square';
 import PlusBoxOutlineIcon from '@mattermost/compass-icons/components/plus-box-outline';
@@ -57,6 +59,11 @@ export type MessageInputMenuAction =
   | 'priority'
   | 'burn-on-read'
   | 'ai-rewrite';
+
+/** Rows of the schedule menu (the Send chevron), reported to `onSchedule`. */
+export type MessageInputScheduleOption = 'tomorrow' | 'monday' | 'custom';
+
+type OpenMenu = 'plus' | 'schedule' | 'overflow' | null;
 
 export interface MessageInputProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -91,6 +98,17 @@ export interface MessageInputProps extends Omit<
    */
   onMenuAction?: (action: MessageInputMenuAction) => void;
   /**
+   * Called when a row of the schedule menu (the chevron beside Send) is chosen.
+   * The prototype does not open a date picker itself.
+   */
+  onSchedule?: (option: MessageInputScheduleOption) => void;
+  /**
+   * With `showPriorityIndicator`, shows a small remove button beside the badge
+   * while the row is hovered or focused. The host owns the priority; clear it
+   * here.
+   */
+  onRemovePriority?: () => void;
+  /**
    * Called with the trimmed text when the user sends: the Send button, or
    * Enter (without Shift, Ctrl, Cmd or Alt) in the text area. Without `onSend`,
    * the Send button does nothing and Enter keeps inserting a new line. Uncontrolled inputs clear after sending;
@@ -118,6 +136,15 @@ export interface MessageInputProps extends Omit<
   >;
 }
 
+const OVERFLOW_FORMATS = [
+  { label: 'Strikethrough', Glyph: FormatStrikethroughVariantIcon },
+  { label: 'Heading', Glyph: FormatHeaderIcon },
+  { label: 'Code', Glyph: CodeTagsIcon },
+  { label: 'Quote', Glyph: FormatQuoteOpenIcon },
+  { label: 'Bulleted list', Glyph: FormatListBulletedIcon },
+  { label: 'Numbered list', Glyph: FormatListNumberedIcon },
+];
+
 /** One line of text at the composer's line height. */
 const SINGLE_LINE_MAX_HEIGHT = 30;
 
@@ -129,6 +156,8 @@ interface PlusMenuLayerProps {
   anchorRef: React.RefObject<HTMLElement | null>;
   layerRef: React.RefObject<HTMLDivElement | null>;
   onClose: () => void;
+  /** Which edge of the trigger the menu lines up with. */
+  align?: 'start' | 'end';
   children: ReactNode;
 }
 
@@ -141,6 +170,7 @@ function PlusMenuLayer({
   anchorRef,
   layerRef,
   onClose,
+  align = 'start',
   children,
 }: PlusMenuLayerProps) {
   const [style, setStyle] = useState<CSSProperties>({ visibility: 'hidden' });
@@ -159,8 +189,9 @@ function PlusMenuLayer({
       const top = fitsAbove
         ? rect.top - gap - height
         : Math.min(rect.bottom + gap, window.innerHeight - margin - height);
+      const wanted = align === 'end' ? rect.right - width : rect.left;
       const left = Math.min(
-        Math.max(margin, rect.left),
+        Math.max(margin, wanted),
         Math.max(margin, window.innerWidth - width - margin),
       );
       setStyle({
@@ -168,7 +199,7 @@ function PlusMenuLayer({
         left,
         maxHeight: window.innerHeight - margin * 2,
         overflowY: 'auto',
-        ['--popover-transform-origin' as string]: `${fitsAbove ? 'bottom' : 'top'} left`,
+        ['--popover-transform-origin' as string]: `${fitsAbove ? 'bottom' : 'top'} ${align === 'end' ? 'right' : 'left'}`,
       });
     };
     place();
@@ -181,7 +212,7 @@ function PlusMenuLayer({
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
     };
-  }, [open, anchorRef, layerRef]);
+  }, [open, anchorRef, layerRef, align]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -196,7 +227,7 @@ function PlusMenuLayer({
       // Close and put focus on the trigger; the browser's Tab then moves on
       // from there in the pressed direction.
       onClose();
-      anchorRef.current?.querySelector<HTMLElement>('button')?.focus();
+      anchorRef.current?.querySelector<HTMLElement>('[aria-haspopup]')?.focus();
       return;
     }
     if (e.key === 'Escape') {
@@ -204,7 +235,7 @@ function PlusMenuLayer({
       e.preventDefault();
       e.stopPropagation();
       onClose();
-      anchorRef.current?.querySelector<HTMLElement>('button')?.focus();
+      anchorRef.current?.querySelector<HTMLElement>('[aria-haspopup]')?.focus();
       return;
     }
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -250,6 +281,8 @@ export default function MessageInput({
   agentMode = false,
   onStop,
   onMenuAction,
+  onSchedule,
+  onRemovePriority,
   onSend,
   suggestions,
   textareaProps,
@@ -264,11 +297,15 @@ export default function MessageInput({
     else setInternalText(next);
   };
   const [formattingOpen, setFormattingOpen] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
+  const menuOpen = openMenu === 'plus';
+  const setMenuOpen = (open: boolean) => setOpenMenu(open ? 'plus' : null);
   const [wrapped, setWrapped] = useState(false);
   const internalRef = useRef<HTMLTextAreaElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const plusRef = useRef<HTMLDivElement>(null);
+  const scheduleRef = useRef<HTMLButtonElement>(null);
+  const overflowRef = useRef<HTMLSpanElement>(null);
   const menuLayerRef = useRef<HTMLDivElement>(null);
 
   const setTextareaRef = (node: HTMLTextAreaElement | null) => {
@@ -279,8 +316,8 @@ export default function MessageInput({
     }
   };
 
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-  useOutsideClose(rootRef, menuOpen, closeMenu, menuLayerRef);
+  const closeMenu = useCallback(() => setOpenMenu(null), []);
+  useOutsideClose(rootRef, openMenu !== null, closeMenu, menuLayerRef);
 
   const handleInput = useCallback(() => {
     const el = internalRef.current;
@@ -366,6 +403,12 @@ export default function MessageInput({
     handleInput();
   }, [text, expanded, formattingOpen, handleInput]);
 
+  const pick = (option: MessageInputScheduleOption) => {
+    setOpenMenu(null);
+    onSchedule?.(option);
+    restoreFocus();
+  };
+
   const act = (action: MessageInputMenuAction) => {
     setMenuOpen(false);
     onMenuAction?.(action);
@@ -405,65 +448,106 @@ export default function MessageInput({
   const toolsInBar = formattingOpen && !isNarrow && barFits;
   const menu = (
     <PlusMenuLayer
-      open={menuOpen}
-      anchorRef={plusRef}
+      open={openMenu !== null}
+      anchorRef={
+        openMenu === 'schedule'
+          ? scheduleRef
+          : openMenu === 'overflow'
+            ? overflowRef
+            : plusRef
+      }
       layerRef={menuLayerRef}
       onClose={closeMenu}
+      align={openMenu === 'schedule' ? 'end' : 'start'}
     >
-      <PopoverMenuGroup>
-        <MenuItem
-          label="Attach files"
-          leadingVisual={<Icon glyph={<PaperclipIcon />} />}
-          onClick={() => act('attach')}
-        />
-        {!toolsInBar && (
+      {openMenu === 'schedule' && (
+        <PopoverMenuGroup>
           <MenuItem
-            label="Emoji"
-            leadingVisual={<Icon glyph={<EmoticonHappyOutlineIcon />} />}
-            onClick={() => act('emoji')}
+            label="Tomorrow at 9:00 AM"
+            onClick={() => pick('tomorrow')}
           />
-        )}
-        {channelControls && (
+          <MenuItem label="Monday at 9:00 AM" onClick={() => pick('monday')} />
+          <PopoverMenuDivider />
           <MenuItem
-            label="Add attributes"
-            leadingVisual={<Icon glyph={<PlusBoxOutlineIcon />} />}
-            onClick={() => act('attributes')}
+            label="Custom time"
+            leadingVisual={<Icon glyph={<ClockOutlineIcon />} />}
+            onClick={() => pick('custom')}
           />
-        )}
-        {channelControls && !toolsInBar && (
-          <>
+        </PopoverMenuGroup>
+      )}
+      {openMenu === 'overflow' && (
+        <PopoverMenuGroup>
+          {OVERFLOW_FORMATS.map(({ label, Glyph }) => (
             <MenuItem
-              label="Message priority"
-              leadingVisual={<Icon glyph={<AlertCircleOutlineIcon />} />}
-              onClick={() => act('priority')}
+              key={label}
+              label={label}
+              leadingVisual={<Icon glyph={<Glyph />} />}
+              onClick={() => {
+                setOpenMenu(null);
+                restoreFocus();
+              }}
             />
+          ))}
+        </PopoverMenuGroup>
+      )}
+      {openMenu === 'plus' && (
+        <>
+          <PopoverMenuGroup>
             <MenuItem
-              label="Burn-on-read"
-              leadingVisual={<Icon glyph={<FireIcon />} />}
-              onClick={() => act('burn-on-read')}
+              label="Attach files"
+              leadingVisual={<Icon glyph={<PaperclipIcon />} />}
+              onClick={() => act('attach')}
             />
-          </>
-        )}
-        {!agentMode && !toolsInBar && (
-          <MenuItem
-            label="AI rewrite"
-            leadingVisual={<Icon glyph={<CreationOutlineIcon />} />}
-            onClick={() => act('ai-rewrite')}
-          />
-        )}
-      </PopoverMenuGroup>
-      <PopoverMenuDivider />
-      <PopoverMenuGroup>
-        <MenuItem
-          label={formattingOpen ? 'Hide formatting' : 'Show formatting'}
-          leadingVisual={<Icon glyph={<FormatLetterCaseIcon />} />}
-          onClick={() => {
-            setMenuOpen(false);
-            setFormattingOpen((prev) => !prev);
-            restoreFocus();
-          }}
-        />
-      </PopoverMenuGroup>
+            {!toolsInBar && (
+              <MenuItem
+                label="Emoji"
+                leadingVisual={<Icon glyph={<EmoticonHappyOutlineIcon />} />}
+                onClick={() => act('emoji')}
+              />
+            )}
+            {channelControls && (
+              <MenuItem
+                label="Add attributes"
+                leadingVisual={<Icon glyph={<PlusBoxOutlineIcon />} />}
+                onClick={() => act('attributes')}
+              />
+            )}
+            {channelControls && !toolsInBar && (
+              <>
+                <MenuItem
+                  label="Message priority"
+                  leadingVisual={<Icon glyph={<AlertCircleOutlineIcon />} />}
+                  onClick={() => act('priority')}
+                />
+                <MenuItem
+                  label="Burn-on-read"
+                  leadingVisual={<Icon glyph={<FireIcon />} />}
+                  onClick={() => act('burn-on-read')}
+                />
+              </>
+            )}
+            {!agentMode && !toolsInBar && (
+              <MenuItem
+                label="AI rewrite"
+                leadingVisual={<Icon glyph={<CreationOutlineIcon />} />}
+                onClick={() => act('ai-rewrite')}
+              />
+            )}
+          </PopoverMenuGroup>
+          <PopoverMenuDivider />
+          <PopoverMenuGroup>
+            <MenuItem
+              label={formattingOpen ? 'Hide formatting' : 'Show formatting'}
+              leadingVisual={<Icon glyph={<FormatLetterCaseIcon />} />}
+              onClick={() => {
+                setMenuOpen(false);
+                setFormattingOpen((prev) => !prev);
+                restoreFocus();
+              }}
+            />
+          </PopoverMenuGroup>
+        </>
+      )}
     </PlusMenuLayer>
   );
 
@@ -498,10 +582,19 @@ export default function MessageInput({
       </button>
       {!agentMode && (
         <button
+          ref={scheduleRef}
           type="button"
-          className={styles['message-input__send-dropdown']}
+          className={cls(
+            'message-input__send-dropdown',
+            openMenu === 'schedule' && 'message-input__send-dropdown--open',
+          )}
           aria-label="Send options"
+          aria-haspopup="menu"
+          aria-expanded={openMenu === 'schedule'}
           disabled={!hasSendValue}
+          onClick={() =>
+            setOpenMenu(openMenu === 'schedule' ? null : 'schedule')
+          }
         >
           <Icon glyph={<ChevronDownIcon />} size="16" />
         </button>
@@ -554,27 +647,41 @@ export default function MessageInput({
           </button>
         )}
 
+        {showPriorityIndicator && (
+          <div className={styles['message-input__priority-row']}>
+            <Tag
+              label="IMPORTANT"
+              type="info"
+              size="x-small"
+              casing="all-caps"
+              leadingIcon={
+                <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
+              }
+            />
+            {onRemovePriority && (
+              <IconButton
+                className={styles['message-input__priority-remove']}
+                icon={<Icon glyph={<CloseIcon />} />}
+                size="x-small"
+                aria-label="Remove priority"
+                onClick={() => {
+                  onRemovePriority();
+                  internalRef.current?.focus();
+                }}
+              />
+            )}
+          </div>
+        )}
+
         {/* Main text area */}
         <div
           className={cls(
             'message-input__body',
+            showPriorityIndicator && 'message-input__body--with-priority',
             expanded && 'message-input__body--expanded',
             showPreview && 'message-input__body--preview',
           )}
         >
-          {showPriorityIndicator && (
-            <div className={styles['message-input__priority-row']}>
-              <Tag
-                label="IMPORTANT"
-                type="info"
-                size="x-small"
-                casing="all-caps"
-                leadingIcon={
-                  <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
-                }
-              />
-            </div>
-          )}
           <textarea
             {...textareaProps}
             ref={setTextareaRef}
@@ -693,7 +800,22 @@ export default function MessageInput({
             {isNarrow && (
               <>
                 {barButton('Add link', <LinkVariantIcon />)}
-                {barButton('More formatting options', <DotsHorizontalIcon />)}
+                <span ref={overflowRef}>
+                  <WithTooltip label="More formatting options">
+                    <IconButton
+                      icon={<Icon glyph={<DotsHorizontalIcon />} />}
+                      size="small"
+                      tabIndex={tabIndex}
+                      active={openMenu === 'overflow'}
+                      aria-label="More formatting options"
+                      aria-haspopup="menu"
+                      aria-expanded={openMenu === 'overflow'}
+                      onClick={() =>
+                        setOpenMenu(openMenu === 'overflow' ? null : 'overflow')
+                      }
+                    />
+                  </WithTooltip>
+                </span>
               </>
             )}
           </div>
@@ -705,12 +827,11 @@ export default function MessageInput({
             <IconButton
               icon={<Icon glyph={<PlusIcon />} />}
               size="small"
-              rounded
               active={menuOpen}
               aria-label="Message options"
               aria-haspopup="menu"
               aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((prev) => !prev)}
+              onClick={() => setOpenMenu(menuOpen ? null : 'plus')}
             />
           </WithTooltip>
         </div>

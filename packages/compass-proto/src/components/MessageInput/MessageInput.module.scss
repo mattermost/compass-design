@@ -19,7 +19,9 @@
     background-color: var(--center-channel-bg);
     border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
     border-radius: var(--radius-m);
-    box-shadow: var(--elevation-1);
+    // Matches the webapp composer: a soft shadow that lifts a little more on focus.
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp composer shadow, not an elevation token
+    box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
     padding-bottom: 0;
@@ -35,7 +37,8 @@
     &:focus-within,
     &:focus-within:hover {
       border-color: rgba(var(--center-channel-color-rgb), 0.24);
-      box-shadow: var(--elevation-2);
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp composer focus shadow
+      box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.08);
     }
 
     &--expanded {
@@ -83,8 +86,8 @@
     min-width: 0;
     flex-direction: column;
     justify-content: center;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 14px top/bottom centers one 20px line in the 48px row; the sides reserve the + (46px) and Send (56px)
-    padding: 14px 56px 14px 46px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 14px top/bottom centers one 20px line in the 48px row; the sides reserve the + (46px) and Send (67px)
+    padding: 14px 67px 14px 46px;
 
     &--expanded {
       // stylelint-disable-next-line declaration-property-value-disallowed-list -- the footer row below already has its own inset
@@ -97,8 +100,27 @@
     }
   }
 
+  // The badge sits top left of the box, never indented for the + beside the text.
+  // The remove button appears to the right of it while the row is hovered or focused.
   &__priority-row {
-    padding-bottom: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+    padding: var(--spacing-m) var(--spacing-l) 0;
+  }
+
+  &__priority-remove {
+    opacity: 0;
+    transition: opacity var(--duration-quick) var(--ease-transition);
+
+    .message-input__priority-row:hover &,
+    &:focus-visible {
+      opacity: 1;
+    }
+  }
+
+  &__body--with-priority {
+    padding-top: var(--spacing-xxs);
   }
 
   &__textarea {
@@ -154,8 +176,8 @@
     align-items: center;
     background-color: var(--center-channel-bg);
     border-radius: 0 0 var(--radius-m) var(--radius-m);
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- clears the + (46px) and Send (56px)
-    padding: 0 56px 0 46px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- clears the + (46px) and Send (67px)
+    padding: 0 67px 0 46px;
     opacity: 0;
     z-index: 0;
     transition:
@@ -194,14 +216,16 @@
   }
 
   // ── + menu ──────────────────────────────────────────────────
-  // A 32px circle with an 8% resting fill. The resting fill is the icon
+  // A 32px button with an 8% resting fill. The resting fill is the icon
   // button's own hover fill, so hover goes one step more opaque to still read
   // as hover; the :not chain loses once the menu is open or the button pressed.
   &__plus {
     position: absolute;
     z-index: 2;
-    bottom: var(--spacing-xs);
-    left: var(--spacing-xs);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px inset, as in the webapp composer
+    bottom: 7px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px inset, as in the webapp composer
+    left: 7px;
 
     button {
       background-color: rgba(var(--center-channel-color-rgb), 0.08);
@@ -223,15 +247,19 @@
   &__send-slot {
     position: absolute;
     z-index: 2;
-    bottom: var(--spacing-xs);
-    right: var(--spacing-xs);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px inset, as in the webapp composer
+    bottom: 7px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px inset, as in the webapp composer
+    right: 7px;
     display: flex;
   }
 
-  // Split Send: a 32px send segment and a 16px schedule chevron, 48px wide.
+  // Split Send: a 32px send segment and a 21px schedule chevron, 53px wide.
   &__send {
     display: flex;
     align-items: stretch;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 32px send segment plus the 21px chevron
+    width: 53px;
     height: var(--spacing-xxxl);
     border-radius: var(--radius-s);
     overflow: hidden;
@@ -274,7 +302,7 @@
     color: var(--button-color, var(--color-neutral-0));
 
     &:not(:disabled):hover {
-      background-color: color-mix(in srgb, black 8%, var(--button-bg));
+      background-color: color-mix(in srgb, black 10%, var(--button-bg));
     }
   }
 
@@ -283,8 +311,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: var(--spacing-l);
-    padding: 0;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 21px chevron segment, as in the webapp send button
+    width: 21px;
+    padding: 0 2px;
     border: none;
     background: none;
     cursor: pointer;
@@ -301,8 +330,9 @@
       background-color: color-mix(in srgb, currentcolor 20%, transparent);
     }
 
-    &:not(:disabled):hover {
-      background-color: color-mix(in srgb, black 8%, var(--button-bg));
+    &:not(:disabled):hover,
+    &--open {
+      background-color: color-mix(in srgb, black 10%, var(--button-bg));
     }
   }
 
