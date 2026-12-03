@@ -990,36 +990,41 @@ export default function MessageInput({
                   {barButton('Bulleted list', <FormatListBulletedIcon />)}
                   {barButton('Numbered list', <FormatListNumberedIcon />)}
                 </div>
-                <span
-                  className={styles['message-input__toolbar-divider']}
-                  aria-hidden
-                />
-                <div className={styles['message-input__toolbar-group']}>
-                  {barButton(
-                    'Emoji',
-                    <EmoticonHappyOutlineIcon />,
-                    (e) => toggleTool('emoji', e.currentTarget),
-                    barActive('emoji'),
-                  )}
-                  {channelControls &&
-                    barButton(
-                      'Message priority',
-                      <AlertCircleOutlineIcon />,
-                      (e) => toggleTool('priority', e.currentTarget),
-                      barActive('priority'),
-                    )}
-                  {channelControls &&
-                    barButton('Burn-on-read', <FireIcon />, () =>
-                      onMenuAction?.('burn-on-read'),
-                    )}
-                  {!agentMode &&
-                    barButton(
-                      'AI rewrite',
-                      <CreationOutlineIcon />,
-                      (e) => toggleTool('ai', e.currentTarget),
-                      barActive('ai'),
-                    )}
-                </div>
+                {/* Not rendered when the bar is too narrow for them: they stay in the + menu, and clipped buttons would still take keyboard focus. */}
+                {toolsInBar && (
+                  <>
+                    <span
+                      className={styles['message-input__toolbar-divider']}
+                      aria-hidden
+                    />
+                    <div className={styles['message-input__toolbar-group']}>
+                      {barButton(
+                        'Emoji',
+                        <EmoticonHappyOutlineIcon />,
+                        (e) => toggleTool('emoji', e.currentTarget),
+                        barActive('emoji'),
+                      )}
+                      {channelControls &&
+                        barButton(
+                          'Message priority',
+                          <AlertCircleOutlineIcon />,
+                          (e) => toggleTool('priority', e.currentTarget),
+                          barActive('priority'),
+                        )}
+                      {channelControls &&
+                        barButton('Burn-on-read', <FireIcon />, () =>
+                          onMenuAction?.('burn-on-read'),
+                        )}
+                      {!agentMode &&
+                        barButton(
+                          'AI rewrite',
+                          <CreationOutlineIcon />,
+                          (e) => toggleTool('ai', e.currentTarget),
+                          barActive('ai'),
+                        )}
+                    </div>
+                  </>
+                )}
               </>
             )}
             {isNarrow && (

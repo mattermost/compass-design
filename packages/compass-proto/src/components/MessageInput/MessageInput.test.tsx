@@ -537,4 +537,47 @@ describe('MessageInput', () => {
       expect(plusButton?.getAttribute('aria-expanded')).toBe('false');
     });
   });
+
+  describe('narrow wide-composer toolbar', () => {
+    it('leaves the tool buttons out of the bar (and the tab order) when it cannot fit them', () => {
+      const original = globalThis.ResizeObserver;
+      class FakeRO {
+        constructor(private cb: ResizeObserverCallback) {}
+        observe() {
+          this.cb(
+            [{ contentRect: { width: 500 } } as ResizeObserverEntry],
+            this as unknown as ResizeObserver,
+          );
+        }
+        unobserve() {}
+        disconnect() {}
+      }
+      globalThis.ResizeObserver = FakeRO as unknown as typeof ResizeObserver;
+      try {
+        const { container } = render(<MessageInput />);
+        act(() =>
+          (
+            container.querySelector(
+              'button[aria-label="Message options"]',
+            ) as HTMLElement
+          ).click(),
+        );
+        act(() =>
+          (
+            Array.from(
+              document.body.querySelectorAll('[role="menu"] button'),
+            ).find((b) => b.textContent === 'Show formatting') as HTMLElement
+          ).click(),
+        );
+        expect(
+          container.querySelector('button[aria-label="Emoji"]'),
+        ).toBeNull();
+        expect(
+          container.querySelector('button[aria-label="Bold"]'),
+        ).not.toBeNull();
+      } finally {
+        globalThis.ResizeObserver = original;
+      }
+    });
+  });
 });
