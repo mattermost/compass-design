@@ -541,6 +541,22 @@ describe('MessageInput', () => {
       expect(container.textContent).not.toContain('BURN ON READ');
     });
 
+    it('toggles the burn-on-read label from the + menu row', () => {
+      const { container } = render(<MessageInput />);
+      const choose = () => {
+        click(container.querySelector('button[aria-label="Message options"]'));
+        click(
+          Array.from(
+            document.body.querySelectorAll('[role="menu"] button'),
+          ).find((b) => b.textContent === 'Burn-on-read') ?? null,
+        );
+      };
+      choose();
+      expect(container.textContent).toContain('BURN ON READ');
+      choose();
+      expect(container.textContent).not.toContain('BURN ON READ');
+    });
+
     it('opens the AI actions menu and reports the action', () => {
       const onAiAction = vi.fn();
       const { container } = render(<MessageInput onAiAction={onAiAction} />);

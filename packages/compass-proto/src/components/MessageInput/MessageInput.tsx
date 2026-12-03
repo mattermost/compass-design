@@ -598,7 +598,7 @@ export default function MessageInput({
       openTool(action === 'ai-rewrite' ? 'ai' : action, null);
       return;
     }
-    if (action === 'burn-on-read') setBurnOnRead(true);
+    if (action === 'burn-on-read') setBurnOnRead((prev) => !prev);
     setMenuOpen(false);
     restoreFocus();
   };
@@ -643,6 +643,7 @@ export default function MessageInput({
     glyph: ReactNode,
     onClick?: (e: MouseEvent<HTMLButtonElement>) => void,
     active = false,
+    toggled = false,
   ) => (
     <WithTooltip label={label}>
       <IconButton
@@ -652,6 +653,8 @@ export default function MessageInput({
         aria-label={label}
         active={active}
         {...(active ? { 'aria-expanded': true } : {})}
+        {...(toggled ? { toggled: true } : {})}
+        {...(toggled ? { 'aria-pressed': true } : {})}
         onClick={onClick}
       />
     </WithTooltip>
@@ -1078,10 +1081,16 @@ export default function MessageInput({
                           barActive('priority'),
                         )}
                       {channelControls &&
-                        barButton('Burn-on-read', <FireIcon />, () => {
-                          onMenuAction?.('burn-on-read');
-                          setBurnOnRead(true);
-                        })}
+                        barButton(
+                          'Burn-on-read',
+                          <FireIcon />,
+                          () => {
+                            onMenuAction?.('burn-on-read');
+                            setBurnOnRead((prev) => !prev);
+                          },
+                          false,
+                          burnOnRead,
+                        )}
                       {!agentMode &&
                         barButton(
                           'AI actions',
