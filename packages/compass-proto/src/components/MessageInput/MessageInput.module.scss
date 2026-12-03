@@ -59,6 +59,12 @@
     justify-content: center;
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- 14px top/bottom centers one 20px line in the 48px row; the sides reserve the + (46px) and Send (67px)
     padding: 14px 67px 14px 46px;
+    // The text moves with the box instead of jumping when the bar opens.
+    transition: padding var(--duration-moderate) var(--ease-transition);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
 
     &--expanded {
       // stylelint-disable-next-line declaration-property-value-disallowed-list -- the footer row below already has its own inset
@@ -149,13 +155,19 @@
     padding: 0 67px 0 46px;
     opacity: 0;
     z-index: 0;
+    // Same duration and easing as the box's bottom padding, so the bar and the
+    // room made for it grow together.
     transition:
-      height var(--duration-quick) var(--ease-transition),
-      opacity var(--duration-quick) var(--ease-entrance);
+      height var(--duration-moderate) var(--ease-transition),
+      opacity var(--duration-moderate) var(--ease-transition);
 
     &--open {
       height: var(--spacing-xxxxxl);
       opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
