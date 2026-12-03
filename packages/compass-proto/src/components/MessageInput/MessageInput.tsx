@@ -1,16 +1,18 @@
 import {
   useEffect,
+  useLayoutEffect,
   useState,
   useRef,
   useCallback,
+  type CSSProperties,
   type HTMLAttributes,
   type KeyboardEvent,
   type TextareaHTMLAttributes,
   type ReactNode,
 } from 'react';
+import { createPortal } from 'react-dom';
 import AlertCircleOutlineIcon from '@mattermost/compass-icons/components/alert-circle-outline';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
-import ChevronUpIcon from '@mattermost/compass-icons/components/chevron-up';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
 import CodeTagsIcon from '@mattermost/compass-icons/components/code-tags';
 import CreationOutlineIcon from '@mattermost/compass-icons/components/creation-outline';
@@ -27,14 +29,34 @@ import FormatQuoteOpenIcon from '@mattermost/compass-icons/components/format-quo
 import FormatStrikethroughVariantIcon from '@mattermost/compass-icons/components/format-strikethrough-variant';
 import LinkVariantIcon from '@mattermost/compass-icons/components/link-variant';
 import PaperclipIcon from '@mattermost/compass-icons/components/paperclip';
+import PlusIcon from '@mattermost/compass-icons/components/plus';
+import SquareIcon from '@mattermost/compass-icons/components/square';
+import PlusBoxOutlineIcon from '@mattermost/compass-icons/components/plus-box-outline';
 import SendIcon from '@mattermost/compass-icons/components/send';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
+import { MenuItem } from '@mattermost/compass-ui/components/menu-item';
+import {
+  PopoverMenu,
+  PopoverMenuDivider,
+  PopoverMenuGroup,
+} from '@mattermost/compass-ui/components/popover-menu';
 import { Tag } from '@mattermost/compass-ui/components/tag';
 import { AttachmentCard } from '@mattermost/compass-ui/components/attachment-card';
+import { useOutsideClose } from '@mattermost/compass-ui/hooks/use-outside-close';
+import { WithTooltip } from '../WithTooltip';
 import styles from './MessageInput.module.scss';
 
 export type MessageInputWidth = 'wide' | 'narrow';
+
+/** Rows of the `+` menu, reported to `onMenuAction`. */
+export type MessageInputMenuAction =
+  | 'attach'
+  | 'emoji'
+  | 'attributes'
+  | 'priority'
+  | 'burn-on-read'
+  | 'ai-rewrite';
 
 export interface MessageInputProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
@@ -51,6 +73,24 @@ export interface MessageInputProps extends Omit<
   /** `narrow` matches the Figma Message Input “Narrow” / right-sidebar layout. */
   width?: MessageInputWidth;
   /**
+   * Agent chat composer. Starts with the formatting bar closed, leaves out the
+   * channel-only controls (scheduled send, message priority, burn-on-read, post
+   * attributes, preview) and uses a 32 × 32 send button. Mirrors the webapp's
+   * `agentMode`.
+   */
+  agentMode?: boolean;
+  /**
+   * Agent chat only. While set, the 32 × 32 Stop button replaces Send, and Enter
+   * no longer sends (Shift+Enter still adds a new line). The host owns what
+   * stopping does and when to clear it.
+   */
+  onStop?: () => void;
+  /**
+   * Called when a `+` menu row (or the matching formatting bar button) is chosen.
+   * The prototype does not open pickers or dialogs itself.
+   */
+  onMenuAction?: (action: MessageInputMenuAction) => void;
+  /**
    * Called with the trimmed text when the user sends: the Send button, or
    * Enter (without Shift, Ctrl, Cmd or Alt) in the text area. Without `onSend`,
    * the Send button does nothing and Enter keeps inserting a new line. Uncontrolled inputs clear after sending;
@@ -64,7 +104,7 @@ export interface MessageInputProps extends Omit<
    */
   suggestions?: ReactNode;
   /**
-   * Extra attributes for the text area (`aria-*`, `role`, `onKeyDown`, ...), for
+   * Extra attributes for the text area (`aria-*`, `role`, `onKeyDown`, `onSelect`, ...), for
    * example the `inputProps` and `onKeyDown` from `useSuggestionList` so a
    * suggestion list in `suggestions` gets combobox semantics and arrow/Enter keys.
    * `onKeyDown`, `onSelect`, `onKeyUp`, `onClick` and `onInput` run before the
@@ -78,6 +118,113 @@ export interface MessageInputProps extends Omit<
   >;
 }
 
+/** One line of text at the composer's line height. */
+const SINGLE_LINE_MAX_HEIGHT = 30;
+
+interface PlusMenuLayerProps {
+  open: boolean;
+  anchorRef: React.RefObject<HTMLElement | null>;
+  layerRef: React.RefObject<HTMLDivElement | null>;
+  onClose: () => void;
+  children: ReactNode;
+}
+
+/**
+ * The `+` menu, portaled to `document.body` and positioned against the `+`
+ * button (above it when it fits, else below), aligned to the button's left edge.
+ */
+function PlusMenuLayer({
+  open,
+  anchorRef,
+  layerRef,
+  onClose,
+  children,
+}: PlusMenuLayerProps) {
+  const [style, setStyle] = useState<CSSProperties>({ visibility: 'hidden' });
+
+  useLayoutEffect(() => {
+    if (!open) return undefined;
+    const place = () => {
+      const anchor = anchorRef.current;
+      const layer = layerRef.current;
+      if (!anchor || !layer) return;
+      const rect = anchor.getBoundingClientRect();
+      const { offsetWidth: width, offsetHeight: height } = layer;
+      const margin = 8;
+      const gap = 4;
+      const fitsAbove = rect.top - gap - height >= margin;
+      const top = fitsAbove
+        ? rect.top - gap - height
+        : Math.min(rect.bottom + gap, window.innerHeight - margin - height);
+      const left = Math.min(
+        Math.max(margin, rect.left),
+        Math.max(margin, window.innerWidth - width - margin),
+      );
+      setStyle({
+        top: Math.max(margin, top),
+        left,
+        ['--popover-transform-origin' as string]: `${fitsAbove ? 'bottom' : 'top'} left`,
+      });
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    if (layerRef.current) ro.observe(layerRef.current);
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
+    };
+  }, [open, anchorRef, layerRef]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const frame = requestAnimationFrame(() => {
+      layerRef.current?.querySelector<HTMLElement>('button')?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open, layerRef]);
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Escape' || e.key === 'Tab') {
+      // Escape closes only the menu (and not a surrounding Modal).
+      e.preventDefault();
+      e.stopPropagation();
+      onClose();
+      anchorRef.current?.querySelector<HTMLElement>('button')?.focus();
+      return;
+    }
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const items = Array.from(
+      layerRef.current?.querySelectorAll<HTMLElement>('button') ?? [],
+    );
+    if (items.length === 0) return;
+    e.preventDefault();
+    const index = items.indexOf(document.activeElement as HTMLElement);
+    const next =
+      e.key === 'ArrowDown'
+        ? items[(index + 1) % items.length]
+        : items[(index - 1 + items.length) % items.length];
+    next.focus();
+  };
+
+  return createPortal(
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- keyboard handler for the role="menu" surface inside this layer
+    <div
+      ref={layerRef}
+      className={styles['message-input__menu-layer']}
+      style={style}
+      onKeyDown={onKeyDown}
+    >
+      <PopoverMenu open={open} role="menu">
+        {children}
+      </PopoverMenu>
+    </div>,
+    document.body,
+  );
+}
+
 export default function MessageInput({
   className = '',
   placeholder = 'Message channel…',
@@ -88,6 +235,9 @@ export default function MessageInput({
   onSelectionChange,
   inputRef,
   width = 'wide',
+  agentMode = false,
+  onStop,
+  onMenuAction,
   onSend,
   suggestions,
   textareaProps,
@@ -102,7 +252,12 @@ export default function MessageInput({
     else setInternalText(next);
   };
   const [formattingOpen, setFormattingOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [wrapped, setWrapped] = useState(false);
   const internalRef = useRef<HTMLTextAreaElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const plusRef = useRef<HTMLDivElement>(null);
+  const menuLayerRef = useRef<HTMLDivElement>(null);
 
   const setTextareaRef = (node: HTMLTextAreaElement | null) => {
     internalRef.current = node;
@@ -111,6 +266,9 @@ export default function MessageInput({
         node;
     }
   };
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+  useOutsideClose(rootRef, menuOpen, closeMenu, menuLayerRef);
 
   const handleInput = useCallback(() => {
     const el = internalRef.current;
@@ -123,10 +281,24 @@ export default function MessageInput({
     handleInput();
   }, [text, handleInput]);
 
+  // Leave room beside the + and Send until the text takes more than one line;
+  // then the text uses the full width and the buttons sit on the row under it.
+  // Sticky until the draft is emptied, so widening the text area can't flip it back.
+  useLayoutEffect(() => {
+    const el = internalRef.current;
+    if (!el) return;
+    if (text.length === 0) {
+      setWrapped(false);
+      return;
+    }
+    if (el.scrollHeight > SINGLE_LINE_MAX_HEIGHT) setWrapped(true);
+  }, [text, width]);
+
+  const stopActive = agentMode && Boolean(onStop);
   const hasSendValue = text.trim().length > 0;
 
   const send = () => {
-    if (!onSend || !hasSendValue) return;
+    if (!onSend || !hasSendValue || stopActive) return;
     onSend(text.trim());
     if (!isControlled) setInternalText('');
   };
@@ -138,6 +310,7 @@ export default function MessageInput({
     hostOnKeyDown?.(e);
     if (
       !onSend ||
+      stopActive ||
       e.target !== internalRef.current ||
       e.defaultPrevented ||
       e.key !== 'Enter' ||
@@ -155,71 +328,132 @@ export default function MessageInput({
     send();
   };
 
-  const cls = (base: string, mod?: string) =>
-    [styles[base], mod ? styles[mod] : ''].filter(Boolean).join(' ');
+  const cls = (base: string, ...mods: Array<string | false>) =>
+    [styles[base], ...mods.map((m) => (m ? styles[m] : ''))]
+      .filter(Boolean)
+      .join(' ');
 
-  const isNarrowFormattingOpen = width === 'narrow' && formattingOpen;
-  const showWideFormattingBar = formattingOpen && width === 'wide';
+  // Priority, burn-on-read and attributes are for channel posts: not in agent
+  // chat, and not in replies (the narrow, right-sidebar layout).
+  const channelControls = !agentMode && width === 'wide';
+  const showPreview = channelControls && formattingOpen;
+  const isNarrow = width === 'narrow';
+  const expanded = formattingOpen || wrapped || showAttachments;
 
-  const composerActions = (
-    <>
+  const act = (action: MessageInputMenuAction) => {
+    setMenuOpen(false);
+    onMenuAction?.(action);
+  };
+
+  const tabIndex = formattingOpen ? 0 : -1;
+  const barButton = (label: string, glyph: ReactNode, onClick?: () => void) => (
+    <WithTooltip label={label}>
+      <IconButton
+        icon={<Icon glyph={glyph} />}
+        size="small"
+        tabIndex={tabIndex}
+        aria-label={label}
+        onClick={onClick}
+      />
+    </WithTooltip>
+  );
+
+  // Emoji, priority, burn-on-read and AI rewrite sit in the formatting bar while
+  // it is open, and in the + menu while it is closed.
+  const toolsInBar = formattingOpen;
+  const menu = (
+    <PlusMenuLayer
+      open={menuOpen}
+      anchorRef={plusRef}
+      layerRef={menuLayerRef}
+      onClose={closeMenu}
+    >
+      <PopoverMenuGroup>
+        <MenuItem
+          label="Attach files"
+          leadingVisual={<Icon glyph={<PaperclipIcon />} />}
+          onClick={() => act('attach')}
+        />
+        {!toolsInBar && (
+          <MenuItem
+            label="Emoji"
+            leadingVisual={<Icon glyph={<EmoticonHappyOutlineIcon />} />}
+            onClick={() => act('emoji')}
+          />
+        )}
+        {channelControls && (
+          <MenuItem
+            label="Add attributes"
+            leadingVisual={<Icon glyph={<PlusBoxOutlineIcon />} />}
+            onClick={() => act('attributes')}
+          />
+        )}
+        {channelControls && !toolsInBar && (
+          <>
+            <MenuItem
+              label="Message priority"
+              leadingVisual={<Icon glyph={<AlertCircleOutlineIcon />} />}
+              onClick={() => act('priority')}
+            />
+            <MenuItem
+              label="Burn-on-read"
+              leadingVisual={<Icon glyph={<FireIcon />} />}
+              onClick={() => act('burn-on-read')}
+            />
+          </>
+        )}
+        {!agentMode && !toolsInBar && (
+          <MenuItem
+            label="AI rewrite"
+            leadingVisual={<Icon glyph={<CreationOutlineIcon />} />}
+            onClick={() => act('ai-rewrite')}
+          />
+        )}
+      </PopoverMenuGroup>
+      <PopoverMenuDivider />
+      <PopoverMenuGroup>
+        <MenuItem
+          label={formattingOpen ? 'Hide formatting' : 'Show formatting'}
+          leadingVisual={<Icon glyph={<FormatLetterCaseIcon />} />}
+          onClick={() => {
+            setMenuOpen(false);
+            setFormattingOpen((prev) => !prev);
+          }}
+        />
+      </PopoverMenuGroup>
+    </PlusMenuLayer>
+  );
+
+  const sendSlot = stopActive ? (
+    <button
+      type="button"
+      className={styles['message-input__stop']}
+      aria-label="Stop generating"
+      onClick={() => {
+        onStop?.();
+        internalRef.current?.focus();
+      }}
+    >
+      <Icon glyph={<SquareIcon />} size="16" />
+    </button>
+  ) : (
+    <div
+      className={cls(
+        'message-input__send',
+        !hasSendValue && 'message-input__send--disabled',
+        agentMode && 'message-input__send--agent',
+      )}
+    >
       <button
         type="button"
-        className={cls(
-          'message-input__format-btn',
-          formattingOpen ? 'message-input__format-btn--active' : '',
-        )}
-        aria-label={
-          formattingOpen ? 'Hide formatting toolbar' : 'Show formatting toolbar'
-        }
-        aria-pressed={formattingOpen}
-        onClick={() => setFormattingOpen((prev) => !prev)}
+        className={styles['message-input__send-main']}
+        aria-label="Send message"
+        disabled={!hasSendValue}
+        onClick={send}
       >
-        <Icon glyph={<FormatLetterCaseIcon />} size="16" />
-        {isNarrowFormattingOpen ? (
-          <span className={styles['message-input__format-chevron']}>
-            <Icon glyph={<ChevronUpIcon />} size="12" />
-          </span>
-        ) : (
-          <span
-            className={cls(
-              'message-input__format-chevron',
-              formattingOpen ? 'message-input__format-chevron--rotated' : '',
-            )}
-          >
-            <Icon glyph={<ChevronDownIcon />} size="12" />
-          </span>
-        )}
+        <Icon glyph={<SendIcon />} size="16" />
       </button>
-
-      <span className={styles['message-input__actions-divider']} aria-hidden />
-
-      <IconButton
-        icon={<Icon glyph={<PaperclipIcon />} size="16" />}
-        size="small"
-        aria-label="Attach a file"
-      />
-      <IconButton
-        icon={<Icon glyph={<EmoticonHappyOutlineIcon />} size="16" />}
-        size="small"
-        aria-label="Add an emoji"
-      />
-
-      <div
-        className={cls(
-          'message-input__send',
-          !hasSendValue ? 'message-input__send--disabled' : '',
-        )}
-      >
-        <button
-          type="button"
-          className={styles['message-input__send-main']}
-          aria-label="Send message"
-          disabled={!hasSendValue}
-          onClick={send}
-        >
-          <Icon glyph={<SendIcon />} size="16" />
-        </button>
+      {!agentMode && (
         <button
           type="button"
           className={styles['message-input__send-dropdown']}
@@ -228,13 +462,14 @@ export default function MessageInput({
         >
           <Icon glyph={<ChevronDownIcon />} size="16" />
         </button>
-      </div>
-    </>
+      )}
+    </div>
   );
 
   const rootClass = [
     styles['message-input'],
-    width === 'narrow' ? styles['message-input--width-narrow'] : '',
+    isNarrow ? styles['message-input--width-narrow'] : '',
+    agentMode ? styles['message-input--agent'] : '',
     className,
   ]
     .filter(Boolean)
@@ -242,7 +477,12 @@ export default function MessageInput({
 
   return (
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- Enter-to-send for the text area inside; runs after the host's onKeyDown
-    <div {...rest} onKeyDown={handleRootKeyDown} className={rootClass}>
+    <div
+      {...rest}
+      ref={rootRef}
+      onKeyDown={handleRootKeyDown}
+      className={rootClass}
+    >
       {suggestions != null &&
         typeof suggestions !== 'boolean' &&
         suggestions !== '' && (
@@ -253,27 +493,30 @@ export default function MessageInput({
       <div
         className={cls(
           'message-input__container',
-          formattingOpen ? 'message-input__container--formatting-open' : '',
+          expanded && 'message-input__container--expanded',
         )}
       >
-        {/* Preview button — fades in when formatting is open */}
-        <button
-          type="button"
-          className={cls(
-            'message-input__preview-btn',
-            formattingOpen ? 'message-input__preview-btn--visible' : '',
-          )}
-          aria-label="Preview"
-          tabIndex={formattingOpen ? 0 : -1}
-        >
-          <Icon glyph={<EyeOutlineIcon />} size="16" />
-        </button>
+        {/* Preview button — fades in when formatting is open (channel composers) */}
+        {channelControls && (
+          <button
+            type="button"
+            className={cls(
+              'message-input__preview-btn',
+              showPreview ? 'message-input__preview-btn--visible' : '',
+            )}
+            aria-label="Preview"
+            tabIndex={showPreview ? 0 : -1}
+          >
+            <Icon glyph={<EyeOutlineIcon />} size="16" />
+          </button>
+        )}
 
         {/* Main text area */}
         <div
           className={cls(
             'message-input__body',
-            formattingOpen ? 'message-input__body--formatting-open' : '',
+            expanded && 'message-input__body--expanded',
+            showPreview && 'message-input__body--preview',
           )}
         >
           {showPriorityIndicator && (
@@ -343,164 +586,95 @@ export default function MessageInput({
           </div>
         )}
 
-        {/* Formatting toolbar — full bar (wide only); narrow uses collapsed strip in footer */}
+        {/* Formatting bar — the + overlays its left end and Send its right end. */}
         <div
           className={cls(
             'message-input__formatting-bar',
-            showWideFormattingBar ? 'message-input__formatting-bar--open' : '',
+            formattingOpen ? 'message-input__formatting-bar--open' : '',
           )}
-          aria-hidden={!showWideFormattingBar}
+          aria-hidden={!formattingOpen}
         >
           <div className={styles['message-input__toolbar-controls']}>
-            {/* Style */}
             <div className={styles['message-input__toolbar-group']}>
-              <IconButton
-                icon={<Icon glyph={<FormatBoldIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Bold"
-              />
-              <IconButton
-                icon={<Icon glyph={<FormatItalicIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Italic"
-              />
-              <IconButton
-                icon={
-                  <Icon glyph={<FormatStrikethroughVariantIcon />} size="16" />
-                }
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Strikethrough"
-              />
-              <IconButton
-                icon={<Icon glyph={<FormatHeaderIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Heading"
-              />
+              {barButton('Bold', <FormatBoldIcon />)}
+              {barButton('Italic', <FormatItalicIcon />)}
+              {!isNarrow &&
+                barButton('Strikethrough', <FormatStrikethroughVariantIcon />)}
+              {!isNarrow && barButton('Heading', <FormatHeaderIcon />)}
             </div>
 
-            <span
-              className={styles['message-input__toolbar-divider']}
-              aria-hidden
-            />
-
-            {/* Links + Code */}
-            <div className={styles['message-input__toolbar-group']}>
-              <IconButton
-                icon={<Icon glyph={<LinkVariantIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Add link"
-              />
-              <IconButton
-                icon={<Icon glyph={<CodeTagsIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Code"
-              />
-            </div>
-
-            <span
-              className={styles['message-input__toolbar-divider']}
-              aria-hidden
-            />
-
-            {/* Paragraph */}
-            <div className={styles['message-input__toolbar-group']}>
-              <IconButton
-                icon={<Icon glyph={<FormatQuoteOpenIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Quote"
-              />
-              <IconButton
-                icon={<Icon glyph={<FormatListBulletedIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Bulleted list"
-              />
-              <IconButton
-                icon={<Icon glyph={<FormatListNumberedIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Numbered list"
-              />
-            </div>
-
-            <span
-              className={styles['message-input__toolbar-divider']}
-              aria-hidden
-            />
-
-            {/* Tools */}
-            <div className={styles['message-input__toolbar-group']}>
-              <IconButton
-                icon={<Icon glyph={<AlertCircleOutlineIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Message priority"
-              />
-              <IconButton
-                icon={<Icon glyph={<FireIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="Burn on read"
-              />
-              <IconButton
-                icon={<Icon glyph={<CreationOutlineIcon />} size="16" />}
-                size="small"
-                tabIndex={showWideFormattingBar ? 0 : -1}
-                aria-label="AI assistance"
-              />
-            </div>
+            {!isNarrow && (
+              <>
+                <span
+                  className={styles['message-input__toolbar-divider']}
+                  aria-hidden
+                />
+                <div className={styles['message-input__toolbar-group']}>
+                  {barButton('Add link', <LinkVariantIcon />)}
+                  {barButton('Code', <CodeTagsIcon />)}
+                </div>
+                <span
+                  className={styles['message-input__toolbar-divider']}
+                  aria-hidden
+                />
+                <div className={styles['message-input__toolbar-group']}>
+                  {barButton('Quote', <FormatQuoteOpenIcon />)}
+                  {barButton('Bulleted list', <FormatListBulletedIcon />)}
+                  {barButton('Numbered list', <FormatListNumberedIcon />)}
+                </div>
+                <span
+                  className={styles['message-input__toolbar-divider']}
+                  aria-hidden
+                />
+                <div className={styles['message-input__toolbar-group']}>
+                  {barButton('Emoji', <EmoticonHappyOutlineIcon />, () =>
+                    onMenuAction?.('emoji'),
+                  )}
+                  {channelControls &&
+                    barButton(
+                      'Message priority',
+                      <AlertCircleOutlineIcon />,
+                      () => onMenuAction?.('priority'),
+                    )}
+                  {channelControls &&
+                    barButton('Burn-on-read', <FireIcon />, () =>
+                      onMenuAction?.('burn-on-read'),
+                    )}
+                  {!agentMode &&
+                    barButton('AI rewrite', <CreationOutlineIcon />, () =>
+                      onMenuAction?.('ai-rewrite'),
+                    )}
+                </div>
+              </>
+            )}
+            {isNarrow && (
+              <>
+                {barButton('Add link', <LinkVariantIcon />)}
+                {barButton('More formatting options', <DotsHorizontalIcon />)}
+              </>
+            )}
           </div>
         </div>
 
-        {width === 'narrow' ? (
-          <div className={styles['message-input__narrow-chrome']}>
-            <div className={styles['message-input__narrow-chrome-left']}>
-              {formattingOpen && (
-                <div className={styles['message-input__formatting-collapsed']}>
-                  <IconButton
-                    icon={<Icon glyph={<FormatBoldIcon />} size="16" />}
-                    size="small"
-                    aria-label="Bold"
-                  />
-                  <IconButton
-                    icon={<Icon glyph={<FormatItalicIcon />} size="16" />}
-                    size="small"
-                    aria-label="Italic"
-                  />
-                  <IconButton
-                    icon={<Icon glyph={<LinkVariantIcon />} size="16" />}
-                    size="small"
-                    aria-label="Add link"
-                  />
-                  <IconButton
-                    icon={<Icon glyph={<DotsHorizontalIcon />} size="16" />}
-                    size="small"
-                    aria-label="More formatting options"
-                  />
-                </div>
-              )}
-            </div>
-            <div
-              className={[
-                styles['message-input__actions'],
-                styles['message-input__actions--narrow-chrome'],
-              ].join(' ')}
-            >
-              {composerActions}
-            </div>
-          </div>
-        ) : (
-          <div className={styles['message-input__actions']}>
-            {composerActions}
-          </div>
-        )}
+        {/* + menu, bottom left */}
+        <div ref={plusRef} className={styles['message-input__plus']}>
+          <WithTooltip label="Message options">
+            <IconButton
+              icon={<Icon glyph={<PlusIcon />} />}
+              size="small"
+              rounded
+              active={menuOpen}
+              aria-label="Message options"
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            />
+          </WithTooltip>
+        </div>
+        {menu}
+
+        {/* Send (or Stop), bottom right */}
+        <div className={styles['message-input__send-slot']}>{sendSlot}</div>
       </div>
     </div>
   );

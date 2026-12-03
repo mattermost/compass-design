@@ -246,4 +246,137 @@ describe('MessageInput', () => {
       expect(onSend).not.toHaveBeenCalled();
     },
   );
+
+  it('uses the full-width layout when attachments are staged', () => {
+    const { container } = render(<MessageInput showAttachments />);
+    expect(
+      container.querySelector('[class*="container--expanded"]'),
+    ).not.toBeNull();
+    expect(container.querySelector('[class*="body--expanded"]')).not.toBeNull();
+  });
+
+  describe('+ menu', () => {
+    const plus = () =>
+      document.querySelector(
+        'button[aria-label="Message options"]',
+      ) as HTMLButtonElement;
+    const rows = () =>
+      Array.from(document.querySelectorAll('[role="menu"] button')).map((b) =>
+        b.textContent?.trim(),
+      );
+
+    it('replaces the standalone attach and emoji buttons', () => {
+      const { container } = render(<MessageInput />);
+      expect(
+        container.querySelector('[aria-label="Attach a file"]'),
+      ).toBeNull();
+      expect(container.querySelector('[aria-label="Add an emoji"]')).toBeNull();
+      expect(plus()).not.toBeNull();
+    });
+
+    it('lists the channel rows and reports the chosen action', () => {
+      const onMenuAction = vi.fn();
+      render(<MessageInput onMenuAction={onMenuAction} />);
+      act(() => plus().click());
+      expect(rows()).toEqual([
+        'Attach files',
+        'Emoji',
+        'Add attributes',
+        'Message priority',
+        'Burn-on-read',
+        'AI rewrite',
+        'Show formatting',
+      ]);
+      act(() =>
+        (
+          Array.from(document.querySelectorAll('[role="menu"] button')).find(
+            (b) => b.textContent?.includes('Emoji'),
+          ) as HTMLElement
+        ).click(),
+      );
+      expect(onMenuAction).toHaveBeenCalledWith('emoji');
+      expect(plus().getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('moves emoji, priority, burn-on-read and AI into the bar while it is open', () => {
+      render(<MessageInput />);
+      act(() => plus().click());
+      act(() =>
+        (
+          Array.from(document.querySelectorAll('[role="menu"] button')).find(
+            (b) => b.textContent?.includes('Show formatting'),
+          ) as HTMLElement
+        ).click(),
+      );
+      act(() => plus().click());
+      expect(rows()).toEqual([
+        'Attach files',
+        'Add attributes',
+        'Hide formatting',
+      ]);
+    });
+
+    it('leaves out priority, burn-on-read and attributes in replies', () => {
+      render(<MessageInput width="narrow" />);
+      act(() => plus().click());
+      expect(rows()).toEqual([
+        'Attach files',
+        'Emoji',
+        'AI rewrite',
+        'Show formatting',
+      ]);
+    });
+  });
+
+  describe('agentMode', () => {
+    it('uses a single send button without the schedule chevron', () => {
+      const { container } = render(<MessageInput agentMode />);
+      expect(sendButton(container)).not.toBeNull();
+      expect(container.querySelector('[aria-label="Send options"]')).toBeNull();
+      expect(container.querySelector('[aria-label="Preview"]')).toBeNull();
+    });
+
+    it('leaves out the channel-only rows', () => {
+      render(<MessageInput agentMode />);
+      act(() =>
+        (
+          document.querySelector(
+            'button[aria-label="Message options"]',
+          ) as HTMLElement
+        ).click(),
+      );
+      const labels = Array.from(
+        document.querySelectorAll('[role="menu"] button'),
+      ).map((b) => b.textContent?.trim());
+      expect(labels).toEqual(['Attach files', 'Emoji', 'Show formatting']);
+    });
+
+    it('shows Stop in the send slot and suppresses Enter-to-send', () => {
+      const onSend = vi.fn();
+      const onStop = vi.fn();
+      const { container } = render(
+        <MessageInput agentMode onSend={onSend} onStop={onStop} />,
+      );
+      const textarea = container.querySelector('textarea')!;
+      type(textarea, 'Hello');
+      expect(sendButton(container)).toBeNull();
+      const event = pressEnter(textarea);
+      expect(onSend).not.toHaveBeenCalled();
+      expect(event.defaultPrevented).toBe(false);
+      act(() =>
+        (
+          container.querySelector(
+            'button[aria-label="Stop generating"]',
+          ) as HTMLButtonElement
+        ).click(),
+      );
+      expect(onStop).toHaveBeenCalledTimes(1);
+      expect(document.activeElement).toBe(textarea);
+    });
+
+    it('ignores onStop outside agentMode', () => {
+      const { container } = render(<MessageInput onStop={() => {}} />);
+      expect(sendButton(container)).not.toBeNull();
+    });
+  });
 });

@@ -73,6 +73,16 @@ export default function MessageInputLibrary() {
       <div className={styles['patterns__message-input-narrow']}>
         <MessageInput placeholder="Message #ux-design…" width="narrow" />
       </div>
+      <p className={styles['patterns__variant-label']}>Agent</p>
+      <MessageInput placeholder="Message the agent…" agentMode />
+      <p className={styles['patterns__variant-label']}>
+        Agent, responding (Stop)
+      </p>
+      <MessageInput
+        placeholder="Message the agent…"
+        agentMode
+        onStop={() => {}}
+      />
       <p className={styles['patterns__variant-label']}>
         With priority indicator
       </p>
