@@ -79,16 +79,40 @@ export default function MessagePriorityPopover({
       <p className={styles['message-input__priority-popover-title']}>
         Message priority
       </p>
+      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- the radios inside are the tab stops; this handles the group's arrow keys */}
       <div
         className={styles['message-input__priority-popover-list']}
         role="radiogroup"
         aria-label="Message priority"
+        onKeyDown={(e) => {
+          if (
+            !['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight'].includes(e.key)
+          )
+            return;
+          e.preventDefault();
+          const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
+          const index = PRIORITIES.findIndex((p) => p.id === draft.priority);
+          const next =
+            PRIORITIES[(index + step + PRIORITIES.length) % PRIORITIES.length];
+          setDraft((prev) => ({
+            ...prev,
+            priority: next.id,
+            persistentNotifications:
+              next.id === 'urgent' ? prev.persistentNotifications : false,
+          }));
+          requestAnimationFrame(() =>
+            (e.currentTarget as HTMLElement)
+              .querySelector<HTMLElement>('[aria-checked="true"]')
+              ?.focus(),
+          );
+        }}
       >
         {PRIORITIES.map(({ id, label, Glyph, tone: toneName }) => (
           <MenuItem
             key={id}
-            role="menuitemradio"
+            role="radio"
             aria-checked={draft.priority === id}
+            tabIndex={draft.priority === id ? 0 : -1}
             label={label}
             leadingVisual={
               <span className={tone(toneName)}>

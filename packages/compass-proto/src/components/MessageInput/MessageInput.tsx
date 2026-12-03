@@ -585,7 +585,8 @@ export default function MessageInput({
   };
 
   const applyPriority = (next: MessagePriorityValue) => {
-    setPriorityValue(next.priority === 'standard' ? null : next);
+    // Keep the full value (Standard can still carry settings); the label hides for Standard.
+    setPriorityValue(next);
     onPriorityChange?.(next);
     setOpenMenu(null);
     internalRef.current?.focus();
@@ -629,6 +630,18 @@ export default function MessageInput({
   // Only the wide bar has those buttons, and only when it is wide enough to
   // show them all; otherwise the rows stay in the menu.
   const toolsInBar = formattingOpen && !isNarrow && barFits;
+
+  // A surface opened from a bar button closes if the bar can no longer show it.
+  useEffect(() => {
+    if (
+      !toolsInBar &&
+      toolOrigin === 'bar' &&
+      (openMenu === 'emoji' || openMenu === 'priority' || openMenu === 'ai')
+    ) {
+      setOpenMenu(null);
+    }
+  }, [toolsInBar, toolOrigin, openMenu]);
+
   // Keep the last menu's content mounted while it animates out.
   const lastMenu = useRef<OpenMenu>(null);
   if (openMenu) lastMenu.current = openMenu;
