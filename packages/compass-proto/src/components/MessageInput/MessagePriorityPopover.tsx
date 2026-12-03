@@ -138,7 +138,7 @@ export default function MessagePriorityPopover({
       <div className={styles['message-input__priority-popover-toggles']}>
         <div className={styles['message-input__priority-popover-toggle']}>
           <span className={tone('standard')}>
-            <Icon glyph={<CheckCircleOutlineIcon />} />
+            <Icon glyph={<CheckCircleOutlineIcon />} size="16" />
           </span>
           <Switch
             checked={draft.requestedAck}
@@ -153,7 +153,7 @@ export default function MessagePriorityPopover({
         {draft.priority === 'urgent' && (
           <div className={styles['message-input__priority-popover-toggle']}>
             <span className={tone('standard')}>
-              <Icon glyph={<BellRingOutlineIcon />} />
+              <Icon glyph={<BellRingOutlineIcon />} size="16" />
             </span>
             <Switch
               checked={draft.persistentNotifications}
