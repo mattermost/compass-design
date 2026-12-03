@@ -12,6 +12,11 @@ import {
   type ReactNode,
 } from 'react';
 import { createPortal } from 'react-dom';
+import AiSummarizeIcon from '@mattermost/compass-icons/components/ai-summarize';
+import AutoFixIcon from '@mattermost/compass-icons/components/auto-fix';
+import SpellcheckIcon from '@mattermost/compass-icons/components/spellcheck';
+import TextLongIcon from '@mattermost/compass-icons/components/text-long';
+import TextShortIcon from '@mattermost/compass-icons/components/text-short';
 import AlertCircleOutlineIcon from '@mattermost/compass-icons/components/alert-circle-outline';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
@@ -45,7 +50,6 @@ import {
 } from '@mattermost/compass-ui/components/popover-menu';
 import { Tag } from '@mattermost/compass-ui/components/tag';
 import { AttachmentCard } from '@mattermost/compass-ui/components/attachment-card';
-import { useOutsideClose } from '@mattermost/compass-ui/hooks/use-outside-close';
 import EmojiPopover from '../EmojiPopover/EmojiPopover';
 import { WithTooltip } from '../WithTooltip';
 import MessagePriorityPopover, {
@@ -77,13 +81,21 @@ export type MessageInputAiAction =
   | 'simplify'
   | 'summarize';
 
-const AI_ACTIONS: Array<{ id: MessageInputAiAction; label: string }> = [
-  { id: 'improve-writing', label: 'Improve writing' },
-  { id: 'fix-spelling', label: 'Fix spelling and grammar' },
-  { id: 'shorten', label: 'Shorten' },
-  { id: 'elaborate', label: 'Elaborate' },
-  { id: 'simplify', label: 'Simplify' },
-  { id: 'summarize', label: 'Summarize' },
+const AI_ACTIONS: Array<{
+  id: MessageInputAiAction;
+  label: string;
+  Glyph: typeof AutoFixIcon;
+}> = [
+  { id: 'shorten', label: 'Shorten', Glyph: TextShortIcon },
+  { id: 'elaborate', label: 'Elaborate', Glyph: TextLongIcon },
+  { id: 'improve-writing', label: 'Improve writing', Glyph: AutoFixIcon },
+  {
+    id: 'fix-spelling',
+    label: 'Fix spelling and grammar',
+    Glyph: SpellcheckIcon,
+  },
+  { id: 'simplify', label: 'Simplify', Glyph: CreationOutlineIcon },
+  { id: 'summarize', label: 'Summarize', Glyph: AiSummarizeIcon },
 ];
 
 type OpenMenu =
@@ -385,6 +397,8 @@ export default function MessageInput({
   const rootRef = useRef<HTMLDivElement>(null);
   const plusRef = useRef<HTMLDivElement>(null);
   const toolAnchorRef = useRef<HTMLElement | null>(null);
+  // Which control opened Emoji / priority / AI: the + button or a bar button.
+  const [toolOrigin, setToolOrigin] = useState<'plus' | 'bar'>('plus');
   const scheduleRef = useRef<HTMLButtonElement>(null);
   const overflowRef = useRef<HTMLSpanElement>(null);
   const menuLayerRef = useRef<HTMLDivElement>(null);
@@ -398,7 +412,27 @@ export default function MessageInput({
   };
 
   const closeMenu = useCallback(() => setOpenMenu(null), []);
-  useOutsideClose(rootRef, openMenu !== null, closeMenu, menuLayerRef);
+  // Close on a press anywhere except the open surface and the controls that
+  // open it (those toggle it themselves). The composer's own text area counts
+  // as outside.
+  useEffect(() => {
+    if (openMenu === null) return undefined;
+    const onPress = (e: Event) => {
+      const target = e.target as Node | null;
+      if (!target) return;
+      const triggers = [
+        menuLayerRef.current,
+        plusRef.current,
+        scheduleRef.current,
+        overflowRef.current,
+        toolAnchorRef.current,
+      ];
+      if (triggers.some((el) => el?.contains(target))) return;
+      closeMenu();
+    };
+    document.addEventListener('pointerdown', onPress, true);
+    return () => document.removeEventListener('pointerdown', onPress, true);
+  }, [openMenu, closeMenu]);
 
   const handleInput = useCallback(() => {
     const el = internalRef.current;
@@ -497,8 +531,31 @@ export default function MessageInput({
   ) => {
     toolAnchorRef.current =
       anchor ?? plusRef.current?.querySelector<HTMLElement>('button') ?? null;
+    setToolOrigin(anchor ? 'bar' : 'plus');
     setOpenMenu(kind);
   };
+
+  const barActive = (kind: 'emoji' | 'priority' | 'ai') =>
+    openMenu === kind && toolOrigin === 'bar';
+
+  // A bar button opens its surface, or closes it when it is already open.
+  const toggleTool = (
+    kind: 'emoji' | 'priority' | 'ai',
+    anchor: HTMLElement,
+  ) => {
+    if (barActive(kind)) {
+      setOpenMenu(null);
+      return;
+    }
+    onMenuAction?.(kind === 'ai' ? 'ai-rewrite' : kind);
+    openTool(kind, anchor);
+  };
+
+  // The + stays pressed while its menu, or a surface opened from its rows, is open.
+  const plusActive =
+    menuOpen ||
+    (toolOrigin === 'plus' &&
+      (openMenu === 'emoji' || openMenu === 'priority' || openMenu === 'ai'));
 
   const act = (action: MessageInputMenuAction) => {
     onMenuAction?.(action);
@@ -552,6 +609,7 @@ export default function MessageInput({
     label: string,
     glyph: ReactNode,
     onClick?: (e: MouseEvent<HTMLButtonElement>) => void,
+    active = false,
   ) => (
     <WithTooltip label={label}>
       <IconButton
@@ -559,6 +617,8 @@ export default function MessageInput({
         size="small"
         tabIndex={tabIndex}
         aria-label={label}
+        active={active}
+        {...(active ? { 'aria-expanded': true } : {})}
         onClick={onClick}
       />
     </WithTooltip>
@@ -604,11 +664,12 @@ export default function MessageInput({
       )}
       {shown === 'ai' && (
         <PopoverMenuGroup>
-          {AI_ACTIONS.map(({ id, label }) => (
+          {AI_ACTIONS.map(({ id, label, Glyph }) => (
             <MenuItem
               key={id}
               role="menuitem"
               label={label}
+              leadingVisual={<Icon glyph={<Glyph />} />}
               onClick={() => {
                 onAiAction?.(id);
                 setOpenMenu(null);
@@ -934,28 +995,30 @@ export default function MessageInput({
                   aria-hidden
                 />
                 <div className={styles['message-input__toolbar-group']}>
-                  {barButton('Emoji', <EmoticonHappyOutlineIcon />, (e) => {
-                    onMenuAction?.('emoji');
-                    openTool('emoji', e.currentTarget);
-                  })}
+                  {barButton(
+                    'Emoji',
+                    <EmoticonHappyOutlineIcon />,
+                    (e) => toggleTool('emoji', e.currentTarget),
+                    barActive('emoji'),
+                  )}
                   {channelControls &&
                     barButton(
                       'Message priority',
                       <AlertCircleOutlineIcon />,
-                      (e) => {
-                        onMenuAction?.('priority');
-                        openTool('priority', e.currentTarget);
-                      },
+                      (e) => toggleTool('priority', e.currentTarget),
+                      barActive('priority'),
                     )}
                   {channelControls &&
                     barButton('Burn-on-read', <FireIcon />, () =>
                       onMenuAction?.('burn-on-read'),
                     )}
                   {!agentMode &&
-                    barButton('AI rewrite', <CreationOutlineIcon />, (e) => {
-                      onMenuAction?.('ai-rewrite');
-                      openTool('ai', e.currentTarget);
-                    })}
+                    barButton(
+                      'AI rewrite',
+                      <CreationOutlineIcon />,
+                      (e) => toggleTool('ai', e.currentTarget),
+                      barActive('ai'),
+                    )}
                 </div>
               </>
             )}
@@ -989,11 +1052,11 @@ export default function MessageInput({
             <IconButton
               icon={<Icon glyph={<PlusIcon />} />}
               size="small"
-              active={menuOpen}
+              active={plusActive}
               aria-label="Message options"
               aria-haspopup="menu"
-              aria-expanded={menuOpen}
-              onClick={() => setOpenMenu(menuOpen ? null : 'plus')}
+              aria-expanded={plusActive}
+              onClick={() => setOpenMenu(plusActive ? null : 'plus')}
             />
           </WithTooltip>
         </div>

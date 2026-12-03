@@ -89,12 +89,20 @@ outside press or Escape.
 
 - **Emoji** — the [Emoji Popover](/components/emoji-popover). Choosing an emoji
   inserts it at the caret and returns focus to the text.
-- **Message priority** — a popover with **Standard**, **Important** and
-  **Urgent** radios. Important and Urgent add **Request acknowledgement**;
-  Urgent also adds **Send persistent notifications**. **Cancel** closes it and
+- **Message priority** — a popover titled **Message priority** with
+  **Standard**, **Important** and **Urgent** rows, each with its icon (neutral,
+  blue and red) and a check on the current one. Below a divider are **Request
+  acknowledgement** and, for Urgent only, **Send persistent notifications**,
+  each with an icon, a description and a switch. **Cancel** closes it and
   **Apply** sets the priority, which shows as the [priority label](#priority-label).
-- **AI rewrite** — a menu of **Improve writing**, **Fix spelling and
-  grammar**, **Shorten**, **Elaborate**, **Simplify** and **Summarize**.
+- **AI rewrite** — a menu with an icon on each row: **Shorten**, **Elaborate**,
+  **Improve writing**, **Fix spelling and grammar**, **Simplify** and
+  **Summarize**.
+
+All three close on Escape, on a press anywhere outside them (including the text
+area), or when their control is pressed again. The control that opened one stays
+pressed while it is open; for a surface opened from a **+** menu row, that is
+the **+** button.
 
 <Divider />
 

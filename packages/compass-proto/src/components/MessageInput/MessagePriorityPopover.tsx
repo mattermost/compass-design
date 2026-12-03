@@ -1,7 +1,13 @@
 import { useState } from 'react';
+import AlertCircleOutlineIcon from '@mattermost/compass-icons/components/alert-circle-outline';
+import AlertOutlineIcon from '@mattermost/compass-icons/components/alert-outline';
+import BellRingOutlineIcon from '@mattermost/compass-icons/components/bell-ring-outline';
+import CheckIcon from '@mattermost/compass-icons/components/check';
+import CheckCircleOutlineIcon from '@mattermost/compass-icons/components/check-circle-outline';
+import MessageTextOutlineIcon from '@mattermost/compass-icons/components/message-text-outline';
 import { Button } from '@mattermost/compass-ui/components/button';
-import { Divider } from '@mattermost/compass-ui/components/divider';
-import { Radio } from '@mattermost/compass-ui/components/radio';
+import { Icon } from '@mattermost/compass-ui/components/icon';
+import { MenuItem } from '@mattermost/compass-ui/components/menu-item';
 import { Switch } from '@mattermost/compass-ui/components/switch';
 import styles from './MessageInput.module.scss';
 
@@ -22,10 +28,25 @@ export const STANDARD_PRIORITY: MessagePriorityValue = {
   persistentNotifications: false,
 };
 
-const PRIORITIES: Array<{ id: MessagePriority; label: string }> = [
-  { id: 'standard', label: 'Standard' },
-  { id: 'important', label: 'Important' },
-  { id: 'urgent', label: 'Urgent' },
+const PRIORITIES: Array<{
+  id: MessagePriority;
+  label: string;
+  Glyph: typeof AlertOutlineIcon;
+  tone: string;
+}> = [
+  {
+    id: 'standard',
+    label: 'Standard',
+    Glyph: MessageTextOutlineIcon,
+    tone: 'standard',
+  },
+  {
+    id: 'important',
+    label: 'Important',
+    Glyph: AlertCircleOutlineIcon,
+    tone: 'important',
+  },
+  { id: 'urgent', label: 'Urgent', Glyph: AlertOutlineIcon, tone: 'urgent' },
 ];
 
 interface MessagePriorityPopoverProps {
@@ -35,8 +56,9 @@ interface MessagePriorityPopoverProps {
 }
 
 /**
- * Message priority surface (Standard / Important / Urgent, acknowledgement and
- * persistent notifications, Cancel / Apply), as in the webapp composer. The host
+ * Message priority surface, as in the webapp composer: a title, Standard /
+ * Important / Urgent rows with a check on the current one, acknowledgement and
+ * (Urgent only) persistent-notification toggles, and Cancel / Apply. The host
  * (`MessageInput`) portals and positions it.
  */
 export default function MessagePriorityPopover({
@@ -45,7 +67,8 @@ export default function MessagePriorityPopover({
   onCancel,
 }: MessagePriorityPopoverProps) {
   const [draft, setDraft] = useState(value);
-  const elevated = draft.priority !== 'standard';
+  const tone = (name: string) =>
+    styles[`message-input__priority-popover-icon--${name}`];
 
   return (
     <div
@@ -56,29 +79,44 @@ export default function MessagePriorityPopover({
       <p className={styles['message-input__priority-popover-title']}>
         Message priority
       </p>
-      <div role="radiogroup" aria-label="Message priority">
-        {PRIORITIES.map(({ id, label }) => (
-          <Radio
+      <div
+        className={styles['message-input__priority-popover-list']}
+        role="radiogroup"
+        aria-label="Message priority"
+      >
+        {PRIORITIES.map(({ id, label, Glyph, tone: toneName }) => (
+          <MenuItem
             key={id}
-            name="message-priority"
-            checked={draft.priority === id}
-            onChange={() =>
+            role="menuitemradio"
+            aria-checked={draft.priority === id}
+            label={label}
+            leadingVisual={
+              <span className={tone(toneName)}>
+                <Icon glyph={<Glyph />} />
+              </span>
+            }
+            trailingElement={draft.priority === id}
+            trailingVisual={
+              <span className={tone('selected')}>
+                <Icon glyph={<CheckIcon />} />
+              </span>
+            }
+            onClick={() =>
               setDraft((prev) => ({
                 ...prev,
                 priority: id,
-                requestedAck: id === 'standard' ? false : prev.requestedAck,
                 persistentNotifications:
                   id === 'urgent' ? prev.persistentNotifications : false,
               }))
             }
-          >
-            {label}
-          </Radio>
+          />
         ))}
       </div>
-      {elevated && (
-        <>
-          <Divider />
+      <div className={styles['message-input__priority-popover-toggles']}>
+        <div className={styles['message-input__priority-popover-toggle']}>
+          <span className={tone('standard')}>
+            <Icon glyph={<CheckCircleOutlineIcon />} />
+          </span>
           <Switch
             checked={draft.requestedAck}
             onChange={(e) =>
@@ -88,7 +126,12 @@ export default function MessagePriorityPopover({
           >
             Request acknowledgement
           </Switch>
-          {draft.priority === 'urgent' && (
+        </div>
+        {draft.priority === 'urgent' && (
+          <div className={styles['message-input__priority-popover-toggle']}>
+            <span className={tone('standard')}>
+              <Icon glyph={<BellRingOutlineIcon />} />
+            </span>
             <Switch
               checked={draft.persistentNotifications}
               onChange={(e) =>
@@ -101,16 +144,14 @@ export default function MessagePriorityPopover({
             >
               Send persistent notifications
             </Switch>
-          )}
-        </>
-      )}
+          </div>
+        )}
+      </div>
       <div className={styles['message-input__priority-popover-actions']}>
-        <Button emphasis="tertiary" size="small" onClick={onCancel}>
+        <Button emphasis="tertiary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button size="small" onClick={() => onApply(draft)}>
-          Apply
-        </Button>
+        <Button onClick={() => onApply(draft)}>Apply</Button>
       </div>
     </div>
   );

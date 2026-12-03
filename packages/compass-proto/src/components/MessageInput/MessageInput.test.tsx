@@ -295,7 +295,8 @@ describe('MessageInput', () => {
         ).click(),
       );
       expect(onMenuAction).toHaveBeenCalledWith('emoji');
-      expect(plus().getAttribute('aria-expanded')).toBe('false');
+      // The + stays pressed while the Emoji Popover it opened is open.
+      expect(plus().getAttribute('aria-expanded')).toBe('true');
     });
 
     it('moves emoji, priority, burn-on-read and AI into the bar while it is open', () => {
@@ -473,9 +474,9 @@ describe('MessageInput', () => {
         ) ?? null,
       );
       click(
-        Array.from(document.body.querySelectorAll('label'))
-          .find((l) => l.textContent === 'Urgent')
-          ?.querySelector('input') ?? null,
+        Array.from(document.body.querySelectorAll('button')).find(
+          (b) => b.textContent === 'Urgent',
+        ) ?? null,
       );
       click(
         Array.from(document.body.querySelectorAll('button')).find(
@@ -504,6 +505,36 @@ describe('MessageInput', () => {
         ) ?? null,
       );
       expect(onAiAction).toHaveBeenCalledWith('shorten');
+    });
+  });
+
+  describe('closing popovers', () => {
+    const click = (el: Element | null) =>
+      act(() => (el as HTMLElement).click());
+
+    it('closes the + menu when its trigger is pressed again', () => {
+      const { container } = render(<MessageInput />);
+      const plusButton = container.querySelector(
+        'button[aria-label="Message options"]',
+      );
+      click(plusButton);
+      expect(plusButton?.getAttribute('aria-expanded')).toBe('true');
+      click(plusButton);
+      expect(plusButton?.getAttribute('aria-expanded')).toBe('false');
+    });
+
+    it('closes on a press in the text area, which is outside the surface', () => {
+      const { container } = render(<MessageInput />);
+      const plusButton = container.querySelector(
+        'button[aria-label="Message options"]',
+      );
+      click(plusButton);
+      act(() => {
+        container
+          .querySelector('textarea')!
+          .dispatchEvent(new Event('pointerdown', { bubbles: true }));
+      });
+      expect(plusButton?.getAttribute('aria-expanded')).toBe('false');
     });
   });
 });

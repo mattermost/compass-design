@@ -219,14 +219,13 @@
     }
   }
 
-  // Message priority popover, portaled in `__menu-layer`.
+  // Message priority popover, portaled in `__menu-layer`. Full-bleed dividers
+  // between the title, the list, the toggles and the footer.
   &__priority-popover {
     box-sizing: border-box;
-    width: 320px;
-    padding: var(--spacing-l);
+    width: 340px;
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-s);
     background-color: var(--center-channel-bg);
     border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
     border-radius: var(--radius-m);
@@ -236,15 +235,62 @@
 
   &__priority-popover-title {
     margin: 0;
+    padding: var(--spacing-m) var(--spacing-xl);
     font-size: var(--font-size-100);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-100);
+    border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+  }
+
+  &__priority-popover-list {
+    padding: var(--spacing-xs) 0;
+  }
+
+  &__priority-popover-toggles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-m) var(--spacing-xl);
+    border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+  }
+
+  &__priority-popover-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-m);
+
+    > :last-child {
+      flex: 1;
+      min-width: 0;
+    }
   }
 
   &__priority-popover-actions {
     display: flex;
     justify-content: flex-end;
     gap: var(--spacing-xs);
+    padding: var(--spacing-l);
+    border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+  }
+
+  &__priority-popover-icon--standard {
+    display: inline-flex;
+    color: rgba(var(--center-channel-color-rgb), 0.75);
+  }
+
+  &__priority-popover-icon--important {
+    display: inline-flex;
+    color: rgb(var(--semantic-color-info));
+  }
+
+  &__priority-popover-icon--urgent {
+    display: inline-flex;
+    color: rgb(var(--semantic-color-danger));
+  }
+
+  &__priority-popover-icon--selected {
+    display: inline-flex;
+    color: var(--button-bg);
   }
 
   // Bare popovers (emoji, priority) fade and scale in, from the corner toward the
