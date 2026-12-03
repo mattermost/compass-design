@@ -185,6 +185,7 @@ function PlusMenuLayer({
       const { offsetWidth: width, offsetHeight: height } = layer;
       const margin = 8;
       const gap = 4;
+      const needsScroll = layer.scrollHeight > window.innerHeight - margin * 2;
       const fitsAbove = rect.top - gap - height >= margin;
       const top = fitsAbove
         ? rect.top - gap - height
@@ -197,8 +198,11 @@ function PlusMenuLayer({
       setStyle({
         top: Math.max(margin, top),
         left,
-        maxHeight: window.innerHeight - margin * 2,
-        overflowY: 'auto',
+        // Cap and scroll only when the menu can't fit; `overflow` would
+        // otherwise clip the menu's shadow.
+        ...(needsScroll
+          ? { maxHeight: window.innerHeight - margin * 2, overflowY: 'auto' }
+          : {}),
         ['--popover-transform-origin' as string]: `${fitsAbove ? 'bottom' : 'top'} ${align === 'end' ? 'right' : 'left'}`,
       });
     };
