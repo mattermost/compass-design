@@ -148,9 +148,9 @@
   &__attachments {
     min-width: 0;
     overflow: hidden;
-    // The left edge lines up with the + button (7px in); more room above, less below.
+    // The left edge lines up with the + button (7px in); more room above, and the footer row's own inset is the only gap below.
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px, the + button's inset
-    padding: var(--spacing-s) 7px var(--spacing-xxxs);
+    padding: var(--spacing-s) 7px 0;
   }
 
   &__attachments-list {
