@@ -42,7 +42,7 @@ The Message Input is comprised of the following elements:
   a bare 32px button in the [agent variant](#agent-variant).
 - <Num>7</Num> **Priority label** — when a message priority is set, the label
   sits at the top left of the box, the same distance from the top and left edges as the **+** is from the bottom and left (never
-  indented for the **+**), above the text. See [Priority label](#priority-label).
+  indented for the **+**), above the text. See [Priority label](#priority-and-burn-on-read-labels).
 - <Num>8</Num> **Attachment cards** — when files are attached to the draft,
   [Attachment Card](/components/attachment-card) rows appear below the input
   container.
@@ -94,7 +94,7 @@ outside press or Escape.
   blue and red) and a check on the current one. Below a divider are **Request
   acknowledgement** and, for Urgent only, **Send persistent notifications**,
   each with an icon, a description and a switch. **Cancel** closes it and
-  **Apply** sets the priority, which shows as the [priority label](#priority-label).
+  **Apply** sets the priority, which shows as the [priority label](#priority-and-burn-on-read-labels).
 - **AI actions** — a menu with an icon on each row: **Shorten**, **Elaborate**,
   **Improve writing**, **Fix spelling and grammar**, **Simplify** and
   **Summarize**.
@@ -106,12 +106,13 @@ the **+** button.
 
 <Divider />
 
-## Priority label
+## Priority and burn-on-read labels
 
-A set message priority shows as an **IMPORTANT** label at the top left of the
-box, with a small gap above the text. Hovering or focusing the label's row shows
-a small remove button to the right of the label; choosing it clears the priority
-and returns focus to the text.
+A set message priority shows as an **IMPORTANT** or **URGENT** label at the top
+left of the box, with a small gap above the text. Choosing **Burn-on-read**
+adds a **BURN ON READ (10m)** label with a flame icon in the same row, beside
+the priority label. Hovering a label shows a small remove button to the right of
+it; choosing it clears that label and returns focus to the text.
 
 <Divider />
 

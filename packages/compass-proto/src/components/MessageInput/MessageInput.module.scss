@@ -83,11 +83,19 @@
     padding: 7px 7px 0;
   }
 
+  // One label with its own remove button; the button shows while that label's
+  // group is hovered or focused.
+  &__label-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+  }
+
   &__priority-remove {
     opacity: 0;
     transition: opacity var(--duration-quick) var(--ease-transition);
 
-    .message-input__priority-row:hover &,
+    .message-input__label-group:hover &,
     &:focus-visible {
       opacity: 1;
     }

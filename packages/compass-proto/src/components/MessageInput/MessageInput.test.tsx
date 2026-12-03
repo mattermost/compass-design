@@ -517,6 +517,30 @@ describe('MessageInput', () => {
       expect(document.activeElement?.textContent).toBe('Urgent');
     });
 
+    it('applies a burn-on-read label in the same row as the priority label', () => {
+      const { container } = render(<MessageInput showPriorityIndicator />);
+      click(container.querySelector('button[aria-label="Message options"]'));
+      click(
+        Array.from(document.body.querySelectorAll('[role="menu"] button')).find(
+          (b) => b.textContent === 'Burn-on-read',
+        ) ?? null,
+      );
+      const burn = Array.from(container.querySelectorAll('span')).find((n) =>
+        n.textContent?.includes('BURN ON READ (10m)'),
+      );
+      const important = Array.from(container.querySelectorAll('span')).find(
+        (n) => n.textContent === 'IMPORTANT',
+      );
+      expect(burn).toBeTruthy();
+      expect(burn!.closest('[class*="priority-row"]')).toBe(
+        important!.closest('[class*="priority-row"]'),
+      );
+      click(
+        container.querySelector('button[aria-label="Remove burn-on-read"]'),
+      );
+      expect(container.textContent).not.toContain('BURN ON READ');
+    });
+
     it('opens the AI actions menu and reports the action', () => {
       const onAiAction = vi.fn();
       const { container } = render(<MessageInput onAiAction={onAiAction} />);

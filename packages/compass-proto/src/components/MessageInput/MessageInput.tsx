@@ -157,6 +157,11 @@ export interface MessageInputProps extends Omit<
    * Urgent; `showPriorityIndicator` starts the composer with Important.
    */
   onPriorityChange?: (value: MessagePriorityValue) => void;
+  /**
+   * Minutes shown in the burn-on-read label (`BURN ON READ (10m)`). Default 10.
+   * The host owns the real duration; this only labels it.
+   */
+  burnOnReadDurationMinutes?: number;
   /** Called with the AI action chosen from the AI actions menu. */
   onAiAction?: (action: MessageInputAiAction) => void;
   /**
@@ -368,6 +373,7 @@ export default function MessageInput({
   onSchedule,
   onRemovePriority,
   onPriorityChange,
+  burnOnReadDurationMinutes = 10,
   onAiAction,
   onSend,
   suggestions,
@@ -397,8 +403,10 @@ export default function MessageInput({
       : showPriorityIndicator
         ? { ...STANDARD_PRIORITY, priority: 'important' }
         : null;
+  const [burnOnRead, setBurnOnRead] = useState(false);
   const showPriorityLabel =
     activePriority !== null && activePriority.priority !== 'standard';
+  const showLabels = showPriorityLabel || burnOnRead;
   const internalRef = useRef<HTMLTextAreaElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const plusRef = useRef<HTMLDivElement>(null);
@@ -573,6 +581,7 @@ export default function MessageInput({
       openTool(action === 'ai-rewrite' ? 'ai' : action, null);
       return;
     }
+    if (action === 'burn-on-read') setBurnOnRead(true);
     setMenuOpen(false);
     restoreFocus();
   };
@@ -884,32 +893,63 @@ export default function MessageInput({
           expanded && 'message-input__container--expanded',
         )}
       >
-        {showPriorityLabel && (
+        {showLabels && (
           <div className={styles['message-input__priority-row']}>
-            <Tag
-              label={
-                activePriority?.priority === 'urgent' ? 'URGENT' : 'IMPORTANT'
-              }
-              type={activePriority?.priority === 'urgent' ? 'danger' : 'info'}
-              size="x-small"
-              casing="all-caps"
-              leadingIcon={
-                <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
-              }
-            />
-            <WithTooltip label="Remove priority">
-              <IconButton
-                className={styles['message-input__priority-remove']}
-                icon={<Icon glyph={<CloseIcon />} />}
-                size="x-small"
-                aria-label="Remove priority"
-                onClick={() => {
-                  setPriorityValue(null);
-                  onRemovePriority?.();
-                  internalRef.current?.focus();
-                }}
-              />
-            </WithTooltip>
+            {showPriorityLabel && (
+              <div className={styles['message-input__label-group']}>
+                <Tag
+                  label={
+                    activePriority?.priority === 'urgent'
+                      ? 'URGENT'
+                      : 'IMPORTANT'
+                  }
+                  type={
+                    activePriority?.priority === 'urgent' ? 'danger' : 'info'
+                  }
+                  size="x-small"
+                  casing="all-caps"
+                  leadingIcon={
+                    <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
+                  }
+                />
+                <WithTooltip label="Remove priority">
+                  <IconButton
+                    className={styles['message-input__priority-remove']}
+                    icon={<Icon glyph={<CloseIcon />} />}
+                    size="x-small"
+                    aria-label="Remove priority"
+                    onClick={() => {
+                      setPriorityValue(null);
+                      onRemovePriority?.();
+                      internalRef.current?.focus();
+                    }}
+                  />
+                </WithTooltip>
+              </div>
+            )}
+            {burnOnRead && (
+              <div className={styles['message-input__label-group']}>
+                <Tag
+                  label={`BURN ON READ (${burnOnReadDurationMinutes}m)`}
+                  type="danger"
+                  size="x-small"
+                  casing="all-caps"
+                  leadingIcon={<Icon glyph={<FireIcon />} size="10" />}
+                />
+                <WithTooltip label="Remove burn-on-read">
+                  <IconButton
+                    className={styles['message-input__priority-remove']}
+                    icon={<Icon glyph={<CloseIcon />} />}
+                    size="x-small"
+                    aria-label="Remove burn-on-read"
+                    onClick={() => {
+                      setBurnOnRead(false);
+                      internalRef.current?.focus();
+                    }}
+                  />
+                </WithTooltip>
+              </div>
+            )}
           </div>
         )}
 
@@ -917,7 +957,7 @@ export default function MessageInput({
         <div
           className={cls(
             'message-input__body',
-            showPriorityLabel && 'message-input__body--with-priority',
+            showLabels && 'message-input__body--with-priority',
             expanded && 'message-input__body--expanded',
           )}
         >
@@ -1033,9 +1073,10 @@ export default function MessageInput({
                           barActive('priority'),
                         )}
                       {channelControls &&
-                        barButton('Burn-on-read', <FireIcon />, () =>
-                          onMenuAction?.('burn-on-read'),
-                        )}
+                        barButton('Burn-on-read', <FireIcon />, () => {
+                          onMenuAction?.('burn-on-read');
+                          setBurnOnRead(true);
+                        })}
                       {!agentMode &&
                         barButton(
                           'AI actions',
