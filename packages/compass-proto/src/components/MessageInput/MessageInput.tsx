@@ -149,7 +149,7 @@ const OVERFLOW_FORMATS = [
 const SINGLE_LINE_MAX_HEIGHT = 30;
 
 /** Narrowest composer width at which the wide formatting bar shows every button. */
-const WIDE_BAR_MIN_WIDTH = 560;
+const WIDE_BAR_MIN_WIDTH = 600;
 
 interface PlusMenuLayerProps {
   open: boolean;
