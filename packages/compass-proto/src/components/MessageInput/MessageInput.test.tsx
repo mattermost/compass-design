@@ -448,7 +448,9 @@ describe('MessageInput', () => {
     it('clears the priority label itself when removed', () => {
       const { container } = render(<MessageInput showPriorityIndicator />);
       click(container.querySelector('button[aria-label="Remove priority"]'));
-      expect(container.textContent).not.toContain('IMPORTANT');
+      expect(
+        container.querySelector('[aria-hidden="true"]')?.textContent,
+      ).toContain('IMPORTANT');
     });
 
     it('opens the emoji popover from the + menu Emoji row and inserts the emoji', () => {
@@ -554,7 +556,9 @@ describe('MessageInput', () => {
       choose();
       expect(container.textContent).toContain('BURN ON READ');
       choose();
-      expect(container.textContent).not.toContain('BURN ON READ');
+      expect(
+        container.querySelector('[aria-hidden="true"]')?.textContent,
+      ).toContain('BURN ON READ');
     });
 
     it('opens the AI actions menu and reports the action', () => {

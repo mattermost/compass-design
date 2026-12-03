@@ -87,6 +87,30 @@
   // The badge sits top left of the box, 7px in from the top and left (the + sits 7px
   // in from the bottom and left), never indented for the + beside the text.
   // The remove button appears to the right of it while the row is hovered or focused.
+  // The row opens and closes by animating its height and opacity.
+  &__priority-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--duration-moderate) var(--ease-transition),
+      opacity var(--duration-moderate) var(--ease-transition);
+
+    > * {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    &--open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
   &__priority-row {
     display: flex;
     align-items: center;
@@ -129,10 +153,11 @@
     }
   }
 
-  // Under the labels the body starts 16px down: the text sits 16px below the
-  // badge, and the + (whose top is 6px below the text line's) keeps a 10px gap under it.
+  // Under the labels the gap above the text equals the gap between the text and
+  // the bar's buttons below it (measured: 15px from badge to glyphs).
   &__body--with-priority {
-    padding-top: var(--spacing-l);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- optical match to the gap below the text
+    padding-top: 11px;
   }
 
   &__textarea {

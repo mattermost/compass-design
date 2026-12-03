@@ -407,6 +407,14 @@ export default function MessageInput({
   const showPriorityLabel =
     activePriority !== null && activePriority.priority !== 'standard';
   const showLabels = showPriorityLabel || burnOnRead;
+  // Keep a removed badge's content while its row collapses.
+  const lastPriorityRef = useRef<MessagePriorityValue | null>(null);
+  if (showPriorityLabel) lastPriorityRef.current = activePriority;
+  const shownPriority = showPriorityLabel
+    ? activePriority
+    : lastPriorityRef.current;
+  const [burnShown, setBurnShown] = useState(false);
+  if (burnOnRead && !burnShown) setBurnShown(true);
   const internalRef = useRef<HTMLTextAreaElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const plusRef = useRef<HTMLDivElement>(null);
@@ -913,14 +921,20 @@ export default function MessageInput({
           expanded && 'message-input__container--expanded',
         )}
       >
-        {showLabels && (
+        <div
+          className={cls(
+            'message-input__priority-collapse',
+            showLabels && 'message-input__priority-collapse--open',
+          )}
+          aria-hidden={!showLabels || undefined}
+        >
           <div className={styles['message-input__priority-row']}>
-            {showPriorityLabel && (
+            {(showPriorityLabel || (shownPriority && !showLabels)) && (
               <div className={styles['message-input__label-group']}>
                 <Tag
                   label={
                     <>
-                      {activePriority?.priority === 'urgent'
+                      {shownPriority?.priority === 'urgent'
                         ? 'URGENT'
                         : 'IMPORTANT'}
                       {removeInBadge('Remove priority', () => {
@@ -930,7 +944,7 @@ export default function MessageInput({
                     </>
                   }
                   type={
-                    activePriority?.priority === 'urgent' ? 'danger' : 'info'
+                    shownPriority?.priority === 'urgent' ? 'danger' : 'info'
                   }
                   size="x-small"
                   casing="all-caps"
@@ -940,7 +954,7 @@ export default function MessageInput({
                 />
               </div>
             )}
-            {burnOnRead && (
+            {(burnOnRead || (burnShown && !showLabels)) && (
               <div className={styles['message-input__label-group']}>
                 <Tag
                   label={
@@ -959,7 +973,7 @@ export default function MessageInput({
               </div>
             )}
           </div>
-        )}
+        </div>
 
         {/* Main text area */}
         <div
