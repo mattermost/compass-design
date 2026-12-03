@@ -34,7 +34,7 @@ import FormatQuoteOpenIcon from '@mattermost/compass-icons/components/format-quo
 import FormatStrikethroughVariantIcon from '@mattermost/compass-icons/components/format-strikethrough-variant';
 import LinkVariantIcon from '@mattermost/compass-icons/components/link-variant';
 import PaperclipIcon from '@mattermost/compass-icons/components/paperclip';
-import CloseIcon from '@mattermost/compass-icons/components/close';
+import CloseCircleIcon from '@mattermost/compass-icons/components/close-circle';
 import ClockOutlineIcon from '@mattermost/compass-icons/components/clock-outline';
 import PlusIcon from '@mattermost/compass-icons/components/plus';
 import SquareIcon from '@mattermost/compass-icons/components/square';
@@ -549,7 +549,7 @@ export default function MessageInput({
     setOpenMenu(kind);
   };
 
-  // A small x inside a label badge; it shows while the badge is hovered or focused.
+  // A close-circle inside a label badge, always visible, as on a removable Chip.
   const removeInBadge = (label: string, onRemove: () => void) => (
     <WithTooltip label={label}>
       <button
@@ -561,7 +561,7 @@ export default function MessageInput({
           internalRef.current?.focus();
         }}
       >
-        <Icon glyph={<CloseIcon />} size="10" />
+        <Icon glyph={<CloseCircleIcon />} size="12" />
       </button>
     </WithTooltip>
   );
