@@ -279,7 +279,11 @@ function PlusMenuLayer({
     if (!open) return undefined;
     const frame = requestAnimationFrame(() => {
       layerRef.current
-        ?.querySelector<HTMLElement>(bare ? 'input, button' : 'button')
+        ?.querySelector<HTMLElement>(
+          bare
+            ? '[role="radio"][aria-checked="true"], input, button'
+            : 'button',
+        )
         ?.focus();
     });
     return () => cancelAnimationFrame(frame);
@@ -891,17 +895,19 @@ export default function MessageInput({
                 <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
               }
             />
-            <IconButton
-              className={styles['message-input__priority-remove']}
-              icon={<Icon glyph={<CloseIcon />} />}
-              size="x-small"
-              aria-label="Remove priority"
-              onClick={() => {
-                setPriorityValue(null);
-                onRemovePriority?.();
-                internalRef.current?.focus();
-              }}
-            />
+            <WithTooltip label="Remove priority">
+              <IconButton
+                className={styles['message-input__priority-remove']}
+                icon={<Icon glyph={<CloseIcon />} />}
+                size="x-small"
+                aria-label="Remove priority"
+                onClick={() => {
+                  setPriorityValue(null);
+                  onRemovePriority?.();
+                  internalRef.current?.focus();
+                }}
+              />
+            </WithTooltip>
           </div>
         )}
 

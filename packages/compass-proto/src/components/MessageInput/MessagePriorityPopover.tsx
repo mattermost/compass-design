@@ -90,6 +90,7 @@ export default function MessagePriorityPopover({
           )
             return;
           e.preventDefault();
+          const group = e.currentTarget as HTMLElement;
           const step = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1;
           const index = PRIORITIES.findIndex((p) => p.id === draft.priority);
           const next =
@@ -101,9 +102,7 @@ export default function MessagePriorityPopover({
               next.id === 'urgent' ? prev.persistentNotifications : false,
           }));
           requestAnimationFrame(() =>
-            (e.currentTarget as HTMLElement)
-              .querySelector<HTMLElement>('[aria-checked="true"]')
-              ?.focus(),
+            group.querySelector<HTMLElement>('[aria-checked="true"]')?.focus(),
           );
         }}
       >
