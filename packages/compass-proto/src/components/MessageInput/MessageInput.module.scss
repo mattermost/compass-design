@@ -156,11 +156,12 @@
     overflow: hidden;
     box-sizing: border-box;
     display: flex;
-    align-items: center;
+    // Buttons sit on the same baseline as the + and Send: 7px up from the bottom.
+    align-items: flex-end;
     background-color: var(--center-channel-bg);
     border-radius: 0 0 var(--radius-m) var(--radius-m);
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- clears the + (46px) and Send (67px)
-    padding: 0 67px 0 46px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- clears the + (46px) and Send (67px); 7px up, like the +
+    padding: 0 67px 7px 46px;
     opacity: 0;
     z-index: 0;
     // Same duration and easing as the box's bottom padding, so the bar and the
