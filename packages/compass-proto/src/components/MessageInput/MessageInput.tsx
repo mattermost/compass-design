@@ -569,7 +569,7 @@ export default function MessageInput({
           internalRef.current?.focus();
         }}
       >
-        <Icon glyph={<CloseCircleIcon />} size="12" />
+        <Icon glyph={<CloseCircleIcon />} size="10" />
       </button>
     </WithTooltip>
   );
@@ -934,7 +934,7 @@ export default function MessageInput({
                 <div className={styles['message-input__label-group']}>
                   <Tag
                     label={
-                      <>
+                      <span className={styles['message-input__label-content']}>
                         {shownPriority?.priority === 'urgent'
                           ? 'URGENT'
                           : 'IMPORTANT'}
@@ -942,7 +942,7 @@ export default function MessageInput({
                           setPriorityValue(null);
                           onRemovePriority?.();
                         })}
-                      </>
+                      </span>
                     }
                     type={
                       shownPriority?.priority === 'urgent' ? 'danger' : 'info'
@@ -959,12 +959,12 @@ export default function MessageInput({
                 <div className={styles['message-input__label-group']}>
                   <Tag
                     label={
-                      <>
+                      <span className={styles['message-input__label-content']}>
                         {`BURN ON READ (${burnOnReadDurationMinutes}m)`}
                         {removeInBadge('Remove burn-on-read', () =>
                           setBurnOnRead(false),
                         )}
-                      </>
+                      </span>
                     }
                     type="danger"
                     size="x-small"

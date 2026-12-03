@@ -133,6 +133,12 @@
     gap: var(--spacing-xxxs);
   }
 
+  // Badge text and its close-circle on one centered line.
+  &__label-content {
+    display: inline-flex;
+    align-items: center;
+  }
+
   // The close-circle inside a badge, always visible. Same weight as a removable
   // Chip's (32% at rest, 64% on hover), taken from the badge's text color.
   &__label-remove {
