@@ -153,9 +153,15 @@
     }
   }
 
-  // Under the labels the gap above the text equals the gap between the text and
-  // the bar's buttons below it (measured: 15px from badge to glyphs).
+  // Under the labels the text starts 16px down, which leaves 10px above the + that
+  // sits beside it in the one-line box.
   &__body--with-priority {
+    padding-top: var(--spacing-l);
+  }
+
+  // With the footer row below, the gap above the text equals the gap between the
+  // text and the footer buttons (measured: 15px from badge to glyphs).
+  &__body--with-priority-expanded {
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- optical match to the gap below the text
     padding-top: 11px;
   }

@@ -979,7 +979,10 @@ export default function MessageInput({
         <div
           className={cls(
             'message-input__body',
-            showLabels && 'message-input__body--with-priority',
+            showLabels &&
+              (expanded
+                ? 'message-input__body--with-priority-expanded'
+                : 'message-input__body--with-priority'),
             expanded && 'message-input__body--expanded',
           )}
         >
