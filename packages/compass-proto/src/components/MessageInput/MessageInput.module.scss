@@ -148,7 +148,9 @@
   &__attachments {
     min-width: 0;
     overflow: hidden;
-    padding: var(--spacing-xxxs) var(--spacing-xxxs) var(--spacing-l);
+    // The left edge lines up with the + button (7px in); more room above, less below.
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px, the + button's inset
+    padding: var(--spacing-s) 7px var(--spacing-xxxs);
   }
 
   &__attachments-list {
@@ -156,7 +158,6 @@
     display: flex;
     align-items: flex-start;
     gap: var(--spacing-xs);
-    padding: 0 var(--spacing-l);
     overflow-x: auto;
 
     &::-webkit-scrollbar {
