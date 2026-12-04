@@ -25,11 +25,10 @@
     min-height: 0;
 
     // A docked composer (ChannelShellComposer) overlays the bottom of the body.
-    // border-box so min-height / height 100% (align end / stretch) include the
-    // padding; otherwise the content grows past the pane and the last message
-    // sits behind the composer until you scroll.
-    :global(.simplebar-content) {
-      box-sizing: border-box;
+    // The padding goes on the scroll container: SimpleBar writes an inline
+    // `padding: 0` on `.simplebar-content`, so padding there never applies. The
+    // wrapper is border-box, so the aligned content's 100% min-height stays inside it.
+    :global(.simplebar-content-wrapper) {
       padding-bottom: var(--composer-height, 0px);
     }
   }

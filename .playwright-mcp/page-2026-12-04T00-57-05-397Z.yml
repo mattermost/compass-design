@@ -1,0 +1,74 @@
+- generic [ref=f6e3]:
+  - generic [ref=f6e4]:
+    - link "Compass home" [ref=f6e5] [cursor=pointer]:
+      - /url: /
+      - generic [ref=f6e8]: Compass
+    - navigation "Primary" [ref=f6e9]:
+      - link "Foundations" [ref=f6e10] [cursor=pointer]:
+        - /url: /foundations/why-compass
+      - link "Components" [ref=f6e11] [cursor=pointer]:
+        - /url: /components/button
+      - link "Patterns" [ref=f6e12] [cursor=pointer]:
+        - /url: /patterns/admin-panel
+      - link "Layouts" [ref=f6e13] [cursor=pointer]:
+        - /url: /layouts/mobile-home
+      - link "Open Storybook" [ref=f6e14] [cursor=pointer]:
+        - /url: http://localhost:6006
+      - button "Open quick switcher" [ref=f6e18] [cursor=pointer]
+      - button "Theme" [ref=f6e25] [cursor=pointer]
+  - navigation "Section navigation" [ref=f6e33]:
+    - button "Home" [ref=f6e35] [cursor=pointer]
+    - generic [ref=f6e41]:
+      - generic [ref=f6e42]: Mobile
+      - list [ref=f6e43]:
+        - listitem [ref=f6e44]:
+          - link "Mobile Home" [ref=f6e45] [cursor=pointer]:
+            - /url: /layouts/mobile-home
+        - listitem [ref=f6e46]:
+          - link "Mobile Search" [ref=f6e47] [cursor=pointer]:
+            - /url: /layouts/mobile-search
+        - listitem [ref=f6e48]:
+          - link "Mobile Mentions" [ref=f6e49] [cursor=pointer]:
+            - /url: /layouts/mobile-mentions
+        - listitem [ref=f6e50]:
+          - link "Mobile Saved" [ref=f6e51] [cursor=pointer]:
+            - /url: /layouts/mobile-saved
+        - listitem [ref=f6e52]:
+          - link "Mobile Profile" [ref=f6e53] [cursor=pointer]:
+            - /url: /layouts/mobile-profile
+        - listitem [ref=f6e54]:
+          - link "Mobile Channel" [ref=f6e55] [cursor=pointer]:
+            - /url: /layouts/mobile-channel
+        - listitem [ref=f6e56]:
+          - link "Mobile Modal" [ref=f6e57] [cursor=pointer]:
+            - /url: /layouts/mobile-modal
+    - generic [ref=f6e58]:
+      - generic [ref=f6e59]: Webapp
+      - list [ref=f6e60]:
+        - listitem [ref=f6e61]:
+          - link "Channel" [ref=f6e62] [cursor=pointer]:
+            - /url: /layouts/channel
+        - listitem [ref=f6e63]:
+          - link "Product" [ref=f6e64] [cursor=pointer]:
+            - /url: /layouts/product
+        - listitem [ref=f6e65]:
+          - link "Channel (thread)" [ref=f6e66] [cursor=pointer]:
+            - /url: /layouts/channel-thread
+        - listitem [ref=f6e67]:
+          - link "Channel (channel info)" [ref=f6e68] [cursor=pointer]:
+            - /url: /layouts/channel-info
+        - listitem [ref=f6e69]:
+          - link "Modal" [ref=f6e70] [cursor=pointer]:
+            - /url: /layouts/modal
+        - listitem [ref=f6e71]:
+          - link "Threads View" [ref=f6e72] [cursor=pointer]:
+            - /url: /layouts/threads-view
+        - listitem [ref=f6e73]:
+          - link "Call (widget)" [ref=f6e74] [cursor=pointer]:
+            - /url: /layouts/call-widget
+        - listitem [ref=f6e75]:
+          - link "Call (popout)" [ref=f6e76] [cursor=pointer]:
+            - /url: /layouts/call-popout
+        - listitem [ref=f6e77]:
+          - link "Admin Console" [ref=f6e78] [cursor=pointer]:
+            - /url: /layouts/admin-console
