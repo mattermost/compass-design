@@ -120,7 +120,7 @@
   }
 
   // The composer docks on top of the content. Behind it a center-channel-bg scrim
-  // fades in from 0% at the top edge of the input's border to 90% at the bottom, so
+  // fades in from 0% at the top edge of the input's border to 80% at the bottom, so
   // messages scrolling beneath it dissolve instead of cutting off. The blur fades in the
   // same way.
   &__message-input {
@@ -138,7 +138,7 @@
     background: linear-gradient(
       to bottom,
       color-mix(in srgb, var(--center-channel-bg) 0%, transparent),
-      color-mix(in srgb, var(--center-channel-bg) 90%, transparent)
+      color-mix(in srgb, var(--center-channel-bg) 80%, transparent)
     );
     border-radius: 0 0 var(--radius-l) var(--radius-l);
 
