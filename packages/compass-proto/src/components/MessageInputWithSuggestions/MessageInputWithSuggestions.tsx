@@ -14,6 +14,7 @@ import {
   useAnchoredPopupPortal,
   type AnchoredPopupAnchor,
 } from '@mattermost/compass-ui/hooks/use-anchored-popup-portal';
+import { usePopoverTransition } from '@mattermost/compass-ui/hooks/use-popover-transition';
 import { useOutsideClose } from '@mattermost/compass-ui/hooks/use-outside-close';
 import SuggestionList from '../SuggestionList/SuggestionList';
 import {
@@ -21,6 +22,7 @@ import {
   type SuggestionOption,
   type SuggestionSection,
 } from '../SuggestionList/useSuggestionList';
+import styles from './MessageInputWithSuggestions.module.scss';
 import MessageInput, {
   type MessageInputProps,
 } from '../MessageInput/MessageInput';
@@ -97,6 +99,10 @@ interface PopupProps {
   boxRef: RefObject<HTMLDivElement | null>;
   match: ComposerTriggerMatch;
   surfaceRef: MutableRefObject<HTMLDivElement | null>;
+  /** Open (transitioned in); false while the popup is kept mounted to play its exit. */
+  visible: boolean;
+  /** The trigger is gone and the popup is playing its exit. */
+  closing: boolean;
   /** Receives the room above the input, so the list can scroll instead of running off the screen. */
   children: (maxHeight: number) => ReactNode;
 }
@@ -112,6 +118,8 @@ function SuggestionsPopup({
   boxRef,
   match,
   surfaceRef,
+  visible,
+  closing,
   children,
 }: PopupProps) {
   const matchStart = useRef(match.start);
@@ -151,6 +159,16 @@ function SuggestionsPopup({
         portalRef.current = node;
         surfaceRef.current = node;
       }}
+      className={[
+        styles['suggestions-popup'],
+        visible
+          ? styles['suggestions-popup--visible']
+          : styles['suggestions-popup--transition'],
+      ]
+        .filter(Boolean)
+        .join(' ')}
+      aria-hidden={closing || undefined}
+      data-closing={closing || undefined}
       style={{ ...style, width: popupWidth() }}
     >
       {children(maxHeight)}
@@ -310,6 +328,16 @@ export default function MessageInputWithSuggestions({
     setAnchorKey((current) => (current === key ? current : key));
   }, [open, match, text, textareaRef]);
 
+  // Keep the popup mounted through its exit, showing the last rows it had.
+  const visible = !!(open && match && result);
+  const { mounted, visible: transitioned } = usePopoverTransition(visible);
+  const lastShown = useRef<{
+    match: NonNullable<typeof match>;
+    result: NonNullable<typeof result>;
+    anchorKey: string;
+  } | null>(null);
+  if (visible) lastShown.current = { match, result, anchorKey };
+  const shown = visible || mounted ? lastShown.current : null;
   const hostProps = textareaProps ?? {};
   const mergedTextareaProps: NonNullable<MessageInputProps['textareaProps']> = {
     ...hostProps,
@@ -362,21 +390,23 @@ export default function MessageInputWithSuggestions({
         }
         textareaProps={mergedTextareaProps}
       />
-      {open && match && result && (
+      {shown && (
         <SuggestionsPopup
-          key={anchorKey}
+          key={shown.anchorKey}
           textareaRef={textareaRef}
           boxRef={boxRef}
-          match={match}
+          match={shown.match}
           surfaceRef={surfaceRef}
+          visible={transitioned}
+          closing={!visible}
         >
           {(room) => (
             <SuggestionList
               {...list.listProps}
               // Room above the input, less the list's border; never below ~3 rows.
               maxHeight={Math.max(96, Math.min(320, room - 2))}
-              sections={result.sections}
-              loading={result.loading}
+              sections={shown.result.sections}
+              loading={shown.result.loading}
               listboxLabel={suggestionsLabel}
               {...(emptyLabel !== undefined && { emptyLabel })}
               {...(loadingLabel !== undefined && { loadingLabel })}

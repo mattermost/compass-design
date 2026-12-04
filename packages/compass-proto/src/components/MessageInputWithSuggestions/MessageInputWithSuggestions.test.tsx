@@ -90,6 +90,12 @@ function Controlled(
   );
 }
 
+/** The open list; one still playing its exit (`data-closing`) doesn't count. */
+const openListbox = () =>
+  Array.from(document.querySelectorAll('[role="listbox"]')).find(
+    (el) => !el.closest('[data-closing]'),
+  ) ?? null;
+
 describe('MessageInputWithSuggestions', () => {
   it('opens for each trigger with rows filtered by the query', () => {
     render(<MessageInputWithSuggestions sources={SOURCES} />);
@@ -113,14 +119,14 @@ describe('MessageInputWithSuggestions', () => {
       '@a b',
     ]) {
       type(text);
-      expect(document.querySelector('[role="listbox"]'), text).toBeNull();
+      expect(openListbox(), text).toBeNull();
     }
   });
 
   it('ignores a trigger that has no source', () => {
     render(<MessageInputWithSuggestions sources={{ '@': people }} />);
     type('~de');
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
   });
 
   it('portals the list out of the composer', () => {
@@ -128,7 +134,7 @@ describe('MessageInputWithSuggestions', () => {
       <MessageInputWithSuggestions sources={SOURCES} />,
     );
     type('@a');
-    const listbox = document.querySelector('[role="listbox"]')!;
+    const listbox = openListbox()!;
     expect(container.contains(listbox)).toBe(false);
     expect(document.body.contains(listbox)).toBe(true);
   });
@@ -140,9 +146,7 @@ describe('MessageInputWithSuggestions', () => {
     const field = textarea();
     expect(field.getAttribute('role')).toBe('combobox');
     expect(field.getAttribute('aria-expanded')).toBe('true');
-    expect(field.getAttribute('aria-controls')).toBe(
-      document.querySelector('[role="listbox"]')!.id,
-    );
+    expect(field.getAttribute('aria-controls')).toBe(openListbox()!.id);
     const active = document.getElementById(
       field.getAttribute('aria-activedescendant')!,
     )!;
@@ -163,7 +167,7 @@ describe('MessageInputWithSuggestions', () => {
     type('hi @alice @b');
     press('Tab');
     expect(textarea().value).toBe('hi @alice @bob ');
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
   });
 
   it('puts the caret after the inserted text', () => {
@@ -182,7 +186,7 @@ describe('MessageInputWithSuggestions', () => {
     expect(textarea().value).toBe('hey @alina there');
     expect(textarea().selectionStart).toBe('hey @alina '.length);
     // The caret left the trigger, so the list is closed.
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
   });
 
   it('formats emoji and slash rows and honors getInsertText', () => {
@@ -238,9 +242,9 @@ describe('MessageInputWithSuggestions', () => {
     render(<Controlled />);
     type('@al');
     expect(press('Escape').defaultPrevented).toBe(true);
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
     type('@ali');
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
     type('@ali x ~d');
     expect(options()).toEqual(['design', 'dev']);
     type('');
@@ -260,7 +264,7 @@ describe('MessageInputWithSuggestions', () => {
         new MouseEvent('mousedown', { bubbles: true }),
       );
     });
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
   });
 
   it('follows the caret: moving out of the trigger closes the list', () => {
@@ -274,7 +278,7 @@ describe('MessageInputWithSuggestions', () => {
         new KeyboardEvent('keyup', { key: 'ArrowRight', bubbles: true }),
       );
     });
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
   });
 
   it('stays closed while text is selected', () => {
@@ -287,7 +291,7 @@ describe('MessageInputWithSuggestions', () => {
         new KeyboardEvent('keyup', { key: 'ArrowRight', bubbles: true }),
       );
     });
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
   });
 
   it('stays closed during IME composition and leaves Enter to the IME', () => {
@@ -299,7 +303,7 @@ describe('MessageInputWithSuggestions', () => {
       );
     });
     type('@al');
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
     const enter = press('Enter', { isComposing: true } as KeyboardEventInit);
     expect(enter.defaultPrevented).toBe(false);
     expect(textarea().value).toBe('@al');
@@ -325,7 +329,7 @@ describe('MessageInputWithSuggestions', () => {
     expect(textarea().getAttribute('aria-expanded')).toBe('true');
     expect(press('Enter').defaultPrevented).toBe(false);
     rerender(<Controlled emptyLabel={null} />);
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
   });
 
   it('shows the loading state while a source reports loading, then the rows', () => {
@@ -391,8 +395,7 @@ describe('MessageInputWithSuggestions', () => {
       render(<Controlled />);
       type('@a');
       const surface = () =>
-        document.querySelector('[role="listbox"]')!.parentElement!
-          .parentElement!.parentElement;
+        openListbox()!.parentElement!.parentElement!.parentElement;
       const first = surface();
       type('@al');
       expect(surface()).toBe(first);
@@ -446,7 +449,7 @@ describe('MessageInputWithSuggestions', () => {
     render(<Controlled />);
     type('@al b', 3);
     press('Escape');
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
     const el = textarea();
     const move = (to: number) =>
       act(() => {
@@ -457,6 +460,6 @@ describe('MessageInputWithSuggestions', () => {
       });
     move(5);
     move(3);
-    expect(document.querySelector('[role="listbox"]')).toBeNull();
+    expect(openListbox()).toBeNull();
   });
 });

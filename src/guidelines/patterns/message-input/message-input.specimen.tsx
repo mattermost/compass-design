@@ -7,21 +7,31 @@ import {
   type MessageInputWithSuggestionsProps,
 } from '@mattermost/compass-proto';
 import { Icon } from '@mattermost/compass-ui/components/icon';
+import { Emoji } from '@mattermost/compass-ui/components/emoji';
 import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
+import avatarAiko from '@/assets/avatars/Aiko Tan.png';
+import avatarArjun from '@/assets/avatars/Arjun Patel.png';
+import avatarEmma from '@/assets/avatars/Emma Novak.png';
+import avatarEthan from '@/assets/avatars/Ethan Brooks.png';
 import styles from '@/styles/library-demo/patterns.module.scss';
 
 const MEMBERS = [
-  ['alex', 'Alex Kim'],
-  ['alina', 'Alina Rossi'],
-  ['alvaro', 'Álvaro Gil'],
-  ['bea', 'Bea Lindholm'],
+  ['aiko', 'Aiko Tan', avatarAiko],
+  ['arjun', 'Arjun Patel', avatarArjun],
+  ['emma', 'Emma Novak', avatarEmma],
+  ['ethan', 'Ethan Brooks', avatarEthan],
 ];
 const CHANNELS = [
   ['design', 'Design'],
   ['developers', 'Developers'],
   ['town-square', 'Town Square'],
 ];
-const EMOJI = ['rocket', 'rose', 'raised_hands', 'tada'];
+const EMOJI = [
+  ['rocket', '🚀'],
+  ['rose', '🌹'],
+  ['raised_hands', '🙌'],
+  ['tada', '🎉'],
+];
 const COMMANDS = [
   ['away', 'Set your status to away'],
   ['archive', 'Archive the current channel'],
@@ -36,11 +46,11 @@ const SOURCES: MessageInputWithSuggestionsProps['sources'] = {
     {
       key: 'members',
       heading: 'Channel members',
-      options: MEMBERS.filter(([u]) => match(q, u)).map(([u, name]) => ({
+      options: MEMBERS.filter(([u]) => match(q, u)).map(([u, name, src]) => ({
         value: u,
         label: u,
         secondaryLabel: name,
-        leadingVisual: <UserAvatar size="24" name={name} alt="" />,
+        leadingVisual: <UserAvatar size="24" src={src} name={name} alt="" />,
       })),
     },
   ],
@@ -58,9 +68,10 @@ const SOURCES: MessageInputWithSuggestionsProps['sources'] = {
   ':': (q) => [
     {
       key: 'emoji',
-      options: EMOJI.filter((e) => match(q, e)).map((e) => ({
+      options: EMOJI.filter(([e]) => match(q, e)).map(([e, glyph]) => ({
         value: e,
         label: `:${e}:`,
+        leadingVisual: <Emoji emoji={glyph} size="20" />,
       })),
     },
   ],
