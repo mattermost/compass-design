@@ -1,5 +1,7 @@
+import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { ReactElement } from 'react';
+import { POPOVER_TRANSITION_MS } from '@/hooks/usePopoverTransition';
 import { click, render } from '@/test-utils/render';
 import type { BuiltInButtonProps } from '@/utils/props';
 import AdminPanel from './AdminPanel/AdminPanel';
@@ -9,6 +11,7 @@ import EmptyState from './EmptyState/EmptyState';
 import ErrorMessage from './ErrorMessage/ErrorMessage';
 import FieldMessage from './FieldMessage/FieldMessage';
 import GlobalBanner from './GlobalBanner/GlobalBanner';
+import MessageActions from './MessageActions/MessageActions';
 import Modal from './Modal/Modal';
 import ModalOverlay from './Modal/ModalOverlay';
 import ModalHeader from './ModalHeader/ModalHeader';
@@ -180,6 +183,18 @@ const BUTTON_CASES: Record<
       </TourPoint>
     ),
   },
+  'TourPoint openButtonProps': {
+    label: 'Open tip',
+    render: (p, on) => (
+      <TourPoint
+        title="Tip"
+        defaultOpen={false}
+        openButtonProps={{ ...p, onClick: on }}
+      >
+        Body
+      </TourPoint>
+    ),
+  },
   'PopoverNotice closeButtonProps': {
     label: 'Close',
     render: (p, on) => (
@@ -202,6 +217,15 @@ const BUTTON_CASES: Record<
         showBackButton
         onBack={on}
         backButtonProps={p}
+      />
+    ),
+  },
+  'MessageActions jumpButtonProps': {
+    label: 'Jump to message',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        jumpButtonProps={{ ...p, onClick: on }}
       />
     ),
   },
@@ -357,7 +381,16 @@ describe('built-in button attribute pass-through', () => {
         label,
       );
       if (!name.startsWith('TabItem')) {
+        if (name.startsWith('TourPoint')) {
+          vi.useFakeTimers();
+        }
         click(button);
+        if (name.startsWith('TourPoint')) {
+          act(() => {
+            vi.advanceTimersByTime(POPOVER_TRANSITION_MS + 1);
+          });
+          vi.useRealTimers();
+        }
         expect(onActivate).toHaveBeenCalledTimes(1);
       }
     });

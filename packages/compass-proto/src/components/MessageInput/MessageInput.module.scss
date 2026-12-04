@@ -1,70 +1,180 @@
+// The composer box. A single `+` menu sits bottom left and Send bottom right.
+// Both overlay the box (absolutely positioned on its 46px footer row), so the
+// text can use the full width once it wraps, the formatting bar opens, or
+// attachments are staged.
 .message-input {
   box-sizing: border-box;
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  background-color: var(--center-channel-bg);
+  // One row: a 32px button with 7px above and below it, so the + and Send have
+  // equal space on every side. The formatting bar and the text line are sized from it.
+  // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px + 32px + 7px
+  --message-input-row-height: 46px;
+
+  &__suggestions {
+    margin-bottom: var(--spacing-xs);
+  }
 
   &__container {
     position: relative;
     min-width: 0;
     background-color: var(--center-channel-bg);
-    border: 2px solid rgba(var(--center-channel-color-rgb), 0.16);
-    border-radius: var(--radius-s);
+    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+    border-radius: var(--radius-m);
+    // Matches the webapp composer: a soft shadow that lifts a little more on focus.
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp composer shadow, not an elevation token
+    box-shadow: 0 4px 6px 0 rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
     padding-bottom: 0;
-    transition: padding-bottom var(--duration-moderate) var(--ease-transition);
-
-    &--formatting-open {
-      padding-bottom: var(--spacing-xxxxxl);
-    }
-  }
-
-  &__preview-btn {
-    position: absolute;
-    top: var(--spacing-xxs);
-    right: var(--spacing-xxs);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--spacing-xs);
-    border-radius: var(--radius-s);
-    border: none;
-    background: none;
-    cursor: pointer;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-quick) var(--ease-entrance);
-
-    &--visible {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    transition:
+      padding-bottom var(--duration-moderate) var(--ease-transition),
+      border-color var(--duration-quick) var(--ease-transition),
+      box-shadow var(--duration-quick) var(--ease-transition);
 
     &:hover {
-      background-color: rgba(var(--center-channel-color-rgb), 0.08);
-      color: var(--center-channel-color);
+      border-color: rgba(var(--center-channel-color-rgb), 0.2);
+    }
+
+    &:focus-within,
+    &:focus-within:hover {
+      border-color: rgba(var(--center-channel-color-rgb), 0.24);
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp composer focus shadow
+      box-shadow: 0 4px 10px 0 rgba(0, 0, 0, 0.08);
+    }
+
+    &--expanded {
+      padding-bottom: var(--message-input-row-height);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
+  // One line: room beside the + (left) and Send (right). Expanded: full width,
+  // the buttons sit on the footer row under the text.
   &__body {
     display: flex;
     min-width: 0;
     flex-direction: column;
     justify-content: center;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- right padding reserves room for the action buttons, one-off width
-    padding: 14px 188px 14px var(--spacing-l);
-    transition: padding-right var(--duration-quick) var(--ease-transition);
+    // The line is centered in the row; the sides reserve the + (46px) and Send (67px).
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the + and Send widths
+    padding: calc(
+        (var(--message-input-row-height) - var(--line-height-100)) / 2
+      )
+      67px calc((var(--message-input-row-height) - var(--line-height-100)) / 2)
+      46px;
+    // The text moves with the box instead of jumping when the bar opens.
+    transition: padding var(--duration-moderate) var(--ease-transition);
 
-    &--formatting-open {
-      padding-right: var(--spacing-xxxxxl);
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    &--expanded {
+      // The footer row below already has its own inset.
+      padding: calc(
+          (var(--message-input-row-height) - var(--line-height-100)) / 2
+        )
+        var(--spacing-l) var(--spacing-xxxs);
     }
   }
 
+  // The badge sits top left of the box, 7px in from the top and left (the + sits 7px
+  // in from the bottom and left), never indented for the + beside the text.
+  // The remove button appears to the right of it while the row is hovered or focused.
+  // The row opens and closes by animating its height and opacity.
+  &__priority-collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--duration-moderate) var(--ease-transition),
+      opacity var(--duration-moderate) var(--ease-transition);
+
+    // The clip has no padding of its own, so the collapsed row is 0px tall.
+    > * {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    &--open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__priority-clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+
   &__priority-row {
-    padding-bottom: var(--spacing-xs);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px, the same inset the + has from the bottom left
+    padding: 7px 7px 0;
+  }
+
+  // One label with its own remove button; the button shows while that label's
+  // group is hovered or focused.
+  &__label-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+  }
+
+  // Badge text and its close-circle on one centered line.
+  &__label-content {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  // The close-circle inside a badge, always visible. Same weight as a removable
+  // Chip's (32% at rest, 64% on hover), taken from the badge's text color.
+  &__label-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: var(--spacing-xxxs);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: color-mix(in srgb, currentcolor 32%, transparent);
+    cursor: pointer;
+    line-height: 0;
+    vertical-align: middle;
+
+    &:hover {
+      color: color-mix(in srgb, currentcolor 64%, transparent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  // Under the labels the text starts 16px down, which leaves 10px above the + that
+  // sits beside it in the one-line box.
+  &__body--with-priority {
+    padding-top: var(--spacing-l);
+  }
+
+  // With the footer row below, the gap above the text equals the gap between the
+  // text and the footer buttons (measured: 15px from badge to glyphs).
+  &__body--with-priority-expanded {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- optical match to the gap below the text
+    padding-top: 11px;
   }
 
   &__textarea {
@@ -90,7 +200,9 @@
   &__attachments {
     min-width: 0;
     overflow: hidden;
-    padding: var(--spacing-xxxs) var(--spacing-xxxs) var(--spacing-l);
+    // The left edge lines up with the + button (7px in); more room above, and the footer row's own inset is the only gap below.
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px, the + button's inset
+    padding: var(--spacing-s) 7px 0;
   }
 
   &__attachments-list {
@@ -98,7 +210,6 @@
     display: flex;
     align-items: flex-start;
     gap: var(--spacing-xs);
-    padding: 0 var(--spacing-l);
     overflow-x: auto;
 
     &::-webkit-scrollbar {
@@ -106,7 +217,8 @@
     }
   }
 
-  // ── Formatting toolbar ──────────────────────────────────────
+  // ── Formatting bar ──────────────────────────────────────────
+  // Its left end is overlaid by the + and its right end by Send.
   &__formatting-bar {
     position: absolute;
     bottom: 0;
@@ -114,56 +226,29 @@
     right: 0;
     height: 0;
     overflow: hidden;
+    box-sizing: border-box;
     display: flex;
-    align-items: center;
+    // Buttons sit on the same baseline as the + and Send: 7px up from the bottom.
+    align-items: flex-end;
     background-color: var(--center-channel-bg);
-    border-radius: 0 0 var(--radius-s) var(--radius-s);
-    padding: 0 var(--spacing-xs);
+    border-radius: 0 0 var(--radius-m) var(--radius-m);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- clears the + (46px) and Send (67px); 7px up, like the +
+    padding: 0 67px 7px 46px;
     opacity: 0;
     z-index: 0;
+    // Same duration and easing as the box's bottom padding, so the bar and the
+    // room made for it grow together.
     transition:
-      height var(--duration-quick) var(--ease-transition),
-      opacity var(--duration-quick) var(--ease-entrance);
+      height var(--duration-moderate) var(--ease-transition),
+      opacity var(--duration-moderate) var(--ease-transition);
 
     &--open {
-      height: var(--spacing-xxxxxl);
+      height: var(--message-input-row-height);
       opacity: 1;
     }
-  }
 
-  &__narrow-chrome {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 1;
-    box-sizing: border-box;
-    height: var(--spacing-xxxxxl);
-    padding: 0 var(--spacing-xs);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: var(--spacing-xs);
-    background-color: var(--center-channel-bg);
-    border-radius: 0 0 var(--radius-s) var(--radius-s);
-  }
-
-  &__narrow-chrome-left {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-  }
-
-  &__formatting-collapsed {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xxxs);
-    min-width: 0;
-    overflow-x: auto;
-
-    &::-webkit-scrollbar {
-      display: none;
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
 
@@ -192,79 +277,138 @@
     align-self: center;
   }
 
-  // ── Actions bar ─────────────────────────────────────────────
-  &__actions {
+  // ── + menu ──────────────────────────────────────────────────
+  // A 32px button with an 8% resting fill. The resting fill is the icon
+  // button's own hover fill, so hover goes one step more opaque to still read
+  // as hover; the :not chain loses once the menu is open or the button pressed.
+  &__plus {
     position: absolute;
-    bottom: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xxxs);
-    padding: var(--spacing-xs);
-    background-color: var(--center-channel-bg);
-    border-radius: 0 0 var(--radius-s) 0;
-  }
+    z-index: 2;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px inset, as in the webapp composer
+    bottom: 7px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px inset, as in the webapp composer
+    left: 7px;
 
-  &__actions--narrow-chrome {
-    position: static;
-    padding: 0;
-    background: transparent;
-    border-radius: 0;
-    flex-shrink: 0;
-    justify-self: end;
-  }
-
-  &__actions-divider {
-    display: block;
-    width: 1px;
-    height: var(--spacing-xxl);
-    background-color: rgba(var(--center-channel-color-rgb), 0.16);
-    flex-shrink: 0;
-    align-self: center;
-  }
-
-  &__format-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: var(--spacing-xs) var(--spacing-xxs) var(--spacing-xs)
-      var(--spacing-xs);
-    border-radius: var(--radius-s);
-    border: none;
-    background: none;
-    cursor: pointer;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
-    gap: 0;
-    flex-shrink: 0;
-
-    &:hover {
+    button {
       background-color: rgba(var(--center-channel-color-rgb), 0.08);
-      color: var(--center-channel-color);
     }
 
-    &--active {
-      color: var(--button-bg);
-
-      &:hover {
-        background-color: rgba(var(--button-bg-rgb), 0.08);
-        color: var(--button-bg);
-      }
+    button:is(:hover, :focus-visible):not(:disabled):not(:active):not(
+        [class*='icon-button--active']
+      ):not([class*='icon-button--toggled']) {
+      background-color: rgba(var(--center-channel-color-rgb), 0.12);
     }
   }
 
-  &__format-chevron {
+  // Message priority popover, portaled in `__menu-layer`. Full-bleed dividers
+  // between the title, the list, the toggles and the footer.
+  &__priority-popover {
+    box-sizing: border-box;
+    width: 340px;
     display: flex;
-    align-items: center;
-    transition: transform var(--duration-quick) var(--ease-transition);
+    flex-direction: column;
+    background-color: var(--center-channel-bg);
+    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+    border-radius: var(--radius-m);
+    box-shadow: var(--elevation-4);
+    color: var(--center-channel-color);
+  }
 
-    &--rotated {
-      transform: rotate(180deg);
+  &__priority-popover-title {
+    margin: 0;
+    padding: var(--spacing-m) var(--spacing-xl);
+    font-size: var(--font-size-100);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-100);
+    border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+  }
+
+  &__priority-popover-list {
+    padding: var(--spacing-xs) 0;
+  }
+
+  &__priority-popover-toggles {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-m) var(--spacing-xl);
+    border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+  }
+
+  &__priority-popover-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-m);
+
+    > :last-child {
+      flex: 1;
+      min-width: 0;
     }
   }
 
-  // ── Send split button ────────────────────────────────────────
+  &__priority-popover-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-l);
+    border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+  }
+
+  &__priority-popover-icon--standard {
+    display: inline-flex;
+    color: rgba(var(--center-channel-color-rgb), 0.75);
+  }
+
+  &__priority-popover-icon--important {
+    display: inline-flex;
+    color: rgb(var(--semantic-color-info));
+  }
+
+  &__priority-popover-icon--urgent {
+    display: inline-flex;
+    color: rgb(var(--semantic-color-danger));
+  }
+
+  &__priority-popover-icon--selected {
+    display: inline-flex;
+    color: var(--button-bg);
+  }
+
+  // Bare popovers (emoji, priority) fade and scale in, from the corner toward the
+  // trigger, like a Popover Menu.
+  &__popover-enter {
+    transform-origin: var(--popover-transform-origin, top left);
+    animation: message-input-popover-in var(--duration-quick)
+      var(--ease-entrance);
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &__menu-layer {
+    position: fixed;
+    z-index: var(--z-menu);
+  }
+
+  // ── Send / Stop ─────────────────────────────────────────────
+  &__send-slot {
+    position: absolute;
+    z-index: 2;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px inset, as in the webapp composer
+    bottom: 7px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 7px inset, as in the webapp composer
+    right: 7px;
+    display: flex;
+  }
+
+  // Split Send: a 32px send segment and a 21px schedule chevron, 53px wide.
   &__send {
     display: flex;
     align-items: stretch;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 32px send segment plus the 21px chevron
+    width: 53px;
+    height: var(--spacing-xxxl);
     border-radius: var(--radius-s);
     overflow: hidden;
     background-color: var(--button-bg);
@@ -279,8 +423,17 @@
         cursor: not-allowed;
       }
 
-      .message-input__send-main {
-        border-right-color: rgba(var(--center-channel-color-rgb), 0.12);
+      .message-input__send-dropdown::before {
+        background-color: rgba(var(--center-channel-color-rgb), 0.16);
+      }
+    }
+
+    // Agent chat: a 32 × 32 send with no schedule chevron, and no fill when disabled.
+    &--agent {
+      width: var(--spacing-xxxl);
+
+      &.message-input__send--disabled {
+        background: none;
       }
     }
   }
@@ -289,42 +442,102 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- off-scale value between spacing tokens
-    padding: var(--spacing-xs) 7px var(--spacing-xs) 9px;
+    width: var(--spacing-xxxl);
+    padding: 0;
     border: none;
-    border-right: 1px solid rgba(var(--color-neutral-0-rgb), 0.12);
     background: none;
     cursor: pointer;
     color: var(--button-color, var(--color-neutral-0));
+
+    &:not(:disabled):hover {
+      background-color: color-mix(in srgb, black 10%, var(--button-bg));
+    }
   }
 
   &__send-dropdown {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--spacing-xs) var(--spacing-xxxs);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 21px chevron segment, as in the webapp send button
+    width: 21px;
+    padding: 0 2px;
     border: none;
     background: none;
     cursor: pointer;
     color: var(--button-color, var(--color-neutral-0));
-  }
 
-  // Narrow / right-sidebar: stable chrome height; overrides must follow
-  // `&__container--formatting-open` so bottom padding does not jump.
-  &--width-narrow {
-    width: 100%;
-
-    .message-input__container {
-      padding-bottom: calc(var(--spacing-xxxxxl) - var(--spacing-xxs));
+    // Divider inset 8px from the top and bottom of the 32px button.
+    &::before {
+      content: '';
+      position: absolute;
+      top: var(--spacing-xs);
+      bottom: var(--spacing-xs);
+      left: 0;
+      width: 1px;
+      background-color: color-mix(in srgb, currentcolor 20%, transparent);
     }
 
-    .message-input__body {
-      // stylelint-disable-next-line declaration-property-value-disallowed-list -- off-scale value between spacing tokens
-      padding: 14px var(--spacing-l);
+    &:not(:disabled):hover,
+    &--open {
+      background-color: color-mix(in srgb, black 10%, var(--button-bg));
+    }
+  }
 
-      &.message-input__body--formatting-open {
+  &__stop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-xxxl);
+    height: var(--spacing-xxxl);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-s);
+    background: transparent;
+    cursor: pointer;
+    color: rgba(var(--center-channel-color-rgb), 0.75);
+
+    &:hover {
+      background: rgba(var(--center-channel-color-rgb), 0.08);
+      color: rgba(var(--center-channel-color-rgb), 0.8);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  // Agent chat has only a 32px Send / Stop on the right.
+  &--agent {
+    .message-input__body {
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- clears the + (46px) and the 32px Send (48px)
+      padding-right: var(--spacing-xxxxxl);
+
+      &--expanded {
         padding-right: var(--spacing-l);
       }
     }
+
+    .message-input__formatting-bar {
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- clears the + (46px) and the 32px Send (48px)
+      padding-right: var(--spacing-xxxxxl);
+    }
+  }
+
+  // Narrow / right sidebar.
+  &--width-narrow {
+    width: 100%;
+  }
+}
+
+@keyframes message-input-popover-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
