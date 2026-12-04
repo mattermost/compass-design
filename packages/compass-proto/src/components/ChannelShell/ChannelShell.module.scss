@@ -121,8 +121,8 @@
 
   // The composer docks on top of the content. Behind it a center-channel-bg scrim
   // fades in from 0% at the top edge of the input's border to 80% at the bottom, so
-  // messages scrolling beneath it dissolve instead of cutting off. The blur fades in the
-  // same way.
+  // messages scrolling beneath it dissolve instead of cutting off. No backdrop blur: it flickers
+  // over scrolling content.
   &__message-input {
     position: absolute;
     z-index: 2;
@@ -141,33 +141,6 @@
       color-mix(in srgb, var(--center-channel-bg) 80%, transparent)
     );
     border-radius: 0 0 var(--radius-l) var(--radius-l);
-
-    // Blur ramps from 2px at the input's top edge to 8px at the bottom: a 2px
-    // layer over the whole area, and an 8px layer that fades in on top of it.
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      // Follows the inner panel's rounded bottom corners, so the blur doesn't
-      // spill past them.
-      border-radius: inherit;
-    }
-
-    &::before {
-      backdrop-filter: blur(var(--spacing-xxxxs));
-    }
-
-    &::after {
-      backdrop-filter: blur(var(--spacing-xs));
-      mask-image: linear-gradient(
-        to bottom,
-        transparent,
-        var(--center-channel-color)
-      );
-    }
   }
 
   &__right-sidebar {
