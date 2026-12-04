@@ -77,6 +77,46 @@ describe('Message', () => {
     ).toBe('Sofia Bauer');
   });
 
+  it('shows a status badge on the default avatar only when status is set', () => {
+    const { container, rerender } = render(<Message {...base}>Hello</Message>);
+    const col = () => container.querySelector('[class*="avatar-col"]')!;
+    expect(col().querySelector('[class*="status-badge"]')).toBeNull();
+
+    rerender(
+      <Message {...base} status="away" statusLabel="Abwesend">
+        Hello
+      </Message>,
+    );
+    const badge = col().querySelector('[class*="status-badge"][role="img"]');
+    expect(badge).not.toBeNull();
+    expect(badge?.getAttribute('aria-label')).toBe('Abwesend');
+    expect(badge?.className).toMatch(/status-away/);
+  });
+
+  it('never shows a status badge for bots', () => {
+    const { container } = render(
+      <Message {...base} isBot status="online">
+        Hello
+      </Message>,
+    );
+    expect(
+      container.querySelector('[class*="avatar-col"] [class*="status-badge"]'),
+    ).toBeNull();
+  });
+
+  it('ignores status when a custom avatar replaces the default one', () => {
+    const { container } = render(
+      <Message
+        {...base}
+        status="online"
+        avatar={<button type="button" data-testid="avatar" />}
+      >
+        Hello
+      </Message>,
+    );
+    expect(container.querySelector('[class*="status-badge"]')).toBeNull();
+  });
+
   it('falls back to the default avatar when avatar is falsy', () => {
     const { container } = render(
       <Message {...base} avatar={false}>
@@ -85,5 +125,36 @@ describe('Message', () => {
     );
     const col = container.querySelector('[class*="avatar-col"]')!;
     expect(col.children.length).toBeGreaterThan(0);
+  });
+
+  it('shows the priority label in the header row, after the timestamp', () => {
+    const { container } = render(
+      <Message {...base} priority="urgent">
+        Body text
+      </Message>,
+    );
+    const header = container.querySelector('[class*="message-header"]')!;
+    const text = header.textContent ?? '';
+    expect(text).toContain('Urgent');
+    expect(text.indexOf('Urgent')).toBeGreaterThan(
+      text.indexOf(base.timestamp),
+    );
+    expect(container.textContent?.match(/Urgent/g)).toHaveLength(1);
+  });
+
+  it('uses translated priority labels, and shows none without a priority', () => {
+    const { container, rerender } = render(
+      <Message
+        {...base}
+        priority="important"
+        priorityLabels={{ important: 'Wichtig' }}
+      >
+        Body
+      </Message>,
+    );
+    expect(container.textContent).toContain('Wichtig');
+    expect(container.textContent).not.toContain('Important');
+    rerender(<Message {...base}>Body</Message>);
+    expect(container.textContent).not.toContain('Wichtig');
   });
 });

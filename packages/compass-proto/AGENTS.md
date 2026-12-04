@@ -11,18 +11,24 @@ Unpublished prototyping surface (root barrel only — no component subpaths):
 - Call\* composites (`CallWidget`, `CallPopout`, `CallParticipantAvatar`, `CallNotice`, `RecordingIndicator`, panels)
 - Desktop composites not ready for publish: `Message`, `MessageInput`, `SuggestionList` (with `useSuggestionList`), `ChannelHeader`, `ChannelsSidebar`, `AdminConsoleSidebar`, `GlobalHeader`, `TeamSidebar`, `RightSidebar` (shell), `AppBarItem`, `ProductRail`, `ProductShell`
 - Hardcoded menu recipes: `PlusMenu`, `HelpMenu`, `ChannelMenu`, `TeamMenu`, `ChannelCategoryMenu`, `ChannelHeaderMenu`, `ThreadActionsMenu`, `MessageMoreOptionsMenu`, `ProductSwitcherMenu`, `UserAccountMenu`
+- `SuggestionList` and `useSuggestionList` (composer autocomplete; API not yet ready to publish)
 - Demo RHS panels (`RightSidebarThread`, `RightSidebarChannelInfo`) and sidebar fixture helpers
+- Playbooks prototypes: `CollapsibleChecklist`, `ChecklistItem`
 - `WithTooltip` (prototype tooltip host)
 
 Published chrome that pairs with these (import from `@mattermost/compass-ui` subpaths): `RightSidebarHeader`, Message leaves, `Modal`, `ChannelSidebarItem`, `TourPoint`, `PopoverMenu` / `MenuItem`, etc.
 
 ## Popovers portal
 
-Any popover, menu, or picker a proto composite opens (`EmojiPopover`, `PopoverMenu`, `ProfilePopover`, `TourPoint`, `PopoverNotice`, …) portals out of the trigger's container and is positioned against the trigger — never in flow or inside the trigger's wrapper. See [Popovers always portal](../../AGENTS.md#popovers-always-portal).
+Any popover, menu, or picker a proto composite opens (`EmojiPopover`, `PopoverMenu`, `ProfilePopover`, `TourPoint`, `PopoverNotice`, …) portals out of the trigger's container and is positioned against the trigger — never in flow or inside the trigger's wrapper. See [Popovers always portal](../../AGENTS.md#popovers-always-portal). When hosting a scaling `PopoverMenu`, set `--popover-transform-origin` with `top`/`left` (default `top left` is only below + start; end-aligned needs `top right` / `bottom right`), and keep the trigger `active` while open (`active={open}` on `IconButton`/`Button`; `MenuItem active` for submenu rows). `AnchoredMenu` in `ChannelBookmarksBar` is the copyable recipe.
 
 ## Docs
 
 Proto composites that are patterns or layouts still need a docs **guidelines page and specimen page** registered in `src/manifests/topics.ts` (see the root [AGENTS.md](../../AGENTS.md#required-docs-for-every-new-foundation-component-or-pattern)). Proto does not get Storybook — Storybook documents published `@mattermost/compass-ui` only.
+
+## Sample workspace fixtures
+
+`src/fixtures/sample-workspace/generated.ts` is generated from `mattermost/mattermost-preview`; never edit it by hand. To refresh it, and what the generator fails on, see [src/fixtures/sample-workspace/README.md](src/fixtures/sample-workspace/README.md). Tests and specimens must not depend on exact counts or particular post ids, so a refresh doesn't break them.
 
 ## Changelog
 
