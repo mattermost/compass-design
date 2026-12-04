@@ -99,7 +99,7 @@ npm install @fontsource/metropolis @fontsource-variable/open-sans
 ```tsx
 import '@fontsource/metropolis/400.css';
 import '@fontsource/metropolis/600.css';
-// Variable font: weight axis 300–800 (needed for --font-weight-emphasis: 640)
+// Variable font: weight axis 300–800 (needed for --font-weight-bold: 640)
 import '@fontsource-variable/open-sans/wght.css';
 ```
 

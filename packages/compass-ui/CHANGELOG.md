@@ -8,11 +8,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Added
 
-- **`--font-weight-emphasis` (640):** new weight between semibold and bold. Open Sans is now served as a variable font (`@fontsource-variable/open-sans`, weight axis 300–800); consumers must load it to get the in-between weight. `--font-family-body` is now `'Open Sans Variable', 'Open Sans', sans-serif`.
+- **`--font-weight-extra-bold` (700):** new token for the heaviest weight. Open Sans is now served as a variable font (`@fontsource-variable/open-sans`, weight axis 300–800); consumers must load it to get weights between 600 and 700. `--font-family-body` is now `'Open Sans Variable', 'Open Sans', sans-serif`.
 
 ### Changed
 
-- **`MessageHeader` username and unread `ChannelSidebarItem` name:** use the emphasis weight (640) instead of semibold.
+- **`--font-weight-bold` is now 640** (was 700), a deliberate revalue of a shipped token; nothing in compass-ui read it. 700 is now `--font-weight-extra-bold`.
+- **`MessageHeader` username and unread `ChannelSidebarItem` name:** use the bold weight (640) instead of semibold.
 
 ### Fixed
 
