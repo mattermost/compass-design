@@ -1,7 +1,23 @@
 import type { ReactNode } from 'react';
+import ReplyOutlineIcon from '@mattermost/compass-icons/components/reply-outline';
+import { Icon } from '@mattermost/compass-ui/components/icon';
+import { ThreadFooter } from '@mattermost/compass-ui/components/thread-footer';
+import type { UserAvatarGroupItem } from '@mattermost/compass-ui/components/user-avatar-group';
 import { Message, messageStyles } from '@/components/Message';
 import SearchHighlight from './SearchHighlight';
 import styles from './SearchResultMessage.module.scss';
+
+/** Where a result sits in a thread. */
+export interface SearchResultThreadData {
+  /** Set when the result is a reply: whose thread it was posted in. Shows "Commented on {name}'s thread". */
+  rootAuthor?: ReactNode;
+  /** Set when the result is a root post with replies: shows the Thread Footer with this count. */
+  replyCount?: number;
+  /** Participants shown in the Thread Footer. */
+  avatars?: UserAvatarGroupItem[];
+  /** Time of the latest reply, shown in the Thread Footer. */
+  lastReplyTime?: ReactNode;
+}
 
 export interface SearchResultMessageData {
   id: string;
@@ -15,6 +31,8 @@ export interface SearchResultMessageData {
   teamLabel?: ReactNode;
   /** Message text. A string has the search terms highlighted; a node renders as given. */
   body: ReactNode;
+  /** Thread context: a "Commented on…" line for a reply, or the reply count for a root post. */
+  thread?: SearchResultThreadData;
   /** Shows the Pinned row above the message; with `saved` too, both show. */
   pinned?: boolean;
   /** Shows the Saved row above the message. */
@@ -39,12 +57,18 @@ export interface SearchResultMessageProps {
     result: SearchResultMessageData,
     trigger: HTMLButtonElement,
   ) => void;
+  /** Text for a reply's context line. Receives the root author. Default: "Commented on {name}'s thread". */
+  formatCommentedLabel?: (rootAuthor: ReactNode) => ReactNode;
   /** Visible Jump text. Default: "Jump". */
   jumpLabel?: string;
   /** Accessible name for the Jump button. Default: "Jump to message". */
   jumpAriaLabel?: string;
   className?: string;
 }
+
+const defaultCommentedLabel = (rootAuthor: ReactNode) => (
+  <>Commented on {rootAuthor}&rsquo;s thread</>
+);
 
 /**
  * One RHS search result: channel context line, then the
@@ -59,11 +83,13 @@ export default function SearchResultMessage({
   onSave,
   onReply,
   onMore,
+  formatCommentedLabel = defaultCommentedLabel,
   jumpLabel = 'Jump',
   jumpAriaLabel = 'Jump to message',
   className = '',
 }: SearchResultMessageProps) {
-  const { body } = result;
+  const { body, thread } = result;
+  const replyCount = thread?.replyCount ?? 0;
   const rootClass = [styles['search-result'], className]
     .filter(Boolean)
     .join(' ');
@@ -79,6 +105,12 @@ export default function SearchResultMessage({
           </span>
         )}
       </div>
+      {thread?.rootAuthor != null && (
+        <div className={styles['search-result__thread-context']}>
+          <Icon size="12" glyph={<ReplyOutlineIcon />} aria-hidden />
+          <span>{formatCommentedLabel(thread.rootAuthor)}</span>
+        </div>
+      )}
       <Message
         avatarSrc={result.avatarSrc}
         avatarAlt={result.avatarAlt}
@@ -95,6 +127,16 @@ export default function SearchResultMessage({
           saveButtonProps: { onClick: () => onSave?.(result) },
           replyButtonProps: { onClick: () => onReply?.(result) },
         }}
+        threadFooter={
+          replyCount > 0 ? (
+            <ThreadFooter
+              replyCount={replyCount}
+              avatars={thread?.avatars}
+              lastReplyTime={thread?.lastReplyTime}
+              onReply={() => onReply?.(result)}
+            />
+          ) : undefined
+        }
         showPinnedSavedIndicators={Boolean(result.pinned || result.saved)}
         pinnedSavedIndicatorsProps={{
           pinned: Boolean(result.pinned),

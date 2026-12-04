@@ -24,6 +24,8 @@ export interface RightSidebarSearchResultsProps {
   terms?: readonly string[];
   /** Called when a result's Jump button is pressed. */
   onJump?: (result: SearchResultMessageData) => void;
+  /** Text for a reply's "Commented on…" line. Receives the root author. */
+  formatCommentedLabel?: SearchResultMessageProps['formatCommentedLabel'];
   /** Called when a result's Save button is pressed. */
   onSave?: SearchResultMessageProps['onSave'];
   /** Called when a result's Reply button is pressed. */
@@ -96,6 +98,7 @@ export default function RightSidebarSearchResults({
   onSave,
   onReply,
   onMore,
+  formatCommentedLabel,
   countLabel = defaultCount,
   listLabel = 'Search results',
   jumpLabel,
@@ -144,6 +147,7 @@ export default function RightSidebarSearchResults({
             onSave={onSave}
             onReply={onReply}
             onMore={onMore}
+            formatCommentedLabel={formatCommentedLabel}
             jumpLabel={jumpLabel}
             jumpAriaLabel={jumpAriaLabel}
           />

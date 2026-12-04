@@ -7,6 +7,7 @@ export { default as SearchResultMessage } from './SearchResultMessage';
 export type {
   SearchResultMessageData,
   SearchResultMessageProps,
+  SearchResultThreadData,
 } from './SearchResultMessage';
 export { default as SearchHighlight } from './SearchHighlight';
 export { splitSearchHighlight } from './splitSearchHighlight';
