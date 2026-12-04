@@ -651,7 +651,8 @@ export default function MessageInput({
     glyph: ReactNode,
     onClick?: (e: MouseEvent<HTMLButtonElement>) => void,
     active = false,
-    toggled = false,
+    pressed?: boolean,
+    destructive = false,
   ) => (
     <WithTooltip label={label}>
       <IconButton
@@ -660,9 +661,9 @@ export default function MessageInput({
         tabIndex={tabIndex}
         aria-label={label}
         active={active}
-        {...(active ? { 'aria-expanded': true } : {})}
-        {...(toggled ? { toggled: true } : {})}
-        {...(toggled ? { 'aria-pressed': true } : {})}
+        destructive={destructive}
+        {...(active && pressed === undefined ? { 'aria-expanded': true } : {})}
+        {...(pressed !== undefined ? { 'aria-pressed': pressed } : {})}
         onClick={onClick}
       />
     </WithTooltip>
@@ -1107,8 +1108,9 @@ export default function MessageInput({
                             onMenuAction?.('burn-on-read');
                             setBurnOnRead((prev) => !prev);
                           },
-                          false,
                           burnOnRead,
+                          burnOnRead,
+                          true,
                         )}
                       {!agentMode &&
                         barButton(
