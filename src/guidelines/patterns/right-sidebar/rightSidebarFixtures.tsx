@@ -8,6 +8,7 @@ import {
   type FixtureChannel,
   type FixturePost,
   type RightSidebarChannelMemberGroup,
+  type SearchResultFileData,
   type SearchResultMessageData,
 } from '@mattermost/compass-proto';
 import { avatars } from '@/fixtures/avatarRegistry';
@@ -102,9 +103,51 @@ const resultPosts = workspacePosts
   .filter((p) => myChannels.some((c) => c.id === p.channelId));
 
 /** A few human posts to list as results, and a word from the first to highlight. */
-export const sampleResults = resultPosts.slice(0, 3).map(toResult);
+const baseResults = resultPosts.slice(0, 3).map(toResult);
+
+/**
+ * The first is a root post with replies, the second only pinned, the third a
+ * saved reply to someone's thread: together they cover the row variants.
+ */
+export const sampleResults: SearchResultMessageData[] = baseResults.map(
+  (result, i) => {
+    if (i === 0)
+      return {
+        ...result,
+        pinned: false,
+        thread: { replyCount: 3, lastReplyTime: '2 hours ago' },
+      };
+    if (i === 1) return { ...result, pinned: true, saved: false };
+    return {
+      ...result,
+      pinned: false,
+      saved: true,
+      thread: { rootAuthor: baseResults[0]?.username },
+    };
+  },
+);
 export const sampleTerm =
   resultPosts[0]?.text.match(/[A-Za-z]{6,}/)?.[0]?.toLowerCase() ?? '';
+
+/** A few files to list on the Files tab, shared in the channels of the sample results. */
+export const sampleFiles: SearchResultFileData[] = [
+  ['roadmap-q4.pdf', 'pdf', 'PDF 2.4MB'],
+  ['launch-checklist.xlsx', 'excel', 'XLSX 86KB'],
+  ['design-review-notes.docx', 'word', 'DOCX 41KB'],
+  ['onboarding-walkthrough.mp4', 'video', 'MP4 18MB'],
+].map(([fileName, fileType, fileMeta], i) => ({
+  id: `file-${i}`,
+  fileName,
+  fileType: fileType as SearchResultFileData['fileType'],
+  fileMeta,
+  channelLabel: baseResults[i % Math.max(baseResults.length, 1)]?.channelLabel,
+  dateTimeStamp: [
+    'Today 9:48 AM',
+    'Yesterday 4:10 PM',
+    'Dec 1 11:02 AM',
+    'Nov 28 2:30 PM',
+  ][i],
+}));
 
 /** Users with a name and an avatar, for the header variants. */
 export const sampleUser =
