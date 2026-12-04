@@ -140,6 +140,9 @@
       position: absolute;
       z-index: -1;
       pointer-events: none;
+      // Follows the inner panel's rounded bottom corners, so the blur doesn't
+      // spill past them.
+      border-radius: 0 0 var(--radius-l) var(--radius-l);
     }
 
     // Linear 0% -> 90% from the top edge of the input to the bottom.
