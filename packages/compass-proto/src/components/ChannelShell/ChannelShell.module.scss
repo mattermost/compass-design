@@ -134,15 +134,9 @@
     isolation: isolate;
     transform: translateZ(0);
 
-    // Linear 0% -> 80% from the top edge of the input to the bottom.
-    background: linear-gradient(
-      to bottom,
-      color-mix(in srgb, var(--center-channel-bg) 0%, transparent),
-      color-mix(in srgb, var(--center-channel-bg) 80%, transparent)
-    );
     border-radius: 0 0 var(--radius-l) var(--radius-l);
 
-    // One flat 6px blur over the scrim, from the input's top edge down. No mask:
+    // One flat 6px blur behind the composer, from the input's top edge down. No mask:
     // a masked backdrop-filter flickers over scrolling content.
     &::before {
       content: '';
