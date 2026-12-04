@@ -9,10 +9,8 @@ import '@fontsource/metropolis/300.css';
 import '@fontsource/metropolis/400.css';
 import '@fontsource/metropolis/600.css';
 import '@fontsource/metropolis/700.css';
-import '@fontsource/open-sans/300.css';
-import '@fontsource/open-sans/400.css';
-import '@fontsource/open-sans/600.css';
-import '@fontsource/open-sans/700.css';
+// Open Sans is a variable font (weight axis 300–800) covering all scripts
+import '@fontsource-variable/open-sans/wght.css';
 
 import '@mattermost/compass-ui/styles';
 import '@mattermost/compass-ui/styles/standalone';

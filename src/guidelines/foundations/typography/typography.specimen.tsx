@@ -17,6 +17,7 @@ const FONT_WEIGHTS = [
   { name: 'Light', value: '300', token: '--font-weight-light' },
   { name: 'Regular', value: '400', token: '--font-weight-regular' },
   { name: 'Semibold', value: '600', token: '--font-weight-semibold' },
+  { name: 'Emphasis', value: '640', token: '--font-weight-emphasis' },
   { name: 'Bold', value: '700', token: '--font-weight-bold' },
 ];
 
@@ -33,10 +34,10 @@ export function TypographyFontStackContent() {
       />
       <TypefaceCard
         name="Open Sans"
-        family="'Open Sans', sans-serif"
+        family="'Open Sans Variable', 'Open Sans', sans-serif"
         token="font-family-body"
         href="https://fonts.google.com/specimen/Open+Sans"
-        description="Body family. Used for body copy and heading steps 25-200."
+        description="Body family, served as a variable font (weight axis 300–800). Used for body copy and heading steps 25-200."
         compact
       />
       <pre>

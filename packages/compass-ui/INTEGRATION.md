@@ -93,14 +93,14 @@ Supported presets: `denim`, `sapphire`, `quartz`, `indigo`, `onyx`. Toggle via `
 Compass typography expects Metropolis (headings) and Open Sans (body):
 
 ```bash
-npm install @fontsource/metropolis @fontsource/open-sans
+npm install @fontsource/metropolis @fontsource-variable/open-sans
 ```
 
 ```tsx
 import '@fontsource/metropolis/400.css';
 import '@fontsource/metropolis/600.css';
-import '@fontsource/open-sans/400.css';
-import '@fontsource/open-sans/600.css';
+// Variable font: weight axis 300–800 (needed for --font-weight-emphasis: 640)
+import '@fontsource-variable/open-sans/wght.css';
 ```
 
 Fonts are not bundled in the library — consumers load them (same pattern as the playground).
