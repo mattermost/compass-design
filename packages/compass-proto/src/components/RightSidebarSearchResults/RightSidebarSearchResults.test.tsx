@@ -106,6 +106,29 @@ describe('RightSidebarSearchResults', () => {
     expect(onJump).toHaveBeenCalledWith(results[1]);
   });
 
+  it('wires More, Save and Reply in the toolbar', () => {
+    const onMore = vi.fn();
+    const onSave = vi.fn();
+    const onReply = vi.fn();
+    const el = mount(
+      <RightSidebarSearchResults
+        results={results}
+        onMore={onMore}
+        onSave={onSave}
+        onReply={onReply}
+      />,
+    );
+    const second = el.querySelectorAll('li')[1];
+    const btn = (name: string) =>
+      second.querySelector<HTMLButtonElement>(`[aria-label="${name}"]`)!;
+    act(() => btn('Save message').click());
+    act(() => btn('Reply in thread').click());
+    act(() => btn('More actions').click());
+    expect(onSave).toHaveBeenCalledWith(results[1]);
+    expect(onReply).toHaveBeenCalledWith(results[1]);
+    expect(onMore).toHaveBeenCalledWith(results[1], btn('More actions'));
+  });
+
   it('shows the Pinned + Saved row only for flagged results', () => {
     const el = mount(<RightSidebarSearchResults results={results} />);
     expect(el.querySelectorAll('[aria-label="Pinned"]')).toHaveLength(1);

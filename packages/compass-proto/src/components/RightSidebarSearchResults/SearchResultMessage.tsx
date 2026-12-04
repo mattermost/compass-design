@@ -27,6 +27,18 @@ export interface SearchResultMessageProps {
   terms?: readonly string[];
   /** Called when the Jump button in the message toolbar is pressed. */
   onJump?: (result: SearchResultMessageData) => void;
+  /** Called when Save in the message toolbar is pressed. Omit to leave the button inert. */
+  onSave?: (result: SearchResultMessageData) => void;
+  /** Called when Reply in the message toolbar is pressed. */
+  onReply?: (result: SearchResultMessageData) => void;
+  /**
+   * Called when More in the message toolbar is pressed, with the button so the
+   * host can portal a menu against it (see "Popovers always portal").
+   */
+  onMore?: (
+    result: SearchResultMessageData,
+    trigger: HTMLButtonElement,
+  ) => void;
   /** Visible Jump text. Default: "Jump". */
   jumpLabel?: string;
   /** Accessible name for the Jump button. Default: "Jump to message". */
@@ -44,6 +56,9 @@ export default function SearchResultMessage({
   result,
   terms = [],
   onJump,
+  onSave,
+  onReply,
+  onMore,
   jumpLabel = 'Jump',
   jumpAriaLabel = 'Jump to message',
   className = '',
@@ -74,6 +89,11 @@ export default function SearchResultMessage({
           jumpAriaLabel: jumpAriaLabel,
           jumpLabel,
           jumpButtonProps: { onClick: () => onJump?.(result) },
+          moreButtonProps: {
+            onClick: (e) => onMore?.(result, e.currentTarget),
+          },
+          saveButtonProps: { onClick: () => onSave?.(result) },
+          replyButtonProps: { onClick: () => onReply?.(result) },
         }}
         showPinnedSavedIndicators={Boolean(result.pinned || result.saved)}
         pinnedSavedIndicatorsProps={{
