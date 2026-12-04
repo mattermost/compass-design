@@ -5,14 +5,7 @@ import {
   useSuggestionList,
   type SuggestionOption,
 } from '@mattermost/compass-proto';
-import { Button } from '@mattermost/compass-ui/components/button';
 import styles from '@/styles/library-demo/patterns.module.scss';
-
-const SUGGESTIONS = [
-  'Summarize this channel',
-  'Draft a status update',
-  'Find action items',
-];
 
 const MENTIONS: SuggestionOption[] = [
   { value: 'alex', label: 'alex', secondaryLabel: 'Alex Kim' },
@@ -62,6 +55,19 @@ function MentionSuggestionsDemo() {
   );
 }
 
+/** Priority badge that can be removed, as in the composer. */
+function RemovablePriorityDemo({ showAttachments = false }) {
+  const [show, setShow] = useState(true);
+  return (
+    <MessageInput
+      placeholder="Message #ux-design…"
+      showPriorityIndicator={show}
+      showAttachments={showAttachments}
+      onRemovePriority={() => setShow(false)}
+    />
+  );
+}
+
 export default function MessageInputLibrary() {
   return (
     <div className={styles['patterns__message-input-demo']}>
@@ -73,33 +79,26 @@ export default function MessageInputLibrary() {
       <div className={styles['patterns__message-input-narrow']}>
         <MessageInput placeholder="Message #ux-design…" width="narrow" />
       </div>
+      <p className={styles['patterns__variant-label']}>Agent</p>
+      <MessageInput placeholder="Message the agent…" agentMode />
+      <p className={styles['patterns__variant-label']}>
+        Agent, responding (Stop)
+      </p>
+      <MessageInput
+        placeholder="Message the agent…"
+        agentMode
+        onStop={() => {}}
+      />
       <p className={styles['patterns__variant-label']}>
         With priority indicator
       </p>
-      <MessageInput placeholder="Message #ux-design…" showPriorityIndicator />
+      <RemovablePriorityDemo />
       <p className={styles['patterns__variant-label']}>With attachments</p>
       <MessageInput placeholder="Message #ux-design…" showAttachments />
       <p className={styles['patterns__variant-label']}>
         With priority + attachments
       </p>
-      <MessageInput
-        placeholder="Message #ux-design…"
-        showPriorityIndicator
-        showAttachments
-      />
-      <p className={styles['patterns__variant-label']}>With suggestions</p>
-      <MessageInput
-        placeholder="Message #ux-design…"
-        suggestions={
-          <div className={styles['patterns__message-input-suggestions']}>
-            {SUGGESTIONS.map((suggestion) => (
-              <Button key={suggestion} emphasis="tertiary" size="small">
-                {suggestion}
-              </Button>
-            ))}
-          </div>
-        }
-      />
+      <RemovablePriorityDemo showAttachments />
       <p className={styles['patterns__variant-label']}>
         With suggestion list (type @al)
       </p>

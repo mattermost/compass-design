@@ -4,6 +4,7 @@ import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
 import {
   ChannelHeaderMenu,
   ChannelShell,
+  ChannelShellComposer,
   MessageInput,
   RightSidebar,
   RightSidebarChannelInfo,
@@ -151,9 +152,9 @@ export default function FixtureChannelView({
               />
             }
             footer={
-              <div className={shellStyles['channel-shell__message-input']}>
+              <ChannelShellComposer>
                 <MessageInput placeholder="Reply to thread…" width="narrow" />
-              </div>
+              </ChannelShellComposer>
             }
           >
             <RightSidebarThread messages={threadMessages(thread)} />
@@ -180,9 +181,9 @@ export default function FixtureChannelView({
           </Scrollbar>
         </div>
 
-        <div className={shellStyles['channel-shell__message-input']}>
+        <ChannelShellComposer>
           <MessageInput placeholder={`Write to ${channel.name}`} />
-        </div>
+        </ChannelShellComposer>
       </>
     </ChannelShell>
   );

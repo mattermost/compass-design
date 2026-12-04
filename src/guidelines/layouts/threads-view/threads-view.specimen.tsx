@@ -9,6 +9,7 @@ import { Tabs } from '@mattermost/compass-ui/components/tabs';
 import { ThreadListItem } from '@mattermost/compass-ui/components/thread-list-item';
 import {
   ChannelShell,
+  ChannelShellComposer,
   MessageInput,
   RightSidebar,
   RightSidebarThread,
@@ -205,12 +206,12 @@ export default function ThreadsViewLayout() {
                   />
                 }
                 footer={
-                  <div className={shellStyles['channel-shell__message-input']}>
+                  <ChannelShellComposer>
                     <MessageInput
                       placeholder="Reply to thread…"
                       width="narrow"
                     />
-                  </div>
+                  </ChannelShellComposer>
                 }
               >
                 <RightSidebarThread messages={threadMessages(selected)} />

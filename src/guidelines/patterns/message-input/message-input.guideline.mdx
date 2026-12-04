@@ -3,9 +3,9 @@ import { MessageInput } from '@mattermost/compass-proto';
 `MessageInput` lives in `@mattermost/compass-proto` for prototyping until a published API is ready.
 
 The Message Input is the composer for drafting and sending messages. It
-groups the text entry area, primary actions (formatting, attachments, emoji),
-an optional formatting bar, and drafted attachment previews into one anchored
-surface.
+groups the text entry area, a single **+** menu for everything you can add to a
+message, an optional formatting bar, the Send button, and drafted attachment
+previews into one anchored surface.
 
 <Divider />
 
@@ -31,16 +31,97 @@ The Message Input is comprised of the following elements:
 - <Num>3</Num> **Message text** — the text area where the user types. Content
   appears as plain text while editing; standard Markdown formatting is
   supported when sending.
-- <Num>4</Num> **Input controls** — [Icon Button](/components/icon-button)
-  actions:
-  - **Formatting** — opens or closes the formatting bar.
-  - **Attachment** — opens the flow to add an attachment.
-  - **Emoji** — opens the emoji picker.
+- <Num>4</Num> **+ menu** — a 32px [Icon Button](/components/icon-button)
+  on the left that opens a [Popover Menu](/components/popover-menu) (see
+  [plus menu](#plus-menu)). It replaces the separate attachment, emoji and
+  formatting-toggle buttons.
 - <Num>5</Num> **Formatting bar** — when open, exposes quick Markdown actions
   (see [Formatting bar](#formatting-bar)).
-- <Num>6</Num> **Attachment cards** — when files are attached to the draft,
+- <Num>6</Num> **Send button** — on the right. In a channel it is a split
+  button (send, with a chevron that opens the [schedule menu](#schedule-menu));
+  a bare 32px button in the [agent variant](#agent-variant).
+- <Num>7</Num> **Priority label** — when a message priority is set, the label
+  sits at the top left of the box, the same distance from the top and left edges as the **+** is from the bottom and left (never
+  indented for the **+**), above the text. See [Priority label](#priority-and-burn-on-read-labels).
+- <Num>8</Num> **Attachment cards** — when files are attached to the draft,
   [Attachment Card](/components/attachment-card) rows appear below the input
   container.
+
+<Divider />
+
+## Plus menu
+
+Every composer — channel, thread reply, and the inline edit — has one **+**
+menu on the left. Rows that do not apply are omitted.
+
+- **Attach files**
+- **Emoji**
+- **Add attributes** — channel posts only
+- **Message priority** — channel posts only
+- **Burn-on-read** — channel posts only
+- **AI actions**
+- **Show formatting** / **Hide formatting** — after a [Divider](/components/divider)
+
+Priority and burn-on-read are not offered in replies or when editing. When the
+formatting bar is open and wide enough to show every button, **Emoji**,
+**Message priority**, **Burn-on-read** and **AI actions** move into the bar and
+leave the menu. In replies and in narrow composers, the applicable ones stay in the menu. The
+**+** button stays pressed while the menu is open.
+
+<Divider />
+
+## Schedule menu
+
+The chevron beside Send opens a [Popover Menu](/components/popover-menu) above
+it, lined up with Send's right edge: **Tomorrow at 9:00 AM**, **Monday at 9:00
+AM**, then a [Divider](/components/divider) and **Custom time**. The chevron
+stays pressed while the menu is open. The agent variant has no chevron, so no
+schedule menu.
+
+<Divider />
+
+## Emoji, priority and AI popovers
+
+Each of these opens from the control that was used: the **+** button when chosen
+from the [plus menu](#plus-menu), or the formatting bar button when the bar is
+open. They open above the control (below if there is no room) and close on an
+outside press or Escape.
+
+- **Emoji** — the [Emoji Popover](/components/emoji-popover). Choosing an emoji
+  inserts it at the caret and returns focus to the text.
+- **Message priority** — a popover titled **Message priority** with
+  **Standard**, **Important** and **Urgent** rows, each with its icon (neutral,
+  blue and red) and a check on the current one. Below a divider are **Request
+  acknowledgement** and, for Urgent only, **Send persistent notifications**,
+  each with an icon, a description and a switch. **Cancel** closes it and
+  **Apply** sets the priority, which shows as the [priority label](#priority-and-burn-on-read-labels).
+- **AI actions** — a menu with an icon on each row: **Shorten**, **Elaborate**,
+  **Improve writing**, **Fix spelling and grammar**, **Simplify** and
+  **Summarize**.
+
+All three close on Escape, on a press anywhere outside them (including the text
+area), or when their control is pressed again. The control that opened one stays
+pressed while it is open; for a surface opened from a **+** menu row, that is
+the **+** button.
+
+<Divider />
+
+## Priority and burn-on-read labels
+
+A set message priority shows as an **IMPORTANT** or **URGENT** label at the top
+left of the box, with a small gap above the text. Choosing **Burn-on-read**
+(in the menu or on the flame button in the bar) toggles a **BURN ON READ (10m)** label with a flame icon in the same row, beside
+the priority label. Each label has a close-circle inside it, at its right end, always visible and
+in the same weight as a removable [Chip](/components/chip); choosing it clears
+that label and returns focus to the text.
+
+<Divider />
+
+## Box states
+
+The box has a 1px border and a soft shadow at rest. On hover the border darkens;
+on focus it darkens further and the shadow lifts a little. These match the
+webapp composer.
 
 <Divider />
 
@@ -57,22 +138,24 @@ When the formatting bar is open, the following controls are available:
 - Quote
 - Bulleted lists
 - Numbered lists
+- Emoji, Message priority, Burn-on-read and AI actions (moved out of the **+** menu while the bar is open and wide enough to show them)
 - Help — opens current message-formatting help in a new window
-- Preview — toggles a rendered preview of the Markdown (see [Preview button](#preview-button))
+
+In narrow composers (replies) the bar shows Bold, Italic, Add link and a **More
+formatting options** (•••) button. It opens a [Popover Menu](/components/popover-menu)
+with the rest: Strikethrough, Heading, Code, Quote, Bulleted list and Numbered
+list. The button stays pressed while the menu is open.
 
 Refer to detailed specs for interaction specifics per control.
 
 ### Formatting bar closed
 
-A [Tooltip](/components/tooltip) appears when hovering the formatting control.
-On click, the formatting bar opens and the formatting control shows an **active**
-state.
+Choose **Show formatting** in the [plus menu](#plus-menu) to open the formatting
+bar. The **+** button overlays its left end and Send its right end.
 
 ### Formatting bar open
 
-When open, users get quick access to standard Markdown formatting. A **Preview**
-control (eye icon) is available to preview formatted output (similar to the
-existing experimental preview behavior).
+When open, users get quick access to standard Markdown formatting.
 
 ### Remembering open and closed state
 
@@ -84,19 +167,14 @@ close it easily.
 
 When the feature ships, the formatting bar is **open by default**.
 
-### Preview button
-
-The Preview control appears while the formatting bar is open. Activating it
-toggles a preview of how the Markdown will render.
-
 <Divider />
 
 ## States
 
 ### Tooltips
 
-Each icon control in the Message Input and formatting bar uses the
-[Tooltip](/components/tooltip) component on hover.
+The **+** button and each formatting bar icon button use the
+[Tooltip](/components/tooltip) component on hover. Send and Stop do not.
 
 ### User typing indicator
 
@@ -134,6 +212,39 @@ The default Message Input width and layout for the main channel area.
 In the Right Sidebar, horizontal space is tighter. Apply layout and density
 adjustments so the same anatomy remains usable without crowding adjacent
 content.
+
+### Agent variant
+
+<AnatomyStage
+  style={{
+    margin: '0 auto var(--spacing-m)',
+    maxWidth: '720px',
+  }}
+>
+  <MessageInput placeholder="Message the agent…" agentMode />
+</AnatomyStage>
+
+The composer for agent chats. It starts with the formatting bar closed, and the
+formatting toggle only affects this composer. It leaves out the channel-only
+controls — scheduled send, message priority, burn-on-read, post attributes — and its **+** menu lists **Attach files**, **Emoji** and **Show
+formatting**. Send is a bare 32px button.
+
+While the agent is responding, the host swaps Send for a 32px **Stop** button.
+Enter no longer sends (Shift+Enter still adds a new line), and focus returns to
+the text area when Stop is chosen.
+
+<AnatomyStage
+  style={{
+    margin: '0 auto var(--spacing-m)',
+    maxWidth: '720px',
+  }}
+>
+  <MessageInput
+    placeholder="Message the agent…"
+    agentMode
+    onStop={() => {}}
+  />
+</AnatomyStage>
 
 <Divider />
 
