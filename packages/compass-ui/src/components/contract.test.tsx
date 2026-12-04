@@ -227,6 +227,48 @@ const BUTTON_CASES: Record<
       />
     ),
   },
+  'MessageActions moreButtonProps (search-results)': {
+    label: 'More actions',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        moreButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions saveButtonProps (search-results)': {
+    label: 'Save message',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        saveButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions replyButtonProps (search-results)': {
+    label: 'Reply in thread',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        replyButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions moreButtonProps (center-channel)': {
+    label: 'More actions',
+    render: (p, on) => (
+      <MessageActions
+        type="center-channel"
+        moreButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions moreButtonProps (rhs)': {
+    label: 'More actions',
+    render: (p, on) => (
+      <MessageActions type="rhs" moreButtonProps={{ ...p, onClick: on }} />
+    ),
+  },
   'RightSidebarHeader secondaryTitleButtonProps': {
     label: 'UX Design',
     render: (p, on) => (
