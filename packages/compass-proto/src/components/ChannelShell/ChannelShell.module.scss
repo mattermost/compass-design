@@ -158,7 +158,7 @@
     // Blur that starts at the input's top edge and fades in to the bottom, like the tint.
     &::after {
       inset: 0;
-      backdrop-filter: blur(var(--spacing-xs));
+      backdrop-filter: blur(var(--spacing-xxs));
       mask-image: linear-gradient(
         to bottom,
         transparent,
