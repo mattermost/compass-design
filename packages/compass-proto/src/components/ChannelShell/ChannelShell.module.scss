@@ -143,7 +143,7 @@
     border-radius: 0 0 var(--radius-l) var(--radius-l);
 
     // One blur layer, masked with a gradient so it fades in from nothing at the
-    // input's top edge to 8px at the bottom. A single layer keeps the GPU cost down
+    // input's top edge to 6px at the bottom. A single layer keeps the GPU cost down
     // while scrolling.
     &::before {
       content: '';
@@ -154,7 +154,7 @@
       // Follows the inner panel's rounded bottom corners, so the blur doesn't
       // spill past them.
       border-radius: inherit;
-      backdrop-filter: blur(var(--spacing-xs));
+      backdrop-filter: blur(var(--spacing-xxs));
       mask-image: linear-gradient(
         to bottom,
         transparent,
