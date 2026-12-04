@@ -23,6 +23,11 @@
   &__body {
     flex: 1 1 auto;
     min-height: 0;
+
+    // A docked composer (ChannelShellComposer) overlays the bottom of the body.
+    :global(.simplebar-content) {
+      padding-bottom: var(--composer-height, 0px);
+    }
   }
 
   &__body--align-end {
