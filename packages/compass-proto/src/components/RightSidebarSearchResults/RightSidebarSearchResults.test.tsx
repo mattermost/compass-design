@@ -108,9 +108,30 @@ describe('RightSidebarSearchResults', () => {
 
   it('shows the Pinned + Saved row only for flagged results', () => {
     const el = mount(<RightSidebarSearchResults results={results} />);
-    expect(el.querySelectorAll('[aria-label="Pinned and Saved"]')).toHaveLength(
-      1,
+    expect(el.querySelectorAll('[aria-label="Pinned"]')).toHaveLength(1);
+    expect(el.querySelector('[aria-label="Pinned and Saved"]')).toBeNull();
+  });
+
+  it('shows Pinned and Saved separately or together', () => {
+    const el = mount(
+      <RightSidebarSearchResults
+        results={[
+          { ...results[0], id: 'a', saved: true },
+          { ...results[0], id: 'b', pinned: true },
+          { ...results[0], id: 'c', pinned: true, saved: true },
+        ]}
+      />,
     );
+    const rows = Array.from(
+      el.querySelectorAll(
+        '[aria-label="Saved"], [aria-label="Pinned"], [aria-label="Pinned and Saved"]',
+      ),
+    ).map((n) => [n.getAttribute('aria-label'), n.textContent]);
+    expect(rows).toEqual([
+      ['Saved', 'Saved'],
+      ['Pinned', 'Pinned'],
+      ['Pinned and Saved', 'Pinned•Saved'],
+    ]);
   });
 
   it('shows kind-specific empty copy and allows overrides', () => {

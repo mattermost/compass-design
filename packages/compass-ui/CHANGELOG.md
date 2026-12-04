@@ -6,6 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+### Added
+
+- **`PinnedSavedIndicators` `pinned` / `saved`:** optional booleans (default `true`, so default markup is unchanged) to show only the Pinned or only the Saved icon and label; the `•` separator renders only when both show, and nothing renders when both are `false`. When only one shows, the default `aria-label` is that label ("Pinned" or "Saved") instead of "Pinned and Saved". The component now also spreads other `div` attributes (`data-*`, `id`, `aria-*`) onto its root.
+
 ### Fixed
 
 - **`IconButton` `destructive` with `active`:** a destructive button held `active` keeps the danger color with a tinted background (16%, 24% on hover) instead of falling back to the link-colored active look.

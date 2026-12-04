@@ -15,8 +15,9 @@ export interface SearchResultMessageData {
   teamLabel?: ReactNode;
   /** Message text. A string has the search terms highlighted; a node renders as given. */
   body: ReactNode;
-  /** Shows the Pinned + Saved row above the message. */
+  /** Shows the Pinned row above the message; with `saved` too, both show. */
   pinned?: boolean;
+  /** Shows the Saved row above the message. */
   saved?: boolean;
 }
 
@@ -75,6 +76,10 @@ export default function SearchResultMessage({
           jumpButtonProps: { onClick: () => onJump?.(result) },
         }}
         showPinnedSavedIndicators={Boolean(result.pinned || result.saved)}
+        pinnedSavedIndicatorsProps={{
+          pinned: Boolean(result.pinned),
+          saved: Boolean(result.saved),
+        }}
       >
         {typeof body === 'string' ? (
           <p className={messageStyles['message__body-text']}>
