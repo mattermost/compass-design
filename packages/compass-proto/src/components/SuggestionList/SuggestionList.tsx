@@ -3,25 +3,13 @@ import type { HTMLAttributes } from 'react';
 import { MenuItem } from '@mattermost/compass-ui/components/menu-item';
 import { MenuGroupHeading } from '@mattermost/compass-ui/components/menu-group-heading';
 import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
+import { mergeClassNames, mergeMenuItemProps } from './menuItemProps';
 import {
   toSuggestionSections,
   type SuggestionOption,
   type SuggestionSection,
 } from './useSuggestionList';
 import styles from './SuggestionList.module.scss';
-
-const mergeClassNames = (...names: Array<string | undefined>) =>
-  names.filter(Boolean).join(' ') || undefined;
-
-/** Later sources win; `className` is merged. */
-function mergeMenuItemProps<T extends { className?: string }>(
-  ...sources: Array<T | undefined>
-): T {
-  const merged = Object.assign({}, ...sources.filter(Boolean)) as T;
-  const className = mergeClassNames(...sources.map((s) => s?.className));
-  if (className) merged.className = className;
-  return merged;
-}
 
 export interface SuggestionListProps extends Omit<
   HTMLAttributes<HTMLDivElement>,

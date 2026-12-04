@@ -71,7 +71,8 @@
     min-width: 0;
     min-height: 0;
     border-radius: var(--radius-l);
-    border-left: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
+    // An outline, not a border: it follows the rounded corners and takes no space.
+    outline: 1px solid rgba(var(--center-channel-color-rgb), var(--opacity-8));
     box-shadow: var(--elevation-1);
     overflow: hidden;
     background: var(--center-channel-bg);
@@ -80,6 +81,7 @@
   }
 
   &__center {
+    position: relative;
     flex: 1 1 auto;
     display: flex;
     flex-direction: column;
@@ -103,7 +105,9 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xxxxs);
-    padding: var(--spacing-s) 0;
+    // The composer docks on top of the content; its height keeps the last message clear.
+    padding: var(--spacing-s) 0
+      calc(var(--spacing-s) + var(--composer-height, 0px));
     flex: 1 1 auto;
     justify-content: flex-end;
   }
@@ -115,9 +119,26 @@
     color: var(--center-channel-color);
   }
 
+  // The composer docks on top of the content. Behind it a center-channel-bg scrim
+  // fades in from 0% at the top edge of the input's border to 90% at the bottom, so
+  // messages scrolling beneath it dissolve instead of cutting off.
   &__message-input {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
     padding: 0 var(--spacing-xl) var(--spacing-xl);
-    flex: 0 0 auto;
+    // Its own compositor layer, so content scrolling behind doesn't repaint it.
+    isolation: isolate;
+    transform: translateZ(0);
+    // Linear 0% -> 90% from the top edge of the input to the bottom.
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--center-channel-bg) 0%, transparent),
+      color-mix(in srgb, var(--center-channel-bg) 90%, transparent)
+    );
+    border-radius: 0 0 var(--radius-l) var(--radius-l);
   }
 
   &__right-sidebar {
