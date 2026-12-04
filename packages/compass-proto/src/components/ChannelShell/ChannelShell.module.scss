@@ -120,8 +120,8 @@
   }
 
   // The composer docks on top of the content. Behind it a center-channel-bg scrim
-  // fades in from 0% at the top edge of the input's border to 80% at the bottom,
-  // over a flat backdrop blur.
+  // fades in from 0% at the top edge of the input's border to 80% at the bottom, so
+  // messages scrolling beneath it dissolve instead of cutting off.
   &__message-input {
     position: absolute;
     z-index: 2;
@@ -139,30 +139,6 @@
       color-mix(in srgb, var(--center-channel-bg) 80%, transparent)
     );
     border-radius: 0 0 var(--radius-l) var(--radius-l);
-
-    // One flat 6px blur behind the composer, from the input's top edge to the bottom
-    // of the wrapper, minus a notch at each bottom corner. A blur reaching the
-    // panel's rounded corners smears the dark shell in, so those corners are cut out.
-    &::before {
-      --scrim-corner: calc(var(--radius-l) * 2);
-
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      backdrop-filter: blur(var(--spacing-xxs));
-      clip-path: polygon(
-        0 0,
-        100% 0,
-        100% calc(100% - var(--scrim-corner)),
-        calc(100% - var(--scrim-corner)) calc(100% - var(--scrim-corner)),
-        calc(100% - var(--scrim-corner)) 100%,
-        var(--scrim-corner) 100%,
-        var(--scrim-corner) calc(100% - var(--scrim-corner)),
-        0 calc(100% - var(--scrim-corner))
-      );
-    }
   }
 
   &__right-sidebar {
