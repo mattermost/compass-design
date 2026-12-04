@@ -120,6 +120,11 @@
     line-height: var(--line-height-100);
     color: var(--center-channel-color);
     margin: 0;
+
+    strong,
+    b {
+      font-weight: var(--font-weight-emphasis);
+    }
   }
 
   &__link-preview-slot {

@@ -8,6 +8,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+
+- **2026-12-04 · `Message` bold text:** `strong` / `b` inside `message__body-text` use the emphasis weight (640). `ProductRail` badge uses semibold, so it looks the same now that 700 is a real bold.
+
 ### Fixed
 
 - **2026-11-23 · `CollapsibleChecklist` header drag + title:** Vertically center the section drag handle in the toggle row (not offset with a fixed `top`). Header uses a 2-column grid (toggle | actions, progress full-width) so long titles cannot wrap the more-actions control onto a second row. Titles hug content (`flex: 0 1 auto`) with ellipsis/`nowrap` so “n / n done” stays beside short names and long names still truncate. Header hover wash spans the full header (including the more-actions control), not only the toggle button.

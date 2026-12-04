@@ -6,6 +6,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+### Added
+
+- **`--font-weight-emphasis` (640):** new weight between semibold and bold. Open Sans is now served as a variable font (`@fontsource-variable/open-sans`, weight axis 300–800); consumers must load it to get the in-between weight. `--font-family-body` is now `'Open Sans Variable', 'Open Sans', sans-serif`.
+
+### Changed
+
+- **`MessageHeader` username and unread `ChannelSidebarItem` name:** use the emphasis weight (640) instead of semibold.
+
 ### Fixed
 
 - **`IconButton` `destructive` with `active`:** a destructive button held `active` keeps the danger color with a tinted background (16%, 24% on hover) instead of falling back to the link-colored active look.
