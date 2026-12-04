@@ -134,7 +134,7 @@
     isolation: isolate;
     transform: translateZ(0);
 
-    // Linear 0% -> 90% from the top edge of the input to the bottom.
+    // Linear 0% -> 80% from the top edge of the input to the bottom.
     background: linear-gradient(
       to bottom,
       color-mix(in srgb, var(--center-channel-bg) 0%, transparent),
