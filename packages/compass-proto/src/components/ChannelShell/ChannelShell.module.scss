@@ -130,6 +130,9 @@
     bottom: 0;
     left: 0;
     padding: 0 var(--spacing-xl) var(--spacing-xl);
+    // Its own compositor layer, so content scrolling behind doesn't repaint it.
+    isolation: isolate;
+    transform: translateZ(0);
 
     // Linear 0% -> 90% from the top edge of the input to the bottom.
     &::before {
