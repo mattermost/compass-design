@@ -140,16 +140,28 @@
     );
     border-radius: 0 0 var(--radius-l) var(--radius-l);
 
-    // One flat 6px blur behind the composer, from the input's top edge down to its
-    // bottom edge. It stops above the padding under the input so it never reaches the
-    // panel's rounded bottom corners (a blur there smears the dark shell in).
+    // One flat 6px blur behind the composer, from the input's top edge to the bottom
+    // of the wrapper, minus a notch at each bottom corner. A blur reaching the
+    // panel's rounded corners smears the dark shell in, so those corners are cut out.
     &::before {
+      --scrim-corner: calc(var(--radius-l) * 2);
+
       content: '';
       position: absolute;
-      inset: 0 0 var(--spacing-xl);
+      inset: 0;
       z-index: -1;
       pointer-events: none;
       backdrop-filter: blur(var(--spacing-xxs));
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% calc(100% - var(--scrim-corner)),
+        calc(100% - var(--scrim-corner)) calc(100% - var(--scrim-corner)),
+        calc(100% - var(--scrim-corner)) 100%,
+        var(--scrim-corner) 100%,
+        var(--scrim-corner) calc(100% - var(--scrim-corner)),
+        0 calc(100% - var(--scrim-corner))
+      );
     }
   }
 
