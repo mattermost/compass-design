@@ -140,17 +140,15 @@
     );
     border-radius: 0 0 var(--radius-l) var(--radius-l);
 
-    // One flat 6px blur behind the composer, from the input's top edge down. No mask:
-    // a masked backdrop-filter flickers over scrolling content.
+    // One flat 6px blur behind the composer, from the input's top edge down to its
+    // bottom edge. It stops above the padding under the input so it never reaches the
+    // panel's rounded bottom corners (a blur there smears the dark shell in).
     &::before {
       content: '';
       position: absolute;
-      inset: 0;
+      inset: 0 0 var(--spacing-xl);
       z-index: -1;
       pointer-events: none;
-      // Follows the inner panel's rounded bottom corners, so the blur doesn't
-      // spill past them.
-      border-radius: inherit;
       backdrop-filter: blur(var(--spacing-xxs));
     }
   }
