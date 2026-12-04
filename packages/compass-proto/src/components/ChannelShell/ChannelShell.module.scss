@@ -121,8 +121,8 @@
 
   // The composer docks on top of the content. Behind it a center-channel-bg scrim
   // fades in from 0% at the top edge of the input's border to 90% at the bottom, so
-  // messages scrolling beneath it dissolve instead of cutting off. A blur starts 40px above
-  // the input.
+  // messages scrolling beneath it dissolve instead of cutting off. The blur fades in the
+  // same way.
   &__message-input {
     position: absolute;
     z-index: 2;
@@ -152,15 +152,14 @@
       );
     }
 
-    // Blur that starts a little above the input and fades in over the same mask
-    // ramp, reaching full strength at the input's top edge.
+    // Blur that starts at the input's top edge and fades in to the bottom, like the tint.
     &::after {
-      inset: calc(var(--spacing-xl) * -2) 0 0;
+      inset: 0;
       backdrop-filter: blur(var(--spacing-xs));
       mask-image: linear-gradient(
         to bottom,
         transparent,
-        var(--center-channel-color) calc(var(--spacing-xl) * 2)
+        var(--center-channel-color)
       );
     }
   }
