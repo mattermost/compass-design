@@ -121,8 +121,8 @@
 
   // The composer docks on top of the content. Behind it a center-channel-bg scrim
   // fades in from 0% at the top edge of the input's border to 90% at the bottom, so
-  // messages scrolling beneath it dissolve instead of cutting off. No backdrop blur:
-  // a masked backdrop-filter over scrolling content flickers.
+  // messages scrolling beneath it dissolve instead of cutting off. A blur starts 40px above
+  // the input.
   &__message-input {
     position: absolute;
     z-index: 2;
@@ -134,17 +134,33 @@
     isolation: isolate;
     transform: translateZ(0);
 
-    // Linear 0% -> 90% from the top edge of the input to the bottom.
-    &::before {
+    &::before,
+    &::after {
       content: '';
       position: absolute;
-      inset: 0;
       z-index: -1;
       pointer-events: none;
+    }
+
+    // Linear 0% -> 90% from the top edge of the input to the bottom.
+    &::before {
+      inset: 0;
       background: linear-gradient(
         to bottom,
         color-mix(in srgb, var(--center-channel-bg) 0%, transparent),
         color-mix(in srgb, var(--center-channel-bg) 90%, transparent)
+      );
+    }
+
+    // Blur that starts a little above the input and fades in over the same mask
+    // ramp, reaching full strength at the input's top edge.
+    &::after {
+      inset: calc(var(--spacing-xl) * -2) 0 0;
+      backdrop-filter: blur(var(--spacing-xs));
+      mask-image: linear-gradient(
+        to bottom,
+        transparent,
+        var(--center-channel-color) calc(var(--spacing-xl) * 2)
       );
     }
   }
