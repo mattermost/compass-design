@@ -134,31 +134,34 @@
     isolation: isolate;
     transform: translateZ(0);
 
+    // Linear 0% -> 90% from the top edge of the input to the bottom.
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--center-channel-bg) 0%, transparent),
+      color-mix(in srgb, var(--center-channel-bg) 90%, transparent)
+    );
+    border-radius: 0 0 var(--radius-l) var(--radius-l);
+
+    // Blur ramps from 2px at the input's top edge to 8px at the bottom: a 2px
+    // layer over the whole area, and an 8px layer that fades in on top of it.
     &::before,
     &::after {
       content: '';
       position: absolute;
+      inset: 0;
       z-index: -1;
       pointer-events: none;
       // Follows the inner panel's rounded bottom corners, so the blur doesn't
       // spill past them.
-      border-radius: 0 0 var(--radius-l) var(--radius-l);
+      border-radius: inherit;
     }
 
-    // Linear 0% -> 90% from the top edge of the input to the bottom.
     &::before {
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--center-channel-bg) 0%, transparent),
-        color-mix(in srgb, var(--center-channel-bg) 90%, transparent)
-      );
+      backdrop-filter: blur(var(--spacing-xxxxs));
     }
 
-    // Blur that starts at the input's top edge and fades in to the bottom, like the tint.
     &::after {
-      inset: 0;
-      backdrop-filter: blur(var(--spacing-xxs));
+      backdrop-filter: blur(var(--spacing-xs));
       mask-image: linear-gradient(
         to bottom,
         transparent,
