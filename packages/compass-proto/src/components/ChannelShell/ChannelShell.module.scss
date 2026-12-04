@@ -119,8 +119,9 @@
     color: var(--center-channel-color);
   }
 
-  // The composer docks on top of the content, over a flat backdrop blur with no
-  // background color.
+  // The composer docks on top of the content. Behind it a center-channel-bg scrim
+  // fades in from 0% at the top edge of the input's border to 80% at the bottom,
+  // over a flat backdrop blur.
   &__message-input {
     position: absolute;
     z-index: 2;
@@ -131,6 +132,12 @@
     // Its own compositor layer, so content scrolling behind doesn't repaint it.
     isolation: isolate;
     transform: translateZ(0);
+    // Linear 0% -> 80% from the top edge of the input to the bottom.
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--center-channel-bg) 0%, transparent),
+      color-mix(in srgb, var(--center-channel-bg) 80%, transparent)
+    );
     border-radius: 0 0 var(--radius-l) var(--radius-l);
 
     // One flat 6px blur behind the composer, from the input's top edge down. No mask:
