@@ -116,29 +116,19 @@
     color: var(--center-channel-color);
   }
 
-  // The composer sits on a center-channel-bg scrim that fades out upward, so
-  // messages scrolling beneath it dissolve instead of cutting off at its edge.
+  // The composer sits on a center-channel-bg scrim behind it: 0% at the top edge of
+  // the input's border, fading to 80% at the bottom, so messages scrolling
+  // beneath it dissolve instead of cutting off.
   &__message-input {
     position: relative;
     z-index: 1;
     padding: 0 var(--spacing-xl) var(--spacing-xl);
     flex: 0 0 auto;
-    background: var(--center-channel-bg);
-
-    &::before {
-      content: '';
-      position: absolute;
-      right: 0;
-      bottom: 100%;
-      left: 0;
-      height: var(--spacing-xl);
-      background: linear-gradient(
-        to top,
-        var(--center-channel-bg),
-        color-mix(in srgb, var(--center-channel-bg) 0%, transparent)
-      );
-      pointer-events: none;
-    }
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--center-channel-bg) 0%, transparent),
+      color-mix(in srgb, var(--center-channel-bg) 80%, transparent)
+    );
   }
 
   &__right-sidebar {
