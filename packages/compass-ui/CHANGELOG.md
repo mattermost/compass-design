@@ -6,6 +6,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+### Added
+
+- **`--font-weight-extra-bold` (700):** new token for the heaviest weight. Open Sans is now served as a variable font (`@fontsource-variable/open-sans`, weight axis 300–800); consumers must register a variable Open Sans under the `Open Sans` family name to get weights between 600 and 700 (see INTEGRATION.md). `--font-family-body` is unchanged.
+
+### Changed
+
+- **`--font-weight-bold` is now 640** (was 700), a deliberate revalue of a shipped token; nothing in compass-ui read it. 700 is now `--font-weight-extra-bold`.
+- **`MessageHeader` username and unread `ChannelSidebarItem` name:** use the bold weight (640) instead of semibold.
+
 ### Fixed
 
 - **`IconButton` `destructive` with `active`:** a destructive button held `active` keeps the danger color with a tinted background (16%, 24% on hover) instead of falling back to the link-colored active look.
