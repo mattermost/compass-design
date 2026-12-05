@@ -40,8 +40,8 @@
     "build-storybook": "npm run build-storybook --workspace=@mattermost/compass-ui"
   },
   "dependencies": {
-    "@fontsource/metropolis": "^5.2.5",
     "@fontsource-variable/open-sans": "^5.3.0",
+    "@fontsource/metropolis": "^5.2.5",
     "@mattermost/compass-icons": "^0.1.65",
     "@mattermost/compass-proto": "*",
     "@mattermost/compass-ui": "*",
@@ -52,13 +52,14 @@
     "simplebar-react": "^3.3.2"
   },
   "devDependencies": {
+    "@babel/plugin-transform-runtime": "^7.29.17",
     "@eslint/js": "^9.39.4",
     "@mdx-js/rollup": "^3.1.1",
     "@types/mdx": "^2.0.13",
     "@types/node": "^25.6.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.1",
     "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-jsx-a11y": "^6.10.2",
