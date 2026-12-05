@@ -93,7 +93,7 @@ Supported presets: `denim`, `sapphire`, `quartz`, `indigo`, `onyx`. Toggle via `
 Compass typography expects Metropolis (headings) and Open Sans (body):
 
 ```bash
-npm install @fontsource/metropolis
+npm install @fontsource/metropolis @fontsource-variable/open-sans
 ```
 
 ```tsx
@@ -101,7 +101,11 @@ import '@fontsource/metropolis/400.css';
 import '@fontsource/metropolis/600.css';
 ```
 
-Open Sans should be a **variable font** (weight axis 300–800); the bold weight (`--font-weight-bold: 640`) is an in-between weight that static files can't render. Register it under the plain family name `Open Sans`, which is what `--font-family-body` uses (the playground does this with the `@fontsource-variable/open-sans` files in `src/styles/open-sans-variable.css`):
+Open Sans should be a **variable font** (weight axis 300–800); the bold weight (`--font-weight-bold: 640`) is an in-between weight that static files can't render. `--font-family-body` uses the plain family name `Open Sans`, but `@fontsource-variable/open-sans` registers its faces as `Open Sans Variable`, so don't import its `wght.css` as is. Instead:
+
+1. Copy the `@font-face` blocks from `node_modules/@fontsource-variable/open-sans/wght.css` into a stylesheet in your app (one block per script: Latin, Latin Ext, Cyrillic, Greek, Vietnamese, …; keep the ones you support).
+2. Change each block's `font-family` from `'Open Sans Variable'` to `'Open Sans'`.
+3. Point each `src: url(...)` at the font file, either the package's `files/*.woff2` (resolved by your bundler) or your own static path.
 
 ```css
 @font-face {
@@ -109,7 +113,7 @@ Open Sans should be a **variable font** (weight axis 300–800); the bold weight
   font-style: normal;
   font-display: swap;
   font-weight: 300 800;
-  src: url('/fonts/open-sans-latin-wght-normal.woff2')
+  src: url('@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2')
     format('woff2-variations');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
@@ -118,7 +122,7 @@ Open Sans should be a **variable font** (weight axis 300–800); the bold weight
 }
 ```
 
-Repeat for the other scripts you support (Latin Ext, Cyrillic, Greek, Vietnamese); copy the blocks from `@fontsource-variable/open-sans/wght.css`.
+The playground does this in `src/styles/open-sans-variable.css`.
 
 Fonts are not bundled in the library — consumers load them (same pattern as the playground).
 
