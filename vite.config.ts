@@ -53,6 +53,10 @@ function compassUiDistReload(): Plugin {
 }
 
 export default defineConfig({
+  // Vite 8 resolves a default import of CJS `module.exports` to the whole
+  // exports object; compass-icons components are CJS, so without this every
+  // icon import renders an object (React error #130). Deprecated bridge.
+  legacy: { inconsistentCjsInterop: true },
   // Served from the domain root on both Vercel and compass.mattermost.com.
   base: '/',
   plugins: [
