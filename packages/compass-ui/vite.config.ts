@@ -100,6 +100,9 @@ export default defineConfig({
     },
     // Required by vite-plugin-lib-inject-css (plugin also forces this).
     cssCodeSplit: true,
+    // Vite 8's default (lightningcss) collapses the multi-layer `@layer` order
+    // statement that verify-compass-ui-dist.mjs requires at the top of each sheet.
+    cssMinify: 'esbuild',
     sourcemap: true,
   },
 });
