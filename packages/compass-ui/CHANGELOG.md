@@ -8,7 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Added
 
-- **`--font-weight-extra-bold` (700):** new token for the heaviest weight. Open Sans is now served as a variable font (`@fontsource-variable/open-sans`, weight axis 300–800); consumers must load it to get weights between 600 and 700. `--font-family-body` is now `'Open Sans Variable', 'Open Sans', sans-serif`.
+- **`--font-weight-extra-bold` (700):** new token for the heaviest weight. Open Sans is now served as a variable font (`@fontsource-variable/open-sans`, weight axis 300–800); consumers must register a variable Open Sans under the `Open Sans` family name to get weights between 600 and 700 (see INTEGRATION.md). `--font-family-body` is unchanged.
 
 ### Changed
 

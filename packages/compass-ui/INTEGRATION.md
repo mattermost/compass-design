@@ -93,15 +93,32 @@ Supported presets: `denim`, `sapphire`, `quartz`, `indigo`, `onyx`. Toggle via `
 Compass typography expects Metropolis (headings) and Open Sans (body):
 
 ```bash
-npm install @fontsource/metropolis @fontsource-variable/open-sans
+npm install @fontsource/metropolis
 ```
 
 ```tsx
 import '@fontsource/metropolis/400.css';
 import '@fontsource/metropolis/600.css';
-// Variable font: weight axis 300–800 (needed for --font-weight-bold: 640)
-import '@fontsource-variable/open-sans/wght.css';
 ```
+
+Open Sans should be a **variable font** (weight axis 300–800); the bold weight (`--font-weight-bold: 640`) is an in-between weight that static files can't render. Register it under the plain family name `Open Sans`, which is what `--font-family-body` uses (the playground does this with the `@fontsource-variable/open-sans` files in `src/styles/open-sans-variable.css`):
+
+```css
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('/fonts/open-sans-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+```
+
+Repeat for the other scripts you support (Latin Ext, Cyrillic, Greek, Vietnamese); copy the blocks from `@fontsource-variable/open-sans/wght.css`.
 
 Fonts are not bundled in the library — consumers load them (same pattern as the playground).
 

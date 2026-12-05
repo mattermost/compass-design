@@ -4,7 +4,7 @@ import '@fontsource/metropolis/400.css';
 import '@fontsource/metropolis/500.css';
 import '@fontsource/metropolis/600.css';
 import '@fontsource/metropolis/700.css';
-import '@fontsource-variable/open-sans/wght.css';
+import './open-sans-variable.css';
 import '../src/styles/entry.scss';
 import '../src/styles/standalone.scss';
 import './docs-theme.css';

@@ -34,7 +34,7 @@ export function TypographyFontStackContent() {
       />
       <TypefaceCard
         name="Open Sans"
-        family="'Open Sans Variable', 'Open Sans', sans-serif"
+        family="'Open Sans', sans-serif"
         token="font-family-body"
         href="https://fonts.google.com/specimen/Open+Sans"
         description="Body family, served as a variable font (weight axis 300–800). Used for body copy and heading steps 25-200."
