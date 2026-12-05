@@ -72,7 +72,7 @@ Components assume CSS variables are present — they do not import tokens direct
 
 **Mattermost webapp:** import `/styles` only. Do **not** import `/styles/standalone` — webapp already owns themes, reset, and document styles.
 
-**Plugins and multiple copies:** every declaration in `/styles` and `/styles/standalone` sits in a `compass-ui.*` cascade layer, so unlayered host values of the same name always win and several copies (core + each plugin, any versions) can load `/styles` without overriding each other. Tokens are additive-only; pills use `--radius-pill` (`--radius-full` is deprecated because the webapp defines it as `50%`). Component CSS stays unlayered — never wrap it in `@layer`. See the [Plugin Integration](../../src/guidelines/foundations/plugin-integration/plugin-integration.guideline.mdx) docs topic (`/foundations/plugin-integration`) and the README.
+**Plugins and multiple copies:** every declaration in `/styles` and `/styles/standalone` sits in a `compass-ui.*` cascade layer, so unlayered host values of the same name always win and several copies (core + each plugin, any versions) can load `/styles` without overriding each other. Tokens are additive-only, with one exception: `--font-weight-bold` changed from 700 to 640 (the real 700 is now `--font-weight-extra-bold`), so two copies on the same page at different versions define it with different values and the later-loaded one wins; nothing in compass-ui or the webapp read it before. Pills use `--radius-pill` (`--radius-full` is deprecated because the webapp defines it as `50%`). Component CSS stays unlayered — never wrap it in `@layer`. See the [Plugin Integration](../../src/guidelines/foundations/plugin-integration/plugin-integration.guideline.mdx) docs topic (`/foundations/plugin-integration`) and the README.
 
 **Standalone hosts** (playground, Storybook, local demos): also import `/styles/standalone` after `/styles`.
 
@@ -106,6 +106,7 @@ Open Sans should be a **variable font** (weight axis 300–800); the bold weight
 1. Copy the `@font-face` blocks from `node_modules/@fontsource-variable/open-sans/wght.css` into a stylesheet in your app (one block per script: Latin, Latin Ext, Cyrillic, Greek, Vietnamese, …; keep the ones you support).
 2. Change each block's `font-family` from `'Open Sans Variable'` to `'Open Sans'`.
 3. Point each `src: url(...)` at the font file, either the package's `files/*.woff2` (resolved by your bundler) or your own static path.
+4. Load that stylesheet once from your app entry (or any stylesheet your app already loads), for example `import './open-sans-variable.css';`.
 
 ```css
 @font-face {
