@@ -18,7 +18,12 @@ export type TypeLevel =
   | 1000;
 
 export type TypeKind = 'heading' | 'body';
-export type TypeWeight = 'light' | 'regular' | 'semibold' | 'bold' | 'extra-bold';
+export type TypeWeight =
+  | 'light'
+  | 'regular'
+  | 'semibold'
+  | 'bold'
+  | 'extra-bold';
 
 const FONT_SIZE_PX: Record<TypeLevel, number> = {
   25: 10,

@@ -10,7 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
-- **2026-12-04 · `Message` bold text:** `strong` / `b` inside `message__body-text` use the bold weight (640). `ProductRail` badge uses semibold, so it looks the same now that 700 is a real weight.
+- **2026-12-04 · `Message` bold text:** `strong` / `b` inside `message__body-text` use the bold weight (640). `ProductRail` badge uses semibold (600) instead of the old bold token, which is now 640.
 
 ### Fixed
 
