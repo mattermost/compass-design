@@ -562,6 +562,32 @@ describe('other overridable messages', () => {
     expect(root.textContent).toBe('Angeheftet•Gespeichert');
   });
 
+  it('PinnedSavedIndicators shows only the flagged parts', () => {
+    const { container, rerender } = render(
+      <PinnedSavedIndicators saved={false} pinnedLabel="Angeheftet" />,
+    );
+    let root = container.firstElementChild!;
+    expect(root.textContent).toBe('Angeheftet');
+    expect(root.getAttribute('aria-label')).toBe('Angeheftet');
+    expect(root.querySelectorAll('svg').length).toBe(1);
+
+    rerender(<PinnedSavedIndicators pinned={false} />);
+    root = container.firstElementChild!;
+    expect(root.textContent).toBe('Saved');
+    expect(root.getAttribute('aria-label')).toBe('Saved');
+
+    rerender(<PinnedSavedIndicators pinned={false} saved={false} />);
+    expect(container.firstElementChild).toBeNull();
+
+    rerender(<PinnedSavedIndicators data-testid="psi" />);
+    expect(container.firstElementChild!.getAttribute('data-testid')).toBe(
+      'psi',
+    );
+    expect(container.firstElementChild!.getAttribute('aria-label')).toBe(
+      'Pinned and Saved',
+    );
+  });
+
   it('AttachmentCard formatOpenLabel', () => {
     render(
       <AttachmentCard

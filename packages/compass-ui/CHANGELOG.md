@@ -8,6 +8,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Added
 
+- **`MessageActions` `moreButtonProps` / `saveButtonProps` / `replyButtonProps`:** optional `BuiltInButtonProps` for the More actions button (all types) and the Save and Reply buttons (`center-channel` and `search-results`), so hosts can wire `onClick` or add `data-testid`. Their `aria-label` wins. Default markup is unchanged.
+- **`PinnedSavedIndicators` `pinned` / `saved`:** optional booleans (default `true`, so default markup is unchanged) to show only the Pinned or only the Saved icon and label; the `•` separator renders only when both show, and nothing renders when both are `false`. When only one shows, the default `aria-label` is that label ("Pinned" or "Saved") instead of "Pinned and Saved". The component now also spreads other `div` attributes (`data-*`, `id`, `aria-*`) onto its root.
 - **`--font-weight-extra-bold` (700):** new token for the heaviest weight. Open Sans is now served as a variable font (`@fontsource-variable/open-sans`, weight axis 300–800); consumers must register a variable Open Sans under the `Open Sans` family name to get weights between 600 and 700 (see INTEGRATION.md). `--font-family-body` is unchanged.
 
 ### Changed

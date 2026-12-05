@@ -106,11 +106,87 @@ describe('RightSidebarSearchResults', () => {
     expect(onJump).toHaveBeenCalledWith(results[1]);
   });
 
+  it('wires More, Save and Reply in the toolbar', () => {
+    const onMore = vi.fn();
+    const onSave = vi.fn();
+    const onReply = vi.fn();
+    const el = mount(
+      <RightSidebarSearchResults
+        results={results}
+        onMore={onMore}
+        onSave={onSave}
+        onReply={onReply}
+      />,
+    );
+    const second = el.querySelectorAll('li')[1];
+    const btn = (name: string) =>
+      second.querySelector<HTMLButtonElement>(`[aria-label="${name}"]`)!;
+    act(() => btn('Save message').click());
+    act(() => btn('Reply in thread').click());
+    act(() => btn('More actions').click());
+    expect(onSave).toHaveBeenCalledWith(results[1]);
+    expect(onReply).toHaveBeenCalledWith(results[1]);
+    expect(onMore).toHaveBeenCalledWith(results[1], btn('More actions'));
+  });
+
+  it('shows thread context: a Commented-on line for replies, a footer for roots', () => {
+    const onReply = vi.fn();
+    const el = mount(
+      <RightSidebarSearchResults
+        onReply={onReply}
+        results={[
+          { ...results[0], id: 'r', thread: { rootAuthor: 'Leonard Riley' } },
+          { ...results[1], id: 'root', thread: { replyCount: 4 } },
+          results[0],
+        ]}
+      />,
+    );
+    const items = el.querySelectorAll('li');
+    expect(items[0].textContent).toContain(
+      'Commented on Leonard Riley’s thread',
+    );
+    expect(items[0].textContent).not.toContain('replies');
+    expect(items[1].textContent).toContain('4 replies');
+    expect(items[1].textContent).not.toContain('Commented on');
+    expect(items[2].textContent).not.toMatch(/Commented on|repl(y|ies)/);
+  });
+
+  it('formats the Commented-on line with formatCommentedLabel', () => {
+    const el = mount(
+      <RightSidebarSearchResults
+        formatCommentedLabel={(a) => <>Antwort im Thread von {a}</>}
+        results={[{ ...results[0], thread: { rootAuthor: 'Aiko' } }]}
+      />,
+    );
+    expect(el.textContent).toContain('Antwort im Thread von Aiko');
+  });
+
   it('shows the Pinned + Saved row only for flagged results', () => {
     const el = mount(<RightSidebarSearchResults results={results} />);
-    expect(el.querySelectorAll('[aria-label="Pinned and Saved"]')).toHaveLength(
-      1,
+    expect(el.querySelectorAll('[aria-label="Pinned"]')).toHaveLength(1);
+    expect(el.querySelector('[aria-label="Pinned and Saved"]')).toBeNull();
+  });
+
+  it('shows Pinned and Saved separately or together', () => {
+    const el = mount(
+      <RightSidebarSearchResults
+        results={[
+          { ...results[0], id: 'a', saved: true },
+          { ...results[0], id: 'b', pinned: true },
+          { ...results[0], id: 'c', pinned: true, saved: true },
+        ]}
+      />,
     );
+    const rows = Array.from(
+      el.querySelectorAll(
+        '[aria-label="Saved"], [aria-label="Pinned"], [aria-label="Pinned and Saved"]',
+      ),
+    ).map((n) => [n.getAttribute('aria-label'), n.textContent]);
+    expect(rows).toEqual([
+      ['Saved', 'Saved'],
+      ['Pinned', 'Pinned'],
+      ['Pinned and Saved', 'Pinned•Saved'],
+    ]);
   });
 
   it('shows kind-specific empty copy and allows overrides', () => {

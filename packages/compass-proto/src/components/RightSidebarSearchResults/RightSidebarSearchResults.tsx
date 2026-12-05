@@ -6,6 +6,7 @@ import PinnedEmptyIllustration from '@mattermost/compass-ui/illustrations/pinned
 import SavedEmptyIllustration from '@mattermost/compass-ui/illustrations/saved-empty';
 import SearchResultMessage, {
   type SearchResultMessageData,
+  type SearchResultMessageProps,
 } from './SearchResultMessage';
 import styles from './RightSidebarSearchResults.module.scss';
 
@@ -23,6 +24,14 @@ export interface RightSidebarSearchResultsProps {
   terms?: readonly string[];
   /** Called when a result's Jump button is pressed. */
   onJump?: (result: SearchResultMessageData) => void;
+  /** Text for a reply's "Commented on…" line. Receives the root author. */
+  formatCommentedLabel?: SearchResultMessageProps['formatCommentedLabel'];
+  /** Called when a result's Save button is pressed. */
+  onSave?: SearchResultMessageProps['onSave'];
+  /** Called when a result's Reply button is pressed. */
+  onReply?: SearchResultMessageProps['onReply'];
+  /** Called when a result's More button is pressed, with the button to anchor a menu to. */
+  onMore?: SearchResultMessageProps['onMore'];
   /** Replaces the count line ("3 results"). Receives the number of results. */
   countLabel?: (count: number) => ReactNode;
   /** Accessible name for the results list. Default: "Search results". */
@@ -86,6 +95,10 @@ export default function RightSidebarSearchResults({
   results,
   terms = [],
   onJump,
+  onSave,
+  onReply,
+  onMore,
+  formatCommentedLabel,
   countLabel = defaultCount,
   listLabel = 'Search results',
   jumpLabel,
@@ -131,6 +144,10 @@ export default function RightSidebarSearchResults({
             result={result}
             terms={terms}
             onJump={onJump}
+            onSave={onSave}
+            onReply={onReply}
+            onMore={onMore}
+            formatCommentedLabel={formatCommentedLabel}
             jumpLabel={jumpLabel}
             jumpAriaLabel={jumpAriaLabel}
           />
