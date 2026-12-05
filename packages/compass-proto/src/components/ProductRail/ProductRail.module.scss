@@ -106,7 +106,6 @@
     max-width: 100%;
     overflow: hidden;
     padding: 0 var(--spacing-xxxxs);
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp uses weight 500; no token between regular and semibold
     font-weight: var(--font-weight-regular);
     font-size: var(--font-size-50);
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- 14px line-height is off the --line-height-* scale (matches the webapp rail)
