@@ -94,9 +94,23 @@ describe('RightSidebarSearchPanel', () => {
     act(() => tabs[1].click());
     expect(onTabChange).toHaveBeenCalledWith('files');
     expect(el.querySelectorAll('li')).toHaveLength(2);
-    expect(
-      el.querySelector('[role="tabpanel"]')?.getAttribute('aria-labelledby'),
-    ).toBe('rsb-search-tab-files');
+    const tabpanel = el.querySelector('[role="tabpanel"]')!;
+    expect(tabpanel.getAttribute('aria-labelledby')).toBe(tabs[1].id);
+    expect(tabs[1].getAttribute('aria-controls')).toBe(tabpanel.id);
+  });
+
+  it('gives each panel instance its own tab and panel ids', () => {
+    const el = mount(
+      <>
+        {panel()}
+        {panel()}
+      </>,
+    );
+    const ids = Array.from(
+      el.querySelectorAll('[role="tab"], [role="tabpanel"]'),
+    ).map((n) => n.id);
+    expect(ids).toHaveLength(6);
+    expect(new Set(ids).size).toBe(6);
   });
 
   it("is controllable and shows each tab's own empty state", () => {

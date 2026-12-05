@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { RightSidebarHeader } from '@mattermost/compass-ui/components/right-sidebar-header';
 import { Tabs } from '@mattermost/compass-ui/components/tabs';
 import RightSidebar from '../RightSidebar/RightSidebar';
@@ -55,6 +55,9 @@ export default function RightSidebarSearchPanel({
   filesTabLabel = 'Files',
   className,
 }: RightSidebarSearchPanelProps) {
+  const uid = useId();
+  const tabId = (key: RightSidebarSearchTab) => `${uid}-tab-${key}`;
+  const panelId = (key: RightSidebarSearchTab) => `${uid}-panel-${key}`;
   const [inner, setInner] = useState<RightSidebarSearchTab>(defaultTab);
   const tab = tabProp ?? inner;
   const select = (key: string) => {
@@ -85,15 +88,15 @@ export default function RightSidebarSearchPanel({
                 key: 'messages',
                 label: messagesTabLabel,
                 countBadge: messages.results.length,
-                id: 'rsb-search-tab-messages',
-                panelId: 'rsb-search-panel-messages',
+                id: tabId('messages'),
+                panelId: panelId('messages'),
               },
               {
                 key: 'files',
                 label: filesTabLabel,
                 countBadge: files.files.length,
-                id: 'rsb-search-tab-files',
-                panelId: 'rsb-search-panel-files',
+                id: tabId('files'),
+                panelId: panelId('files'),
               },
             ]}
           />
@@ -102,8 +105,8 @@ export default function RightSidebarSearchPanel({
     >
       <div
         role="tabpanel"
-        id={`rsb-search-panel-${tab}`}
-        aria-labelledby={`rsb-search-tab-${tab}`}
+        id={panelId(tab)}
+        aria-labelledby={tabId(tab)}
         className={styles['right-sidebar-search-panel__panel']}
       >
         {tab === 'messages' ? (
