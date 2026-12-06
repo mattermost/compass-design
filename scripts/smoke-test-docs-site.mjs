@@ -38,6 +38,7 @@ const server = spawn(
 // the stale server would let the crawl pass without checking this build.
 async function waitForServer() {
   let output = '';
+  let timer;
   await new Promise((resolve, reject) => {
     const onData = (chunk) => {
       output += chunk;
@@ -55,7 +56,7 @@ async function waitForServer() {
         ),
       ),
     );
-    setTimeout(
+    timer = setTimeout(
       () =>
         reject(
           new Error(
@@ -64,7 +65,7 @@ async function waitForServer() {
         ),
       30000,
     );
-  });
+  }).finally(() => clearTimeout(timer));
 }
 
 const failures = [];
