@@ -41,7 +41,9 @@ async function waitForServer() {
   await new Promise((resolve, reject) => {
     const onData = (chunk) => {
       output += chunk;
-      if (new RegExp(`Local:\\s+http://localhost:${port}`).test(output))
+      // CI colors vite's output; strip ANSI codes before matching.
+      const plain = output.replace(/\u001b\[[0-9;]*m/g, '');
+      if (new RegExp(`Local:\\s+http://localhost:${port}`).test(plain))
         resolve();
     };
     server.stdout.on('data', onData);
@@ -54,7 +56,12 @@ async function waitForServer() {
       ),
     );
     setTimeout(
-      () => reject(new Error(`vite preview did not start on ${origin}`)),
+      () =>
+        reject(
+          new Error(
+            `vite preview did not start on ${origin}\n${output.trim()}`,
+          ),
+        ),
       30000,
     );
   });
