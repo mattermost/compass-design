@@ -19,22 +19,45 @@ const port = Number(process.env.SMOKE_PORT ?? 4399);
 const origin = `http://localhost:${port}`;
 const MAX_ROUTES = 6;
 
+// Run vite directly (not through `npx`): killing an `npx` wrapper leaves the
+// real preview server running as an orphan that holds the port.
 const server = spawn(
-  'npx',
-  ['vite', 'preview', '--port', String(port), '--strictPort'],
-  { cwd: root, stdio: 'ignore' },
+  process.execPath,
+  [
+    path.join(root, 'node_modules/vite/bin/vite.js'),
+    'preview',
+    '--port',
+    String(port),
+    '--strictPort',
+  ],
+  { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] },
 );
 
+// Accept readiness only from the process we spawned. If something else already
+// owns the port, `--strictPort` makes our preview exit, and answering HTTP from
+// the stale server would let the crawl pass without checking this build.
 async function waitForServer() {
-  for (let i = 0; i < 60; i++) {
-    try {
-      if ((await fetch(origin)).ok) return;
-    } catch {
-      /* not up yet */
-    }
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  throw new Error(`vite preview did not start on ${origin}`);
+  let output = '';
+  await new Promise((resolve, reject) => {
+    const onData = (chunk) => {
+      output += chunk;
+      if (new RegExp(`Local:\\s+http://localhost:${port}`).test(output))
+        resolve();
+    };
+    server.stdout.on('data', onData);
+    server.stderr.on('data', onData);
+    server.once('exit', (code) =>
+      reject(
+        new Error(
+          `vite preview exited (code ${code}) before it was ready on ${origin}; is the port already in use?\n${output.trim()}`,
+        ),
+      ),
+    );
+    setTimeout(
+      () => reject(new Error(`vite preview did not start on ${origin}`)),
+      30000,
+    );
+  });
 }
 
 const failures = [];
