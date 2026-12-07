@@ -11,7 +11,7 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx)'],
   // Actions, controls, viewport, backgrounds, interactions etc. are built into Storybook 11;
   // only Docs (autodocs, MDX) is a separate addon.
-  addons: ['@storybook/addon-docs'],
+  addons: ['@storybook/addon-docs', '@storybook/addon-vitest'],
   framework: {
     name: '@storybook/react-vite',
     options: {},
