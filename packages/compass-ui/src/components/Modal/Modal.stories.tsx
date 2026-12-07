@@ -485,7 +485,7 @@ export const Sizes: Story = {
             style={{
               marginBottom: 8,
               fontSize: 12,
-              color: 'rgba(var(--center-channel-color-rgb), 0.56)',
+              color: 'var(--center-channel-color-muted)',
             }}
           >
             {size}

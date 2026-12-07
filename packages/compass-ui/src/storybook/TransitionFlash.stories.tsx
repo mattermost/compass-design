@@ -293,7 +293,7 @@ function Section({
           <p
             style={{
               margin: 'var(--spacing-xxs) 0 0',
-              color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+              color: 'var(--center-channel-color-muted)',
             }}
           >
             {hint}
@@ -316,7 +316,7 @@ function Labelled({ name, children }: { name: string; children: ReactNode }) {
         style={{
           width: 120,
           fontSize: 'var(--font-size-75)',
-          color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+          color: 'var(--center-channel-color-muted)',
         }}
       >
         {name}

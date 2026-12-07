@@ -72,7 +72,7 @@
   &__token {
     font-family: var(--font-family-mono);
     font-size: var(--font-size-75);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
     background-color: rgba(var(--center-channel-color-rgb), 0.06);
     padding: var(--spacing-xxxxs) var(--spacing-xs);
     border-radius: var(--radius-xs);
@@ -80,7 +80,7 @@
 
   &__summary {
     font-size: var(--font-size-75);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
   }
 
   &__uses {
@@ -130,7 +130,7 @@
     font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: rgba(var(--center-channel-color-rgb), 0.56);
+    color: var(--center-channel-color-muted);
   }
 }
 

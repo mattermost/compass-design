@@ -53,7 +53,7 @@
   font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: rgba(var(--center-channel-color-rgb), 0.64);
+  color: var(--center-channel-color-muted);
   margin-bottom: var(--spacing-xs);
 }
 
@@ -262,7 +262,7 @@
       font-weight: var(--font-weight-semibold);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: rgba(var(--center-channel-color-rgb), 0.72);
+      color: var(--center-channel-color-muted);
     }
 
     tbody tr:last-child td {

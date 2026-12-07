@@ -127,7 +127,7 @@ export const ReplyHovered: Story = {
 const variantLabelStyle = {
   display: 'block',
   fontSize: 12,
-  color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+  color: 'var(--center-channel-color-muted)',
   marginBottom: 8,
 } as const;
 

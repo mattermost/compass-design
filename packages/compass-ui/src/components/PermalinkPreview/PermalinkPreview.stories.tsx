@@ -83,7 +83,7 @@ export const WithRichChildren: Story = {
             gridTemplateColumns: 'max-content 1fr',
             gap: 'var(--spacing-xxs) var(--spacing-m)',
             fontSize: 'var(--font-size-75)',
-            color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+            color: 'var(--center-channel-color-muted)',
           }}
         >
           <span>Severity</span>
