@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 - **`MessageActions` `moreButtonProps` / `saveButtonProps` / `replyButtonProps`:** optional `BuiltInButtonProps` for the More actions button (all types) and the Save and Reply buttons (`center-channel` and `search-results`), so hosts can wire `onClick` or add `data-testid`. Their `aria-label` wins. Default markup is unchanged.
 - **`PinnedSavedIndicators` `pinned` / `saved`:** optional booleans (default `true`, so default markup is unchanged) to show only the Pinned or only the Saved icon and label; the `•` separator renders only when both show, and nothing renders when both are `false`. When only one shows, the default `aria-label` is that label ("Pinned" or "Saved") instead of "Pinned and Saved". The component now also spreads other `div` attributes (`data-*`, `id`, `aria-*`) onto its root.
 - **`--font-weight-extra-bold` (700):** new token for the heaviest weight. Open Sans is now served as a variable font (`@fontsource-variable/open-sans`, weight axis 300–800); consumers must register a variable Open Sans under the `Open Sans` family name to get weights between 600 and 700 (see INTEGRATION.md). `--font-family-body` is unchanged.
+- **`DateRangePicker` `clearable`, `clearLabel` and `clearButtonProps` ([#284](https://github.com/mattermost/compass-design/issues/284)):** set `clearable` to show a clear button once a date (or range) is set. It calls `onChange('')` in single mode and `onRangeChange('', '')` in range mode, and returns focus to the field. `clearLabel` (default `'Clear'`) names the button; `clearButtonProps` passes attributes to it. Off by default, so default markup is unchanged.
 
 ### Changed
 
@@ -24,6 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 - **`UserAvatar` status ring:** the badge gets a 2px ring (`--spacing-xxxxs`; 1.5px on 48–72px and 1px on up to 40px avatars via `--user-avatar-status-ring`) in `--status-badge-bg` (default `--center-channel-bg`) drawn outside the badge box, so it still separates from the avatar now that the `StatusBadge` glyph fills its box. Badge position and size are unchanged.
 - **`UserAvatar` status badge sizes:** avatars under 20px (`12`, `16`) never show a status badge, whatever `status` is. 20–28px use the smallest badge (`xx-small`, 10px `Icon`), 32–40px use `x-small`, 48–72px use `small`, 80–120px use `medium` and 128px uses `large`. They were `xx-small` up to 20px, `x-small` at 24–28px, `small` at 32–50px, `medium` at 56–80px, `large` at 96–120px and `x-large` at 128px. On 20–28px avatars the badge box is the 10px glyph (it was a 12px box that left a 1px margin of badge background inside the ring), the 96 and 120px avatars get the same 20px `medium` box as 80px, and badges keep their centre where the previous size had it (offsets: up to 40px flush, 48–50px flush, 56–72px 2px, 80px 1px, 96px 4px, 120px 7px, 128px 4px).
 - **`PopoverMenu` transform origin:** transition uses `transform-origin: var(--popover-transform-origin, top left)` so hosts that end-align or flip a menu can set the origin toward the trigger (e.g. `top right` / `bottom right`) on the portaled layer. Default remains `top left`.
+- **`DateRangePicker` opens on the selected month ([#284](https://github.com/mattermost/compass-design/issues/284)):** the calendar now opens on the month of the selected date, or of the range start, instead of always today's month. With no value it still opens on today. No markup change.
 
 ## [0.1.0-alpha.37] - 2026-12-01
 
@@ -68,14 +70,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 - **`TourPoint` stacking:** root uses `z-index: var(--z-popover, 1200)` so a tip-positioned card clears page chrome; hosts can still override via `style` / `className`.
 - **`TourPoint` Next / Previous focus:** after a mid-series step action’s exit, focus returns into the tip when the panel remounts for controlled `open` as well as uncontrolled retained hosts (so Escape and further keys keep working).
 - **`SuggestionList` and `useSuggestionList` moved to `@mattermost/compass-proto`:** they were added after `0.1.0-alpha.32` and never published from this package, so there is nothing to migrate. The `components/suggestion-list` subpath and root exports are not in any compass-ui release.
-
-### Added
-
-- **`DateRangePicker` `clearable`, `clearLabel` and `clearButtonProps` ([#284](https://github.com/mattermost/compass-design/issues/284)):** set `clearable` to show a clear button once a date (or range) is set. It calls `onChange('')` in single mode and `onRangeChange('', '')` in range mode, and returns focus to the field. `clearLabel` (default `'Clear'`) names the button; `clearButtonProps` passes attributes to it. Off by default, so default markup is unchanged.
-
-### Fixed
-
-- **`DateRangePicker` opens on the selected month ([#284](https://github.com/mattermost/compass-design/issues/284)):** the calendar now opens on the month of the selected date, or of the range start, instead of always today's month. With no value it still opens on today. No markup change.
 
 ## [0.1.0-alpha.33] - 2026-11-18
 
