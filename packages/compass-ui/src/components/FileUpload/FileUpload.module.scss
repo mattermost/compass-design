@@ -1,0 +1,205 @@
+// ---------------------------------------------------------------------------
+// Block — File Upload. A drop zone (label wrapping a visually hidden, focusable
+// file input) or a picker button. Focus ring and hover read from the input via
+// sibling selectors; no :has() so style invalidation stays cheap.
+// ---------------------------------------------------------------------------
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+  min-width: 0;
+
+  // The real input: stays in the tab order and the accessibility tree.
+  &__input {
+    @include visually-hidden;
+  }
+
+  // Button variant: the Button is the control, the input only opens the dialog.
+  &__input--detached {
+    display: none;
+  }
+
+  &__zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xxs);
+    padding: var(--spacing-xxl) var(--spacing-xl);
+    text-align: center;
+    cursor: pointer;
+    color: var(--center-channel-color);
+    background-color: rgba(var(--center-channel-color-rgb), var(--opacity-4));
+    border: 1px dashed rgba(var(--center-channel-color-rgb), var(--opacity-32));
+    border-radius: var(--radius-m);
+    font-family: var(--font-family-body);
+
+    // Hover / press fades live under their own states only.
+    &:hover {
+      background-color: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+      border-color: rgba(var(--center-channel-color-rgb), var(--opacity-48));
+    }
+  }
+
+  &__input:focus-visible + &__zone {
+    outline: 2px solid var(--focus-ring-color);
+    outline-offset: 2px;
+  }
+
+  &__icon {
+    display: inline-flex;
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+  }
+
+  &__label {
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__browse {
+    font-size: var(--font-size-75);
+    line-height: var(--line-height-75);
+    font-weight: var(--font-weight-semibold);
+    color: var(--link-color);
+    text-decoration: underline;
+  }
+
+  &__description {
+    font-size: var(--font-size-75);
+    line-height: var(--line-height-75);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+  }
+
+  // ---- field: settings row (picker, current file name, remove) ----
+  &__field-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-m);
+    min-width: 0;
+  }
+
+  &__value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+    color: var(--center-channel-color);
+
+    &--empty {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    }
+  }
+
+  // ---- avatar: preview + actions ----
+  &__avatar-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+  }
+
+  &__preview {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  &__avatar-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    min-width: 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-s);
+  }
+
+  // ---- overlay: fills the positioned parent; the host owns mounting and z-index ----
+  &--variant-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding: var(--spacing-xl);
+    background-color: rgba(var(--center-channel-bg-rgb), var(--opacity-88));
+  }
+
+  &__overlay-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-xxl);
+    text-align: center;
+    color: var(--center-channel-color);
+    font-family: var(--font-family-body);
+    background-color: rgba(var(--button-bg-rgb), var(--opacity-8));
+    border: 2px dashed var(--button-bg);
+    border-radius: var(--radius-l);
+    pointer-events: none;
+  }
+
+  // ---- selected files list ----
+  &__list {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xxs);
+    min-width: 0;
+  }
+
+  &--variant-button,
+  &--variant-field,
+  &--variant-avatar {
+    align-items: flex-start;
+    width: auto;
+  }
+
+  &--variant-avatar {
+    align-items: stretch;
+  }
+
+  &--dragging &__zone,
+  &--dragging &__zone:hover {
+    background-color: rgba(var(--button-bg-rgb), var(--opacity-8));
+    border-style: solid;
+    border-color: var(--button-bg);
+  }
+
+  &--invalid &__zone {
+    border-color: var(--error-text, var(--color-danger));
+  }
+
+  &--disabled &__zone,
+  &--disabled &__zone:hover {
+    cursor: not-allowed;
+    opacity: var(--opacity-40);
+    background-color: rgba(var(--center-channel-color-rgb), var(--opacity-4));
+    border-color: rgba(var(--center-channel-color-rgb), var(--opacity-32));
+  }
+
+  &--loading &__zone,
+  &--loading &__zone:hover {
+    cursor: progress;
+  }
+}
