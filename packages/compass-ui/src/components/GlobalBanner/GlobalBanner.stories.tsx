@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { ReactNode } from 'react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import GlobalBanner from './GlobalBanner';
 import type { GlobalBannerProps, GlobalBannerType } from './GlobalBanner';
 import {

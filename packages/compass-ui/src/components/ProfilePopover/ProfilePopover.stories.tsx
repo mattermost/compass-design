@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import avatarLeonard from '@/assets/avatars/Leonard Riley.png';
 import ProfilePopover from './ProfilePopover';
 import type { ProfilePopoverUser } from './ProfilePopover';
