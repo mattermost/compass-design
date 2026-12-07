@@ -99,7 +99,7 @@
     padding: var(--spacing-xxxs) var(--spacing-xxl);
 
     .message-separator__text {
-      color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+      color: var(--center-channel-color-muted);
     }
   }
 }

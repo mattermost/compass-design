@@ -37,7 +37,7 @@
 
   &--tone-info {
     .field-message__text {
-      color: rgba(var(--center-channel-color-rgb), 0.75);
+      color: var(--center-channel-color-muted);
     }
   }
 

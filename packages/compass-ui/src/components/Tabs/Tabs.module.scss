@@ -65,7 +65,7 @@
     font-size: var(--font-size-100);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-100);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
     white-space: nowrap;
   }
 
@@ -81,7 +81,7 @@
     font-weight: var(--font-weight-semibold);
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- 11px line-height is off the --line-height-* scale; no token matches
     line-height: 11px;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
     flex-shrink: 0;
 
     &--active {
