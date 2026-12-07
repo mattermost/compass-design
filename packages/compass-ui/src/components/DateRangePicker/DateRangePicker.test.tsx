@@ -72,6 +72,15 @@ describe('DateRangePicker clearable', () => {
     expect(trigger().getAttribute('aria-expanded')).toBe('false');
   });
 
+  it('closes an open calendar when Clear is pressed', () => {
+    render(<DateRangePicker clearable value="2031-03-15" onChange={vi.fn()} />);
+    click(trigger());
+    expect(trigger().getAttribute('aria-expanded')).toBe('true');
+    click(getByRole('button', 'Clear'));
+    expect(trigger().getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(trigger());
+  });
+
   it('range mode calls onRangeChange("", "")', () => {
     const onRangeChange = vi.fn();
     render(
