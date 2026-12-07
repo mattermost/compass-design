@@ -1,7 +1,24 @@
+import { readdirSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'path';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
+
+// Stories import compass-icons glyphs lazily (hundreds of CJS modules). Unless they
+// are pre-bundled up front, Vite discovers them mid-run, re-optimizes, and reloads
+// the test iframes ("Failed to import setup-file…", "iframe did not become ready").
+const iconsDir = path.join(
+  path.dirname(
+    createRequire(import.meta.url).resolve(
+      '@mattermost/compass-icons/package.json',
+    ),
+  ),
+  'components',
+);
+const compassIconModules = readdirSync(iconsDir)
+  .filter((file) => file.endsWith('.js'))
+  .map((file) => `@mattermost/compass-icons/components/${file.slice(0, -3)}`);
 
 // Two projects share this config:
 //   - `unit`: happy-dom component/utility tests (`npm test`)
@@ -34,8 +51,11 @@ export default defineConfig({
       {
         extends: true,
         plugins: [
-          storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') }),
+          storybookTest({
+            configDir: path.join(import.meta.dirname, '.storybook'),
+          }),
         ],
+        optimizeDeps: { include: compassIconModules },
         test: {
           name: 'storybook',
           browser: {
