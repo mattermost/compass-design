@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import avatarAiko from '@/assets/avatars/Aiko Tan.png';
 import avatarArjun from '@/assets/avatars/Arjun Patel.png';
 import avatarDanielle from '@/assets/avatars/Danielle Okoro.png';

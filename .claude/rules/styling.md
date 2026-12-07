@@ -49,15 +49,15 @@ Do not write `&--destructive&--emphasis-primary`. Keyframes may stay at file top
 
 ## Prefer design tokens over hardcoded values
 
-| Concern     | Tokens                                                                                                         |
-| ----------- | -------------------------------------------------------------------------------------------------------------- |
-| Spacing     | `--spacing-xxxxs` (2px) … `--spacing-xxxxxl` (48px)                                                            |
-| Font size   | `--font-size-25` (10px) … `--font-size-1000` (40px)                                                            |
-| Font weight | `--font-weight-regular` / `--font-weight-semibold` (prefer semibold over bold/`700` unless Figma requires 700) |
-| Line height | `--line-height-*`                                                                                              |
-| Radius      | `--radius-xs` … `--radius-xl`; pills → `--radius-pill` (`--radius-full` is deprecated)                         |
-| Shadow      | `--elevation-1` … `--elevation-6`                                                                              |
-| Icon boxes  | `--icon-size-10` … `--icon-size-104`                                                                           |
+| Concern     | Tokens                                                                                                                                                                      |
+| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spacing     | `--spacing-xxxxs` (2px) … `--spacing-xxxxxl` (48px)                                                                                                                         |
+| Font size   | `--font-size-25` (10px) … `--font-size-1000` (40px)                                                                                                                         |
+| Font weight | `--font-weight-regular` / `--font-weight-semibold` (prefer semibold; `--font-weight-bold` is 640 and allowed; `--font-weight-extra-bold` (700) only when Figma requires it) |
+| Line height | `--line-height-*`                                                                                                                                                           |
+| Radius      | `--radius-xs` … `--radius-xl`; pills → `--radius-pill` (`--radius-full` is deprecated)                                                                                      |
+| Shadow      | `--elevation-1` … `--elevation-6`                                                                                                                                           |
+| Icon boxes  | `--icon-size-10` … `--icon-size-104`                                                                                                                                        |
 
 ```scss
 // ❌ BAD
@@ -177,13 +177,13 @@ Never style **text** below **72%** opacity or **icons** below **56%** (including
 
 Phone/call actions: filled `@mattermost/compass-icons/components/phone` — never `phone-outline`.
 
-## Typography: semibold over bold
+## Typography: prefer semibold
 
-Use `var(--font-weight-semibold)` (600) for emphasis. Do not use bold/`700` unless Figma explicitly specifies 700.
+Prefer `var(--font-weight-semibold)` (600) for emphasis. `var(--font-weight-bold)` (640) is allowed where Figma calls for a heavier weight (message usernames, unread channel names, bold message text). Do not use `var(--font-weight-extra-bold)` (700) unless Figma explicitly specifies 700.
 
 ## Popover open/close
 
-Menus/info popovers/dropdowns: scale 90%→100% + fade in on open (`--duration-quick` / `--ease-entrance`); reverse on close (`--ease-exit`). Set `transform-origin` toward the anchor.
+Menus/info popovers/dropdowns: scale 90%→100% + fade in on open (`--duration-quick` / `--ease-entrance`); reverse on close (`--ease-exit`). Set `transform-origin` toward the trigger — `PopoverMenu` defaults to `top left` (below + start). End-aligned menus (`left = trigger.left - width`) need `top right` below / `bottom right` above; start-aligned flips use `bottom left`. Prefer setting `--popover-transform-origin` on the portaled layer (inherited by the menu) when positioning.
 
 JS timers that wait for a CSS transition (`usePopoverTransition`, etc.) must read the same duration token via `readDurationMs` from `@/utils/duration` — never a hard-coded `150`/`300`.
 

@@ -85,6 +85,16 @@ const BUTTON_NAME_CASES: Array<{
     ),
   },
   {
+    name: 'TourPoint openLabel',
+    english: 'Open tip',
+    render: (l) => (
+      <TourPoint title="T" defaultOpen={false} openLabel={l}>
+        Body
+      </TourPoint>
+    ),
+  },
+
+  {
     name: 'PopoverNotice closeLabel',
     english: 'Close',
     render: (l) => (
@@ -550,6 +560,32 @@ describe('other overridable messages', () => {
     const root = container.firstElementChild!;
     expect(root.getAttribute('aria-label')).toBe('Angeheftet und gespeichert');
     expect(root.textContent).toBe('Angeheftet•Gespeichert');
+  });
+
+  it('PinnedSavedIndicators shows only the flagged parts', () => {
+    const { container, rerender } = render(
+      <PinnedSavedIndicators saved={false} pinnedLabel="Angeheftet" />,
+    );
+    let root = container.firstElementChild!;
+    expect(root.textContent).toBe('Angeheftet');
+    expect(root.getAttribute('aria-label')).toBe('Angeheftet');
+    expect(root.querySelectorAll('svg').length).toBe(1);
+
+    rerender(<PinnedSavedIndicators pinned={false} />);
+    root = container.firstElementChild!;
+    expect(root.textContent).toBe('Saved');
+    expect(root.getAttribute('aria-label')).toBe('Saved');
+
+    rerender(<PinnedSavedIndicators pinned={false} saved={false} />);
+    expect(container.firstElementChild).toBeNull();
+
+    rerender(<PinnedSavedIndicators data-testid="psi" />);
+    expect(container.firstElementChild!.getAttribute('data-testid')).toBe(
+      'psi',
+    );
+    expect(container.firstElementChild!.getAttribute('aria-label')).toBe(
+      'Pinned and Saved',
+    );
   });
 
   it('AttachmentCard formatOpenLabel', () => {

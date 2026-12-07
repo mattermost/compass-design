@@ -99,8 +99,17 @@
 
   &__variant-label {
     font-size: var(--font-size-75);
-    color: rgba(var(--center-channel-color-rgb), 0.56);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
     margin-bottom: var(--spacing-xs);
+  }
+
+  // Search results panel docked to the right of the staged search modal frame.
+  &__search-modal-rhs {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
   }
 
   &__modal-canvas {
@@ -301,9 +310,11 @@
   }
 
   // ── Tour Point demo ─────────────────────────────────────────
+  // Shared surface (same look as before tip-anchoring). Each cell is a tight
+  // stage that reserves panel space and places the tip on the correct edge.
   &__tour-point-demo {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: var(--spacing-xl);
     align-items: start;
     padding: var(--spacing-xl);
@@ -320,6 +331,76 @@
     display: flex;
     flex-direction: column;
     gap: var(--spacing-xs);
+    min-width: 0;
+  }
+
+  // Vertical pointers: tip on top/bottom edge; panel fills the stage.
+  &__tour-point-stage {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 352px;
+    height: 268px;
+  }
+
+  // Side pointers: tip on left/right edge; need a little extra width.
+  &__tour-point-stage--side {
+    max-width: 372px;
+    height: 248px;
+  }
+
+  &__tour-point-stage--none {
+    max-width: 352px;
+    height: 240px;
+  }
+
+  &__tour-point-tip {
+    position: absolute;
+  }
+
+  &__tour-point-tip--top-center {
+    left: 50%;
+    top: 0;
+  }
+
+  &__tour-point-tip--top-left {
+    left: var(--spacing-xl);
+    top: 0;
+  }
+
+  &__tour-point-tip--top-right {
+    left: calc(100% - var(--spacing-xl));
+    top: 0;
+  }
+
+  &__tour-point-tip--bottom-center {
+    left: 50%;
+    top: 100%;
+  }
+
+  &__tour-point-tip--bottom-left {
+    left: var(--spacing-xl);
+    top: 100%;
+  }
+
+  &__tour-point-tip--bottom-right {
+    left: calc(100% - var(--spacing-xl));
+    top: 100%;
+  }
+
+  &__tour-point-tip--left-center {
+    left: 0;
+    top: 50%;
+  }
+
+  &__tour-point-tip--right-center {
+    left: 100%;
+    top: 50%;
+  }
+
+  &__tour-point-tip--none {
+    left: 0;
+    top: 0;
   }
 
   &__tour-point-single-demo {
@@ -330,4 +411,52 @@
     border: 1px solid rgba(var(--center-channel-color-rgb), 0.12);
     border-radius: var(--radius-m);
   }
+}
+
+.patterns__call-card-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+  width: 100%;
+  max-width: 720px;
+}
+
+.patterns__call-card-narrow {
+  width: 360px;
+  max-width: 100%;
+}
+
+.patterns__message-attachment-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+  width: 100%;
+  max-width: 720px;
+}
+
+.patterns__message-attachment-narrow {
+  width: 360px;
+  max-width: 100%;
+}
+
+.patterns__channel-banner-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+  width: 100%;
+  max-width: 720px;
+}
+
+.patterns__channel-banner-narrow {
+  width: 240px;
+  max-width: 100%;
+}
+
+.patterns__collapsible-checklist-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+  // Typical run RHS content width: 400px panel minus 16px padding each side.
+  width: 100%;
+  max-width: 368px;
 }

@@ -32,8 +32,29 @@ jobs:
       - name: Build compass-ui
         run: npm run build --workspace=@mattermost/compass-ui
 
+      # Runs after the compass-ui build: proto imports compass-ui from dist.
+      - name: Test compass-proto
+        run: npm test --workspace=@mattermost/compass-proto
+
       - name: Build compass-proto
         run: npm run build --workspace=@mattermost/compass-proto
 
       - name: Smoke test packages
         run: npm run smoke-test:packages
+
+      # GitHub Pages runs this inside `npm run build` (`tsc -b`). Without it
+      # here, docs type errors only fail the deploy after they land on main.
+      - name: Typecheck docs app
+        run: npx tsc -b --pretty false
+
+      # A passing build doesn't prove the page renders: a dependency major can
+      # still ship a blank page or a runtime error. Load the built docs site in
+      # Chromium and fail on an empty #root or any console/uncaught error.
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build docs app
+        run: npx vite build
+
+      - name: Smoke test docs site
+        run: npm run smoke-test:docs

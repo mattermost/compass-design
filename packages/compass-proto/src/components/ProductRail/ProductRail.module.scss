@@ -106,8 +106,7 @@
     max-width: 100%;
     overflow: hidden;
     padding: 0 var(--spacing-xxxxs);
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp uses weight 500; no token between regular and semibold
-    font-weight: 500;
+    font-weight: var(--font-weight-regular);
     font-size: var(--font-size-50);
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- 14px line-height is off the --line-height-* scale (matches the webapp rail)
     line-height: 14px;
@@ -133,7 +132,7 @@
     background: var(--mention-bg);
     box-shadow: 0 0 0 2px var(--product-rail-bg);
     color: var(--mention-color);
-    font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-semibold);
     font-size: var(--font-size-25);
     line-height: var(--line-height-25);
     text-align: center;

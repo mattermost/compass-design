@@ -397,6 +397,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/checkbox/checkbox.specimen'),
   },
   {
+    slug: 'checklist-item',
+    name: 'Checklist Item',
+    category: 'components',
+    description:
+      'A Playbooks checklist task row: checkbox, title, description, meta chips, and a Message Actions–style hover toolbar.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/checklist-item/checklist-item.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/checklist-item/checklist-item.specimen'),
+  },
+  {
     slug: 'chip',
     name: 'Chip',
     category: 'components',
@@ -605,6 +617,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/menu-group-heading/menu-group-heading.guideline.mdx'),
     specimenPage: () =>
       import('@/guidelines/components/menu-group-heading/menu-group-heading.specimen'),
+  },
+  {
+    slug: 'suggestion-list',
+    name: 'Suggestion List',
+    category: 'patterns',
+    description:
+      'Autocomplete listbox for a composer: @mention, ~channel, :emoji: and /slash rows with avatar, status and grouped headings.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/suggestion-list/suggestion-list.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/suggestion-list/suggestion-list.specimen'),
   },
   {
     slug: 'menu-item',
@@ -1038,6 +1062,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/call-widget/call-widget.specimen'),
   },
   {
+    slug: 'call-card',
+    name: 'Call Card',
+    category: 'patterns',
+    description:
+      'The post a call leaves in a channel: Join call while it is live, then its duration and recordings once it ends.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/call-card/call-card.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/call-card/call-card.specimen'),
+  },
+  {
     slug: 'emoji-popover',
     name: 'Emoji Popover',
     category: 'patterns',
@@ -1062,6 +1098,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/quick-switch-modal/quick-switch-modal.specimen'),
   },
   {
+    slug: 'search-modal',
+    name: 'Search Modal',
+    category: 'patterns',
+    description:
+      'Dialog behind the global Search field with recent searches, search modifiers, and suggestions.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/search-modal/search-modal.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/search-modal/search-modal.specimen'),
+  },
+  {
     slug: 'channel-header',
     name: 'Channel Header',
     category: 'patterns',
@@ -1072,6 +1120,42 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/channel-header/channel-header.guideline.mdx'),
     specimenPage: () =>
       import('@/guidelines/patterns/channel-header/channel-header.specimen'),
+  },
+  {
+    slug: 'channel-banner',
+    name: 'Channel Banner',
+    category: 'patterns',
+    description:
+      'The slim strip across the top of a channel for a notice or classification, in the color a channel admin chooses.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/channel-banner/channel-banner.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/channel-banner/channel-banner.specimen'),
+  },
+  {
+    slug: 'channel-bookmarks-bar',
+    name: 'Channel Bookmarks Bar',
+    category: 'patterns',
+    description:
+      'Quick links under the channel header, with overflow handling, an actions menu, and a create modal.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/channel-bookmarks-bar/channel-bookmarks-bar.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/channel-bookmarks-bar/channel-bookmarks-bar.specimen'),
+  },
+  {
+    slug: 'collapsible-checklist',
+    name: 'Collapsible Checklist',
+    category: 'patterns',
+    description:
+      'A Playbooks checklist section: collapsible header, progress, ChecklistItem rows, and add-task.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/collapsible-checklist/collapsible-checklist.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/collapsible-checklist/collapsible-checklist.specimen'),
   },
   {
     slug: 'mobile-navigation-bar',
@@ -1216,6 +1300,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/message/message.guideline.mdx'),
     specimenPage: () =>
       import('@/guidelines/patterns/message/message.specimen'),
+  },
+  {
+    slug: 'message-attachment',
+    name: 'Message Attachment',
+    category: 'patterns',
+    description:
+      'The card an integration posts under a message: color bar, title, fields, actions, and footer.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/message-attachment/message-attachment.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/message-attachment/message-attachment.specimen'),
   },
   {
     slug: 'message-input',

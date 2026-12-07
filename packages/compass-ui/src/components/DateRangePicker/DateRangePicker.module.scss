@@ -72,9 +72,9 @@
   &__value {
     flex: 1 1 0;
     min-width: 0;
-    align-self: stretch;
-    display: flex;
-    align-items: center;
+    // Block (not flex) so `text-overflow: ellipsis` applies; the trigger centres it.
+    align-self: center;
+    display: block;
     font-family: var(--font-family-body);
     font-size: var(--font-size-100);
     line-height: var(--line-height-100);
@@ -90,6 +90,24 @@
     }
   }
 
+  // Clear button: sits between the value and the chevron, outside the combobox trigger
+  // so it is a separate tab stop and clicking it never toggles the calendar.
+  &__clear {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    transform: translateY(-50%);
+    inset-inline-end: calc(
+      var(--spacing-l) + var(--spacing-xxxs) + var(--icon-size-16) +
+        var(--spacing-s)
+    );
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+  }
+
+  &--has-clear &__value {
+    margin-inline-end: calc(var(--icon-size-16) + var(--spacing-s));
+  }
+
   &__chevron {
     display: inline-flex;
     align-items: center;
@@ -97,7 +115,7 @@
     flex-shrink: 0;
     color: rgba(var(--center-channel-color-rgb), 0.64);
     // Same chevron slot and right inset as Select and Combobox.
-    margin-right: var(--spacing-xxxs);
+    margin-inline-end: var(--spacing-xxxs);
     transition: transform var(--duration-quick) var(--ease-transition);
 
     svg {

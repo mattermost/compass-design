@@ -1,14 +1,18 @@
+import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { ReactElement } from 'react';
+import { POPOVER_TRANSITION_MS } from '@/hooks/usePopoverTransition';
 import { click, render } from '@/test-utils/render';
 import type { BuiltInButtonProps } from '@/utils/props';
 import AdminPanel from './AdminPanel/AdminPanel';
 import AdminPanelFooter from './AdminPanelFooter/AdminPanelFooter';
+import DateRangePicker from './DateRangePicker/DateRangePicker';
 import Combobox from './Combobox/Combobox';
 import EmptyState from './EmptyState/EmptyState';
 import ErrorMessage from './ErrorMessage/ErrorMessage';
 import FieldMessage from './FieldMessage/FieldMessage';
 import GlobalBanner from './GlobalBanner/GlobalBanner';
+import MessageActions from './MessageActions/MessageActions';
 import Modal from './Modal/Modal';
 import ModalOverlay from './Modal/ModalOverlay';
 import ModalHeader from './ModalHeader/ModalHeader';
@@ -180,6 +184,18 @@ const BUTTON_CASES: Record<
       </TourPoint>
     ),
   },
+  'TourPoint openButtonProps': {
+    label: 'Open tip',
+    render: (p, on) => (
+      <TourPoint
+        title="Tip"
+        defaultOpen={false}
+        openButtonProps={{ ...p, onClick: on }}
+      >
+        Body
+      </TourPoint>
+    ),
+  },
   'PopoverNotice closeButtonProps': {
     label: 'Close',
     render: (p, on) => (
@@ -203,6 +219,57 @@ const BUTTON_CASES: Record<
         onBack={on}
         backButtonProps={p}
       />
+    ),
+  },
+  'MessageActions jumpButtonProps': {
+    label: 'Jump to message',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        jumpButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions moreButtonProps (search-results)': {
+    label: 'More actions',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        moreButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions saveButtonProps (search-results)': {
+    label: 'Save message',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        saveButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions replyButtonProps (search-results)': {
+    label: 'Reply in thread',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        replyButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions moreButtonProps (center-channel)': {
+    label: 'More actions',
+    render: (p, on) => (
+      <MessageActions
+        type="center-channel"
+        moreButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions moreButtonProps (rhs)': {
+    label: 'More actions',
+    render: (p, on) => (
+      <MessageActions type="rhs" moreButtonProps={{ ...p, onClick: on }} />
     ),
   },
   'RightSidebarHeader secondaryTitleButtonProps': {
@@ -290,6 +357,17 @@ const BUTTON_CASES: Record<
       />
     ),
   },
+  'DateRangePicker clearButtonProps': {
+    label: 'Clear',
+    render: (p, on) => (
+      <DateRangePicker
+        clearable
+        value="2031-03-15"
+        onChange={on}
+        clearButtonProps={p}
+      />
+    ),
+  },
   'ChannelSidebarItem toggleButtonProps': {
     label: 'Toggle',
     render: (p, on) => (
@@ -357,7 +435,16 @@ describe('built-in button attribute pass-through', () => {
         label,
       );
       if (!name.startsWith('TabItem')) {
+        if (name.startsWith('TourPoint')) {
+          vi.useFakeTimers();
+        }
         click(button);
+        if (name.startsWith('TourPoint')) {
+          act(() => {
+            vi.advanceTimersByTime(POPOVER_TRANSITION_MS + 1);
+          });
+          vi.useRealTimers();
+        }
         expect(onActivate).toHaveBeenCalledTimes(1);
       }
     });

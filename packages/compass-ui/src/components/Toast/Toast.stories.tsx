@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { ReactNode } from 'react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import Toast from './Toast';
 import type { ToastType } from './Toast';
 
@@ -20,7 +20,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
         style={{
           margin: 0,
           fontSize: 12,
-          fontWeight: 600,
+          fontWeight: 'var(--font-weight-semibold)',
           lineHeight: 1,
           color: 'var(--center-channel-color)',
         }}
