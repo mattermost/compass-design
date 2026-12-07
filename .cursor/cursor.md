@@ -30,7 +30,7 @@ Same steps as `.github/workflows/compass-packages.yml`:
 npm run check                                            # eslint + stylelint + prettier
 npm run typecheck --workspace=@mattermost/compass-ui
 npm test --workspace=@mattermost/compass-ui              # vitest + happy-dom, no browser
-npm run test:storybook --workspace=@mattermost/compass-ui # every story + play fn in headless Chromium (npx playwright install chromium first)
+npm run test:storybook --workspace=@mattermost/compass-ui # every story + play fn in headless Chromium (first: npx playwright install --with-deps chromium; the cloud image has no Chromium libs; also needs npm run build:ui)
 npm run build --workspace=@mattermost/compass-ui         # also verifies the token snapshot
 npm run build --workspace=@mattermost/compass-proto
 npm run smoke-test:packages                              # pack + install into a scratch Vite app
