@@ -77,6 +77,46 @@ describe('Message', () => {
     ).toBe('Sofia Bauer');
   });
 
+  it('shows a status badge on the default avatar only when status is set', () => {
+    const { container, rerender } = render(<Message {...base}>Hello</Message>);
+    const col = () => container.querySelector('[class*="avatar-col"]')!;
+    expect(col().querySelector('[class*="status-badge"]')).toBeNull();
+
+    rerender(
+      <Message {...base} status="away" statusLabel="Abwesend">
+        Hello
+      </Message>,
+    );
+    const badge = col().querySelector('[class*="status-badge"][role="img"]');
+    expect(badge).not.toBeNull();
+    expect(badge?.getAttribute('aria-label')).toBe('Abwesend');
+    expect(badge?.className).toMatch(/status-away/);
+  });
+
+  it('never shows a status badge for bots', () => {
+    const { container } = render(
+      <Message {...base} isBot status="online">
+        Hello
+      </Message>,
+    );
+    expect(
+      container.querySelector('[class*="avatar-col"] [class*="status-badge"]'),
+    ).toBeNull();
+  });
+
+  it('ignores status when a custom avatar replaces the default one', () => {
+    const { container } = render(
+      <Message
+        {...base}
+        status="online"
+        avatar={<button type="button" data-testid="avatar" />}
+      >
+        Hello
+      </Message>,
+    );
+    expect(container.querySelector('[class*="status-badge"]')).toBeNull();
+  });
+
   it('falls back to the default avatar when avatar is falsy', () => {
     const { container } = render(
       <Message {...base} avatar={false}>

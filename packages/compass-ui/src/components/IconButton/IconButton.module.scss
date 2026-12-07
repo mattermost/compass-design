@@ -352,5 +352,26 @@
       --icon-button-fg: var(--error-text, var(--color-danger));
       color: var(--error-text, var(--color-danger));
     }
+
+    // Forced active keeps the danger color (the plain active rule is link-colored).
+    &.icon-button--active:not(:disabled, .icon-button--disabled) {
+      background-color: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        0.16
+      );
+      --icon-button-fg: var(--error-text, var(--color-danger));
+      color: var(--error-text, var(--color-danger));
+
+      &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
+          :active
+        ) {
+        background-color: rgba(
+          var(--error-text-color-rgb, var(--color-danger-rgb)),
+          0.24
+        );
+        --icon-button-fg: var(--error-text, var(--color-danger));
+        color: var(--error-text, var(--color-danger));
+      }
+    }
   }
 }

@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ChannelsSidebar,
+  ChannelShellComposer,
   MessageInput,
   ProductRail,
   ProductRailTeamButton,
@@ -138,9 +139,9 @@ export default function ProductLayout() {
               </div>
             </Scrollbar>
           </div>
-          <div className={shellStyles['channel-shell__message-input']}>
+          <ChannelShellComposer>
             <MessageInput placeholder={`Write to ${channel.name}`} />
-          </div>
+          </ChannelShellComposer>
         </>
       ) : (
         <EmptyState
