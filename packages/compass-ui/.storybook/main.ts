@@ -15,7 +15,6 @@ const config: StorybookConfig = {
     '@storybook/addon-docs',
     '@storybook/addon-vitest',
     '@storybook/addon-a11y',
-    '@chromatic-com/storybook',
   ],
   framework: {
     name: '@storybook/react-vite',
