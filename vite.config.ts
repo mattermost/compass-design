@@ -7,6 +7,7 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import path from 'path';
 import { ensureCompassUiStyles } from './vite-plugin-ensure-compass-ui-styles';
+import { unwrapCompassIconsDefault } from './vite-plugin-unwrap-compass-icons-default';
 
 const compassUiDist = path.resolve(__dirname, 'packages/compass-ui/dist');
 const compassProtoDist = path.resolve(__dirname, 'packages/compass-proto/dist');
@@ -48,37 +49,6 @@ function compassUiDistReload(): Plugin {
       ) {
         return [];
       }
-    },
-  };
-}
-
-const COMPASS_ICON_COMPONENT =
-  /^@mattermost\/compass-icons\/components\/[^/]+$/;
-const UNWRAPPED_ICON_PREFIX = '\0compass-icon-unwrapped:';
-
-/**
- * compass-icons components are CommonJS (`exports.default = Icon`). Vite 8
- * resolves a default import of CJS to the whole `module.exports` object, so
- * `<Icon />` would render an object (React error #130). Re-export the real
- * component from a virtual module so only these imports are affected, instead
- * of the deprecated global `legacy.inconsistentCjsInterop` flag.
- */
-function unwrapCompassIconsDefault(): Plugin {
-  return {
-    name: 'unwrap-compass-icons-default',
-    enforce: 'pre',
-    async resolveId(source, importer) {
-      if (importer?.startsWith(UNWRAPPED_ICON_PREFIX)) return;
-      const bare = source.endsWith('.js') ? source.slice(0, -3) : source;
-      if (!COMPASS_ICON_COMPONENT.test(bare)) return;
-      const resolved = await this.resolve(bare, importer, { skipSelf: true });
-      if (!resolved) return;
-      return UNWRAPPED_ICON_PREFIX + resolved.id;
-    },
-    load(id) {
-      if (!id.startsWith(UNWRAPPED_ICON_PREFIX)) return;
-      const file = JSON.stringify(id.slice(UNWRAPPED_ICON_PREFIX.length));
-      return `import mod from ${file};\nexport default mod && mod.default ? mod.default : mod;\n`;
     },
   };
 }

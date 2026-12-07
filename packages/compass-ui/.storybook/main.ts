@@ -1,12 +1,17 @@
 import type { StorybookConfig } from '@storybook/react-vite';
-import path from 'path';
-import { compassUiSvgrPlugin } from '../svgr-plugin';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { compassUiSvgrPlugin } from '../svgr-plugin.ts';
+import { unwrapCompassIconsDefault } from '../../../vite-plugin-unwrap-compass-icons-default.ts';
 
-const repoSrc = path.resolve(__dirname, '../../../src');
+const dirname = path.dirname(fileURLToPath(import.meta.url));
+const repoSrc = path.resolve(dirname, '../../../src');
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx)'],
-  addons: ['@storybook/addon-essentials', '@storybook/addon-interactions'],
+  // Actions, controls, viewport, backgrounds, interactions etc. are built into Storybook 11;
+  // only Docs (autodocs, MDX) is a separate addon.
+  addons: ['@storybook/addon-docs'],
   framework: {
     name: '@storybook/react-vite',
     options: {},
@@ -15,7 +20,13 @@ const config: StorybookConfig = {
     // CI sets STORYBOOK_BASE_PATH=/storybook/ for compass.mattermost.com.
     viteConfig.base = process.env.STORYBOOK_BASE_PATH ?? '/';
 
-    viteConfig.plugins = [...(viteConfig.plugins ?? []), compassUiSvgrPlugin()];
+    // compass-icons components are CommonJS; Vite 8 resolves a default import of one to the
+    // whole `module.exports` object, so icons would render as objects (React error #130).
+    viteConfig.plugins = [
+      unwrapCompassIconsDefault(),
+      ...(viteConfig.plugins ?? []),
+      compassUiSvgrPlugin(),
+    ];
 
     // Storybook icon selects import the full compass-icons set. Without this,
     // Vite emits hundreds of tiny chunks per story and GitHub Pages loads fail
@@ -45,7 +56,7 @@ const config: StorybookConfig = {
     }
 
     viteConfig.resolve ??= {};
-    const compassSrc = path.resolve(__dirname, '../src');
+    const compassSrc = path.resolve(dirname, '../src');
     viteConfig.resolve.alias = [
       { find: '@/guidelines', replacement: path.join(repoSrc, 'guidelines') },
       { find: '@/styles', replacement: path.join(repoSrc, 'styles') },

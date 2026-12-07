@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState, type ReactNode } from 'react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import AccountOutlineIcon from '@mattermost/compass-icons/components/account-outline';
 import CreationOutlineIcon from '@mattermost/compass-icons/components/creation-outline';
 import FileTextOutlineIcon from '@mattermost/compass-icons/components/file-text-outline';
