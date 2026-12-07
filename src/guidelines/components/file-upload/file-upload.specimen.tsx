@@ -3,6 +3,7 @@ import {
   FileUpload,
   type FileUploadRejection,
 } from '@mattermost/compass-ui/components/file-upload';
+import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
 import styles from '@/styles/library-demo/components.module.scss';
 
 function Interactive() {
@@ -45,6 +46,55 @@ export default function FileUploadLibrary() {
           <FileUpload description="One file" />
         </div>
         <FileUpload variant="button" browseLabel="Upload logo" />
+      </div>
+      <div className={styles['components__button-row']}>
+        <span className={styles['components__instance-label']}>
+          Settings and image
+        </span>
+        <FileUpload variant="field" description="PEM or CRT, up to 1 MB" />
+        <FileUpload variant="field" value="saml-idp.crt" onRemove={() => {}} />
+        <FileUpload
+          variant="avatar"
+          preview={<UserAvatar alt="Aiko Tan" size="72" />}
+          onRemove={() => {}}
+        />
+      </div>
+      <div className={styles['components__button-row']}>
+        <span className={styles['components__instance-label']}>Files</span>
+        <div style={{ width: 360 }}>
+          <FileUpload
+            multiple
+            files={[
+              { id: '1', name: 'report.pdf', size: 15360, status: 'uploaded' },
+              {
+                id: '2',
+                name: 'photo.png',
+                type: 'image/png',
+                status: 'uploading',
+                progress: 40,
+              },
+              {
+                id: '3',
+                name: 'archive.zip',
+                status: 'error',
+                error: 'File is too large.',
+              },
+            ]}
+          />
+        </div>
+      </div>
+      <div className={styles['components__button-row']}>
+        <span className={styles['components__instance-label']}>Overlay</span>
+        <div
+          style={{
+            position: 'relative',
+            width: 360,
+            height: 180,
+            border: '1px solid rgba(var(--center-channel-color-rgb), 0.16)',
+          }}
+        >
+          <FileUpload variant="overlay" multiple />
+        </div>
       </div>
       <div className={styles['components__button-row']}>
         <span className={styles['components__instance-label']}>States</span>

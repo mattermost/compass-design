@@ -72,9 +72,111 @@
     color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
   }
 
-  &--variant-button {
+  // ---- field: settings row (picker, current file name, remove) ----
+  &__field-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-m);
+    min-width: 0;
+  }
+
+  &__value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+    color: var(--center-channel-color);
+
+    &--empty {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    }
+  }
+
+  // ---- avatar: preview + actions ----
+  &__avatar-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+  }
+
+  &__preview {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  &__avatar-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    min-width: 0;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-s);
+  }
+
+  // ---- overlay: fills the positioned parent; the host owns mounting and z-index ----
+  &--variant-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    padding: var(--spacing-xl);
+    background-color: rgba(var(--center-channel-bg-rgb), var(--opacity-88));
+  }
+
+  &__overlay-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    width: 100%;
+    height: 100%;
+    padding: var(--spacing-xxl);
+    text-align: center;
+    color: var(--center-channel-color);
+    font-family: var(--font-family-body);
+    background-color: rgba(var(--button-bg-rgb), var(--opacity-8));
+    border: 2px dashed var(--button-bg);
+    border-radius: var(--radius-l);
+    pointer-events: none;
+  }
+
+  // ---- selected files list ----
+  &__list {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xxs);
+    min-width: 0;
+  }
+
+  &--variant-button,
+  &--variant-field,
+  &--variant-avatar {
     align-items: flex-start;
     width: auto;
+  }
+
+  &--variant-avatar {
+    align-items: stretch;
   }
 
   &--dragging &__zone,

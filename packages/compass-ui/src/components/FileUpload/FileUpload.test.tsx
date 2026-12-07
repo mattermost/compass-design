@@ -313,3 +313,201 @@ describe('FileUpload labels', () => {
     expect(container.textContent).toContain('Browse file');
   });
 });
+
+describe('FileUpload field variant', () => {
+  it('shows the empty label, then the value with Remove', () => {
+    const onRemove = vi.fn();
+    const { container, rerender } = render(
+      <FileUpload variant="field" description="PEM, up to 1 MB" />,
+    );
+    expect(container.textContent).toContain('No file chosen');
+    expect(container.textContent).toContain('Choose file');
+    expect(container.querySelectorAll('button').length).toBe(1);
+    rerender(
+      <FileUpload variant="field" value="saml.crt" onRemove={onRemove} />,
+    );
+    expect(container.textContent).toContain('saml.crt');
+    click(getByRole('button', 'Remove'));
+    expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  it('describes the picker with the value and opens the dialog', () => {
+    const ref = createRef<HTMLElement>();
+    const { container } = render(
+      <FileUpload variant="field" ref={ref} value="saml.crt" />,
+    );
+    const button = getByRole('button', 'Choose file');
+    expect(ref.current).toBe(button);
+    expect(
+      container.querySelector(
+        `[id="${button.getAttribute('aria-describedby')}"]`,
+      )?.textContent,
+    ).toBe('saml.crt');
+  });
+
+  it('disables Remove when disabled', () => {
+    render(
+      <FileUpload variant="field" value="a" onRemove={() => {}} disabled />,
+    );
+    expect((getByRole('button', 'Remove') as HTMLButtonElement).disabled).toBe(
+      true,
+    );
+  });
+});
+
+describe('FileUpload avatar variant', () => {
+  it('renders the preview with Select and Remove, and reports a chosen image', () => {
+    const onFilesSelected = vi.fn();
+    const onRemove = vi.fn();
+    const { container } = render(
+      <FileUpload
+        variant="avatar"
+        accept="image/*"
+        preview={<img alt="Current" src="a.png" />}
+        onRemove={onRemove}
+        onFilesSelected={onFilesSelected}
+        description="PNG or JPG, up to 5 MB"
+      />,
+    );
+    expect(container.querySelector('img')?.getAttribute('alt')).toBe('Current');
+    expect(container.textContent).toContain('Select image');
+    expect(container.textContent).toContain('PNG or JPG, up to 5 MB');
+    click(getByRole('button', 'Remove'));
+    expect(onRemove).toHaveBeenCalled();
+    const f = file('a.png');
+    chooseFiles(input(container) as HTMLInputElement, [f]);
+    expect(onFilesSelected).toHaveBeenCalledWith([f]);
+  });
+
+  it('does not take drops', () => {
+    const onFilesSelected = vi.fn();
+    const { container } = render(
+      <FileUpload variant="avatar" onFilesSelected={onFilesSelected} />,
+    );
+    const { event } = drag(container.firstElementChild!, 'drop');
+    expect(event.defaultPrevented).toBe(true);
+    expect(onFilesSelected).not.toHaveBeenCalled();
+  });
+});
+
+describe('FileUpload overlay variant', () => {
+  it('has no picker, takes a drop, and forwards the ref to the root', () => {
+    const ref = createRef<HTMLElement>();
+    const onFilesSelected = vi.fn();
+    const { container } = render(
+      <FileUpload
+        variant="overlay"
+        ref={ref}
+        multiple
+        label="Drop files to upload to Town Square"
+        onFilesSelected={onFilesSelected}
+      />,
+    );
+    expect(container.querySelector('input')).toBeNull();
+    expect(ref.current).toBe(container.firstElementChild);
+    expect(container.textContent).toContain(
+      'Drop files to upload to Town Square',
+    );
+    const good = file('a.png');
+    const { event } = drag(container.firstElementChild!, 'drop', [good]);
+    expect(event.defaultPrevented).toBe(true);
+    expect(onFilesSelected).toHaveBeenCalledWith([good]);
+  });
+
+  it('uses the default label', () => {
+    const { container } = render(<FileUpload variant="overlay" />);
+    expect(container.textContent).toContain('Drop files to upload');
+  });
+});
+
+describe('FileUpload files list', () => {
+  const items = [
+    {
+      id: '1',
+      name: 'report.pdf',
+      size: 15 * 1024,
+      status: 'uploaded' as const,
+    },
+    {
+      id: '2',
+      name: 'photo.png',
+      type: 'image/png',
+      status: 'uploading' as const,
+      progress: 40,
+    },
+    {
+      id: '3',
+      name: 'big.zip',
+      size: 9 * 1024 * 1024,
+      status: 'error' as const,
+      error: 'File is too large',
+    },
+  ];
+
+  it('renders a row per file with meta, progress and error', () => {
+    const { container } = render(<FileUpload multiple files={items} />);
+    const list = container.querySelector('ul')!;
+    expect(list.getAttribute('aria-label')).toBe('Selected files');
+    expect(list.querySelectorAll('li')).toHaveLength(3);
+    expect(list.textContent).toContain('PDF 15 KB');
+    expect(list.textContent).toContain('Uploading… (40%)');
+    expect(getByRole('alert').textContent).toBe('File is too large');
+  });
+
+  it('calls onRemoveFile with the id for remove and cancel', () => {
+    const onRemoveFile = vi.fn();
+    render(<FileUpload multiple files={items} onRemoveFile={onRemoveFile} />);
+    click(getByRole('button', 'Cancel upload'));
+    expect(onRemoveFile).toHaveBeenLastCalledWith('2');
+    click(
+      Array.from(document.querySelectorAll('button')).find(
+        (b) => b.getAttribute('aria-label') === 'Remove file',
+      )!,
+    );
+    expect(onRemoveFile).toHaveBeenCalledTimes(2);
+  });
+
+  it('is overridable and also shows under the button variant', () => {
+    const { container } = render(
+      <FileUpload
+        variant="button"
+        files={[items[0]]}
+        filesLabel="Dateien"
+        removeFileLabel="Entfernen"
+        formatFileMeta={() => 'custom meta'}
+      />,
+    );
+    expect(container.querySelector('ul')?.getAttribute('aria-label')).toBe(
+      'Dateien',
+    );
+    expect(getByRole('button', 'Entfernen')).toBeTruthy();
+    expect(container.textContent).toContain('custom meta');
+  });
+
+  it('is not rendered when empty or for the field variant', () => {
+    const { container } = render(<FileUpload files={[]} />);
+    expect(container.querySelector('ul')).toBeNull();
+    const second = render(<FileUpload variant="field" files={items} />);
+    expect(second.container.querySelector('ul')).toBeNull();
+  });
+});
+
+describe('FileUpload host drag handlers', () => {
+  it('still calls host onDrag* and onDrop handlers', () => {
+    const calls: string[] = [];
+    const { container } = render(
+      <FileUpload
+        onDragEnter={() => calls.push('enter')}
+        onDragOver={() => calls.push('over')}
+        onDragLeave={() => calls.push('leave')}
+        onDrop={() => calls.push('drop')}
+      />,
+    );
+    const root = container.firstElementChild!;
+    drag(root, 'dragenter');
+    drag(root, 'dragover');
+    drag(root, 'dragleave');
+    drag(root, 'drop');
+    expect(calls).toEqual(['enter', 'over', 'leave', 'drop']);
+  });
+});

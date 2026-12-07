@@ -1,12 +1,14 @@
 import { FileUpload } from '@mattermost/compass-ui/components/file-upload';
+import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
 
 File Upload lets people choose files from their device for an import, an icon
-or logo, or an attachment on a form. It comes as a dashed drop zone or a plain
-picker button, and it works fully from the keyboard.
+or logo, a certificate, or an attachment. It comes as a dashed drop zone, a
+plain picker button, a settings-row field, an image picker, or a screen-wide
+drop overlay, and the picker always works from the keyboard.
 
-File Upload only reports the files people select. Sending them, showing
-progress, and listing what was chosen stay with the screen that uses it. For a
-chosen-file row, reach for [Attachment Card](/components/attachment-card).
+File Upload only reports the files people select. Sending them stays with the
+screen that uses it, which can hand progress back to show each file as an
+[Attachment Card](/components/attachment-card) row.
 
 <Divider />
 
@@ -34,20 +36,55 @@ chosen-file row, reach for [Attachment Card](/components/attachment-card).
 
 ## Variants
 
-The drop zone suits a screen where the file is the main task. The button suits
-a form row or toolbar where space is tight; it does not accept drops.
+Pick the variant that matches the surface.
+
+| Variant     | Use when                                                                                |
+| ----------- | --------------------------------------------------------------------------------------- |
+| `drop-zone` | The file is the main task: an import or attachment screen. Takes drops and clicks.      |
+| `button`    | A form row or toolbar where space is tight. Picker only; it does not accept drops.      |
+| `field`     | A System Console setting such as a certificate: choose, see the current name, remove.   |
+| `avatar`    | A profile picture or team icon: current image beside Select and Remove.                 |
+| `overlay`   | Dragging files over a whole screen, such as a channel. Mount it while a drag is active. |
 
 <div
   style={{
     display: 'flex',
     flexDirection: 'column',
-    gap: '1rem',
+    gap: '1.25rem',
     padding: '1rem 0',
     maxWidth: '420px',
   }}
 >
   <FileUpload variant="drop-zone" description="One file, up to 5 MB" />
   <FileUpload variant="button" browseLabel="Upload logo" />
+  <FileUpload variant="field" value="saml-idp.crt" onRemove={() => {}} />
+  <FileUpload variant="field" description="PEM or CRT, up to 1 MB" />
+  <FileUpload
+    variant="avatar"
+    preview={<UserAvatar alt="Aiko Tan" size="72" />}
+    onRemove={() => {}}
+    description="PNG or JPG, up to 5 MB"
+  />
+</div>
+
+The overlay fills the nearest positioned parent and sits above its content; the
+host mounts it while files are dragged over the window, removes it when the drag
+ends or files drop, and sets its stacking order.
+
+<div
+  style={{
+    position: 'relative',
+    height: '200px',
+    maxWidth: '420px',
+    margin: '1rem 0',
+    border: '1px solid rgba(var(--center-channel-color-rgb), 0.16)',
+  }}
+>
+  <FileUpload
+    variant="overlay"
+    multiple
+    label="Drop files to upload to Town Square"
+  />
 </div>
 
 <Divider />
@@ -70,6 +107,38 @@ shows a ring around the whole zone when the hidden input is focused.
   <FileUpload invalid message="Only PDF files are accepted." />
   <FileUpload loading />
   <FileUpload disabled />
+</div>
+
+<Divider />
+
+## Selected files
+
+Pass `files` to list what was chosen under a `drop-zone` or `button`. Each item
+is plain data (`id`, `name`, `size`, `type`, `status`, `progress`, `error`) that
+the host updates as it uploads. Rows show the remove button, a cancel button
+while uploading with a progress bar, and the error text under a failed file.
+`onRemoveFile` receives the item `id`.
+
+<div style={{ padding: '1rem 0', maxWidth: '420px' }}>
+  <FileUpload
+    multiple
+    files={[
+      { id: '1', name: 'report.pdf', size: 15360, status: 'uploaded' },
+      {
+        id: '2',
+        name: 'photo.png',
+        type: 'image/png',
+        status: 'uploading',
+        progress: 40,
+      },
+      {
+        id: '3',
+        name: 'archive.zip',
+        status: 'error',
+        error: 'File is too large.',
+      },
+    ]}
+  />
 </div>
 
 <Divider />

@@ -20,21 +20,31 @@ import Icon from '@/components/Icon/Icon';
 import Spinner from '@/components/Spinner/Spinner';
 import { mergeClassNames } from '@/utils/props';
 import { toKebab } from '@/utils/string';
+import FileUploadList from './FileUploadList';
+import type { FileUploadItem } from './FileUploadList';
 import type { FileUploadRejection } from './validateFiles';
 import { validateFiles } from './validateFiles';
 import styles from './FileUpload.module.scss';
 
-export type FileUploadVariant = 'drop-zone' | 'button';
+export type FileUploadVariant =
+  | 'drop-zone'
+  | 'button'
+  | 'field'
+  | 'avatar'
+  | 'overlay';
 
 export interface FileUploadProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
-  'onChange' | 'onDrop' | 'title' | 'children'
+  'onChange' | 'title' | 'children'
 > {
   /** Optional CSS class name. */
   className?: string;
   /**
-   * `drop-zone` is a dashed target that takes dropped files and opens the picker
-   * on click or Enter / Space; `button` is a picker button only. Default: `drop-zone`.
+   * - `drop-zone` (default): dashed target that takes dropped files and opens the picker on click or Enter / Space.
+   * - `button`: picker button only.
+   * - `field`: a settings row (System Console style): picker button, the current file name (`value`, or `noFileLabel`) and an optional Remove button.
+   * - `avatar`: image picker: a `preview` next to Select and optional Remove buttons.
+   * - `overlay`: drop surface that fills its positioned parent, for dragging files over a whole screen. No picker; the host mounts it while files are dragged over the window and owns its stacking (`z-index`).
    */
   variant?: FileUploadVariant;
   /**
@@ -48,7 +58,7 @@ export interface FileUploadProps extends Omit<
   maxSize?: number;
   /** Most files accepted per selection (1 when not `multiple`). Extra files are reported as rejected. */
   maxFiles?: number;
-  /** Disables the picker and drops. */
+  /** Disables the picker, drops and remove buttons. */
   disabled?: boolean;
   /**
    * Shows a spinner and ignores new selections while the host handles the files
@@ -58,11 +68,11 @@ export interface FileUploadProps extends Omit<
   /** Shows invalid styling. Also implied by an `error` `message`. */
   invalid?: boolean;
   /**
-   * Primary line of the drop zone. Default: "Drag and drop files here" (or "a file"
-   * when not `multiple`). Ignored by the `button` variant.
+   * Primary line of the `drop-zone` and `overlay` variants. Default: "Drag and drop files here"
+   * ("a file" when not `multiple`); "Drop files to upload" for `overlay`.
    */
   label?: ReactNode;
-  /** Visible text of the picker control. Default: "Browse files" ("Browse file" when not `multiple`). */
+  /** Visible text of the picker control. Default: "Browse files" ("Browse file" when not `multiple`); "Choose file" for `field`, "Select image" for `avatar`. */
   browseLabel?: ReactNode;
   /** Replaces `label` while files are dragged over the drop zone. Default: "Drop to upload". */
   dragActiveLabel?: ReactNode;
@@ -83,6 +93,32 @@ export interface FileUploadProps extends Omit<
   /** Called with the files that failed validation and why, after `onFilesSelected` for the same selection. */
   onFilesRejected?: (rejections: FileUploadRejection[]) => void;
   /**
+   * Selected files to list under the `drop-zone` and `button` variants, as
+   * `AttachmentCard` rows with progress and errors. Controlled by the host,
+   * which also does the uploading; ignored by the other variants.
+   */
+  files?: FileUploadItem[];
+  /** Called with the item `id` when a row's remove (or, while `uploading`, cancel) button is pressed. */
+  onRemoveFile?: (id: string) => void;
+  /** Meta line of each row. Default: file type and size, e.g. "PNG 15 KB". */
+  formatFileMeta?: (item: FileUploadItem) => ReactNode;
+  /** Accessible name of the files list. Default: "Selected files". */
+  filesLabel?: string;
+  /** Accessible name of a row's remove button. Default: "Remove file". */
+  removeFileLabel?: string;
+  /** Accessible name of a row's cancel button while `uploading`. Default: "Cancel upload". */
+  cancelUploadLabel?: string;
+  /** `field` and `avatar`: the current file, for example its name. Accepts translated nodes. */
+  value?: ReactNode;
+  /** `field`: shown when there is no `value`. Default: "No file chosen". */
+  noFileLabel?: ReactNode;
+  /** `avatar`: the current image, for example a `UserAvatar`, `TeamAvatar` or `<img>`. */
+  preview?: ReactNode;
+  /** `field` and `avatar`: shows a Remove button and calls this when it is pressed. */
+  onRemove?: () => void;
+  /** Visible text of the Remove button. Default: "Remove". */
+  removeLabel?: ReactNode;
+  /**
    * Extra attributes for the hidden file input (for example `name`, `required`,
    * `data-testid`). The component's own `type`, `accept`, `multiple`,
    * `disabled` and `onChange` take precedence.
@@ -98,9 +134,13 @@ function hasFiles(e: DragEvent): boolean {
 }
 
 /**
- * File Upload lets people choose files from their device for an import, an icon or logo, or
- * an attachment on a form. It comes as a dashed drop zone or a plain picker button, and it
- * works fully from the keyboard.
+ * File Upload lets people choose files from their device: a dashed drop zone that also
+ * works from the keyboard, a picker button, a settings-row field, an image picker, or a
+ * screen-wide drop overlay. It only reports the files that pass type, size and count
+ * checks; uploading and previews stay with the host, which can pass progress back as `files`.
+ *
+ * The ref goes to the focusable control: the file input in the `drop-zone` variant, the
+ * `Button` in the `button`, `field` and `avatar` variants, and the root in `overlay`.
  */
 const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
   {
@@ -121,7 +161,22 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
     messageTone,
     onFilesSelected,
     onFilesRejected,
+    files,
+    onRemoveFile,
+    formatFileMeta,
+    filesLabel = 'Selected files',
+    removeFileLabel = 'Remove file',
+    cancelUploadLabel = 'Cancel upload',
+    value,
+    noFileLabel = 'No file chosen',
+    preview,
+    onRemove,
+    removeLabel = 'Remove',
     inputProps,
+    onDragEnter,
+    onDragOver,
+    onDragLeave,
+    onDrop,
     ...rest
   },
   ref,
@@ -133,19 +188,33 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
   const [isDragging, setIsDragging] = useState(false);
 
   const inactive = disabled || loading;
-  const isButton = variant === 'button';
+  const isOverlay = variant === 'overlay';
+  const isDropTarget = variant === 'drop-zone' || isOverlay;
+  // Variants whose focusable control is a Button that opens the hidden input.
+  const isButtonControl = !isDropTarget;
   const limit = multiple ? maxFiles : 1;
 
   const resolvedLabel =
     label ??
-    (multiple ? 'Drag and drop files here' : 'Drag and drop a file here');
+    (isOverlay
+      ? 'Drop files to upload'
+      : multiple
+        ? 'Drag and drop files here'
+        : 'Drag and drop a file here');
   const resolvedBrowse =
-    browseLabel ?? (multiple ? 'Browse files' : 'Browse file');
+    browseLabel ??
+    (variant === 'field'
+      ? 'Choose file'
+      : variant === 'avatar'
+        ? 'Select image'
+        : multiple
+          ? 'Browse files'
+          : 'Browse file');
 
   const handleFiles = useCallback(
-    (files: File[]) => {
-      if (files.length === 0) return;
-      const { accepted, rejected } = validateFiles(files, {
+    (selected: File[]) => {
+      if (selected.length === 0) return;
+      const { accepted, rejected } = validateFiles(selected, {
         accept,
         maxSize,
         maxFiles: limit,
@@ -157,10 +226,10 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
   );
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files ?? []);
+    const selected = Array.from(e.target.files ?? []);
     // Reset so choosing the same file again still fires change.
     e.target.value = '';
-    if (!inactive) handleFiles(files);
+    if (!inactive) handleFiles(selected);
   };
 
   const resetDrag = () => {
@@ -169,7 +238,8 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
   };
 
   const handleDragEnter = (e: DragEvent<HTMLDivElement>) => {
-    if (!hasFiles(e)) return;
+    onDragEnter?.(e);
+    if (!isDropTarget || !hasFiles(e)) return;
     e.preventDefault();
     // The zone is the drop target: keep a parent drop overlay from reacting too.
     e.stopPropagation();
@@ -177,28 +247,31 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
     if (!inactive) setIsDragging(true);
   };
   const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
+    onDragOver?.(e);
     if (!hasFiles(e)) return;
-    // Required for the element to be a valid drop target.
     e.preventDefault();
-    e.stopPropagation();
-    if (e.dataTransfer) e.dataTransfer.dropEffect = inactive ? 'none' : 'copy';
+    if (isDropTarget) {
+      e.stopPropagation();
+      if (e.dataTransfer)
+        e.dataTransfer.dropEffect = inactive ? 'none' : 'copy';
+    } else if (e.dataTransfer) {
+      // Variants without a drop target must still not let the browser navigate to the file.
+      e.dataTransfer.dropEffect = 'none';
+    }
   };
   const handleDragLeave = (e: DragEvent<HTMLDivElement>) => {
-    if (!hasFiles(e)) return;
+    onDragLeave?.(e);
+    if (!isDropTarget || !hasFiles(e)) return;
     e.stopPropagation();
     dragDepth.current = Math.max(0, dragDepth.current - 1);
     if (dragDepth.current === 0) setIsDragging(false);
   };
-  // Button variant takes no drops, but must not let the browser navigate to a dropped file.
-  const rejectDrag = (e: DragEvent<HTMLDivElement>) => {
-    if (!hasFiles(e)) return;
-    e.preventDefault();
-    if (e.dataTransfer) e.dataTransfer.dropEffect = 'none';
-  };
   const handleDrop = (e: DragEvent<HTMLDivElement>) => {
+    onDrop?.(e);
     if (!hasFiles(e)) return;
     // Always stop the browser from navigating to a dropped file.
     e.preventDefault();
+    if (!isDropTarget) return;
     e.stopPropagation();
     resetDrag();
     if (inactive) return;
@@ -208,11 +281,11 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
   const setInputRef = useCallback(
     (node: HTMLInputElement | null) => {
       inputRef.current = node;
-      if (isButton) return;
+      if (isButtonControl || isOverlay) return;
       if (typeof ref === 'function') ref(node);
       else if (ref) ref.current = node;
     },
-    [ref, isButton],
+    [ref, isButtonControl, isOverlay],
   );
 
   const showInvalid = isFieldInvalid(invalid, message, messageTone);
@@ -220,11 +293,12 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
   const messageId = showMessage ? `${generatedId}-message` : undefined;
   const descriptionId =
     description != null ? `${generatedId}-description` : undefined;
+  const valueId = variant === 'field' ? `${generatedId}-value` : undefined;
   const browseId = `${generatedId}-browse`;
   const inputId = inputProps?.id ?? `${generatedId}-input`;
   const describedBy = mergeFieldDescribedBy(
     inputProps?.['aria-describedby'],
-    [descriptionId, messageId].filter(Boolean).join(' ') || undefined,
+    [valueId, descriptionId, messageId].filter(Boolean).join(' ') || undefined,
     undefined,
   );
 
@@ -238,6 +312,41 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
     className,
   );
 
+  const descriptionNode =
+    description != null ? (
+      <span id={descriptionId} className={styles['file-upload__description']}>
+        {description}
+      </span>
+    ) : null;
+
+  const rootProps = {
+    ...rest,
+    className: rootClass,
+    'aria-busy': loading || undefined,
+    onDragEnter: handleDragEnter,
+    onDragOver: handleDragOver,
+    onDragLeave: handleDragLeave,
+    onDrop: handleDrop,
+  };
+
+  if (isOverlay) {
+    return (
+      <div {...rootProps} ref={ref as Ref<HTMLDivElement>}>
+        <div className={styles['file-upload__overlay-card']}>
+          <span className={styles['file-upload__icon']} aria-hidden="true">
+            {loading ? (
+              <Spinner size="32" aria-label="" />
+            ) : (
+              <Icon glyph={<UploadOutlineIcon />} size="32" />
+            )}
+          </span>
+          <span className={styles['file-upload__label']}>{resolvedLabel}</span>
+          {descriptionNode}
+        </div>
+      </div>
+    );
+  }
+
   const input = (
     <input
       {...inputProps}
@@ -245,7 +354,7 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
       id={inputId}
       type="file"
       className={mergeClassNames(
-        isButton
+        isButtonControl
           ? styles['file-upload__input--detached']
           : styles['file-upload__input'],
         inputProps?.className,
@@ -254,73 +363,126 @@ const FileUpload = forwardRef<HTMLElement, FileUploadProps>(function FileUpload(
       multiple={multiple}
       disabled={inactive}
       onChange={handleInputChange}
-      aria-labelledby={isButton ? undefined : browseId}
-      aria-describedby={isButton ? undefined : describedBy}
-      aria-invalid={showInvalid && !isButton ? true : undefined}
-      tabIndex={isButton ? -1 : inputProps?.tabIndex}
-      aria-hidden={isButton ? true : undefined}
+      aria-labelledby={isButtonControl ? undefined : browseId}
+      aria-describedby={isButtonControl ? undefined : describedBy}
+      aria-invalid={showInvalid && !isButtonControl ? true : undefined}
+      tabIndex={isButtonControl ? -1 : inputProps?.tabIndex}
+      aria-hidden={isButtonControl ? true : undefined}
     />
   );
 
-  return (
-    <div
-      {...rest}
-      className={rootClass}
-      aria-busy={loading || undefined}
-      onDragEnter={isButton ? undefined : handleDragEnter}
-      onDragOver={isButton ? rejectDrag : handleDragOver}
-      onDragLeave={isButton ? undefined : handleDragLeave}
-      onDrop={isButton ? rejectDrag : handleDrop}
+  const pickerButton = (
+    <Button
+      ref={ref as Ref<HTMLButtonElement>}
+      type="button"
+      emphasis="secondary"
+      size={variant === 'field' ? 'small' : 'medium'}
+      leadingIcon={<Icon glyph={<UploadOutlineIcon />} />}
+      loading={loading}
+      disabled={disabled}
+      aria-describedby={describedBy}
+      aria-invalid={showInvalid ? true : undefined}
+      onClick={() => inputRef.current?.click()}
     >
+      {resolvedBrowse}
+    </Button>
+  );
+
+  const removeButton =
+    onRemove != null ? (
+      <Button
+        type="button"
+        emphasis="tertiary"
+        size={variant === 'field' ? 'small' : 'medium'}
+        disabled={inactive}
+        onClick={onRemove}
+      >
+        {removeLabel}
+      </Button>
+    ) : null;
+
+  let control: ReactNode;
+  if (variant === 'field') {
+    control = (
+      <div className={styles['file-upload__field-row']}>
+        {pickerButton}
+        <span
+          id={valueId}
+          className={mergeClassNames(
+            styles['file-upload__value'],
+            value == null && styles['file-upload__value--empty'],
+          )}
+        >
+          {value ?? noFileLabel}
+        </span>
+        {value != null && removeButton}
+      </div>
+    );
+  } else if (variant === 'avatar') {
+    control = (
+      <div className={styles['file-upload__avatar-row']}>
+        {preview != null && (
+          <div className={styles['file-upload__preview']}>{preview}</div>
+        )}
+        <div className={styles['file-upload__avatar-actions']}>
+          <div className={styles['file-upload__actions']}>
+            {pickerButton}
+            {removeButton}
+          </div>
+          {descriptionNode}
+        </div>
+      </div>
+    );
+  } else if (variant === 'button') {
+    control = (
+      <>
+        {pickerButton}
+        {descriptionNode}
+      </>
+    );
+  } else {
+    control = (
+      <label className={styles['file-upload__zone']} htmlFor={inputId}>
+        <span className={styles['file-upload__icon']} aria-hidden="true">
+          {loading ? (
+            <Spinner size="24" aria-label="" />
+          ) : (
+            <Icon glyph={<UploadOutlineIcon />} size="24" />
+          )}
+        </span>
+        <span className={styles['file-upload__label']}>
+          {isDragging ? dragActiveLabel : resolvedLabel}
+        </span>
+        <span id={browseId} className={styles['file-upload__browse']}>
+          {resolvedBrowse}
+        </span>
+        {descriptionNode}
+      </label>
+    );
+  }
+
+  // `field` shows its description under the row; the other variants render it inside their control.
+  const fieldDescription = variant === 'field' ? descriptionNode : null;
+  const showList =
+    (variant === 'drop-zone' || variant === 'button') &&
+    files != null &&
+    files.length > 0;
+
+  return (
+    <div {...rootProps}>
       {input}
-      {isButton ? (
-        <>
-          <Button
-            ref={ref as Ref<HTMLButtonElement>}
-            type="button"
-            emphasis="secondary"
-            leadingIcon={<Icon glyph={<UploadOutlineIcon />} />}
-            loading={loading}
-            disabled={disabled}
-            aria-describedby={describedBy}
-            aria-invalid={showInvalid ? true : undefined}
-            onClick={() => inputRef.current?.click()}
-          >
-            {resolvedBrowse}
-          </Button>
-          {description != null && (
-            <span
-              id={descriptionId}
-              className={styles['file-upload__description']}
-            >
-              {description}
-            </span>
-          )}
-        </>
-      ) : (
-        <label className={styles['file-upload__zone']} htmlFor={inputId}>
-          <span className={styles['file-upload__icon']} aria-hidden="true">
-            {loading ? (
-              <Spinner size="24" aria-label="" />
-            ) : (
-              <Icon glyph={<UploadOutlineIcon />} size="24" />
-            )}
-          </span>
-          <span className={styles['file-upload__label']}>
-            {isDragging ? dragActiveLabel : resolvedLabel}
-          </span>
-          <span id={browseId} className={styles['file-upload__browse']}>
-            {resolvedBrowse}
-          </span>
-          {description != null && (
-            <span
-              id={descriptionId}
-              className={styles['file-upload__description']}
-            >
-              {description}
-            </span>
-          )}
-        </label>
+      {control}
+      {fieldDescription}
+      {showList && (
+        <FileUploadList
+          items={files}
+          onRemove={onRemoveFile}
+          formatFileMeta={formatFileMeta}
+          filesLabel={filesLabel}
+          removeFileLabel={removeFileLabel}
+          cancelUploadLabel={cancelUploadLabel}
+          disabled={disabled}
+        />
       )}
       {showMessage && (
         <FieldMessage
