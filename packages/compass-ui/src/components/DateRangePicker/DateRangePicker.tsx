@@ -371,6 +371,8 @@ export default function DateRangePicker({
       setInternalStart('');
       setInternalEnd('');
     }
+    // Clear can be pressed while the calendar is open; don't leave it on the old month.
+    setIsOpen(false);
     triggerRef.current?.focus();
   }, [mode, onChange, onRangeChange]);
 
