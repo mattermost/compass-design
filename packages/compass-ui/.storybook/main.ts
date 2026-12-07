@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite';
 import path from 'path';
 import { compassUiSvgrPlugin } from '../svgr-plugin';
+import { unwrapCompassIconsDefault } from '../../../vite-plugin-unwrap-compass-icons-default';
 
 const repoSrc = path.resolve(__dirname, '../../../src');
 
@@ -15,7 +16,13 @@ const config: StorybookConfig = {
     // CI sets STORYBOOK_BASE_PATH=/storybook/ for compass.mattermost.com.
     viteConfig.base = process.env.STORYBOOK_BASE_PATH ?? '/';
 
-    viteConfig.plugins = [...(viteConfig.plugins ?? []), compassUiSvgrPlugin()];
+    // compass-icons components are CommonJS; Vite 8 resolves a default import of one to the
+    // whole `module.exports` object, so icons would render as objects (React error #130).
+    viteConfig.plugins = [
+      unwrapCompassIconsDefault(),
+      ...(viteConfig.plugins ?? []),
+      compassUiSvgrPlugin(),
+    ];
 
     // Storybook icon selects import the full compass-icons set. Without this,
     // Vite emits hundreds of tiny chunks per story and GitHub Pages loads fail
