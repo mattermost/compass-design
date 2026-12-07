@@ -68,6 +68,7 @@ describe('DateRangePicker clearable', () => {
     );
     click(getByRole('button', 'Clear'));
     expect(onChange).toHaveBeenCalledWith('');
+    expect(document.activeElement).toBe(trigger());
     expect(trigger().getAttribute('aria-expanded')).toBe('false');
   });
 
@@ -84,6 +85,7 @@ describe('DateRangePicker clearable', () => {
     );
     click(getByRole('button', 'Clear'));
     expect(onRangeChange).toHaveBeenCalledWith('', '');
+    expect(document.activeElement).toBe(trigger());
   });
 
   it('empties an uncontrolled field and removes the button', () => {

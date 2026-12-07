@@ -144,7 +144,7 @@ function monthFromIso(iso: string): { year: number; month: number } | null {
 
 function dayFromIso(iso: string, year: number, month: number): number | null {
   if (!iso) return null;
-  const [y, m, d] = iso.split('-').map(Number);
+  const [y, m, d] = iso.slice(0, 10).split('-').map(Number);
   if (y === year && m === month + 1) return d;
   return null;
 }
