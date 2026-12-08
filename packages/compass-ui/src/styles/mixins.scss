@@ -4,6 +4,23 @@
 // Mixins
 // ============================================================
 
+/**
+ * Shared surface chrome for floating panels (`Popover`, `EmojiPopover`,
+ * `PopoverNotice`, `ProfilePopover`): fill, hairline border, radius, elevation
+ * and text color, and nothing else. It sets no padding, min-width or max-width,
+ * so a content popover with its own fixed size, header and footer (the emoji
+ * picker) needs no overrides. `PopoverMenu` keeps its own menu-shaped rule
+ * (padding, 212px to 496px width) and is not a consumer.
+ * `$elevation` is the level of the `--elevation-N` token (1 to 6), default 4.
+ */
+@mixin popover-surface($elevation: 4) {
+  background-color: var(--center-channel-bg);
+  border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+  border-radius: var(--radius-m);
+  box-shadow: var(--elevation-#{$elevation});
+  color: var(--center-channel-color);
+}
+
 @mixin respond-to($breakpoint) {
   @if $breakpoint == sm {
     @media (min-width: $breakpoint-sm) {

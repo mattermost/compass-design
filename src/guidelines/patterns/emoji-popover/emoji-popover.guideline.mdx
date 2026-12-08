@@ -88,6 +88,13 @@ It opens below its trigger at full opacity and natural scale, entering from 90% 
 (`--ease-entrance`, `--duration-quick`). On close the motion reverses (`--ease-exit`).
 Set `transform-origin` to the top edge of the surface, toward the anchor point.
 
+The surface scales while it enters, so the emoji list must not size itself from
+`getBoundingClientRect()` on mount: it would measure about 90% of the real area
+and never correct. Use layout size (`offsetWidth`, `clientHeight`) or fixed
+dimensions. The picker's fill, border, corners and elevation are the shared
+[Popover surface](/components/popover#shared-surface), with no padding or width
+imposed, so the fixed picker size needs no overrides.
+
 <Divider />
 
 ## Implementation
