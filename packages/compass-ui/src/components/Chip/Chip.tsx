@@ -3,6 +3,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
+  type MouseEventHandler,
   type ReactNode,
 } from 'react';
 import CloseCircleIcon from '@mattermost/compass-icons/components/close-circle';
@@ -204,19 +205,22 @@ export default function Chip({
       ) : null}
       <span className={styles['chip__label']}>{children}</span>
       {onRemove != null ? (
-        <button
-          type="button"
+        // A presentational span, not a <button>: the chip itself is the single
+        // interactive control (role="button", Delete/Backspace/Enter removes), and
+        // a focusable descendant inside it is a nested-interactive a11y violation.
+        <span
           className={styles['chip__remove']}
           data-chip-remove=""
-          tabIndex={-1}
           aria-hidden
           onMouseDown={(e) => {
             e.preventDefault();
           }}
-          onClick={handleRemove}
+          onClick={
+            handleRemove as unknown as MouseEventHandler<HTMLSpanElement>
+          }
         >
           <CloseCircleIcon size={Number(iconSize)} aria-hidden />
-        </button>
+        </span>
       ) : null}
     </div>
   );

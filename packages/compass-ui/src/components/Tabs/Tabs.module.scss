@@ -81,7 +81,8 @@
     font-weight: var(--font-weight-semibold);
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- 11px line-height is off the --line-height-* scale; no token matches
     line-height: 11px;
-    color: var(--center-channel-color-muted);
+    // Text on an 8% tinted fill: 0.75 dips to ~4.4:1 there, so step up to 0.8 (5.0:1).
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
     flex-shrink: 0;
 
     &--active {

@@ -50,7 +50,12 @@ const meta = {
             maxWidth: 560,
           }}
         >
-          <UserAvatar src={avatarEmma} name="Emma Novak" size="32" />
+          <UserAvatar
+            src={avatarEmma}
+            alt="Emma Novak"
+            name="Emma Novak"
+            size="32"
+          />
           <div
             style={{
               display: 'flex',
@@ -144,7 +149,7 @@ export const AllVariants: Story = {
       <section>
         <span style={variantLabelStyle}>{label}</span>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-          <UserAvatar src={avatarSrc} name={author} size="32" />
+          <UserAvatar src={avatarSrc} alt={author} name={author} size="32" />
           <div
             style={{
               display: 'flex',

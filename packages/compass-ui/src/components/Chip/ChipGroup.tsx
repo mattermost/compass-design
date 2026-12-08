@@ -128,9 +128,8 @@ export default function ChipGroup({
       case 'Backspace':
       case 'Enter':
       case ' ': {
-        const btn =
-          chip?.querySelector<HTMLButtonElement>('[data-chip-remove]');
-        if (btn != null && !btn.disabled) {
+        const btn = chip?.querySelector<HTMLElement>('[data-chip-remove]');
+        if (btn != null) {
           e.preventDefault();
           e.stopPropagation();
           btn.click();

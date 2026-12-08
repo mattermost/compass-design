@@ -30,7 +30,8 @@
 
     &--location-default {
       background-color: rgba(var(--center-channel-color-rgb), 0.08);
-      color: var(--center-channel-color-muted);
+      // Text on an 8% tinted fill: 0.75 dips to ~4.4:1 there, so step up to 0.8 (5.0:1).
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
     }
 
     &--location-tooltips {

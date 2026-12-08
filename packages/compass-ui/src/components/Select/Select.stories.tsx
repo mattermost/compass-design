@@ -80,7 +80,11 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 export const Default: Story = {
+  // a11y (todo): Select placeholder uses the 64% placeholder exception from the styling rule (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
+    // No visible label here, so the control needs an accessible name.
+    'aria-label': 'Select option',
     size: 'medium',
     options: DEFAULT_OPTIONS,
     defaultValue: '',
@@ -100,6 +104,8 @@ export const WithLabel: Story = {
 
 /** Error text under the field, linked to the trigger for assistive technology. */
 export const WithMessage: Story = {
+  // a11y (todo): Select placeholder uses the 64% placeholder exception from the styling rule (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
     label: 'Department',
     options: DEFAULT_OPTIONS,
@@ -155,13 +161,18 @@ export const NarrowField: Story = {
 };
 
 export const AllVariants: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: {
+    // a11y (todo): Select placeholder uses the 64% placeholder exception from the styling rule (#431).
+    a11y: { test: 'todo' },
+    controls: { disable: true },
+  },
   render: () => (
     <div style={{ display: 'grid', gap: 20 }}>
       <Row label="Sizes">
         {SIZES.map((size) => (
           <Select
             key={size}
+            aria-label={`Size ${size}`}
             size={size}
             options={DEFAULT_OPTIONS}
             placeholder={size}
@@ -174,7 +185,11 @@ export const AllVariants: Story = {
           options={DEFAULT_OPTIONS}
           placeholder="Placeholder"
         />
-        <Select options={DEFAULT_OPTIONS} placeholder="No label" />
+        <Select
+          aria-label="No visible label"
+          options={DEFAULT_OPTIONS}
+          placeholder="No label"
+        />
         <Select
           label="With value"
           defaultValue="b"

@@ -16,6 +16,10 @@ const preview: Preview = {
     layout: 'padded',
     backgrounds: { disable: true },
     a11y: {
+      // Axe violations fail the story tests. A story that can't meet WCAG 2.2 AA yet
+      // opts out with `parameters.a11y.test = 'todo'` (violations stay visible in the
+      // Accessibility panel) and a comment saying why; never `'off'` without a reason.
+      test: 'error',
       // Target WCAG 2.2 AA (tags are cumulative, so list every level up to AA).
       options: {
         runOnly: {

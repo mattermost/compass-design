@@ -199,7 +199,11 @@ function PermutationGrid({
 }
 
 export const AllVariants: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: {
+    // a11y (todo): the IconButton count text inherits the 64% icon color; it needs its own count color (#431).
+    a11y: { test: 'todo' },
+    controls: { disable: true },
+  },
   render: () => (
     <div style={{ display: 'grid', gap: 32 }}>
       <section>
