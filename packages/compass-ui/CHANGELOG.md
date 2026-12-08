@@ -10,6 +10,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 - **`Popover` component ([#243](https://github.com/mattermost/compass-design/issues/243)):** a general content surface for a small panel anchored to a trigger (filter panel, quick-edit form, help card), exported from `@mattermost/compass-ui/components/popover`. Props: `title`, `size` (`'small' | 'medium' | 'large'`, default `'medium'`), `footer`, `onClose` (shows the close button; `closeLabel`, default "Close", and `closeButtonProps`), controlled `open` + `onExited` with the popover transition, `closeOnEscape`, `manageFocus` and `initialFocusRef`. Renders a non-modal `role="dialog"` named by `title`. Chrome and surface a11y only: the host owns the anchor, positioning, portal, stacking and outside-click. No focus trap. New component, no change to existing markup.
 
+### Changed
+
+- **Shared popover surface:** `Popover`, `EmojiPopover`, `PopoverNotice` and `ProfilePopover` now take their fill, hairline border, radius, elevation and text color from one internal SCSS mixin (`popover-surface` in `styles/mixins.scss`) instead of repeating them. It sets no padding, min-width or max-width, so a content popover with its own fixed size (the emoji picker) needs no overrides. No new props or exports; `ProfilePopover` keeps `--elevation-6`, the others `--elevation-4`, and `PopoverMenu` is unchanged. Default markup is unchanged. `EmojiPopover`, `PopoverNotice` and `ProfilePopover` now set `color: var(--center-channel-color)` on the root (previously inherited), which only differs when an ancestor uses another text color.
+
 ## [0.1.0-alpha.32] - 2026-11-13
 
 ### Fixed

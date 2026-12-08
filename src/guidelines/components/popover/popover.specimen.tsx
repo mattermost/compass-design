@@ -1,5 +1,6 @@
 import { Button } from '@mattermost/compass-ui/components/button';
 import { Popover } from '@mattermost/compass-ui/components/popover';
+import { PopoverNotice } from '@mattermost/compass-ui/components/popover-notice';
 import styles from '@/styles/library-demo/components.module.scss';
 
 export default function PopoverLibrary() {
@@ -38,6 +39,17 @@ export default function PopoverLibrary() {
         >
           Choose which results to show.
         </Popover>
+      </div>
+      <div className={styles['components__button-row']}>
+        <span className={styles['components__instance-label']}>
+          Shared surface
+        </span>
+        <Popover size="small" manageFocus={false} aria-label="Popover">
+          Popover.
+        </Popover>
+        <PopoverNotice title="Popover Notice">
+          Same fill, border, corners and elevation.
+        </PopoverNotice>
       </div>
     </div>
   );

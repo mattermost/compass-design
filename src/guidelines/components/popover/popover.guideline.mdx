@@ -50,6 +50,17 @@ it is open.
 Popover is not a modal. If the task needs a scrim, a focus trap or
 confirmation, use [Modal](/patterns/modal).
 
+## Shared surface
+
+Popover, [Popover Notice](/components/popover-notice),
+[Profile Popover](/patterns/profile-popover) and the
+[Emoji Popover](/patterns/emoji-popover) draw the same surface: fill, hairline
+border, rounded corners, elevation and text color. The surface carries no
+padding and no width of its own, so a panel with a fixed size and its own header
+and footer, such as the emoji picker, sits on it without overrides. Popover
+Menu is menu-shaped (row padding, a minimum and maximum width) and keeps its
+own container.
+
 <Divider />
 
 ## Behavior
@@ -79,6 +90,13 @@ surface itself and leaves the rest to the host.
 - Outside-click and scroll behavior.
 - Hover or click on the trigger, and the trigger's `aria-expanded` and
   `aria-controls`.
+
+**Content that measures itself.** The surface scales while it enters, and
+`getBoundingClientRect()` includes that scale. A virtualized list or auto-sizer
+that measures from the rect while the popover is opening is sized to about 90%
+of the real area and never corrects, because a transform does not change layout
+size and so fires no resize. Size content from layout instead
+(`offsetWidth`, `clientHeight`), or from fixed dimensions.
 
 There is no focus trap: the popover is non-modal, and Tab can leave it. The
 host closes it on outside-click or focus leaving, as the product needs.

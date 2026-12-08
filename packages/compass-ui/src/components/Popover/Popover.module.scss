@@ -3,11 +3,7 @@
   flex-direction: column;
   box-sizing: border-box;
   max-width: 100%;
-  background-color: var(--center-channel-bg);
-  border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
-  border-radius: var(--radius-m);
-  box-shadow: var(--elevation-4);
-  color: var(--center-channel-color);
+  @include popover-surface;
   font-family: var(--font-family-body);
   font-size: var(--font-size-100);
   line-height: var(--line-height-100);
