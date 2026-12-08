@@ -24,7 +24,7 @@ Shared chrome: `.foundations` in `src/styles/library-demo/foundations.module.scs
 
 - No duplicate short-name column next to the token string.
 - Token/value text: readable size, mono where appropriate, full `var(--center-channel-color)` — not tiny or low-opacity.
-- Descriptions: `rgba(var(--center-channel-color-rgb), 0.72)` minimum for text.
+- Descriptions: `var(--center-channel-color-muted)` (0.75 alpha) minimum for text.
 - Elevation / shape rows: use `foundations__elevation-*` / `foundations__shape-*` patterns.
 
 ## Doc shell: prose vs. non-prose
