@@ -22,26 +22,29 @@ function compassUiDistReload(): Plugin {
     }, 500);
   };
 
-  const isDistRoot = (file: string) =>
-    /\/(index\.(js|css)|compass-ui\.css)$/.test(file);
+  // Written by each package's watch build once its output is complete
+  // (compass-ui: after kebab-case normalization), so we reload once per edit.
+  const isDistRoot = (file: string) => file.endsWith('/.watch-build-done');
 
   return {
     name: 'compass-ui-dist-reload',
     configureServer(server) {
       server.watcher.add(compassUiDist);
       server.watcher.add(compassProtoDist);
-      server.watcher.on('change', (file) => {
+      const onMarker = (file: string) => {
         if (
           (file.startsWith(compassUiDist) && isDistRoot(file)) ||
           (file.startsWith(compassProtoDist) && isDistRoot(file))
         ) {
           scheduleReload(server);
         }
-      });
+      };
+      server.watcher.on('change', onMarker);
+      server.watcher.on('add', onMarker);
     },
     // Suppress Vite's own HMR for individual dist files (e.g. illustrations/*.svg.js).
     // Those files may be partially written mid-rebuild, causing "no default export"
-    // errors. The full-reload above fires once the build completes (index.js lands).
+    // errors. The full-reload above fires once the build completes (marker lands).
     handleHotUpdate({ file }) {
       if (
         (file.startsWith(compassUiDist) && !isDistRoot(file)) ||

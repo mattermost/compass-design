@@ -1,4 +1,5 @@
 import { execSync } from 'node:child_process';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
@@ -28,11 +29,27 @@ let completedOutputs = 0;
 let dtsFinished = false;
 let normalized = false;
 
+/**
+ * Watch mode only: the docs app reloads once when this marker changes, after
+ * normalization finishes, instead of on each intermediate dist write.
+ */
+function writeWatchDoneMarker() {
+  if (!isWatchMode) return;
+  const dist = path.join(packageRoot, 'dist');
+  if (!fs.existsSync(dist)) return;
+  fs.writeFileSync(path.join(dist, '.watch-build-done'), `${Date.now()}\n`);
+}
+
 function flushNormalize() {
   if (normalized || completedOutputs < LIB_OUTPUT_COUNT) return;
   if (!isWatchMode && !dtsFinished) return;
   normalized = true;
   runNormalizeDist();
+  writeWatchDoneMarker();
+  if (isWatchMode) {
+    completedOutputs = 0;
+    normalized = false;
+  }
 }
 
 export function markCompassUiDtsFinished() {
@@ -46,6 +63,10 @@ export function compassUiNormalizeDist(): Plugin {
     apply: 'build',
     enforce: 'post',
     buildStart() {
+      // Watch rebuilds run the ES and CJS outputs as two separate builds, each
+      // with its own buildStart, so the counter must survive across them.
+      // It is reset after normalization instead (see flushNormalize).
+      if (isWatchMode) return;
       completedOutputs = 0;
       dtsFinished = false;
       normalized = false;
