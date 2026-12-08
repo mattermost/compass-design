@@ -344,7 +344,7 @@ export const MenuItemList: Story = {
 
 /** Scrollable body with header/footer dividers (default divider props). */
 export const ScrollableBody: Story = {
-  // a11y (todo): Scrollbar sets tabIndex={-1} on its scroll region on purpose (no extra tab stops in the webapp); making it focusable is a behavior change tracked separately (#431).
+  // a11y (todo): Scrollbar sets tabIndex={-1} on its scroll region, matching the webapp's Scrollbars (webapp/channels/src/components/common/scrollbars.tsx); making it focusable would change both, so it is tracked separately (#431).
   parameters: { a11y: { test: 'todo' } },
   render: () => (
     <ModalCanvas tall>
@@ -675,7 +675,7 @@ export const Overlay: Story = {
 /** Escape hatch: overlay styles on a host-owned element, unmounted after `onExited`. */
 export const HostOverlay: Story = {
   parameters: {
-    // a11y (todo): Scrollbar sets tabIndex={-1} on its scroll region on purpose (no extra tab stops in the webapp); making it focusable is a behavior change tracked separately (#431).
+    // a11y (todo): Scrollbar sets tabIndex={-1} on its scroll region, matching the webapp's Scrollbars (webapp/channels/src/components/common/scrollbars.tsx); making it focusable would change both, so it is tracked separately (#431).
     a11y: { test: 'todo' },
     docs: {
       story: { inline: true, height: '740px' },
