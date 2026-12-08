@@ -279,6 +279,21 @@ describe('Chip remove control', () => {
     expect(onRemove).toHaveBeenCalledTimes(1);
     expect(document.activeElement).not.toBe(removeControl());
   });
+
+  it('does not remove inside a disabled fieldset', async () => {
+    const onRemove = vi.fn();
+    render(
+      <fieldset disabled>
+        <Chip onRemove={onRemove}>Alice</Chip>
+      </fieldset>,
+    );
+    // Dispatch directly: user-event itself skips clicks under a disabled fieldset,
+    // which would hide a missing guard.
+    await act(async () => {
+      removeControl().click();
+    });
+    expect(onRemove).not.toHaveBeenCalled();
+  });
 });
 
 describe('ChipGroup focus after a chip is removed', () => {

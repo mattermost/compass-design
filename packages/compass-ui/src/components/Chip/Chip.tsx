@@ -140,6 +140,9 @@ export default function Chip({
   const removable = onRemove != null;
 
   const handleRemove = (e: MouseEvent<HTMLButtonElement>) => {
+    // The remove control is a span, so a surrounding disabled <fieldset> no longer
+    // disables it the way it did the old <button>. Keep that behaviour.
+    if (e.currentTarget.closest('fieldset:disabled') != null) return;
     const chipEl = e.currentTarget.closest('[data-chip]');
     const nextFocus =
       chipEl instanceof HTMLElement ? focusTargetAfterRemove(chipEl) : null;
