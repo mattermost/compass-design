@@ -96,7 +96,7 @@ All compass-ui components that accept icon slot props (`leadingIcon`, `trailingI
 
 **When building a new component with an icon slot:**
 
-1. Import `IconSlotContext` from `@/components/Icon/Icon`.
+1. Import `IconSlotContext` from `@/components/Icon/iconSlot`.
 2. Wrap the slot render: `<IconSlotContext.Provider value={{ size: '16' }}>{iconProp}</IconSlotContext.Provider>` (use the correct size for the component).
 3. JSDoc the prop: `"Pass \`<Icon glyph={<SomeIcon />} />\`; ComponentName provides the correct size via context."`
 
