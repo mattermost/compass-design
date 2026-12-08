@@ -40,7 +40,7 @@
     font-size: var(--font-size-75);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-75);
-    color: var(--center-channel-color-muted);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
     white-space: nowrap;
 
     // No transitions: active changes (either direction, even while hovered) are
@@ -65,7 +65,7 @@
     font-size: var(--font-size-75);
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-75);
-    color: var(--center-channel-color-muted);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
     white-space: nowrap;
   }
 }

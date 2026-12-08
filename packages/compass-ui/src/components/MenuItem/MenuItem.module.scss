@@ -80,7 +80,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: var(--center-channel-color-muted);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
   }
 
   // 16px icon centered in a 24px box — the same height as the label line
@@ -102,7 +102,7 @@
       padding: 0;
       background: transparent;
       font-weight: var(--font-weight-regular);
-      color: var(--center-channel-color-muted);
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
 
       + kbd {
         margin-inline-start: var(--spacing-xxxs);

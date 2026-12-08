@@ -161,7 +161,7 @@
     gap: var(--spacing-xxxs);
     // The count is text, so it takes the text floor (75%) instead of the 64% icon
     // floor. Variants and states below set their own --icon-button-fg and win.
-    --icon-button-fg: var(--center-channel-color-muted);
+    --icon-button-fg: rgba(var(--center-channel-color-rgb), var(--opacity-75));
 
     // Ties the `size-*.padding-compact` fixed square (0,2,0) and wins by coming
     // after the size rules, so compact count buttons still grow with the label.

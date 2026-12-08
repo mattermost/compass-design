@@ -78,7 +78,7 @@
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-75);
     letter-spacing: var(--letter-spacing-normal);
-    color: var(--center-channel-color-muted);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
   }
 
   &__group {
@@ -97,7 +97,7 @@
     line-height: var(--line-height-50);
     letter-spacing: 0.11px;
     text-transform: uppercase;
-    color: var(--center-channel-color-muted);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
   }
 
   &__divider {
