@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Changed
 
+- **`IconButton` with a count and `CardButton` icon:** a count button's resting color is now the muted text color (75%) instead of the 64% icon color, because the count is text (4.8:1 on white instead of 3.6:1); inverted count buttons use 75% sidebar text. The `CardButton` icon is 64% (was 56%), the icon floor. Variant, active and hover colors are unchanged; default markup is unchanged.
 - **Muted text is darker (WCAG AA contrast):** resting secondary text in compass-ui components (labels, helper text, `Button` `dim`, `TileButton`, `Tabs`, `SegmentedControl`, `ShortcutTag`, `TeamAvatar` fallback, and others) now uses `--center-channel-color-muted` (75%) instead of 56 to 72% alpha, and a few labels on 8% tinted fills use 80%. Placeholder, icon and disabled colors are unchanged. Default markup is unchanged.
 - **`--font-weight-bold` is now 640** (was 700), a deliberate revalue of a shipped token; nothing in compass-ui read it. 700 is now `--font-weight-extra-bold`.
 - **`MessageHeader` username and unread `ChannelSidebarItem` name:** use the bold weight (640) instead of semibold.

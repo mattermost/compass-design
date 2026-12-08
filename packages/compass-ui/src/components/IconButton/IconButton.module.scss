@@ -159,6 +159,9 @@
   &--has-count {
     width: auto;
     gap: var(--spacing-xxxs);
+    // The count is text, so it takes the text floor (75%) instead of the 64% icon
+    // floor. Variants and states below set their own --icon-button-fg and win.
+    --icon-button-fg: var(--center-channel-color-muted);
 
     // Ties the `size-*.padding-compact` fixed square (0,2,0) and wins by coming
     // after the size rules, so compact count buttons still grow with the label.
@@ -231,6 +234,12 @@
     background-color: transparent;
     --icon-button-fg: rgba(var(--sidebar-text-rgb), 0.64);
     color: rgba(var(--sidebar-text-rgb), 0.64);
+
+    // Count text on a dark surface: 75% text floor instead of the 64% icon floor.
+    &.icon-button--has-count {
+      --icon-button-fg: rgba(var(--sidebar-text-rgb), var(--opacity-75));
+      color: var(--icon-button-fg);
+    }
 
     .icon-button__unread-badge {
       box-shadow: 0 0 0 2px var(--sidebar-header-bg);
