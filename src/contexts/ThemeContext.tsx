@@ -1,24 +1,13 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
   type ReactNode,
 } from 'react';
+import { THEME_IDS, ThemeContext, type ThemeId } from './theme';
 
 const STORAGE_KEY = 'compass-design-theme';
-
-export type ThemeId = 'denim' | 'sapphire' | 'quartz' | 'indigo' | 'onyx';
-
-export const THEME_IDS: ThemeId[] = [
-  'denim',
-  'sapphire',
-  'quartz',
-  'indigo',
-  'onyx',
-];
 
 function getStoredTheme(): ThemeId {
   if (typeof window === 'undefined') return 'denim';
@@ -30,13 +19,6 @@ function getStoredTheme(): ThemeId {
 function applyTheme(theme: ThemeId) {
   document.documentElement.setAttribute('data-theme', theme);
 }
-
-interface ThemeContextValue {
-  theme: ThemeId;
-  setTheme: (theme: ThemeId) => void;
-}
-
-const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<ThemeId>(getStoredTheme);
@@ -70,10 +52,4 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
-}
-
-export function useTheme() {
-  const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('useTheme must be used within ThemeProvider');
-  return ctx;
 }

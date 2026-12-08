@@ -6,9 +6,8 @@ import type {
 } from 'react';
 import { useState, useCallback, useEffect, useId, useRef } from 'react';
 import Button from '@/components/Button/Button';
-import IconButton, {
-  ICON_BUTTON_ICON_SIZES,
-} from '@/components/IconButton/IconButton';
+import IconButton from '@/components/IconButton/IconButton';
+import { ICON_BUTTON_ICON_SIZES } from '@/components/IconButton/iconButtonSizes';
 import Icon from '@/components/Icon/Icon';
 import FieldClearButton from '@/components/field/FieldClearButton';
 import type { BuiltInButtonProps } from '@/utils/props';

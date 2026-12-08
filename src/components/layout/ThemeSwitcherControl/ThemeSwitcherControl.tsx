@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react';
 import PaletteOutlineIcon from '@mattermost/compass-icons/components/palette-outline';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
-import { useTheme, type ThemeId } from '@/contexts/ThemeContext';
+import { useTheme, type ThemeId } from '@/contexts/theme';
 import { useOutsideClose } from '@/hooks/useOutsideClose';
 import styles from './ThemeSwitcherControl.module.scss';
 

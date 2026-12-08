@@ -6,7 +6,7 @@ import type {
   KeyboardEvent,
 } from 'react';
 import { forwardRef, useId, useState, useCallback, useRef } from 'react';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import type { IconSize } from '@/components/Icon/Icon';
 import FieldClearButton from '@/components/field/FieldClearButton';
 import {

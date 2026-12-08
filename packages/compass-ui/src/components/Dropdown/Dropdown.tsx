@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { toKebab } from '@/utils/string';
 import Icon from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import styles from './Dropdown.module.scss';
 

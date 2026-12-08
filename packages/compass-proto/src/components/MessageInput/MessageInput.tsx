@@ -53,9 +53,9 @@ import { AttachmentCard } from '@mattermost/compass-ui/components/attachment-car
 import EmojiPopover from '../EmojiPopover/EmojiPopover';
 import { WithTooltip } from '../WithTooltip';
 import MessagePriorityPopover, {
-  STANDARD_PRIORITY,
   type MessagePriorityValue,
 } from './MessagePriorityPopover';
+import { STANDARD_PRIORITY } from './messagePriority';
 import styles from './MessageInput.module.scss';
 
 export type MessageInputWidth = 'wide' | 'narrow';
