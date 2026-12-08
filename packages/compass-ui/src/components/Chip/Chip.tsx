@@ -12,7 +12,7 @@ import type { IconSize } from '@/components/Icon/Icon';
 import UserAvatar from '@/components/UserAvatar/UserAvatar';
 import type { UserAvatarSize } from '@/components/UserAvatar/UserAvatar';
 import { toKebab } from '@/utils/string';
-import { activateChip, ChipGroupContext } from './ChipGroup';
+import { activateChip, ChipGroupContext } from './chipGroupContext';
 import styles from './Chip.module.scss';
 
 export type ChipSize = 'small' | 'medium' | 'large';
