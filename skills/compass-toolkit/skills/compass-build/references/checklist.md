@@ -33,7 +33,7 @@ Walk every item. Fix failures, then report which items you checked. Items tagged
 ## Color, type, shape
 
 - [ ] Theme role tokens only; checked on one light and one dark theme.
-- [ ] Text alpha at least 0.72 (placeholder 0.64, disabled 0.4); icon alpha at least 0.56. `[manual]`
+- [ ] Text alpha at least 0.75 (`--center-channel-color-muted` with an `rgba(var(--center-channel-color-rgb), 0.75)` fallback; placeholder 0.64, disabled 0.4); icon alpha at least 0.64. `[manual]`
 - [ ] Semantic colors use `--color-*` / `--error-text`; presence uses indicator tokens.
 - [ ] Weights are regular or semibold; headings follow hierarchy, not size preference.
 - [ ] Radius is `--radius-s` by default, larger only on larger surfaces; pill only for counts/status.

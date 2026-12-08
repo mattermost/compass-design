@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import EmoticonHappyOutlineIcon from '@mattermost/compass-icons/components/emoticon-happy-outline';
 import CheckIcon from '@mattermost/compass-icons/components/check';
 import Icon from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import Tag from '@/components/Tag/Tag';
 import MentionBadge from '@/components/MentionBadge/MentionBadge';
 import type { DataAttributes } from '@/utils/props';

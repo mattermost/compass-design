@@ -1,4 +1,5 @@
 import { act } from 'react';
+import { useState } from 'react';
 import type { KeyboardEvent, ReactElement } from 'react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -255,5 +256,96 @@ describe('standalone Chip inside a host with key listeners', () => {
     expect(onRemove).not.toHaveBeenCalled();
     expect(hostKeys).toEqual(['Enter']);
     expect(documentKeys).toEqual(['Enter']);
+  });
+});
+
+describe('Chip remove control', () => {
+  const removeControl = () =>
+    document.querySelector<HTMLElement>('[data-chip-remove]')!;
+
+  it('is a presentational, non-focusable element, not a nested button', () => {
+    render(<Chip onRemove={vi.fn()}>Alice</Chip>);
+    expect(chip('Alice').querySelector('button')).toBeNull();
+    expect(removeControl().tagName).toBe('SPAN');
+    expect(removeControl().getAttribute('aria-hidden')).toBe('true');
+    expect(removeControl().hasAttribute('tabindex')).toBe(false);
+  });
+
+  it('removes on click without taking focus', async () => {
+    const onRemove = vi.fn();
+    const user = userEvent.setup();
+    render(<Chip onRemove={onRemove}>Alice</Chip>);
+    await act(() => user.click(removeControl()));
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).not.toBe(removeControl());
+  });
+
+  it('does not remove inside a disabled fieldset', async () => {
+    const onRemove = vi.fn();
+    render(
+      <fieldset disabled>
+        <Chip onRemove={onRemove}>Alice</Chip>
+      </fieldset>,
+    );
+    // Dispatch directly: user-event itself skips clicks under a disabled fieldset,
+    // which would hide a missing guard.
+    await act(async () => {
+      removeControl().click();
+    });
+    expect(onRemove).not.toHaveBeenCalled();
+  });
+});
+
+describe('ChipGroup focus after a chip is removed', () => {
+  function RemovableGroup() {
+    const [names, setNames] = useState(NAMES);
+    return (
+      <ChipGroup aria-label="Recipients">
+        {names.map((name) => (
+          <Chip
+            key={name}
+            onRemove={() => setNames((n) => n.filter((x) => x !== name))}
+          >
+            {name}
+          </Chip>
+        ))}
+      </ChipGroup>
+    );
+  }
+  const settle = () =>
+    act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
+
+  it('moves focus to the next chip when a key removes the focused one', async () => {
+    const user = setupUser();
+    render(<RemovableGroup />);
+    focus(chip('Bob'));
+    await user.keyboard('{Delete}');
+    await settle();
+    expect(document.querySelector('[data-chip]:nth-child(2)')).toBe(
+      chip('Carol'),
+    );
+    expect(document.activeElement).toBe(chip('Carol'));
+    expect(chip('Carol').tabIndex).toBe(0);
+    expect(chip('Alice').tabIndex).toBe(-1);
+  });
+
+  it('moves focus to a neighbouring chip when a click removes one', async () => {
+    const user = userEvent.setup();
+    render(<RemovableGroup />);
+    const bobRemove =
+      chip('Bob').querySelector<HTMLElement>('[data-chip-remove]')!;
+    await act(() => user.click(bobRemove));
+    await settle();
+    expect(document.querySelectorAll('[data-chip]')).toHaveLength(2);
+    expect(document.activeElement).toBe(chip('Carol'));
+  });
+
+  it('moves focus to the previous chip when the last one is removed', async () => {
+    const user = setupUser();
+    render(<RemovableGroup />);
+    focus(chip('Carol'));
+    await user.keyboard('{Backspace}');
+    await settle();
+    expect(document.activeElement).toBe(chip('Bob'));
   });
 });

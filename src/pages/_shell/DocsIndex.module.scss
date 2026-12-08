@@ -47,14 +47,14 @@
 
 .docs-index__desc {
   font-size: var(--font-size-100);
-  color: rgba(var(--center-channel-color-rgb), 0.72);
+  color: var(--center-channel-color-muted);
 }
 
 .docs-index__empty {
   padding: var(--spacing-l);
   background-color: rgba(var(--center-channel-color-rgb), 0.04);
   border-radius: var(--radius-m);
-  color: rgba(var(--center-channel-color-rgb), 0.72);
+  color: var(--center-channel-color-muted);
   font-size: var(--font-size-200);
   line-height: var(--line-height-200);
 }

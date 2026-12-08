@@ -2,6 +2,9 @@ Suggestion List is the autocomplete surface that opens above a message
 composer while someone types a trigger: `@` for people and groups, `~` for
 channels, `:` for emoji, `/` for slash commands.
 
+It is a prototype pattern in `@mattermost/compass-proto` while its API settles,
+not part of the published core.
+
 Use it for suggestions tied to a text field that keeps focus. For a form field
 that picks a value, use [Combobox](/components/combobox) instead.
 
@@ -26,7 +29,7 @@ import SuggestionComposerDemo from './SuggestionComposerDemo';
 </AnatomyStage>
 
 The list opens directly above the Message Input at its width. The specimen
-shows it in context for each trigger: [mentions](/components/suggestion-list/specimen)
+shows it in context for each trigger: [mentions](/patterns/suggestion-list/specimen)
 (with groups and "Not in channel"), channels, slash commands and emoji.
 
 <Divider />
@@ -56,4 +59,18 @@ The host owns open state, the query, and where the list sits. It floats above
 the Message Input, placed horizontally at the trigger character (`@`, `~`, `:`
 or `/`) and overlapping the top edge of the input by 4px. It stays above the
 input as the page scrolls and never flips to fit. The list is at most 480px
-wide. Hide it when there are no suggestions.
+wide.
+
+<Divider />
+
+## States
+
+- **Empty** — when nothing matches, the list shows a short message such as "No
+  matches" instead of disappearing, so people can tell the search ran. Hosts that
+  prefer to hide the list for no results can still do so.
+- **Loading** — while a remote search is pending, a spinner row with "Loading…"
+  appears. Rows that are already showing stay, with the loading row after them.
+
+Both messages are announced politely and can be translated. Arrow keys and
+Escape behave as usual; with no rows, Enter and Tab go to the text field, so
+Enter still sends the message.

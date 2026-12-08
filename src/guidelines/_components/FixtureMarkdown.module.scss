@@ -124,7 +124,7 @@
       rgba(var(--center-channel-color-rgb), var(--opacity-20));
     font-family: var(--font-family-body);
     font-weight: var(--font-weight-regular);
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    color: var(--center-channel-color-muted);
 
     &:first-child {
       margin-top: 0;

@@ -1,4 +1,4 @@
-import { ELEVATION_STEPS } from '@/guidelines/_components/ElevationSamples';
+import { ELEVATION_STEPS } from '@/guidelines/_components/elevationSteps';
 import styles from '@/styles/library-demo/foundations.module.scss';
 
 export function ElevationScaleContent() {

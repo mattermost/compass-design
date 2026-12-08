@@ -63,7 +63,7 @@
   }
 
   &__secondary-label {
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
     margin-top: var(--spacing-xxxxs);
   }
 

@@ -50,6 +50,12 @@ export interface MessageActionsProps extends HTMLAttributes<HTMLDivElement> {
   jumpAriaLabel?: string;
   /** Extra attributes for the Jump button (`search-results` only), e.g. `onClick` to open the message or `data-testid`. Its `aria-label` and `type` take precedence; `className` is merged. */
   jumpButtonProps?: BuiltInButtonProps;
+  /** Extra attributes for the More actions button in every type, e.g. `onClick` to open a menu or `data-testid`. Its `aria-label` takes precedence. */
+  moreButtonProps?: BuiltInButtonProps;
+  /** Extra attributes for the Save button (`center-channel` and `search-results`), e.g. `onClick` or `data-testid`. Its `aria-label` takes precedence. */
+  saveButtonProps?: BuiltInButtonProps;
+  /** Extra attributes for the Reply button (`center-channel` and `search-results`), e.g. `onClick` or `data-testid`. Its `aria-label` takes precedence. */
+  replyButtonProps?: BuiltInButtonProps;
 }
 
 /**
@@ -76,6 +82,9 @@ export default function MessageActions({
   jumpLabel = 'Jump',
   jumpAriaLabel = 'Jump to message',
   jumpButtonProps,
+  moreButtonProps,
+  saveButtonProps,
+  replyButtonProps,
   ...rest
 }: MessageActionsProps) {
   if (!visible) return null;
@@ -133,6 +142,7 @@ export default function MessageActions({
       {/* Search results only: more button first */}
       {isSearchResults && (
         <IconButton
+          {...moreButtonProps}
           aria-label={moreActionsLabel}
           size="small"
           padding="compact"
@@ -144,6 +154,7 @@ export default function MessageActions({
       {isCenterChannel && (
         <>
           <IconButton
+            {...saveButtonProps}
             aria-label={saveLabel}
             size="small"
             padding="compact"
@@ -162,12 +173,14 @@ export default function MessageActions({
             icon={<Icon size="16" glyph={<AppsIcon />} />}
           />
           <IconButton
+            {...replyButtonProps}
             aria-label={replyLabel}
             size="small"
             padding="compact"
             icon={<Icon size="16" glyph={<ReplyOutlineIcon />} />}
           />
           <IconButton
+            {...moreButtonProps}
             aria-label={moreActionsLabel}
             size="small"
             padding="compact"
@@ -179,6 +192,7 @@ export default function MessageActions({
       {/* RHS actions */}
       {isRHS && (
         <IconButton
+          {...moreButtonProps}
           aria-label={moreActionsLabel}
           size="small"
           padding="compact"
@@ -190,12 +204,14 @@ export default function MessageActions({
       {isSearchResults && (
         <>
           <IconButton
+            {...saveButtonProps}
             aria-label={saveLabel}
             size="small"
             padding="compact"
             icon={<Icon size="16" glyph={<BookmarkOutlineIcon />} />}
           />
           <IconButton
+            {...replyButtonProps}
             aria-label={replyLabel}
             size="small"
             padding="compact"

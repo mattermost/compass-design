@@ -142,7 +142,6 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'reaction-button',
         'reactions-row',
         'message-separator',
-        'suggestion-list',
         'thread-footer',
         'thread-list-item',
       ],
@@ -165,6 +164,10 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
       ],
     },
     {
+      label: 'Playbooks',
+      slugs: ['checklist-item'],
+    },
+    {
       label: 'Progress Indicators',
       slugs: ['pagination-dots', 'progress-bar', 'spinner'],
     },
@@ -177,6 +180,10 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
     {
       label: 'Admin Console',
       slugs: ['admin-panel', 'admin-console-sidebar'],
+    },
+    {
+      label: 'Playbooks',
+      slugs: ['collapsible-checklist'],
     },
     {
       label: 'Mobile',
@@ -204,6 +211,7 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'profile-popover',
         'quick-switch-modal',
         'search-modal',
+        'suggestion-list',
       ],
     },
   ],

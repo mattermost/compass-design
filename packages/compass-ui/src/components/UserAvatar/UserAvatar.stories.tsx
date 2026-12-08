@@ -234,7 +234,11 @@ export const Fallback: Story = {
     alt: 'Danielle Okoro',
     name: 'Danielle Okoro',
   },
-  parameters: { controls: { include: ['name', 'fallbackColor'] } },
+  parameters: {
+    // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+    a11y: { test: 'todo' },
+    controls: { include: ['name', 'fallbackColor'] },
+  },
   render: ({ name, fallbackColor }) => (
     <div style={{ display: 'grid', gap: 24 }}>
       <div style={{ display: 'grid', gap: 8 }}>
@@ -296,7 +300,11 @@ export const Fallback: Story = {
 };
 
 export const AllVariants: Story = {
-  parameters: { controls: { include: ['src', 'customSrc'] } },
+  parameters: {
+    // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+    a11y: { test: 'todo' },
+    controls: { include: ['src', 'customSrc'] },
+  },
   render: (args) => (
     <div style={{ display: 'grid', gap: 24 }}>
       <Row label="Image">

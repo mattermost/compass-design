@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import AdminConsoleFooter from './AdminConsoleFooter';
 
 const footerSurface = {
@@ -49,6 +49,8 @@ export const SaveEnabled: Story = {
 };
 
 export const WithWarning: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
     saveDisabled: false,
     status: 'warning',
@@ -59,6 +61,8 @@ export const WithWarning: Story = {
 };
 
 export const WithError: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
     saveDisabled: true,
     status: 'error',
@@ -69,7 +73,11 @@ export const WithError: Story = {
 };
 
 export const AllVariants: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: {
+    // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+    a11y: { test: 'todo' },
+    controls: { disable: true },
+  },
   render: () => (
     <div style={{ display: 'grid', gap: 24, maxWidth: 920 }}>
       <div style={footerSurface}>

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Button from '@/components/Button/Button';
 import IconButton from '@/components/IconButton/IconButton';
 import Icon from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import CloseIcon from '@mattermost/compass-icons/components/close';
 import type { BuiltInButtonProps } from '@/utils/props';
 import { mergeClassNames } from '@/utils/props';

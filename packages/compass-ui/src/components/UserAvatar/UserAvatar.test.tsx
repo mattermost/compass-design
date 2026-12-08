@@ -2,6 +2,7 @@ import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@/test-utils/render';
 import UserAvatar from './UserAvatar';
+import type { UserAvatarSize } from './UserAvatar';
 
 function fireError(img: Element) {
   act(() => {
@@ -40,18 +41,38 @@ describe('UserAvatar image failure', () => {
 });
 
 describe('UserAvatar status badge size', () => {
-  const badgeClass = (size: '80' | '96' | '120' | '128') => {
+  const badgeClass = (size: UserAvatarSize) => {
     const { container } = render(
       <UserAvatar alt="Sofia Bauer" size={size} status="online" />,
     );
     return container.querySelector('[class*="status-badge--size-"]')?.className;
   };
 
-  it('uses medium up to 80px, large at 96 and 120px, and x-large at 128px', () => {
-    expect(badgeClass('80')).toMatch(/size-medium/);
-    expect(badgeClass('96')).toMatch(/size-large/);
-    expect(badgeClass('120')).toMatch(/size-large/);
-    expect(badgeClass('128')).toMatch(/size-x-large/);
+  it('shows no status badge on avatars under 20px, whatever the status', () => {
+    for (const size of ['12', '16'] as const) {
+      for (const status of [true, 'online', 'away', 'offline'] as const) {
+        const { container } = render(
+          <UserAvatar alt="Sofia Bauer" size={size} status={status} />,
+        );
+        expect(container.querySelector('[class*="status-badge"]')).toBeNull();
+      }
+    }
+  });
+
+  it('uses xx-small at 20–28px, x-small at 32–40px, small at 48–72px, medium at 80–120px and large at 128px', () => {
+    for (const size of ['20', '24', '28'] as const) {
+      expect(badgeClass(size)).toMatch(/size-xx-small/);
+    }
+    for (const size of ['32', '36', '40'] as const) {
+      expect(badgeClass(size)).toMatch(/size-x-small/);
+    }
+    for (const size of ['48', '50', '56', '64', '72'] as const) {
+      expect(badgeClass(size)).toMatch(/size-small/);
+    }
+    for (const size of ['80', '96', '120'] as const) {
+      expect(badgeClass(size)).toMatch(/size-medium/);
+    }
+    expect(badgeClass('128')).toMatch(/size-large/);
   });
 });
 

@@ -10,7 +10,7 @@
   border: none;
   border-radius: var(--radius-s);
   background-color: rgba(var(--center-channel-color-rgb), 0.04);
-  --tile-button-fg: rgba(var(--center-channel-color-rgb), 0.72);
+  --tile-button-fg: rgba(var(--center-channel-color-rgb), var(--opacity-75));
   // Icons may rest at 0.64 (icon floor 0.56); text may not (floor 0.72).
   --tile-button-icon-fg: rgba(var(--center-channel-color-rgb), 0.64);
   color: var(--tile-button-fg);
@@ -41,7 +41,7 @@
 
   &:hover:not(:disabled, .tile-button--disabled) {
     background-color: rgba(var(--center-channel-color-rgb), 0.08);
-    --tile-button-fg: rgba(var(--center-channel-color-rgb), 0.75);
+    --tile-button-fg: rgba(var(--center-channel-color-rgb), var(--opacity-80));
   }
 
   &:active:not(:disabled, .tile-button--disabled) {

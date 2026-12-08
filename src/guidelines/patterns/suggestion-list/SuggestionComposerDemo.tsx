@@ -2,17 +2,19 @@ import { useRef, type ReactNode } from 'react';
 import AccountMultipleOutlineIcon from '@mattermost/compass-icons/components/account-multiple-outline';
 import GlobeIcon from '@mattermost/compass-icons/components/globe';
 import LockOutlineIcon from '@mattermost/compass-icons/components/lock-outline';
-import { MessageInput, getTextareaCharRect } from '@mattermost/compass-proto';
+import SlashForwardBoxOutlineIcon from '@mattermost/compass-icons/components/slash-forward-box-outline';
+import {
+  MessageInput,
+  SuggestionList,
+  getTextareaCharRect,
+  type SuggestionSection,
+} from '@mattermost/compass-proto';
 import {
   useAnchoredPopupPortal,
   type AnchoredPopupAnchor,
 } from '@mattermost/compass-ui/hooks/use-anchored-popup-portal';
 import { Emoji } from '@mattermost/compass-ui/components/emoji';
 import { Icon } from '@mattermost/compass-ui/components/icon';
-import {
-  SuggestionList,
-  type SuggestionSection,
-} from '@mattermost/compass-ui/components/suggestion-list';
 import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
 import avatarArjun from '@/assets/avatars/Arjun Patel.png';
 import avatarEmma from '@/assets/avatars/Emma Novak.png';
@@ -129,16 +131,19 @@ const DEMOS: Record<
             value: 'away',
             label: '/away',
             secondaryLabel: 'Set your status to away',
+            leadingVisual: <Icon glyph={<SlashForwardBoxOutlineIcon />} />,
           },
           {
             value: 'archive',
             label: '/archive',
             secondaryLabel: 'Archive the current channel',
+            leadingVisual: <Icon glyph={<SlashForwardBoxOutlineIcon />} />,
           },
           {
             value: 'announce',
             label: '/announce',
             secondaryLabel: 'Post an announcement to the channel',
+            leadingVisual: <Icon glyph={<SlashForwardBoxOutlineIcon />} />,
           },
         ],
       },

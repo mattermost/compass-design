@@ -67,7 +67,8 @@
     cursor: pointer;
     font-family: var(--font-family-body);
     font-weight: var(--font-weight-semibold);
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    // Text on an 8% tinted fill: 0.75 dips to ~4.4:1 there, so step up to 0.8 (5.0:1).
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
     white-space: nowrap;
     // No transitions: the selected segment can change while the pointer is
     // over a neighbour, and focus leaving must be instant (#184).

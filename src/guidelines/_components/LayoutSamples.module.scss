@@ -55,7 +55,7 @@
 
   &__note {
     font-size: var(--font-size-75);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
   }
 }
 
@@ -99,7 +99,7 @@
   &__body {
     font-size: var(--font-size-100);
     line-height: var(--line-height-100);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
   }
 
   &__label {
@@ -294,7 +294,7 @@
     font-family: var(--font-family-mono);
     font-size: var(--font-size-50);
     font-weight: var(--font-weight-semibold);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
     background: var(--center-channel-bg);
     padding: var(--spacing-xxxs) var(--spacing-xs);
     border-radius: var(--radius-xs);
@@ -331,7 +331,7 @@
     font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
   }
 
   tbody tr:last-child td {
@@ -383,7 +383,7 @@
   &__use {
     font-size: var(--font-size-75);
     line-height: var(--line-height-100);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
   }
 }
 
@@ -439,7 +439,7 @@
     font-family: var(--font-family-mono);
     font-size: var(--font-size-50);
     font-weight: var(--font-weight-semibold);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
   }
 
   &__caption {
@@ -455,7 +455,7 @@
 
     span {
       font-size: var(--font-size-75);
-      color: rgba(var(--center-channel-color-rgb), 0.64);
+      color: var(--center-channel-color-muted);
     }
   }
 }
@@ -497,7 +497,7 @@
       transparent 1px
     );
     background-size: 24px 100%;
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
     font-size: var(--font-size-75);
   }
 }
@@ -530,6 +530,6 @@
   &__desc {
     font-size: var(--font-size-75);
     line-height: var(--line-height-100);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
   }
 }

@@ -201,7 +201,7 @@
   &__illustration-token {
     font-size: var(--font-size-50);
     font-family: var(--font-family-mono);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
     text-align: center;
     overflow-wrap: anywhere;
     line-height: var(--line-height-50);
@@ -296,8 +296,7 @@
 
   &__type-dim {
     font-size: var(--font-size-25);
-    color: var(--center-channel-color);
-    opacity: 0.4;
+    color: var(--center-channel-color-muted);
     font-family: var(--font-family-mono);
   }
 
@@ -358,7 +357,7 @@
 
   &__anim-desc {
     font-size: var(--font-size-75);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
   }
 
   &__anim-track {
@@ -434,7 +433,7 @@
 
   &__spacing-desc {
     font-size: var(--font-size-75);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
   }
 
   // ── Elevation ─────────────────────────────────────────────────────────────
@@ -563,6 +562,6 @@
   &__shape-note {
     font-size: var(--font-size-75);
     line-height: var(--line-height-75);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
   }
 }

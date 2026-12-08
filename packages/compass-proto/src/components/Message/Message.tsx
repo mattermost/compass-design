@@ -1,5 +1,6 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
+import type { UserAvatarProps } from '@mattermost/compass-ui/components/user-avatar';
 import { MessageHeader } from '@mattermost/compass-ui/components/message-header';
 import WithTooltip from '../WithTooltip/WithTooltip';
 import {
@@ -8,6 +9,7 @@ import {
   type MessageActionsType,
 } from '@mattermost/compass-ui/components/message-actions';
 import { PinnedSavedIndicators } from '@mattermost/compass-ui/components/pinned-saved-indicators';
+import type { PinnedSavedIndicatorsProps } from '@mattermost/compass-ui/components/pinned-saved-indicators';
 import { Tag } from '@mattermost/compass-ui/components/tag';
 import styles from './Message.module.scss';
 
@@ -22,6 +24,15 @@ export interface MessageProps extends HTMLAttributes<HTMLDivElement> {
    * profile popover. A falsy value (`false`, `null`) falls back to the default. When set, `avatarSrc` and `avatarAlt` are ignored.
    */
   avatar?: ReactNode;
+  /**
+   * Presence badge on the default avatar: `online`, `away`, `do-not-disturb` or `offline`
+   * (same values as `UserAvatar`). No badge is shown unless this is set, and never for bots
+   * (`isBot`), as in the Mattermost webapp. Not the emoji `customStatus`. Ignored when `avatar`
+   * replaces the default avatar; set `status` on that `UserAvatar` instead.
+   */
+  status?: UserAvatarProps['status'];
+  /** Accessible name for the status badge. Defaults to the status value; pass a translated string. */
+  statusLabel?: string;
   /**
    * Display name in the byline. Pass a node (e.g. a `<button>`) to make the
    * username interactive or to render translated content.
@@ -47,6 +58,8 @@ export interface MessageProps extends HTMLAttributes<HTMLDivElement> {
   showMessageActions?: boolean;
   /** When true, Pinned + Saved row appears at the top of the message container. */
   showPinnedSavedIndicators?: boolean;
+  /** Passed to the Pinned/Saved row, e.g. `{ saved: false }` to show only "Pinned". */
+  pinnedSavedIndicatorsProps?: PinnedSavedIndicatorsProps;
   /** Merged onto the root element (e.g. documentation modifiers). */
   className?: string;
   /**
@@ -79,6 +92,8 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(function Message(
     avatarSrc,
     avatarAlt,
     avatar,
+    status,
+    statusLabel,
     username,
     timestamp,
     customStatus,
@@ -90,6 +105,7 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(function Message(
     messageActionsProps,
     showMessageActions = true,
     showPinnedSavedIndicators = false,
+    pinnedSavedIndicatorsProps,
     className = '',
     children,
     linkPreview,
@@ -106,12 +122,20 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(function Message(
     <div {...rest} ref={ref} className={rootClass}>
       {showPinnedSavedIndicators && (
         <div className={styles['message__pinned']}>
-          <PinnedSavedIndicators />
+          <PinnedSavedIndicators {...pinnedSavedIndicatorsProps} />
         </div>
       )}
       <div className={styles['message__layout']}>
         <div className={styles['message__avatar-col']}>
-          {avatar || <UserAvatar src={avatarSrc} alt={avatarAlt} size="32" />}
+          {avatar || (
+            <UserAvatar
+              src={avatarSrc}
+              alt={avatarAlt}
+              size="32"
+              status={isBot ? undefined : status}
+              statusLabel={statusLabel}
+            />
+          )}
         </div>
         <div className={styles['message__content']}>
           <div className={styles['message__header-row']}>

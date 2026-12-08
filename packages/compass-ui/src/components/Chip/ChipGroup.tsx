@@ -1,5 +1,4 @@
 import {
-  createContext,
   useLayoutEffect,
   useRef,
   type FocusEvent,
@@ -8,36 +7,17 @@ import {
   type ReactNode,
 } from 'react';
 import styles from './ChipGroup.module.scss';
-
-export const ChipGroupContext = createContext(false);
+import {
+  activateChip,
+  chipsIn,
+  ChipGroupContext,
+  isChipDisabled,
+} from './chipGroupContext';
 
 export interface ChipGroupProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
   /** When true, chips are not a tab stop. */
   disabled?: boolean;
-}
-
-function chipsIn(toolbar: ParentNode): HTMLElement[] {
-  return [...toolbar.querySelectorAll<HTMLElement>('[data-chip]')];
-}
-
-/** True for a disabled chip (native `disabled` or `aria-disabled`). */
-export function isChipDisabled(el: HTMLElement): boolean {
-  return (
-    (el instanceof HTMLButtonElement && el.disabled) ||
-    el.getAttribute('aria-disabled') === 'true'
-  );
-}
-
-/** Roving tabindex + focus for a chip inside a ChipGroup. */
-export function activateChip(el: HTMLElement) {
-  const toolbar = el.closest('[role="toolbar"]');
-  if (toolbar) {
-    chipsIn(toolbar).forEach((chip) => {
-      chip.tabIndex = chip === el ? 0 : -1;
-    });
-  }
-  el.focus({ focusVisible: true } as FocusOptions);
 }
 
 /**
@@ -156,9 +136,8 @@ export default function ChipGroup({
       case 'Backspace':
       case 'Enter':
       case ' ': {
-        const btn =
-          chip?.querySelector<HTMLButtonElement>('[data-chip-remove]');
-        if (btn != null && !btn.disabled) {
+        const btn = chip?.querySelector<HTMLElement>('[data-chip-remove]');
+        if (btn != null) {
           e.preventDefault();
           e.stopPropagation();
           btn.click();

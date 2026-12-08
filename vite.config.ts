@@ -7,6 +7,7 @@ import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import path from 'path';
 import { ensureCompassUiStyles } from './vite-plugin-ensure-compass-ui-styles';
+import { unwrapCompassIconsDefault } from './vite-plugin-unwrap-compass-icons-default';
 
 const compassUiDist = path.resolve(__dirname, 'packages/compass-ui/dist');
 const compassProtoDist = path.resolve(__dirname, 'packages/compass-proto/dist');
@@ -56,6 +57,7 @@ export default defineConfig({
   // Served from the domain root on both Vercel and compass.mattermost.com.
   base: '/',
   plugins: [
+    unwrapCompassIconsDefault(),
     {
       enforce: 'pre',
       ...mdx({

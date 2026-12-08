@@ -8,7 +8,7 @@ import {
   type RefAttributes,
 } from 'react';
 import type { IconSize } from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import Spinner from '@/components/Spinner/Spinner';
 import type { SpinnerSize } from '@/components/Spinner/Spinner';
 import { renderAsChild } from '@/utils/slot';
