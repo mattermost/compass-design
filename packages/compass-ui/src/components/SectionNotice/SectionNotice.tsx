@@ -2,7 +2,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import Button from '@/components/Button/Button';
 import IconButton from '@/components/IconButton/IconButton';
 import Icon from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import InformationOutlineIcon from '@mattermost/compass-icons/components/information-outline';
 import AlertOutlineIcon from '@mattermost/compass-icons/components/alert-outline';
 import AlertCircleOutlineIcon from '@mattermost/compass-icons/components/alert-circle-outline';

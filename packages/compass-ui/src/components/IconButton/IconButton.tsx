@@ -7,11 +7,12 @@ import {
   type Ref,
   type RefAttributes,
 } from 'react';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import Spinner from '@/components/Spinner/Spinner';
 import { renderAsChild } from '@/utils/slot';
 import { toKebab } from '@/utils/string';
 import styles from './IconButton.module.scss';
+import { ICON_BUTTON_ICON_SIZES } from './iconButtonSizes';
 
 export type IconButtonSize = 'x-small' | 'small' | 'medium' | 'large';
 
@@ -87,20 +88,6 @@ export interface IconButtonAsChildProps
    */
   'aria-label': string;
 }
-
-/**
- * @deprecated No longer needed — IconButton sets the icon size via context.
- * Pass `<Icon glyph={<YourIcon />} />` without a size prop.
- */
-export const ICON_BUTTON_ICON_SIZES: Record<
-  IconButtonSize,
-  '12' | '16' | '20' | '24'
-> = {
-  'x-small': '12',
-  small: '16',
-  medium: '20',
-  large: '24',
-};
 
 type IconButtonComponent = {
   (

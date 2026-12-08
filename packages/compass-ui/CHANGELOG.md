@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Changed
 
+- **Internal module split (no API change):** `SVG_SIZE_MAP`, `IconSlotContext` and `useIconSlotContext` now live in `Icon/iconSlot.ts`, `ICON_BUTTON_ICON_SIZES` in `IconButton/iconButtonSizes.ts`, and `EMOJI_BUTTON_EMOJI_SIZES` in `EmojiButton/emojiButtonSizes.ts`, so component files export only components (Fast Refresh). Every one is still exported from its component's subpath (`@mattermost/compass-ui/components/icon`, `…/icon-button`, `…/emoji-button`); only deep imports of the old files change. Default markup is unchanged.
 - **`--font-weight-bold` is now 640** (was 700), a deliberate revalue of a shipped token; nothing in compass-ui read it. 700 is now `--font-weight-extra-bold`.
 - **`MessageHeader` username and unread `ChannelSidebarItem` name:** use the bold weight (640) instead of semibold.
 

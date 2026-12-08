@@ -47,7 +47,7 @@ export function renderIcon(
   name: StorybookIconName,
   size?: IconSize,
 ): ReactElement {
-  return <Icon glyph={renderGlyph(name)} size={size} />;
+  return createElement(Icon, { glyph: renderGlyph(name), size });
 }
 
 export type ResolveIconOptions = {
@@ -84,9 +84,9 @@ export function resolveStoryIcon(
     if (mode === 'glyph') {
       return renderGlyph('emoticon-happy-outline', options.glyphSize);
     }
-    return (
-      <Icon size={options.wrapIcon ? undefined : (options.wrapSize ?? '16')} />
-    );
+    return createElement(Icon, {
+      size: options.wrapIcon ? undefined : (options.wrapSize ?? '16'),
+    });
   }
 
   if (!isIconName(value)) {
