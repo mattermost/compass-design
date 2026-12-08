@@ -70,6 +70,11 @@
     &:hover,
     &:focus-within {
       background-color: rgba(var(--button-bg-rgb), 0.08);
+
+      // Reply count steps up on the 8% tint to keep 4.5:1.
+      .thread-list-item__reply-count {
+        color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
+      }
     }
   }
 
@@ -207,7 +212,7 @@
     font-size: var(--font-size-75);
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-25);
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
     white-space: nowrap;
     flex-shrink: 0;
   }
@@ -266,7 +271,7 @@
     font-size: var(--font-size-75);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-25);
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel offset pairs with the off-scale line-height
     padding: 4.5px var(--spacing-s);
   }

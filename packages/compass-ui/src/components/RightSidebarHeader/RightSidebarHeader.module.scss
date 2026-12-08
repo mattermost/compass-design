@@ -70,7 +70,7 @@
     font-size: var(--font-size-75);
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-200);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -100,6 +100,13 @@
 
     &:active:not(:disabled) {
       background-color: rgba(var(--center-channel-color-rgb), 0.12);
+    }
+
+    // The label sits on the button's tinted hover / pressed fill, so it
+    // steps up from the muted token to keep 4.5:1.
+    &:hover:not(:disabled) .right-sidebar-header__secondary-text,
+    &:active:not(:disabled) .right-sidebar-header__secondary-text {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
     }
 
     &:disabled {

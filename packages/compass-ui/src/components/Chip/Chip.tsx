@@ -3,6 +3,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
+  type MouseEventHandler,
   type ReactNode,
 } from 'react';
 import CloseCircleIcon from '@mattermost/compass-icons/components/close-circle';
@@ -11,7 +12,7 @@ import type { IconSize } from '@/components/Icon/Icon';
 import UserAvatar from '@/components/UserAvatar/UserAvatar';
 import type { UserAvatarSize } from '@/components/UserAvatar/UserAvatar';
 import { toKebab } from '@/utils/string';
-import { activateChip, ChipGroupContext } from './ChipGroup';
+import { activateChip, ChipGroupContext } from './chipGroupContext';
 import styles from './Chip.module.scss';
 
 export type ChipSize = 'small' | 'medium' | 'large';
@@ -34,7 +35,11 @@ export interface ChipProps extends Omit<
   leadingIcon?: ReactNode;
   /** Leading avatar. Overrides leading-icon when both are provided. */
   leadingAvatar?: { src: string; alt: string };
-  /** When provided, shows the remove (×) control and calls this on click. */
+  /**
+   * When provided, shows the remove (×) control and calls this on click. The event type is
+   * kept as `MouseEvent<HTMLButtonElement>` for compatibility, but `currentTarget` is the
+   * presentational remove `span`, not a button: don't read button-only members from it.
+   */
   onRemove?: (e: MouseEvent<HTMLButtonElement>) => void;
   /** Shows an error border. */
   error?: boolean;
@@ -135,6 +140,9 @@ export default function Chip({
   const removable = onRemove != null;
 
   const handleRemove = (e: MouseEvent<HTMLButtonElement>) => {
+    // The remove control is a span, so a surrounding disabled <fieldset> no longer
+    // disables it the way it did the old <button>. Keep that behaviour.
+    if (e.currentTarget.closest('fieldset:disabled') != null) return;
     const chipEl = e.currentTarget.closest('[data-chip]');
     const nextFocus =
       chipEl instanceof HTMLElement ? focusTargetAfterRemove(chipEl) : null;
@@ -204,19 +212,22 @@ export default function Chip({
       ) : null}
       <span className={styles['chip__label']}>{children}</span>
       {onRemove != null ? (
-        <button
-          type="button"
+        // A presentational span, not a <button>: the chip itself is the single
+        // interactive control (role="button", Delete/Backspace/Enter removes), and
+        // a focusable descendant inside it is a nested-interactive a11y violation.
+        <span
           className={styles['chip__remove']}
           data-chip-remove=""
-          tabIndex={-1}
           aria-hidden
           onMouseDown={(e) => {
             e.preventDefault();
           }}
-          onClick={handleRemove}
+          onClick={
+            handleRemove as unknown as MouseEventHandler<HTMLSpanElement>
+          }
         >
           <CloseCircleIcon size={Number(iconSize)} aria-hidden />
-        </button>
+        </span>
       ) : null}
     </div>
   );

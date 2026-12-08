@@ -139,7 +139,7 @@ $pin-size: 24px;
     font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
   }
 
   &__stage {
@@ -176,7 +176,7 @@ $pin-size: 24px;
 
     figcaption {
       font-size: var(--font-size-75);
-      color: rgba(var(--center-channel-color-rgb), 0.72);
+      color: var(--center-channel-color-muted);
     }
   }
 
@@ -220,7 +220,7 @@ $pin-size: 24px;
 
   &__body {
     font-size: var(--font-size-75);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
   }
 
   &__actions {

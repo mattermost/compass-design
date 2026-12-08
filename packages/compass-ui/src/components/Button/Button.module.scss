@@ -204,7 +204,7 @@
 
   // Quiet toolbar / view-header actions (e.g. Properties, Filter, Sort).
   &--emphasis-dim {
-    --button-fg: rgba(var(--center-channel-color-rgb), 0.72);
+    --button-fg: rgba(var(--center-channel-color-rgb), var(--opacity-75));
 
     background-color: transparent;
 
@@ -457,7 +457,7 @@
     }
 
     &.button--emphasis-dim {
-      --button-fg: rgba(var(--sidebar-text-rgb), 0.72);
+      --button-fg: rgba(var(--sidebar-text-rgb), var(--opacity-75));
 
       &:is(:hover, :focus-visible):not(:disabled, .button--disabled) {
         --button-fg: var(--sidebar-text);

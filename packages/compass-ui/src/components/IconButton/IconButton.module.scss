@@ -42,8 +42,11 @@
       :active
     ):not(.icon-button--active):not(.icon-button--toggled) {
     background-color: rgba(var(--center-channel-color-rgb), 0.08);
-    --icon-button-fg: rgba(var(--center-channel-color-rgb), 0.75);
-    color: rgba(var(--center-channel-color-rgb), 0.75);
+    --icon-button-fg: var(
+      --icon-button-hover-fg,
+      rgba(var(--center-channel-color-rgb), 0.75)
+    );
+    color: var(--icon-button-fg);
   }
 
   &:active:not(:disabled, .icon-button--disabled):not(.icon-button--toggled) {
@@ -159,6 +162,14 @@
   &--has-count {
     width: auto;
     gap: var(--spacing-xxxs);
+    // The count is text, so it takes the text floor (75%) instead of the 64% icon
+    // floor. Variants and states below set their own --icon-button-fg and win.
+    --icon-button-fg: rgba(var(--center-channel-color-rgb), var(--opacity-75));
+    // On the 8% hover/focus fill, 75% text dips to about 4.4:1; step up to 80%.
+    --icon-button-hover-fg: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-80)
+    );
 
     // Ties the `size-*.padding-compact` fixed square (0,2,0) and wins by coming
     // after the size rules, so compact count buttons still grow with the label.
@@ -231,6 +242,12 @@
     background-color: transparent;
     --icon-button-fg: rgba(var(--sidebar-text-rgb), 0.64);
     color: rgba(var(--sidebar-text-rgb), 0.64);
+
+    // Count text on a dark surface: 75% text floor instead of the 64% icon floor.
+    &.icon-button--has-count {
+      --icon-button-fg: rgba(var(--sidebar-text-rgb), var(--opacity-75));
+      color: var(--icon-button-fg);
+    }
 
     .icon-button__unread-badge {
       box-shadow: 0 0 0 2px var(--sidebar-header-bg);

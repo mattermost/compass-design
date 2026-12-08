@@ -1325,7 +1325,7 @@ describe('Combobox input pass-through', () => {
       expect(onClearBlur).toHaveBeenCalledTimes(1);
     });
 
-    it("calls onBlur when focus moves to a chip's remove button", () => {
+    it('calls onBlur when focus moves to a chip', () => {
       const onBlur = vi.fn();
       render(
         <Combobox
@@ -1336,12 +1336,11 @@ describe('Combobox input pass-through', () => {
           onBlur={onBlur}
         />,
       );
-      const remove =
-        document.querySelector<HTMLButtonElement>('[data-chip] button')!;
+      const chip = document.querySelector<HTMLElement>('[data-chip]')!;
       focus(input());
-      focus(remove);
+      focus(chip);
       expect(onBlur).toHaveBeenCalledTimes(1);
-      act(() => remove.blur());
+      act(() => chip.blur());
       expect(onBlur).toHaveBeenCalledTimes(1);
     });
 

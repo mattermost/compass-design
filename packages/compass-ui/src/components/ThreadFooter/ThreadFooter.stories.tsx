@@ -50,7 +50,12 @@ const meta = {
             maxWidth: 560,
           }}
         >
-          <UserAvatar src={avatarEmma} name="Emma Novak" size="32" />
+          <UserAvatar
+            src={avatarEmma}
+            alt="Emma Novak"
+            name="Emma Novak"
+            size="32"
+          />
           <div
             style={{
               display: 'flex',
@@ -127,7 +132,7 @@ export const ReplyHovered: Story = {
 const variantLabelStyle = {
   display: 'block',
   fontSize: 12,
-  color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+  color: 'var(--center-channel-color-muted)',
   marginBottom: 8,
 } as const;
 
@@ -144,7 +149,7 @@ export const AllVariants: Story = {
       <section>
         <span style={variantLabelStyle}>{label}</span>
         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-          <UserAvatar src={avatarSrc} name={author} size="32" />
+          <UserAvatar src={avatarSrc} alt={author} name={author} size="32" />
           <div
             style={{
               display: 'flex',

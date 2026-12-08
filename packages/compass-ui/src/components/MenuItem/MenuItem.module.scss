@@ -21,6 +21,11 @@
 
   &:hover:not(:disabled) {
     background-color: rgba(var(--center-channel-color-rgb), 0.08);
+
+    // Shortcut text steps up on the 8% hover tint to keep 4.5:1.
+    kbd {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
+    }
   }
 
   &:active:not(:disabled) {
@@ -75,7 +80,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
   }
 
   // 16px icon centered in a 24px box — the same height as the label line
@@ -97,7 +102,7 @@
       padding: 0;
       background: transparent;
       font-weight: var(--font-weight-regular);
-      color: rgba(var(--center-channel-color-rgb), 0.72);
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
 
       + kbd {
         margin-inline-start: var(--spacing-xxxs);

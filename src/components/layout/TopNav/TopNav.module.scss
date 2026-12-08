@@ -41,7 +41,7 @@
   font-size: var(--font-size-200);
   line-height: var(--line-height-200);
   font-weight: var(--font-weight-regular);
-  color: rgba(var(--center-channel-color-rgb), 0.75);
+  color: var(--center-channel-color-muted);
   text-decoration: none;
   transition:
     background-color var(--duration-quick) var(--ease-transition),

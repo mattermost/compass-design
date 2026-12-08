@@ -34,7 +34,7 @@ The rule behind the table: above = font size / 1.125, rounded to the 4px grid; b
 - Base size is **14px** (`--font-size-100`, line-height 20px). Scale ratio 1.125.
 - Headings: **semibold**. Body: **regular**, with semibold for emphasis. No bold/700 unless a design specifies it.
 - Pick heading level by information hierarchy (page title > section title > panel title > row label), not by how big you want it. Do not jump to an oversized heading to create space; use layout spacing.
-- Secondary text (helper, metadata, captions) uses a smaller step (`-75`, `-50`) or reduced color alpha, not both beyond the opacity floors. Text alpha never below 0.72 (placeholder 0.64, disabled 0.4).
+- Secondary text (helper, metadata, captions) uses a smaller step (`-75`, `-50`) or reduced color alpha, not both beyond the opacity floors. Text alpha never below 0.75 (`--center-channel-color-muted`; placeholder 0.64, disabled 0.4). Write it with a fallback, `color: var(--center-channel-color-muted, rgba(var(--center-channel-color-rgb), 0.75));`, so installs older than the muted token keep the 0.75 alpha.
 - Line heights stay on the 4px grid; use the `--line-height-*` token that pairs with the font-size step.
 - Collapsing margins: set spacing in one direction only. For product UI prefer explicit layout spacing over text margins.
 - Sentence case everywhere (see `writing.md`).

@@ -31,7 +31,7 @@
     line-height: var(--line-height-75);
     text-transform: uppercase;
     letter-spacing: 0.075em;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
   }
 
   &__list {
