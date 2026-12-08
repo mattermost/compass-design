@@ -35,7 +35,11 @@ export interface ChipProps extends Omit<
   leadingIcon?: ReactNode;
   /** Leading avatar. Overrides leading-icon when both are provided. */
   leadingAvatar?: { src: string; alt: string };
-  /** When provided, shows the remove (×) control and calls this on click. */
+  /**
+   * When provided, shows the remove (×) control and calls this on click. The event type is
+   * kept as `MouseEvent<HTMLButtonElement>` for compatibility, but `currentTarget` is the
+   * presentational remove `span`, not a button: don't read button-only members from it.
+   */
   onRemove?: (e: MouseEvent<HTMLButtonElement>) => void;
   /** Shows an error border. */
   error?: boolean;
