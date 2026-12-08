@@ -70,6 +70,11 @@
     &:hover,
     &:focus-within {
       background-color: rgba(var(--button-bg-rgb), 0.08);
+
+      // Reply count steps up on the 8% tint to keep 4.5:1.
+      .thread-list-item__reply-count {
+        color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
+      }
     }
   }
 

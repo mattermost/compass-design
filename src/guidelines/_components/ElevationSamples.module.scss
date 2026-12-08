@@ -130,7 +130,8 @@
     font-weight: var(--font-weight-semibold);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    color: var(--center-channel-color-muted);
+    // Sits on the 8% tinted stage: step up from muted.
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
   }
 }
 

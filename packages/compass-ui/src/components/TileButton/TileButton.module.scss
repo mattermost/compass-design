@@ -41,7 +41,7 @@
 
   &:hover:not(:disabled, .tile-button--disabled) {
     background-color: rgba(var(--center-channel-color-rgb), 0.08);
-    --tile-button-fg: var(--center-channel-color-muted);
+    --tile-button-fg: rgba(var(--center-channel-color-rgb), var(--opacity-80));
   }
 
   &:active:not(:disabled, .tile-button--disabled) {

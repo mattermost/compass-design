@@ -34,6 +34,11 @@
 
     &:is(:hover, :focus-visible):not(&--active):not(&--disabled) {
       background-color: rgba(var(--center-channel-color-rgb), 0.08);
+
+      // Label steps up on the 8% tint to keep 4.5:1.
+      .tabs__tab-label {
+        color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
+      }
     }
 
     &--active {

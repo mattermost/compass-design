@@ -43,3 +43,5 @@ Admin console pages (only) sit on a tinted background: `rgba(var(--center-channe
 ## Theme testing
 
 Check every new surface on at least one light and one dark theme. Borders and translucent fills that look right on Denim often vanish on Indigo or Onyx.
+
+Older compass-ui installs do not define `--center-channel-color-muted`. Write it as `var(--center-channel-color-muted, rgba(var(--center-channel-color-rgb), 0.75))` so the text keeps its 0.75 alpha there.

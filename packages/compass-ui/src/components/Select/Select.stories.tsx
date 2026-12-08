@@ -104,7 +104,7 @@ export const WithLabel: Story = {
 
 /** Error text under the field, linked to the trigger for assistive technology. */
 export const WithMessage: Story = {
-  // a11y (todo): Select placeholder uses the 64% placeholder exception from the styling rule (#431).
+  // a11y (todo): the error red (#d24b4e) on white is 4.32:1, under 4.5:1; pending a design decision on the palette (#431).
   parameters: { a11y: { test: 'todo' } },
   args: {
     label: 'Department',

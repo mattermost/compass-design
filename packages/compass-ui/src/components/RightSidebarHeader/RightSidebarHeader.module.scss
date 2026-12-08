@@ -102,6 +102,13 @@
       background-color: rgba(var(--center-channel-color-rgb), 0.12);
     }
 
+    // The label sits on the button's tinted hover / pressed fill, so it
+    // steps up from the muted token to keep 4.5:1.
+    &:hover:not(:disabled) .right-sidebar-header__secondary-text,
+    &:active:not(:disabled) .right-sidebar-header__secondary-text {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
+    }
+
     &:disabled {
       cursor: default;
     }

@@ -21,6 +21,11 @@
 
   &:hover:not(:disabled) {
     background-color: rgba(var(--center-channel-color-rgb), 0.08);
+
+    // Shortcut text steps up on the 8% hover tint to keep 4.5:1.
+    kbd {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
+    }
   }
 
   &:active:not(:disabled) {

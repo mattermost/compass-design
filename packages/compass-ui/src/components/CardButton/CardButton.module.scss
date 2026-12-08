@@ -31,6 +31,12 @@
   &:disabled {
     cursor: not-allowed;
     opacity: 0.48;
+
+    // The card dims as a whole, so the description steps up to full strength to
+    // stay at or above the 0.4 disabled floor (0.75 x 0.48 would be 0.36).
+    .card-button__description {
+      color: var(--center-channel-color);
+    }
   }
 
   &--selected {
