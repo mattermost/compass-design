@@ -1,4 +1,5 @@
 import type { StorybookConfig } from '@storybook/react-vite';
+import { existsSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compassUiSvgrPlugin } from '../svgr-plugin.ts';
@@ -6,6 +7,25 @@ import { unwrapCompassIconsDefault } from '../../../vite-plugin-unwrap-compass-i
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoSrc = path.resolve(dirname, '../../../src');
+
+// Guideline specimens import `@mattermost/compass-ui/components/<kebab-name>`, which
+// resolves to `dist` for consumers. Point it at source here so stories and story tests
+// don't need `npm run build:ui` first and never run against a stale build.
+const componentsDir = path.resolve(dirname, '../src/components');
+const componentSourceAliases = readdirSync(componentsDir, {
+  withFileTypes: true,
+})
+  .filter(
+    (entry) =>
+      entry.isDirectory() &&
+      existsSync(path.join(componentsDir, entry.name, 'index.ts')),
+  )
+  .map((entry) => ({
+    find: `@mattermost/compass-ui/components/${entry.name
+      .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+      .toLowerCase()}`,
+    replacement: path.join(componentsDir, entry.name, 'index.ts'),
+  }));
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.stories.@(ts|tsx)'],
@@ -62,6 +82,7 @@ const config: StorybookConfig = {
     viteConfig.resolve ??= {};
     const compassSrc = path.resolve(dirname, '../src');
     viteConfig.resolve.alias = [
+      ...componentSourceAliases,
       { find: '@/guidelines', replacement: path.join(repoSrc, 'guidelines') },
       { find: '@/styles', replacement: path.join(repoSrc, 'styles') },
       { find: '@/assets', replacement: path.join(repoSrc, 'assets') },
