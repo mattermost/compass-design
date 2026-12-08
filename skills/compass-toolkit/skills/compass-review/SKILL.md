@@ -39,7 +39,7 @@ A file, folder, component, diff or PR. If the target is unclear, ask which one. 
    - A discard confirm that opens without comparing the form to its initial values.
    - A native `type=date`, or a `readOnly` field styled like an input; two `EmptyState`s stacked in one view; sections stacked that `Tabs` would separate.
    - `TextInput` without a fitting `type` (email, tel, url, number).
-   - Text alpha below 0.72, icon alpha below 0.56.
+   - Text alpha below 0.75 (use `--center-channel-color-muted`), icon alpha below 0.64.
    - Hardcoded English in `aria-label`, `title` or `placeholder` inside components.
 3. **Read the code for judgment issues** against the references: spacing and grouping, heading font and gaps, hierarchy, control choice, labels and required marking, disclosure, states and focus, motion, writing, accessibility.
 4. **Run the project's checks, safely.** Read the lint, type-check and test scripts and any lifecycle hooks (`pre*`/`post*`, test setup) first. Skip anything that can write files (for example a script with `--fix`, a formatter in write mode, or a test hook that updates snapshots) or whose behavior is unclear, and say you skipped it. If working in the webapp, a plugin or the playground, use that project's own scripts. If working in the compass-design repo itself: `npm run lint` and `npm run lint:styles` from the repo root, `npm test` in `packages/compass-ui`. Include failures; do not fix them, and report which checks were unavailable.

@@ -28,12 +28,12 @@ Admin console pages (only) sit on a tinted background: `rgba(var(--center-channe
 
 ## Opacity floors
 
-| Element                               | Minimum alpha                         |
-| ------------------------------------- | ------------------------------------- |
-| Text                                  | 0.72 (placeholder 0.64, disabled 0.4) |
-| Icons                                 | 0.56                                  |
-| Disabled controls                     | 0.4                                   |
-| Backgrounds, borders, fills, overlays | any                                   |
+| Element                               | Minimum alpha                                                         |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| Text                                  | 0.75, `--center-channel-color-muted` (placeholder 0.64, disabled 0.4) |
+| Icons                                 | 0.64                                                                  |
+| Disabled controls                     | 0.4                                                                   |
+| Backgrounds, borders, fills, overlays | any                                                                   |
 
 ## Accent discipline **[proposed]**
 
