@@ -30,8 +30,8 @@ const HIGHLIGHTED_BG = 'rgba(var(--center-channel-color-rgb), 0.08)';
  * animation lives on a wrapping div so the components themselves stay
  * unchanged.
  *
- * The 100ms close duration is hard-coded per the spec — it doesn't map to any
- * `--duration-*` token. The 150ms open uses `--duration-quick`.
+ * Open and close both use `--duration-quick`, matching `PopoverMenu`: scale
+ * 0.9 and an 8px slide toward the trigger, from the corner facing the trigger.
  */
 export default function PopoverMenuMotion({
   direction,

@@ -1,16 +1,26 @@
-import { useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 import type { CSSProperties } from 'react';
+import { createPortal } from 'react-dom';
 import type { Meta, StoryObj } from '@storybook/react';
 import ChevronRightIcon from '@mattermost/compass-icons/components/chevron-right';
 import GlobeIcon from '@mattermost/compass-icons/components/globe';
 import LockOutlineIcon from '@mattermost/compass-icons/components/lock-outline';
 import SlashForwardIcon from '@mattermost/compass-icons/components/slash-forward';
 import avatarEmma from '@/assets/avatars/Emma Novak.png';
+import { useOutsideClose } from '@/hooks/useOutsideClose';
+import Button from '../Button/Button';
 import Emoji from '../Emoji/Emoji';
 import Icon from '../Icon/Icon';
 import MenuItem from '../MenuItem/MenuItem';
 import UserAvatar from '../UserAvatar/UserAvatar';
 import PopoverMenu, {
+  type PopoverMenuPlacement,
   PopoverMenuDivider,
   PopoverMenuGroup,
   PopoverMenuGroupTitle,
@@ -18,10 +28,35 @@ import PopoverMenu, {
   PopoverMenuTitle,
 } from './PopoverMenu';
 
+const PLACEMENTS: PopoverMenuPlacement[] = [
+  'bottom-start',
+  'bottom',
+  'bottom-end',
+  'top-start',
+  'top',
+  'top-end',
+  'right',
+  'right-start',
+  'right-end',
+  'left',
+  'left-start',
+  'left-end',
+];
+
 const meta = {
   title: 'Patterns/Popover Menu',
   component: PopoverMenu,
   tags: ['autodocs'],
+  argTypes: {
+    placement: {
+      control: 'select',
+      options: PLACEMENTS,
+      description:
+        'Resolved Floating UI placement. Drives only the transform origin and the 8px slide direction; the host positions the menu. Needs a controlled `open`.',
+    },
+    variant: { control: 'inline-radio', options: ['parent', 'child'] },
+    open: { control: 'boolean' },
+  },
 } satisfies Meta<typeof PopoverMenu>;
 
 export default meta;
@@ -64,29 +99,147 @@ export const ChildMenu: Story = {
   ),
 };
 
-export const OpenTransition: Story = {
-  name: 'Open transition',
-  render: function Render() {
-    const [open, setOpen] = useState(true);
-    return (
-      <div
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 8,
-          alignItems: 'flex-start',
+/** Guideline gap between trigger and menu; submenus overlap their parent by 8px instead. */
+const TRIGGER_GAP = 4;
+const SUBMENU_OVERLAP = 8;
+
+/**
+ * Story host: portals the menu to `document.body` and places it against the trigger with
+ * `position: fixed`, as every host must. The menu only receives the resolved `placement`.
+ */
+function PlacementDemo({
+  placement,
+  variant,
+}: {
+  placement?: PopoverMenuPlacement;
+  variant?: 'parent' | 'child';
+}) {
+  const [open, setOpen] = useState(false);
+  const [layerMounted, setLayerMounted] = useState(false);
+  const [pos, setPos] = useState<{ left: number; top: number } | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const layerRef = useRef<HTMLDivElement>(null);
+  const triggerWrapRef = useRef<HTMLDivElement>(null);
+
+  const place = useCallback(() => {
+    const trigger = triggerRef.current;
+    const menu = menuRef.current;
+    if (!trigger || !menu) return;
+    const r = trigger.getBoundingClientRect();
+    // Layout size (offsetWidth/offsetHeight), not getBoundingClientRect: the surface is
+    // scaled while it enters.
+    const w = menu.offsetWidth;
+    const h = menu.offsetHeight;
+    const [side = 'bottom', align] = (placement ?? 'bottom-start').split('-');
+    let left = r.left;
+    let top = r.top;
+    if (side === 'bottom' || side === 'top') {
+      top =
+        side === 'bottom' ? r.bottom + TRIGGER_GAP : r.top - h - TRIGGER_GAP;
+      left =
+        align === 'end'
+          ? r.right - w
+          : align === 'start'
+            ? r.left
+            : r.left + r.width / 2 - w / 2;
+    } else {
+      left =
+        side === 'right'
+          ? r.right - SUBMENU_OVERLAP
+          : r.left - w + SUBMENU_OVERLAP;
+      top = align === 'end' ? r.bottom - h : r.top;
+    }
+    setPos({ left, top });
+  }, [placement]);
+
+  useLayoutEffect(() => {
+    if (!layerMounted) return;
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, true);
+    return () => {
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place, true);
+    };
+  }, [layerMounted, place]);
+
+  const close = useCallback(() => setOpen(false), []);
+  useOutsideClose(triggerWrapRef, open, close, layerRef);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      e.preventDefault();
+      close();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open, close]);
+
+  return (
+    <div
+      ref={triggerWrapRef}
+      style={{
+        display: 'flex',
+        justifyContent: 'center',
+        padding: '120px 280px',
+      }}
+    >
+      <Button
+        ref={triggerRef}
+        emphasis="tertiary"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        active={open}
+        onClick={() => {
+          setLayerMounted(true);
+          setOpen((v) => !v);
         }}
       >
-        <button type="button" onClick={() => setOpen((v) => !v)}>
-          {open ? 'Close' : 'Open'}
-        </button>
-        <PopoverMenu open={open}>
-          <MenuItem label="Mute channel" />
-          <MenuItem label="Favorite" />
-        </PopoverMenu>
-      </div>
-    );
-  },
+        Menu
+      </Button>
+      {layerMounted &&
+        createPortal(
+          <div
+            ref={layerRef}
+            style={{
+              position: 'fixed',
+              left: pos?.left ?? 0,
+              top: pos?.top ?? 0,
+              zIndex: 'var(--z-menu)' as CSSProperties['zIndex'],
+              visibility: pos ? 'visible' : 'hidden',
+            }}
+          >
+            <PopoverMenu
+              ref={menuRef}
+              open={open}
+              placement={placement}
+              variant={variant}
+              onExited={() => setLayerMounted(false)}
+            >
+              <MenuItem label="Mute channel" onClick={close} />
+              <MenuItem label="Favorite" onClick={close} />
+              <MenuItem label="Copy link" onClick={close} />
+            </PopoverMenu>
+          </div>,
+          document.body,
+        )}
+    </div>
+  );
+}
+
+/**
+ * Open and close the menu, and pick a `placement` in Controls to see the origin and slide
+ * follow the side facing the trigger. The story portals the menu and positions it; the surface
+ * only animates. Omit `placement` for the previous scale-only motion from `top left`.
+ */
+export const OpenTransition: Story = {
+  name: 'Open transition',
+  args: { placement: 'bottom-start', children: null },
+  render: (args) => (
+    <PlacementDemo placement={args.placement} variant={args.variant} />
+  ),
 };
 
 /**
