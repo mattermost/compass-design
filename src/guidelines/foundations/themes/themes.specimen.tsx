@@ -1,5 +1,5 @@
 import styles from '@/styles/library-demo/foundations.module.scss';
-import { THEME_IDS, type ThemeId } from '@/contexts/ThemeContext';
+import { THEME_IDS, type ThemeId } from '@/contexts/theme';
 import Swatch, { SwatchGrid } from '@/guidelines/_components/Swatch';
 
 const THEME_GROUPS = [

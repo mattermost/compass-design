@@ -19,10 +19,11 @@ import {
   workspaceBookmarks,
 } from '@/fixtures/workspaceBookmarks';
 import { FixtureChannelHeader } from './FixtureChannel';
-import ChannelBookmarksDemo, {
+import ChannelBookmarksDemo from './ChannelBookmarksDemo';
+import {
   SAMPLE_BOOKMARKS,
   SAMPLE_FILE_BOOKMARK,
-} from './ChannelBookmarksDemo';
+} from './channelBookmarkSamples';
 import styles from './ChannelBookmarksExamples.module.scss';
 
 /** The bar as the anatomy shows it: two of the workspace's bookmarks and a file. */

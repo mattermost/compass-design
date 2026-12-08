@@ -7,7 +7,7 @@ import {
   type Ref,
   type RefAttributes,
 } from 'react';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import { renderAsChild } from '@/utils/slot';
 import styles from './TileButton.module.scss';
 

@@ -9,7 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import type { IconSize } from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import { mergeClassNames, type BuiltInButtonProps } from '@/utils/props';
 import { toKebab } from '@/utils/string';
 import styles from './SegmentedControl.module.scss';
