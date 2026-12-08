@@ -426,6 +426,9 @@
     // Muted (secondary) text — the floor for resting text that isn't full-strength.
     // 0.75 of --center-channel-color measures 4.8:1 on white and 4.56:1 on neutral-50,
     // 4.5:1+ on the dark themes. Use instead of hand-written rgba(..., 0.64 / 0.72).
+    // A custom property resolves var() where it is declared, so this reads the
+    // --center-channel-color-rgb set on :root (as the webapp does). A host that sets the
+    // rgb on a descendant element must redeclare this token in that scope too.
     --center-channel-color-muted: rgba(
       var(--center-channel-color-rgb),
       var(--opacity-75)
