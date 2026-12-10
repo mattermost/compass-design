@@ -1,4 +1,5 @@
-import { lazy, Suspense, useMemo, type ComponentType } from 'react';
+import { Suspense, useMemo, type ComponentType } from 'react';
+import { cachedLazy } from '@/utils/cachedLazy';
 import { Link, useParams } from 'react-router-dom';
 import {
   topicsByCategory,
@@ -83,7 +84,7 @@ export default function CategoryRoute() {
 
   const introImport = validCategory ? CATEGORY_INTRO[validCategory] : undefined;
   const Intro = useMemo(
-    () => (introImport ? lazy(introImport) : null),
+    () => (introImport ? cachedLazy(introImport) : null),
     [introImport],
   );
 
