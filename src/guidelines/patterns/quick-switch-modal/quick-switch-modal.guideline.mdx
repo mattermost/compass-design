@@ -59,6 +59,21 @@ surface and is not yet published to `@mattermost/compass-ui`.
 
 <Divider />
 
+## Size and position
+
+- **Anchored at the top** — the dialog sits a fixed distance from the top of
+  the window (15% of its height) instead of in the middle. As results filter,
+  only the bottom edge moves, so the search field never jumps while the user
+  types.
+- **Height follows the results** — a short list keeps the dialog at its usual
+  height, so it never collapses to a sliver. A long list grows the dialog by up
+  to 300px, so larger screens show more rows before scrolling.
+- **Balanced when full** — the gap below a full dialog is never smaller than
+  the gap above it, so a long list sits evenly in the window instead of
+  running to the bottom edge. On short windows the list scrolls sooner.
+
+<Divider />
+
 ## Implementation
 
 The host owns open state, the shortcut that toggles it, and what selecting a
