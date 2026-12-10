@@ -22,10 +22,11 @@ function runNormalizeDist() {
  * full builds. In watch mode dts.afterBuild does not fire reliably on
  * rebuilds, so normalize as soon as both lib outputs are written.
  */
-const LIB_OUTPUT_COUNT = 2;
 const isWatchMode = process.argv.includes('--watch');
 
-let completedOutputs = 0;
+// Formats written so far (a Set, so a stale entry from a failed watch rebuild
+// can't be double-counted by the next one).
+const writtenFormats = new Set<string>();
 let dtsFinished = false;
 let normalized = false;
 
@@ -41,7 +42,8 @@ function writeWatchDoneMarker() {
 }
 
 function flushNormalize() {
-  if (normalized || completedOutputs < LIB_OUTPUT_COUNT) return;
+  if (normalized || !(writtenFormats.has('es') && writtenFormats.has('cjs')))
+    return;
   if (!isWatchMode && !dtsFinished) return;
   normalized = true;
   try {
@@ -51,7 +53,7 @@ function flushNormalize() {
     // Always re-arm in watch mode, even if normalizing threw, so one failure
     // doesn't stop every later rebuild from normalizing.
     if (isWatchMode) {
-      completedOutputs = 0;
+      writtenFormats.clear();
       normalized = false;
     }
   }
@@ -72,12 +74,12 @@ export function compassUiNormalizeDist(): Plugin {
       // with its own buildStart, so the counter must survive across them.
       // It is reset after normalization instead (see flushNormalize).
       if (isWatchMode) return;
-      completedOutputs = 0;
+      writtenFormats.clear();
       dtsFinished = false;
       normalized = false;
     },
-    writeBundle() {
-      completedOutputs += 1;
+    writeBundle(options) {
+      writtenFormats.add(String(options.format));
       flushNormalize();
     },
   };

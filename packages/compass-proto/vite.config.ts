@@ -10,15 +10,17 @@ const isWatchBuild = process.argv.includes('--watch');
 
 /** Watch mode only: signals the docs app to reload once after both outputs are written. */
 function watchDoneMarker(): Plugin {
-  let written = 0;
+  // Formats written so far; a Set so a stale entry from a failed rebuild can't
+  // be double-counted by the next one.
+  const written = new Set<string>();
   return {
     name: 'compass-proto-watch-done-marker',
     apply: 'build',
     // No reset in buildStart: watch rebuilds run ES and CJS as separate builds,
-    // so the count must survive across them and is cleared after the marker.
-    writeBundle() {
-      written += 1;
-      if (!isWatchBuild || written < 2) return;
+    // so progress must survive across them and is cleared after the marker.
+    writeBundle(options) {
+      written.add(String(options.format));
+      if (!isWatchBuild || !written.has('es') || !written.has('cjs')) return;
       try {
         const dist = path.resolve(__dirname, 'dist');
         if (fs.existsSync(dist)) {
@@ -28,7 +30,7 @@ function watchDoneMarker(): Plugin {
           );
         }
       } finally {
-        written = 0;
+        written.clear();
       }
     },
   };
