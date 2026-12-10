@@ -1,5 +1,27 @@
 .quick-switch-modal {
-  height: 520px;
+  // Height follows the results. Short lists keep the 520px the dialog used to
+  // have; long lists grow by up to 300px. Lengths are in container query units
+  // (cqh, against the overlay below) so a staged overlay sizes to its stage,
+  // not the page.
+  //
+  // The top sits at 15% of the overlay height and never moves, so filtering
+  // only changes where the bottom edge is. The 70% cap keeps the bottom gap at
+  // least as large as the top gap when the list is full.
+  //
+  // Doubled class beats ModalOverlay's centering and padding; the overlay
+  // ancestor class below outranks Modal's own max-height.
+  &__overlay#{&}__overlay {
+    container-type: size;
+    align-items: flex-start;
+    padding-block: 0;
+  }
+
+  &__overlay & {
+    min-height: min(520px, 70cqh);
+    max-height: min(820px, 70cqh);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- overlay-relative offset, no spacing token
+    margin-top: max(var(--spacing-xl), 15cqh);
+  }
 
   &__search {
     width: 100%;

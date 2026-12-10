@@ -155,6 +155,13 @@ export default function QuickSwitchModal({
   return (
     <ModalOverlay
       {...overlayProps}
+      // Top-anchors the dialog and sizes it to the overlay (see the module SCSS).
+      className={[
+        styles['quick-switch-modal__overlay'],
+        overlayProps?.className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       open={open}
       onClose={onClose}
       onExited={onExited}
