@@ -1,5 +1,9 @@
 export { default as PopoverMenu } from './PopoverMenu';
-export type { PopoverMenuProps } from './PopoverMenu';
+export type {
+  PopoverMenuProps,
+  PopoverMenuPlacement,
+  PopoverMenuSide,
+} from './PopoverMenu';
 export {
   PopoverMenuTitle,
   PopoverMenuScroll,
