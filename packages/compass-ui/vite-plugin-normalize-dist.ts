@@ -44,11 +44,16 @@ function flushNormalize() {
   if (normalized || completedOutputs < LIB_OUTPUT_COUNT) return;
   if (!isWatchMode && !dtsFinished) return;
   normalized = true;
-  runNormalizeDist();
-  writeWatchDoneMarker();
-  if (isWatchMode) {
-    completedOutputs = 0;
-    normalized = false;
+  try {
+    runNormalizeDist();
+    writeWatchDoneMarker();
+  } finally {
+    // Always re-arm in watch mode, even if normalizing threw, so one failure
+    // doesn't stop every later rebuild from normalizing.
+    if (isWatchMode) {
+      completedOutputs = 0;
+      normalized = false;
+    }
   }
 }
 

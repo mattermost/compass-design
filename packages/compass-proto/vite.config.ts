@@ -14,18 +14,21 @@ function watchDoneMarker(): Plugin {
   return {
     name: 'compass-proto-watch-done-marker',
     apply: 'build',
-    buildStart() {
-      written = 0;
-    },
+    // No reset in buildStart: watch rebuilds run ES and CJS as separate builds,
+    // so the count must survive across them and is cleared after the marker.
     writeBundle() {
       written += 1;
       if (!isWatchBuild || written < 2) return;
-      const dist = path.resolve(__dirname, 'dist');
-      if (fs.existsSync(dist)) {
-        fs.writeFileSync(
-          path.join(dist, '.watch-build-done'),
-          `${Date.now()}\n`,
-        );
+      try {
+        const dist = path.resolve(__dirname, 'dist');
+        if (fs.existsSync(dist)) {
+          fs.writeFileSync(
+            path.join(dist, '.watch-build-done'),
+            `${Date.now()}\n`,
+          );
+        }
+      } finally {
+        written = 0;
       }
     },
   };
