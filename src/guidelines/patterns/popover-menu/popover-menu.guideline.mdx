@@ -275,22 +275,37 @@ open.
 ## Animation
 
 Depending on the positioning of the menu popover in relation the trigger button,
-it will either open up or open down.
+it will either open up or open down. Opening and closing use the same duration,
+and the menu animates only its opacity and one transform (scale plus the 8px
+slide). Reduced motion removes the scale, the slide, and the transition.
 
 ### Transform origin
 
-Scale grows from the corner toward the trigger. `PopoverMenu` reads
-`--popover-transform-origin` (default `top left`). Hosts set it on the portaled
-layer when they position:
+Scale grows from the corner toward the trigger. Pass `PopoverMenu` the placement
+your positioner resolved (after any flip) in `placement`, and it derives the
+origin and the slide direction. `placement` is a Floating UI placement: a side
+(`top`, `bottom`, `left`, `right`), optionally followed by `-start` or `-end`,
+for example `bottom-start`. It only drives motion; the host still positions the
+menu.
 
-| Placement                                    | Origin               |
-| -------------------------------------------- | -------------------- |
-| Below, start-aligned                         | `top left` (default) |
-| Below, end-aligned (`trigger.right − width`) | `top right`          |
-| Above, start-aligned                         | `bottom left`        |
-| Above, end-aligned                           | `bottom right`       |
+| `placement`        | Origin                           | Opens by sliding |
+| ------------------ | -------------------------------- | ---------------- |
+| `bottom-start`     | `top left`                       | Down             |
+| `bottom`           | `top center`                     | Down             |
+| `bottom-end`       | `top right`                      | Down             |
+| `top-start`        | `bottom left`                    | Up               |
+| `top`              | `bottom center`                  | Up               |
+| `top-end`          | `bottom right`                   | Up               |
+| `right`, `right-*` | `top left` (edge facing parent)  | Right            |
+| `left`, `left-*`   | `top right` (edge facing parent) | Left             |
 
-Omit the variable and an end-aligned menu will scale from the wrong corner.
+Submenus (`left` / `right`) originate at the top of the edge facing the parent,
+because the child's first item lines up with the parent row.
+
+Without `placement` the origin is `top left` and the menu scales in place with
+no slide, as before. A host that already sets `--popover-transform-origin` on
+the portaled layer keeps working: that value overrides the origin `placement`
+derives.
 
 ### Trigger active while open
 
@@ -309,6 +324,7 @@ rows use `MenuItem` `active` the same way.
 | Property | Value                  |
 | -------- | ---------------------- |
 | Movement | Move up 8px vertically |
+| Scale    | From 90% to 100%       |
 | Duration | 150ms                  |
 | Opacity  | From 0% to 100%        |
 | Easing   | EaseOut                |
@@ -318,7 +334,8 @@ rows use `MenuItem` `active` the same way.
 | Property | Value                    |
 | -------- | ------------------------ |
 | Movement | Move down 8px vertically |
-| Duration | 100ms                    |
+| Scale    | From 100% to 90%         |
+| Duration | 150ms                    |
 | Opacity  | From 100% to 0%          |
 | Easing   | EaseIn                   |
 
@@ -331,6 +348,7 @@ rows use `MenuItem` `active` the same way.
 | Property | Value                    |
 | -------- | ------------------------ |
 | Movement | Move down 8px vertically |
+| Scale    | From 90% to 100%         |
 | Duration | 150ms                    |
 | Opacity  | From 0% to 100%          |
 | Easing   | EaseOut                  |
@@ -340,7 +358,8 @@ rows use `MenuItem` `active` the same way.
 | Property | Value                  |
 | -------- | ---------------------- |
 | Movement | Move up 8px vertically |
-| Duration | 100ms                  |
+| Scale    | From 100% to 90%       |
+| Duration | 150ms                  |
 | Opacity  | From 100% to 0%        |
 | Easing   | EaseIn                 |
 
@@ -355,6 +374,7 @@ Submenus open on hover (if hover is available — otherwise on tap).
 | Property | Value                      |
 | -------- | -------------------------- |
 | Movement | Move left 8px horizontally |
+| Scale    | From 90% to 100%           |
 | Duration | 150ms                      |
 | Opacity  | From 0% to 100%            |
 | Easing   | EaseOut                    |
@@ -364,7 +384,8 @@ Submenus open on hover (if hover is available — otherwise on tap).
 | Property | Value                       |
 | -------- | --------------------------- |
 | Movement | Move right 8px horizontally |
-| Duration | 100ms                       |
+| Scale    | From 100% to 90%            |
+| Duration | 150ms                       |
 | Opacity  | From 100% to 0%             |
 | Easing   | EaseIn                      |
 
@@ -379,6 +400,7 @@ Submenus open on hover (if hover is available — otherwise on tap).
 | Property | Value                       |
 | -------- | --------------------------- |
 | Movement | Move right 8px horizontally |
+| Scale    | From 90% to 100%            |
 | Duration | 150ms                       |
 | Opacity  | From 0% to 100%             |
 | Easing   | EaseOut                     |
@@ -388,9 +410,37 @@ Submenus open on hover (if hover is available — otherwise on tap).
 | Property | Value                      |
 | -------- | -------------------------- |
 | Movement | Move left 8px horizontally |
-| Duration | 100ms                      |
+| Scale    | From 100% to 90%           |
+| Duration | 150ms                      |
 | Opacity  | From 100% to 0%            |
 | Easing   | EaseIn                     |
+
+<Divider />
+
+## Implementation notes
+
+- **Placement.** Pass the resolved `placement` (for example `bottom-start`) to
+  `PopoverMenu`. It sets the transform origin and the slide direction only. Omit
+  it and the menu keeps its previous scale-only motion from `top left`.
+- **Trigger gap.** Leave 4px between the trigger and the menu (a submenu overlaps
+  its parent by 8px instead). The slide starts 8px toward the trigger, so a menu
+  closer than 4px reads as touching the trigger while it enters.
+- **Exit.** Keep the menu mounted and pass `open={false}` so the exit plays.
+  `onExited` fires from a timer set to the quick duration, not from
+  `transitionend`, so it also fires under reduced motion and in tests (use
+  `waitFor` or fake timers). While exiting, the menu is `inert`: it leaves the
+  tab order and the accessibility tree but stays visible and keeps its
+  `pointer-events: none`. It is not `aria-hidden`, which can clash with the
+  `aria-hidden` a focus manager puts on everything outside a modal.
+- **Measuring content.** The surface starts at 90% scale and shifted 8px, so
+  `getBoundingClientRect()` returns a scaled, offset rect while it enters. Content
+  that sizes itself with it, such as lists using `react-virtualized-auto-sizer`,
+  measures too small and never corrects, because a transform does not change
+  layout size and no `ResizeObserver` fires. Measure layout size instead
+  (`offsetWidth` / `clientHeight`), or do not size content from the rect while the
+  menu is entering.
+- **Ref.** The ref reaches the surface root, for hosts that anchor, measure, or
+  restore focus against it.
 
 <Divider />
 

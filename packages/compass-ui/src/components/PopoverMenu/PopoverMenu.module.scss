@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 .popover-menu {
   display: flex;
   flex-direction: column;
@@ -30,12 +32,23 @@
     box-shadow: var(--elevation-5);
   }
 
+  // Closed look, and the exit target. One `transform` (translate + scale) plus
+  // `opacity`; nothing else animates and there is no `will-change`.
+  // `--popover-menu-shift-*` come from the `--placement-*` modifiers and stay 0
+  // without `placement`, so a menu with no placement scales in place as before.
   &--transition {
     opacity: 0;
-    transform: scale(0.9);
-    // Host sets --popover-transform-origin to the corner toward the trigger
-    // (e.g. top right when the menu opens below and is end-aligned).
-    transform-origin: var(--popover-transform-origin, top left);
+    transform: translate(
+        var(--popover-menu-shift-x, 0),
+        var(--popover-menu-shift-y, 0)
+      )
+      scale(0.9);
+    // Origin precedence: host `--popover-transform-origin` on an ancestor, then
+    // the origin from `placement`, then `top left`.
+    transform-origin: var(
+      --popover-transform-origin,
+      var(--popover-menu-origin, top left)
+    );
     pointer-events: none;
     transition:
       opacity var(--duration-quick) var(--ease-exit),
@@ -47,9 +60,83 @@
     }
   }
 
+  // Slide toward the trigger: a menu below it starts 8px up, one above starts
+  // 8px down, a submenu starts 8px toward its parent. Left/right origins sit at
+  // the top because the child's first item lines up with the parent row.
+  $placements: (
+    'top': (
+      bottom center,
+      0,
+      var(--spacing-xs),
+    ),
+    'top-start': (
+      bottom left,
+      0,
+      var(--spacing-xs),
+    ),
+    'top-end': (
+      bottom right,
+      0,
+      var(--spacing-xs),
+    ),
+    'bottom': (
+      top center,
+      0,
+      calc(-1 * var(--spacing-xs)),
+    ),
+    'bottom-start': (
+      top left,
+      0,
+      calc(-1 * var(--spacing-xs)),
+    ),
+    'bottom-end': (
+      top right,
+      0,
+      calc(-1 * var(--spacing-xs)),
+    ),
+    'right': (
+      top left,
+      calc(-1 * var(--spacing-xs)),
+      0,
+    ),
+    'right-start': (
+      top left,
+      calc(-1 * var(--spacing-xs)),
+      0,
+    ),
+    'right-end': (
+      top left,
+      calc(-1 * var(--spacing-xs)),
+      0,
+    ),
+    'left': (
+      top right,
+      var(--spacing-xs),
+      0,
+    ),
+    'left-start': (
+      top right,
+      var(--spacing-xs),
+      0,
+    ),
+    'left-end': (
+      top right,
+      var(--spacing-xs),
+      0,
+    ),
+  );
+
+  @each $name, $spec in $placements {
+    &--placement-#{$name} {
+      --popover-menu-origin: #{list.nth($spec, 1)};
+      --popover-menu-shift-x: #{list.nth($spec, 2)};
+      --popover-menu-shift-y: #{list.nth($spec, 3)};
+    }
+  }
+
   &--visible {
     opacity: 1;
-    transform: scale(1);
+    transform: translate(0, 0) scale(1);
     pointer-events: auto;
     transition:
       opacity var(--duration-quick) var(--ease-entrance),
