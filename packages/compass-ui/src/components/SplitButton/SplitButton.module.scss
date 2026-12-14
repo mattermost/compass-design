@@ -241,7 +241,7 @@
       }
 
       .split-button__trigger {
-        padding-inline: var(--spacing-xxxxs);
+        padding-inline: var(--spacing-xxxs);
       }
     }
   }
@@ -257,11 +257,11 @@
 
     &.split-button--compact {
       :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-        padding-inline: var(--spacing-xs);
+        padding-inline: var(--spacing-s);
       }
 
       .split-button__trigger {
-        padding-inline: var(--spacing-xxxs);
+        padding-inline: var(--spacing-xxs);
       }
     }
   }
@@ -277,11 +277,11 @@
 
     &.split-button--compact {
       :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-        padding-inline: var(--spacing-s);
+        padding-inline: var(--spacing-m);
       }
 
       .split-button__trigger {
-        padding-inline: var(--spacing-xxs);
+        padding-inline: var(--spacing-xs);
       }
     }
   }
@@ -297,11 +297,11 @@
 
     &.split-button--compact {
       :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-        padding-inline: var(--spacing-m);
+        padding-inline: var(--spacing-l);
       }
 
       .split-button__trigger {
-        padding-inline: var(--spacing-xs);
+        padding-inline: var(--spacing-s);
       }
     }
   }
