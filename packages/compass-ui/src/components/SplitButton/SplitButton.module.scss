@@ -93,6 +93,11 @@
   // differs from the group keeps its own fill.
   // ---------------------------------------------------------------------------
   :is(button, a)#{$host-reset-boost} {
+    --button-fg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-40)
+    );
+
     border-radius: 0;
     box-shadow: none;
 
@@ -100,6 +105,11 @@
       outline-color: var(--split-focus-ring-color);
       outline-offset: -3px;
     }
+  }
+
+  &--appearance-inverted:not(&--emphasis-secondary)
+    :is(button, a)#{$host-reset-boost} {
+    --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
   }
 
   // When only one segment is disabled/loading inside an enabled primary group,
