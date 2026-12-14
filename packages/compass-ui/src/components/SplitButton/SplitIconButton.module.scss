@@ -79,8 +79,9 @@
     border-end-end-radius: var(--radius-s);
   }
 
-  .split-icon-button__trigger {
+  .split-icon-button__trigger#{$host-reset-boost} {
     position: relative;
+    width: auto;
     border-inline-start: 0;
 
     &::before {
@@ -95,9 +96,53 @@
     }
   }
 
-  &--size-x-small .split-icon-button__trigger::before {
-    top: var(--spacing-xxxs);
-    bottom: var(--spacing-xxxs);
+  &--size-x-small {
+    .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxxs);
+
+      &::before {
+        top: var(--spacing-xxxs);
+        bottom: var(--spacing-xxxs);
+      }
+    }
+
+    &.split-icon-button--padding-compact
+      .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxxxs);
+    }
+  }
+
+  &--size-small {
+    .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxs);
+    }
+
+    &.split-icon-button--padding-compact
+      .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxxs);
+    }
+  }
+
+  &--size-medium {
+    .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xs);
+    }
+
+    &.split-icon-button--padding-compact
+      .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxs);
+    }
+  }
+
+  &--size-large {
+    .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-s);
+    }
+
+    &.split-icon-button--padding-compact
+      .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xs);
+    }
   }
 
   &:not(.split-icon-button--disabled):is(

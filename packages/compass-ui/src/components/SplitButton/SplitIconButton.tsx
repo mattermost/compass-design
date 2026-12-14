@@ -72,7 +72,8 @@ export default function SplitIconButton({
 
   const rootClass = mergeClassNames(
     styles['split-icon-button'],
-    size === 'x-small' && styles['split-icon-button--size-x-small'],
+    styles[`split-icon-button--size-${size}`],
+    padding === 'compact' && styles['split-icon-button--padding-compact'],
     appearance === 'inverted' &&
       styles['split-icon-button--appearance-inverted'],
     destructive && styles['split-icon-button--destructive'],
