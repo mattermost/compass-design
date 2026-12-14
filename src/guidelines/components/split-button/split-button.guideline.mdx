@@ -1,0 +1,137 @@
+import PhoneIcon from '@mattermost/compass-icons/components/phone';
+import SendIcon from '@mattermost/compass-icons/components/send';
+import { Button } from '@mattermost/compass-ui/components/button';
+import { Icon } from '@mattermost/compass-ui/components/icon';
+import { IconButton } from '@mattermost/compass-ui/components/icon-button';
+import {
+  SplitButton,
+  SplitButtonTrigger,
+  SplitIconButton,
+} from '@mattermost/compass-ui/components/split-button';
+
+Split Buttons pair a default primary action with a menu trigger for closely
+related secondary actions — such as sending a message now versus scheduling it,
+or starting a voice call versus choosing audio and video options. They keep the
+common path one click away while tucking rarer alternatives behind a chevron.
+
+Compass ships two containers: `SplitButton` wraps a labelled
+[Button](/components/button), and `SplitIconButton` wraps an
+[Icon Button](/components/icon-button). Both pair with the same icon-only
+`SplitButtonTrigger` and inherit every shared variant from their underlying
+primitive.
+
+<Divider />
+
+## Anatomy
+
+Every split button is a single visual surface divided into two focusable
+segments.
+
+- <Num>1</Num> **Container** — owns the rounded shape, shared resting surface,
+  single outer border (on Secondary), and clipping. Announces the pair as a
+  group.
+- <Num>2</Num> **Primary segment** — a real `Button` or `IconButton` that
+  executes the default action directly. Inherits shared variants from the
+  container.
+- <Num>3</Num> **Divider** — a hairline separating the primary action from the
+  menu trigger over the shared surface.
+- <Num>4</Num> **Menu trigger** — an icon-only `SplitButtonTrigger` showing a
+  chevron sized to match the paired control. Opens a host-owned menu of
+  secondary actions.
+
+<AnatomyStage style={{ gap: '1rem', flexWrap: 'wrap' }}>
+  <SplitButton aria-label="Send actions" emphasis="primary">
+    <Button leadingIcon={<Icon glyph={<SendIcon />} />}>Send</Button>
+    <SplitButtonTrigger aria-label="More send options" />
+  </SplitButton>
+  <SplitIconButton aria-label="Call actions" rounded>
+    <IconButton
+      aria-label="Start call"
+      icon={<Icon glyph={<PhoneIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Call options" />
+  </SplitIconButton>
+</AnatomyStage>
+
+<Divider />
+
+## States
+
+Each segment responds independently to hover, press, and keyboard focus. Both
+segments sit in normal Tab order, and each draws an inset focus ring so
+keyboard users can see which half is focused.
+
+- **Open** — pass `open` to `SplitButtonTrigger` while its menu is open to keep
+  the chevron segment visually pressed and set `aria-expanded`.
+- **Loading** — pass `loading` to the primary `Button` or `IconButton` during
+  async work; the menu trigger stays available unless the group is disabled.
+- **Disabled** — set `disabled` on the container to disable both segments
+  together, or on an individual segment when only one half is unavailable.
+
+<SampleRow>
+  <SplitButton aria-label="Default send actions" emphasis="primary">
+    <Button>Send</Button>
+    <SplitButtonTrigger aria-label="More send options" />
+  </SplitButton>
+  <SplitButton aria-label="Open menu send actions" emphasis="primary">
+    <Button>Send</Button>
+    <SplitButtonTrigger open aria-label="More send options" />
+  </SplitButton>
+  <SplitButton aria-label="Loading send actions" emphasis="primary">
+    <Button loading>Sending</Button>
+    <SplitButtonTrigger aria-label="More send options" />
+  </SplitButton>
+  <SplitButton aria-label="Disabled send actions" emphasis="primary" disabled>
+    <Button>Send</Button>
+    <SplitButtonTrigger aria-label="More send options" />
+  </SplitButton>
+</SampleRow>
+
+<Divider />
+
+## When to use
+
+- **Split Button** — when one action is clearly the default (used most of the
+  time) and 2–5 closely related variations belong beside it (e.g. _Send_ +
+  _Schedule send_, _Save as draft_).
+- **Split Icon Button** — the same default-plus-options pattern on compact
+  toolbars or headers where an icon alone communicates the primary action
+  (e.g. _Start call_ + call options).
+- **Plain Button or Dropdown** — when all options have equal weight and there
+  is no obvious one-click default, use a single menu button or
+  [Dropdown](/components/dropdown) instead of a split button.
+
+Keep `SplitButton` to `primary`, `secondary`, `tertiary`, `quaternary`, or
+`dim` emphasis — `link` emphasis is intentionally excluded because link-styled
+actions have no surface to split. Follow the same screen hierarchy as
+[Button](/components/button): at most one `primary` per view.
+
+<Divider />
+
+## Implementation
+
+`SplitButton` and `SplitIconButton` provide visual chrome and trigger semantics
+only. The host owns open/close state, portals a
+[Popover Menu](/patterns/popover-menu) anchored to the trigger, handles
+`Escape` (calling `preventDefault()` inside modals), and restores focus to the
+trigger on close.
+
+```tsx
+import { Button } from '@mattermost/compass-ui/components/button';
+import {
+  SplitButton,
+  SplitButtonTrigger,
+} from '@mattermost/compass-ui/components/split-button';
+
+<SplitButton aria-label="Send actions" emphasis="primary" size="medium">
+  <Button onClick={handleSend}>Send</Button>
+  <SplitButtonTrigger
+    open={open}
+    aria-label="More send options"
+    onClick={() => setOpen((v) => !v)}
+  />
+</SplitButton>;
+```
+
+For full variant matrices, inverted surfaces, and interactive portaled menu
+demos, see the [Split Button specimen page](/components/split-button/specimen).

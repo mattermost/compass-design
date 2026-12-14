@@ -874,6 +874,16 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/spinner/spinner.specimen'),
   },
   {
+    slug: 'split-button',
+    name: 'Split Button',
+    category: 'components',
+    status: 'stable',
+    guidelinePage: () =>
+      import('@/guidelines/components/split-button/split-button.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/split-button/split-button.specimen'),
+  },
+  {
     slug: 'status-badge',
     name: 'Status Badge',
     category: 'components',

@@ -54,7 +54,13 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
   components: [
     {
       label: 'Actions',
-      slugs: ['button', 'emoji-button', 'icon-button', 'tile-button'],
+      slugs: [
+        'button',
+        'emoji-button',
+        'icon-button',
+        'split-button',
+        'tile-button',
+      ],
     },
     {
       label: 'Banners',
