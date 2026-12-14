@@ -265,7 +265,6 @@
     }
 
     .split-button__trigger {
-      min-width: var(--icon-size-24);
       padding-inline: var(--spacing-xxxs);
     }
 
@@ -275,7 +274,7 @@
       }
 
       .split-button__trigger {
-        padding-inline: var(--spacing-xxs);
+        padding-inline: var(--spacing-xxxxs);
       }
     }
   }
