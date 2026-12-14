@@ -274,6 +274,17 @@
 
   &--size-small {
     .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxxs);
+    }
+
+    &.split-icon-button--padding-compact
+      .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxxxs);
+    }
+  }
+
+  &--size-medium {
+    .split-icon-button__trigger#{$host-reset-boost} {
       padding-inline: var(--spacing-xxs);
     }
 
@@ -283,7 +294,7 @@
     }
   }
 
-  &--size-medium {
+  &--size-large {
     .split-icon-button__trigger#{$host-reset-boost} {
       padding-inline: var(--spacing-xs);
     }
@@ -291,17 +302,6 @@
     &.split-icon-button--padding-compact
       .split-icon-button__trigger#{$host-reset-boost} {
       padding-inline: var(--spacing-xxs);
-    }
-  }
-
-  &--size-large {
-    .split-icon-button__trigger#{$host-reset-boost} {
-      padding-inline: var(--spacing-s);
-    }
-
-    &.split-icon-button--padding-compact
-      .split-icon-button__trigger#{$host-reset-boost} {
-      padding-inline: var(--spacing-xs);
     }
   }
 
