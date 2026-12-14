@@ -41,6 +41,7 @@ const NO_BASE_FADE = [
   'Chip',
   'Tabs',
   'SegmentedControl',
+  'SplitButton',
   'ReactionButton',
   'ReactionsRow',
   'PaginationDots',
