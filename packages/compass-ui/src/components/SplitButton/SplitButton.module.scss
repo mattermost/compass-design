@@ -222,19 +222,24 @@
       bottom: var(--spacing-xxxs);
     }
 
+    &.split-button--size-x-small:not(.split-button--compact)
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxs);
+    }
+
     &.split-button--size-small:not(.split-button--compact)
       :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-      padding-inline-end: var(--spacing-xs);
+      padding-inline: var(--spacing-m) var(--spacing-xs);
     }
 
     &.split-button--size-medium:not(.split-button--compact)
       :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-      padding-inline-end: var(--spacing-s);
+      padding-inline: var(--spacing-l) var(--spacing-s);
     }
 
     &.split-button--size-large:not(.split-button--compact)
       :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-      padding-inline-end: var(--spacing-m);
+      padding-inline: var(--spacing-xl) var(--spacing-m);
     }
 
     &:not(.split-button--disabled):is(
@@ -256,7 +261,7 @@
   // ---------------------------------------------------------------------------
   &--size-x-small {
     :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-      padding-inline: var(--spacing-xxs);
+      padding-inline: var(--spacing-xs);
     }
 
     .split-button__trigger {
@@ -277,7 +282,7 @@
 
   &--size-small {
     :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-      padding-inline: var(--spacing-m);
+      padding-inline: var(--spacing-l);
     }
 
     .split-button__trigger {
@@ -297,7 +302,7 @@
 
   &--size-medium {
     :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-      padding-inline: var(--spacing-l);
+      padding-inline: var(--spacing-xl);
     }
 
     .split-button__trigger {
@@ -317,7 +322,7 @@
 
   &--size-large {
     :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-      padding-inline: var(--spacing-xl);
+      padding-inline: var(--spacing-xxl);
     }
 
     .split-button__trigger {
