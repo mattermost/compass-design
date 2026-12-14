@@ -258,6 +258,7 @@
 
   &--size-x-small {
     .split-icon-button__trigger#{$host-reset-boost} {
+      min-width: 0;
       padding-inline: var(--spacing-xxxs);
 
       &::before {

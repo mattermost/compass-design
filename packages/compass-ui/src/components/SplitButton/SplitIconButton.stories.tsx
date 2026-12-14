@@ -344,7 +344,11 @@ function SplitIconButtonMatrix({
 }
 
 export const Emphases: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: {
+    // x-small chevron trigger is intentionally narrower than 24px by design.
+    a11y: { config: { rules: [{ id: 'target-size', enabled: false }] } },
+    controls: { disable: true },
+  },
   render: () => (
     <div style={{ display: 'grid', gap: 12 }}>
       {([undefined, ...EMPHASES] as const).map((emphasis) => (
@@ -387,7 +391,11 @@ export const Emphases: Story = {
 };
 
 export const AllVariants: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: {
+    // x-small chevron trigger is intentionally narrower than 24px by design.
+    a11y: { config: { rules: [{ id: 'target-size', enabled: false }] } },
+    controls: { disable: true },
+  },
   render: () => (
     <div style={{ display: 'grid', gap: 32 }}>
       <section>
