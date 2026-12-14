@@ -223,46 +223,86 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Size modifiers (trigger horizontal padding per ButtonSize)
+  // Size modifiers (primary segment & trigger horizontal padding per ButtonSize)
   // ---------------------------------------------------------------------------
   &--size-x-small {
-    .split-button__trigger {
-      min-width: var(--icon-size-24);
+    :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
       padding-inline: var(--spacing-xxs);
     }
 
-    &.split-button--compact .split-button__trigger {
+    .split-button__trigger {
+      min-width: var(--icon-size-24);
       padding-inline: var(--spacing-xxxs);
+    }
+
+    &.split-button--compact {
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+        padding-inline: var(--spacing-xxxs);
+      }
+
+      .split-button__trigger {
+        padding-inline: var(--spacing-xxxxs);
+      }
     }
   }
 
   &--size-small {
-    .split-button__trigger {
-      padding-inline: var(--spacing-xs);
+    :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-m);
     }
 
-    &.split-button--compact .split-button__trigger {
+    .split-button__trigger {
       padding-inline: var(--spacing-xxs);
+    }
+
+    &.split-button--compact {
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+        padding-inline: var(--spacing-xs);
+      }
+
+      .split-button__trigger {
+        padding-inline: var(--spacing-xxxs);
+      }
     }
   }
 
   &--size-medium {
+    :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-l);
+    }
+
     .split-button__trigger {
       padding-inline: var(--spacing-xs);
     }
 
-    &.split-button--compact .split-button__trigger {
-      padding-inline: var(--spacing-xxs);
+    &.split-button--compact {
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+        padding-inline: var(--spacing-s);
+      }
+
+      .split-button__trigger {
+        padding-inline: var(--spacing-xxs);
+      }
     }
   }
 
   &--size-large {
+    :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-xl);
+    }
+
     .split-button__trigger {
       padding-inline: var(--spacing-s);
     }
 
-    &.split-button--compact .split-button__trigger {
-      padding-inline: var(--spacing-xs);
+    &.split-button--compact {
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+        padding-inline: var(--spacing-m);
+      }
+
+      .split-button__trigger {
+        padding-inline: var(--spacing-xs);
+      }
     }
   }
 }
