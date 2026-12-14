@@ -110,7 +110,7 @@ function PortaledSpecimenMenu({
       window.removeEventListener('resize', updatePosition);
       document.removeEventListener('scroll', updatePosition, true);
     };
-  }, [mounted, updatePosition]);
+  }, [mounted, visible, updatePosition]);
 
   useOutsideClose(anchorRef, open, onClose, menuRef);
 

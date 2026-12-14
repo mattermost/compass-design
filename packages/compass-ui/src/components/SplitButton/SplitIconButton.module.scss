@@ -24,12 +24,14 @@
     border-radius: var(--radius-pill);
 
     // Outer segment corners follow the pill so their inset focus ring is not clipped.
-    :is(button, a):first-child#{$host-reset-boost} {
+    > :first-child:is(button, a)#{$host-reset-boost},
+    > :first-child > :is(button, a)#{$host-reset-boost} {
       border-start-start-radius: var(--radius-pill);
       border-end-start-radius: var(--radius-pill);
     }
 
-    :is(button, a):last-child#{$host-reset-boost} {
+    > :last-child:is(button, a)#{$host-reset-boost},
+    > :last-child > :is(button, a)#{$host-reset-boost} {
       border-start-end-radius: var(--radius-pill);
       border-end-end-radius: var(--radius-pill);
     }
