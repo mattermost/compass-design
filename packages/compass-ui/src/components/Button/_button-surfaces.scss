@@ -17,7 +17,7 @@
     );
     --button-fg-disabled: rgba(
       var(--center-channel-color-rgb),
-      var(--opacity-32)
+      var(--opacity-40)
     );
     --button-divider: color-mix(in srgb, var(--button-color) 24%, transparent);
     --button-divider-disabled: rgba(
@@ -40,7 +40,7 @@
     );
     --button-fg-disabled: rgba(
       var(--center-channel-color-rgb),
-      var(--opacity-32)
+      var(--opacity-40)
     );
     --button-divider: var(--link-color);
     --button-divider-disabled: rgba(
@@ -60,7 +60,7 @@
     );
     --button-fg-disabled: rgba(
       var(--center-channel-color-rgb),
-      var(--opacity-32)
+      var(--opacity-40)
     );
     --button-divider: rgba(var(--link-color-rgb), var(--opacity-24));
     --button-divider-disabled: rgba(
@@ -77,7 +77,7 @@
     --button-bg-disabled: transparent;
     --button-fg-disabled: rgba(
       var(--center-channel-color-rgb),
-      var(--opacity-32)
+      var(--opacity-40)
     );
     --button-divider: rgba(var(--link-color-rgb), var(--opacity-24));
     --button-divider-disabled: rgba(
@@ -97,7 +97,7 @@
     --button-bg-disabled: transparent;
     --button-fg-disabled: rgba(
       var(--center-channel-color-rgb),
-      var(--opacity-32)
+      var(--opacity-40)
     );
     --button-divider: rgba(var(--center-channel-color-rgb), var(--opacity-16));
     --button-divider-disabled: rgba(
@@ -116,7 +116,7 @@
       --button-bg-disabled: transparent;
       --button-fg-disabled: rgba(
         var(--center-channel-color-rgb),
-        var(--opacity-32)
+        var(--opacity-40)
       );
     }
   }
@@ -146,7 +146,7 @@
       );
       --button-fg-disabled: rgba(
         var(--center-channel-color-rgb),
-        var(--opacity-32)
+        var(--opacity-40)
       );
       --button-divider: color-mix(
         in srgb,
@@ -172,7 +172,7 @@
       );
       --button-fg-disabled: rgba(
         var(--center-channel-color-rgb),
-        var(--opacity-32)
+        var(--opacity-40)
       );
       --button-divider: var(--error-text, var(--color-danger));
     }
@@ -197,7 +197,7 @@
       );
       --button-fg-disabled: rgba(
         var(--center-channel-color-rgb),
-        var(--opacity-32)
+        var(--opacity-40)
       );
       --button-divider: rgba(
         var(--error-text-color-rgb, var(--color-danger-rgb)),
@@ -217,7 +217,7 @@
       );
       --button-fg-disabled: rgba(
         var(--center-channel-color-rgb),
-        var(--opacity-32)
+        var(--opacity-40)
       );
       --button-divider: rgba(
         var(--error-text-color-rgb, var(--color-danger-rgb)),
@@ -239,7 +239,7 @@
       );
       --button-fg-disabled: rgba(
         var(--center-channel-color-rgb),
-        var(--opacity-32)
+        var(--opacity-40)
       );
       --button-divider: rgba(
         var(--error-text-color-rgb, var(--color-danger-rgb)),
@@ -252,7 +252,7 @@
         --button-fg-rest: var(--error-text, var(--color-danger));
         --button-fg-disabled: rgba(
           var(--center-channel-color-rgb),
-          var(--opacity-32)
+          var(--opacity-40)
         );
       }
     }
@@ -270,7 +270,7 @@
       --button-bg-hover: rgba(var(--sidebar-text-rgb), 0.92);
       --button-bg-active: rgba(var(--sidebar-text-rgb), var(--opacity-88));
       --button-bg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-8));
-      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
       --button-divider: color-mix(in srgb, var(--sidebar-bg) 24%, transparent);
     }
 
@@ -285,7 +285,7 @@
       );
       --button-fg-disabled: rgba(
         var(--center-channel-color-rgb),
-        var(--opacity-32)
+        var(--opacity-40)
       );
       --button-divider: var(--sidebar-text);
     }
@@ -296,7 +296,7 @@
       --button-bg-hover: rgba(var(--sidebar-text-rgb), var(--opacity-12));
       --button-bg-active: rgba(var(--sidebar-text-rgb), var(--opacity-16));
       --button-bg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-8));
-      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
       --button-divider: rgba(var(--sidebar-text-rgb), var(--opacity-24));
     }
 
@@ -304,7 +304,7 @@
       --button-fg-rest: var(--sidebar-text);
       --button-bg-hover: rgba(var(--sidebar-text-rgb), var(--opacity-12));
       --button-bg-active: rgba(var(--sidebar-text-rgb), var(--opacity-20));
-      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
       --button-divider: rgba(var(--sidebar-text-rgb), var(--opacity-24));
     }
 
@@ -314,14 +314,14 @@
       --button-fg-active: var(--sidebar-text);
       --button-bg-hover: rgba(var(--sidebar-text-rgb), var(--opacity-8));
       --button-bg-active: rgba(var(--sidebar-text-rgb), var(--opacity-12));
-      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
       --button-divider: rgba(var(--sidebar-text-rgb), var(--opacity-16));
     }
 
     @if $include-link {
       &.#{$block}--emphasis-link {
         --button-fg-rest: var(--sidebar-text);
-        --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+        --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
       }
     }
   }

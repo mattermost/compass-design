@@ -27,8 +27,9 @@ export interface SplitButtonProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * SplitButton, SplitButtonTrigger, SplitIconButton, } from
- * '@mattermost/compass-ui/components/split-button';
+ * Groups a primary `Button` action with an icon-only `SplitButtonTrigger` for related
+ * secondary actions. Owns the group border radius and clipping, and passes `Button`
+ * variant props to its segments via context.
  */
 export default function SplitButton({
   emphasis = 'primary',

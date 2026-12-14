@@ -80,14 +80,19 @@ function PortaledSpecimenMenu({
     if (!anchor) return;
     const rect = anchor.getBoundingClientRect();
     const menuHeight = menuRef.current?.offsetHeight ?? 140;
+    const menuWidth = menuRef.current?.offsetWidth ?? 212;
     const gap = 4;
     const flipAbove =
       window.innerHeight - rect.bottom < menuHeight + gap &&
       rect.top > menuHeight + gap;
+    const left = Math.max(
+      0,
+      Math.min(rect.left, window.innerWidth - menuWidth),
+    );
 
     setLayerStyle({
       position: 'fixed',
-      left: rect.left,
+      left,
       ...(flipAbove
         ? { bottom: window.innerHeight - rect.top + gap, top: 'auto' }
         : { top: rect.bottom + gap, bottom: 'auto' }),
@@ -108,6 +113,13 @@ function PortaledSpecimenMenu({
   }, [mounted, updatePosition]);
 
   useOutsideClose(anchorRef, open, onClose, menuRef);
+
+  useEffect(() => {
+    if (!open || !mounted) return;
+    menuRef.current
+      ?.querySelector<HTMLButtonElement>('button:not(:disabled)')
+      ?.focus();
+  }, [open, mounted]);
 
   useEffect(() => {
     if (!open) return;

@@ -9,7 +9,7 @@
   --button-fg-active: var(--button-fg-rest);
   --button-fg-disabled: rgba(
     var(--center-channel-color-rgb),
-    var(--opacity-32)
+    var(--opacity-40)
   );
   --button-bg-rest: transparent;
   --button-bg-hover: transparent;
@@ -29,7 +29,6 @@
   vertical-align: middle;
   border-radius: var(--radius-s);
   overflow: hidden;
-  background-color: var(--button-bg-rest);
 
   // Let tooltip wrappers (e.g. WithTooltip) stretch to match the group height.
   > span {
@@ -85,18 +84,15 @@
 
   &--disabled {
     --button-divider: var(--button-divider-disabled);
-
-    background-color: var(--button-bg-disabled);
   }
 
   // ---------------------------------------------------------------------------
   // Child segments (Button / asChild link / SplitButtonTrigger)
-  // Parent owns border-radius, resting background, and outer border.
+  // Parent owns border-radius, clipping, and outer border. Each segment paints
+  // its own state fills over the page surface, so a segment whose emphasis
+  // differs from the group keeps its own fill.
   // ---------------------------------------------------------------------------
   :is(button, a)#{$host-reset-boost} {
-    --button-bg-rest: transparent;
-    --button-bg-disabled: transparent;
-
     border-radius: 0;
     box-shadow: none;
 
@@ -131,16 +127,13 @@
     border: 0;
     border-inline-start: 1px solid var(--button-divider);
     border-radius: 0;
-    background-color: transparent;
+    background-color: var(--button-bg-rest);
     color: var(--button-fg);
     cursor: pointer;
     @include focus-ring($color: var(--split-focus-ring-color), $offset: -3px);
 
-    &:hover,
-    &:active {
-      transition:
-        background-color var(--duration-quick) var(--ease-transition),
-        color var(--duration-quick) var(--ease-transition);
+    &:disabled {
+      background-color: var(--button-bg-disabled);
     }
 
     &:hover:not(:disabled) {
@@ -176,7 +169,7 @@
   &--emphasis-dim {
     .split-button__trigger:focus-visible:not(:disabled):not(
         .split-button__trigger--active
-      ) {
+      ):not(:active) {
       --button-fg: var(--button-fg-hover);
 
       background-color: var(--button-bg-hover);
@@ -188,6 +181,7 @@
   // ---------------------------------------------------------------------------
   &--size-x-small {
     .split-button__trigger {
+      min-width: var(--icon-size-24);
       padding-inline: var(--spacing-xxs);
     }
 

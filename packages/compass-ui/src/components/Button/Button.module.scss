@@ -9,7 +9,7 @@
   --button-fg-active: var(--button-fg-rest);
   --button-fg-disabled: rgba(
     var(--center-channel-color-rgb),
-    var(--opacity-32)
+    var(--opacity-40)
   );
   --button-bg-rest: transparent;
   --button-bg-hover: transparent;
@@ -174,7 +174,7 @@
   // Quiet emphases also tint on keyboard focus-visible.
   &--emphasis-quaternary,
   &--emphasis-dim {
-    &:focus-visible:not(:disabled, .button--disabled) {
+    &:focus-visible:not(:disabled, .button--disabled):not(:active) {
       --button-fg: var(--button-fg-hover);
 
       background-color: var(--button-bg-hover);
