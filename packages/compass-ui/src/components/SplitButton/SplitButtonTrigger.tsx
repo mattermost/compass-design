@@ -97,6 +97,7 @@ const SplitButtonTrigger = forwardRef<
         ref={ref}
         type={type}
         active={open}
+        loading={false}
         disabled={isDisabled}
         aria-label={ariaLabel}
         aria-haspopup={ariaHaspopup}

@@ -398,4 +398,22 @@ describe('SplitIconButton', () => {
       );
     },
   );
+
+  it('shows loading spinner only on the primary IconButton and disables the trigger', () => {
+    const { container } = render(
+      <SplitIconButton aria-label="Call actions" loading>
+        <IconButton
+          aria-label="Start call"
+          icon={<Icon glyph={<PhoneIcon />} />}
+        />
+        <SplitButtonTrigger aria-label="More call options" />
+      </SplitIconButton>,
+    );
+    const [primary, trigger] = Array.from(container.querySelectorAll('button'));
+    expect(primary.disabled).toBe(true);
+    expect(trigger.disabled).toBe(true);
+    expect(primary.querySelector('[class*="spinner"]')).not.toBeNull();
+    expect(trigger.querySelector('[class*="spinner"]')).toBeNull();
+    expect(trigger.querySelector('[class*="icon--size-"]')).not.toBeNull();
+  });
 });
