@@ -881,17 +881,23 @@ export default function MessageInput({
       disabled={!hasSendValue}
       aria-label="Send actions"
     >
-      <IconButton
-        aria-label="Send message"
-        icon={<Icon glyph={<SendIcon />} />}
-        onClick={send}
-      />
-      <SplitButtonTrigger
-        ref={scheduleRef}
-        open={openMenu === 'schedule'}
-        aria-label="Send options"
-        onClick={() => setOpenMenu(openMenu === 'schedule' ? null : 'schedule')}
-      />
+      <WithTooltip label="Send message">
+        <IconButton
+          aria-label="Send message"
+          icon={<Icon glyph={<SendIcon />} />}
+          onClick={send}
+        />
+      </WithTooltip>
+      <WithTooltip label="Send options">
+        <SplitButtonTrigger
+          ref={scheduleRef}
+          open={openMenu === 'schedule'}
+          aria-label="Send options"
+          onClick={() =>
+            setOpenMenu(openMenu === 'schedule' ? null : 'schedule')
+          }
+        />
+      </WithTooltip>
     </SplitIconButton>
   );
 

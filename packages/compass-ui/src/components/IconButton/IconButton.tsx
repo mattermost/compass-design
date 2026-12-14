@@ -193,7 +193,9 @@ const IconButton = forwardRef(function IconButton(
       active,
     });
     const spinnerSize = ICON_BUTTON_ICON_SIZES[size];
-    const isDisabled = Boolean(disabled || iconSplit?.disabled || loading);
+    const isDisabled = Boolean(
+      disabled || iconSplit?.disabled || iconSplit?.loading || loading,
+    );
     const hasCount = count !== undefined;
 
     const anatomy = (
@@ -266,7 +268,9 @@ const IconButton = forwardRef(function IconButton(
     toggled,
   });
   const spinnerSize = ICON_BUTTON_ICON_SIZES[size];
-  const isDisabled = Boolean(disabled || iconSplit?.disabled || loading);
+  const isDisabled = Boolean(
+    disabled || iconSplit?.disabled || iconSplit?.loading || loading,
+  );
   const hasCount = count !== undefined;
 
   return (

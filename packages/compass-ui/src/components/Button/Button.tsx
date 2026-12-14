@@ -188,7 +188,9 @@ const Button = forwardRef(function Button(
     });
     const iconSize = BUTTON_ICON_SIZES[size];
     const showLeadingSlot = loading || hasSlotContent(leadingIcon);
-    const isDisabled = Boolean(disabled || buttonSplit?.disabled || loading);
+    const isDisabled = Boolean(
+      disabled || buttonSplit?.disabled || buttonSplit?.loading || loading,
+    );
     const child = children as ReactElement<{ children?: ReactNode }>;
 
     const leading = showLeadingSlot ? (
@@ -268,7 +270,9 @@ const Button = forwardRef(function Button(
   });
   const iconSize = BUTTON_ICON_SIZES[size];
   const showLeadingSlot = loading || hasSlotContent(leadingIcon);
-  const isDisabled = Boolean(disabled || buttonSplit?.disabled || loading);
+  const isDisabled = Boolean(
+    disabled || buttonSplit?.disabled || buttonSplit?.loading || loading,
+  );
 
   return (
     <button
