@@ -305,16 +305,4 @@
       padding-inline: var(--spacing-xxs);
     }
   }
-
-  &:not(.split-icon-button--disabled):is(
-      :hover,
-      :has([data-active='true']),
-      :has([aria-pressed='true']),
-      :has([aria-expanded='true']),
-      :has(:is(button, a):active:not(:disabled))
-    )
-    .split-icon-button__trigger#{$host-reset-boost}::before {
-    top: 0;
-    bottom: 0;
-  }
 }

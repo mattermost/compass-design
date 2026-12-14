@@ -199,16 +199,6 @@
     color: var(--button-fg);
   }
 
-  &:not(.split-button--disabled):is(
-      :hover,
-      :has(.split-button__trigger--active),
-      :has(:is(button, a):active:not(:disabled))
-    )
-    .split-button__trigger::before {
-    top: 0;
-    bottom: 0;
-  }
-
   // Quiet emphases: parent hover/active fill behind the hovered segment and
   // keyboard focus-visible tint on the trigger.
   &--emphasis-quaternary,
