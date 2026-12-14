@@ -305,13 +305,6 @@
     }
   }
 
-  // Filled/bordered emphases have a visible surface at rest, so keep the divider full height.
-  &:is(
-      .split-icon-button--emphasis-primary,
-      .split-icon-button--emphasis-secondary,
-      .split-icon-button--emphasis-tertiary
-    )
-    .split-icon-button__trigger#{$host-reset-boost}::before,
   &:not(.split-icon-button--disabled):is(
       :hover,
       :has([data-active='true']),
