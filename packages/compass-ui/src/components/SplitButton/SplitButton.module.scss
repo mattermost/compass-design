@@ -208,6 +208,16 @@
       bottom: var(--spacing-xxxs);
     }
 
+    &.split-button--size-medium:not(.split-button--compact)
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline-end: var(--spacing-s);
+    }
+
+    &.split-button--size-large:not(.split-button--compact)
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline-end: var(--spacing-m);
+    }
+
     &:not(.split-button--disabled):is(
         :hover,
         :has(.split-button__trigger--active),
