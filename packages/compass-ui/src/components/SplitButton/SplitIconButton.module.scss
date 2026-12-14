@@ -1,7 +1,17 @@
+@use '../Button/button-surfaces' as *;
+
 // ---------------------------------------------------------------------------
 // Block
 // ---------------------------------------------------------------------------
 .split-icon-button {
+  --button-fg-disabled: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-40)
+  );
+  --button-divider-disabled: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-16)
+  );
   --split-icon-button-divider: rgba(
     var(--center-channel-color-rgb),
     var(--opacity-16)
@@ -48,6 +58,124 @@
       var(--center-channel-color-rgb),
       var(--opacity-12)
     );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Optional emphasis surface variants (shared with Button & SplitButton)
+  // ---------------------------------------------------------------------------
+  @include button-surface-variants('split-icon-button');
+
+  &--has-emphasis {
+    --split-icon-button-divider: var(--button-divider);
+
+    &.split-icon-button--disabled {
+      --split-icon-button-divider: var(--button-divider-disabled);
+    }
+
+    &.split-icon-button--appearance-inverted:not(
+        .split-icon-button--emphasis-secondary
+      ) {
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
+    }
+
+    :is(button, a)#{$host-reset-boost} {
+      --icon-button-fg: var(--button-fg-rest);
+
+      color: var(--button-fg-rest);
+      background-color: var(--button-bg-rest);
+      box-shadow: none;
+
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        --icon-button-fg: var(--button-fg-hover);
+
+        color: var(--button-fg-hover);
+        background-color: var(--button-bg-hover);
+      }
+
+      &:active:not(:disabled, [aria-disabled='true']),
+      &[data-active='true']:not(:disabled, [aria-disabled='true']),
+      &[aria-pressed='true']:not(:disabled, [aria-disabled='true']) {
+        --icon-button-fg: var(--button-fg-active);
+
+        color: var(--button-fg-active);
+        background-color: var(--button-bg-active);
+      }
+
+      &:is(:disabled, [aria-disabled='true']) {
+        --icon-button-fg: var(--button-fg-disabled);
+
+        color: var(--button-fg-disabled);
+        background-color: var(--button-bg-disabled);
+      }
+    }
+
+    &:not(.split-icon-button--disabled).split-icon-button--emphasis-primary
+      :is(button, a)#{$host-reset-boost}:is(:disabled, [aria-disabled='true']) {
+      --icon-button-fg: color-mix(
+        in srgb,
+        var(--button-fg-rest) 64%,
+        transparent
+      );
+
+      color: var(--icon-button-fg);
+    }
+  }
+
+  &--emphasis-primary {
+    --split-focus-ring-color: var(--button-color);
+
+    &.split-icon-button--appearance-inverted {
+      --split-focus-ring-color: var(--sidebar-bg);
+    }
+  }
+
+  &--emphasis-secondary {
+    --split-focus-ring-color: var(--link-color);
+
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px var(--button-border-rest);
+      pointer-events: none;
+    }
+
+    &.split-icon-button--disabled::after {
+      box-shadow: inset 0 0 0 1px var(--button-border-disabled);
+    }
+
+    &.split-icon-button--destructive {
+      --split-focus-ring-color: var(--error-text, var(--color-danger));
+    }
+  }
+
+  &--emphasis-quaternary,
+  &--emphasis-dim {
+    :is(button, a)#{$host-reset-boost}:focus-visible:not(
+        :disabled,
+        [aria-disabled='true'],
+        [data-active='true'],
+        [aria-pressed='true'],
+        :active
+      ) {
+      --icon-button-fg: var(--button-fg-hover);
+
+      color: var(--button-fg-hover);
+      background-color: var(--button-bg-hover);
+    }
+
+    &:not(.split-icon-button--disabled):is(
+        :hover,
+        :has([data-active='true']),
+        :has([aria-pressed='true']),
+        :has([aria-expanded='true']),
+        :has(:is(button, a):active:not(:disabled))
+      ) {
+      background-color: var(--button-bg-hover);
+    }
   }
 
   // Child IconButtons surrender border-radius to the container and draw an
@@ -145,6 +273,13 @@
     }
   }
 
+  // Filled/bordered emphases have a visible surface at rest, so keep the divider full height.
+  &:is(
+      .split-icon-button--emphasis-primary,
+      .split-icon-button--emphasis-secondary,
+      .split-icon-button--emphasis-tertiary
+    )
+    .split-icon-button__trigger#{$host-reset-boost}::before,
   &:not(.split-icon-button--disabled):is(
       :hover,
       :has([data-active='true']),
@@ -152,7 +287,7 @@
       :has([aria-expanded='true']),
       :has(:is(button, a):active:not(:disabled))
     )
-    .split-icon-button__trigger::before {
+    .split-icon-button__trigger#{$host-reset-boost}::before {
     top: 0;
     bottom: 0;
   }

@@ -333,6 +333,48 @@ describe('SplitIconButton', () => {
     expect(trigger.disabled).toBe(true);
   });
 
+  it('omits emphasis classes when emphasis prop is not provided', () => {
+    const { container } = render(
+      <SplitIconButton aria-label="Call actions">
+        <IconButton
+          aria-label="Start call"
+          icon={<Icon glyph={<PhoneIcon />} />}
+        />
+        <SplitButtonTrigger />
+      </SplitIconButton>,
+    );
+    const group = container.firstElementChild as HTMLElement;
+    expect(group.className).not.toMatch(/split-icon-button--has-emphasis/);
+    expect(group.className).not.toMatch(/split-icon-button--emphasis-/);
+  });
+
+  it.each(['primary', 'secondary', 'tertiary', 'quaternary', 'dim'] as const)(
+    'applies emphasis="%s" surface classes alongside destructive and inverted',
+    (emphasis) => {
+      const { container } = render(
+        <SplitIconButton
+          aria-label="Send actions"
+          emphasis={emphasis}
+          appearance="inverted"
+          destructive
+        >
+          <IconButton
+            aria-label="Send message"
+            icon={<Icon glyph={<SendIcon />} />}
+          />
+          <SplitButtonTrigger aria-label="Send options" />
+        </SplitIconButton>,
+      );
+      const group = container.firstElementChild as HTMLElement;
+      expect(group.className).toMatch(/split-icon-button--has-emphasis/);
+      expect(group.className).toMatch(
+        new RegExp(`split-icon-button--emphasis-${emphasis}`),
+      );
+      expect(group.className).toMatch(/split-icon-button--appearance-inverted/);
+      expect(group.className).toMatch(/split-icon-button--destructive/);
+    },
+  );
+
   it.each<IconButtonSize>(['x-small', 'small', 'medium', 'large'])(
     'sizes the trigger chevron to match IconButton size "%s"',
     (size) => {

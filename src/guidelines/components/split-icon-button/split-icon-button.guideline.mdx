@@ -22,8 +22,9 @@ focusable icon-only segments.
 - <Num>1</Num> **Container** — owns the rounded shape (`--radius-s`) and
   clipping, and announces the pair as a group.
 - <Num>2</Num> **Primary segment** — a real `IconButton` that executes the
-  default action directly and inherits shared variants (`size`, `appearance`,
-  `padding`, `destructive`, `disabled`, `loading`) from the container.
+  default action directly and inherits shared variants (`emphasis`, `size`,
+  `appearance`, `padding`, `destructive`, `disabled`, `loading`) from the
+  container.
 - <Num>3</Num> **Divider** — a subtle hairline separating the primary icon
   action from the menu trigger.
 - <Num>4</Num> **Menu trigger** — an icon-only `SplitButtonTrigger` rendering a
@@ -39,6 +40,77 @@ focusable icon-only segments.
     <SplitButtonTrigger aria-label="Send options" />
   </SplitIconButton>
 </AnatomyStage>
+
+<Divider />
+
+## Emphasis
+
+`emphasis` is optional (`'primary'` | `'secondary'` | `'tertiary'` |
+`'quaternary'` | `'dim'`). When omitted, `SplitIconButton` keeps the default
+transparent-at-rest `IconButton` surface. Set `emphasis="primary"` when the
+icon-only split action is the primary CTA of a surface (for example, the Message
+Input send button).
+
+<SampleRow>
+  <SplitIconButton aria-label="Default send actions" size="small">
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton
+    aria-label="Primary send actions"
+    emphasis="primary"
+    size="small"
+  >
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton
+    aria-label="Secondary send actions"
+    emphasis="secondary"
+    size="small"
+  >
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton
+    aria-label="Tertiary send actions"
+    emphasis="tertiary"
+    size="small"
+  >
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton
+    aria-label="Quaternary send actions"
+    emphasis="quaternary"
+    size="small"
+  >
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton aria-label="Dim send actions" emphasis="dim" size="small">
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+</SampleRow>
 
 <Divider />
 
@@ -119,7 +191,12 @@ import {
   SplitIconButton,
 } from '@mattermost/compass-ui/components/split-button';
 
-<SplitIconButton aria-label="Send actions" size="small" disabled={!hasMessage}>
+<SplitIconButton
+  aria-label="Send actions"
+  emphasis="primary"
+  size="small"
+  disabled={!hasMessage}
+>
   <IconButton
     aria-label="Send message"
     icon={<Icon glyph={<SendIcon />} />}

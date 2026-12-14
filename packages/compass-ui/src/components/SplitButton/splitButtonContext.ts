@@ -28,6 +28,7 @@ export interface SplitButtonContextValue {
 
 export interface SplitIconButtonContextValue {
   kind: 'icon-button';
+  emphasis?: SplitButtonEmphasis;
   size: IconButtonSize;
   appearance: IconButtonStyle;
   padding: IconButtonPadding;

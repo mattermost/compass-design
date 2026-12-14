@@ -8,10 +8,16 @@ import { mergeClassNames } from '@/utils/props';
 import styles from './SplitIconButton.module.scss';
 import {
   SplitButtonContext,
+  type SplitButtonEmphasis,
   type SplitIconButtonContextValue,
 } from './splitButtonContext';
 
 export interface SplitIconButtonProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * Optional visual emphasis mirroring `SplitButton` (`'primary'` | `'secondary'` | `'tertiary'` | `'quaternary'` | `'dim'`).
+   * When omitted, uses the default transparent-at-rest `IconButton` surface.
+   */
+  emphasis?: SplitButtonEmphasis;
   /** Size variant. Mirrors `IconButton`. Default: `'medium'`. */
   size?: IconButtonSize;
   /** `'default'` | `'inverted'` (for use on dark backgrounds). Default: `'default'`. */
@@ -34,6 +40,7 @@ export interface SplitIconButtonProps extends HTMLAttributes<HTMLDivElement> {
  * while propagating `IconButton` variant props via context.
  */
 export default function SplitIconButton({
+  emphasis,
   size = 'medium',
   appearance = 'default',
   padding = 'default',
@@ -50,6 +57,7 @@ export default function SplitIconButton({
   const ctx = useMemo<SplitIconButtonContextValue>(
     () => ({
       kind: 'icon-button',
+      emphasis,
       size,
       appearance,
       padding,
@@ -60,6 +68,7 @@ export default function SplitIconButton({
       onLoadingChange: setChildLoading,
     }),
     [
+      emphasis,
       size,
       appearance,
       padding,
@@ -72,6 +81,8 @@ export default function SplitIconButton({
 
   const rootClass = mergeClassNames(
     styles['split-icon-button'],
+    emphasis && styles['split-icon-button--has-emphasis'],
+    emphasis && styles[`split-icon-button--emphasis-${emphasis}`],
     styles[`split-icon-button--size-${size}`],
     padding === 'compact' && styles['split-icon-button--padding-compact'],
     appearance === 'inverted' &&

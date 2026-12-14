@@ -26,9 +26,17 @@ import { useOutsideClose } from '@/hooks/useOutsideClose';
 import { usePopoverTransition } from '@/hooks/usePopoverTransition';
 import SplitButtonTrigger from './SplitButtonTrigger';
 import SplitIconButton, { type SplitIconButtonProps } from './SplitIconButton';
+import type { SplitButtonEmphasis } from './splitButtonContext';
 
 const ICON_SIZES: IconButtonSize[] = ['x-small', 'small', 'medium', 'large'];
 const PADDINGS: IconButtonPadding[] = ['default', 'compact'];
+const EMPHASES: SplitButtonEmphasis[] = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'quaternary',
+  'dim',
+];
 
 type SplitIconButtonStoryArgs = Omit<SplitIconButtonProps, 'children'> & {
   open?: boolean;
@@ -39,6 +47,7 @@ const meta = {
   component: SplitIconButton,
   tags: ['autodocs'],
   argTypes: {
+    emphasis: { control: 'select', options: [undefined, ...EMPHASES] },
     size: { control: 'select', options: ICON_SIZES },
     appearance: { control: 'select', options: ['default', 'inverted'] },
     padding: { control: 'select', options: PADDINGS },
@@ -175,7 +184,11 @@ export const WithPortaledMenu: Story = {
 
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <SplitIconButton aria-label="Send actions" size="small">
+        <SplitIconButton
+          aria-label="Send actions"
+          emphasis="primary"
+          size="small"
+        >
           <IconButton
             aria-label="Send message"
             icon={<Icon glyph={<SendIcon />} />}
@@ -326,6 +339,49 @@ function SplitIconButtonMatrix({
     </div>
   );
 }
+
+export const Emphases: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: 'grid', gap: 12 }}>
+      {([undefined, ...EMPHASES] as const).map((emphasis) => (
+        <div
+          key={emphasis ?? 'default'}
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 12,
+            alignItems: 'center',
+          }}
+        >
+          <span
+            style={{
+              width: 96,
+              fontSize: 12,
+              color: 'var(--center-channel-color)',
+            }}
+          >
+            {emphasis ?? 'default'}
+          </span>
+          {ICON_SIZES.map((size) => (
+            <SplitIconButton
+              key={size}
+              aria-label={`Send ${emphasis ?? 'default'} ${size}`}
+              emphasis={emphasis}
+              size={size}
+            >
+              <IconButton
+                aria-label="Send message"
+                icon={<Icon glyph={<SendIcon />} />}
+              />
+              <SplitButtonTrigger aria-label="Send options" />
+            </SplitIconButton>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};
 
 export const AllVariants: Story = {
   parameters: { controls: { disable: true } },

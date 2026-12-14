@@ -876,16 +876,12 @@ export default function MessageInput({
     </div>
   ) : (
     <SplitIconButton
+      emphasis="primary"
       size="small"
       disabled={!hasSendValue}
       aria-label="Send actions"
-      className={cls(
-        'message-input__send',
-        !hasSendValue && 'message-input__send--disabled',
-      )}
     >
       <IconButton
-        className={styles['message-input__send-main']}
         aria-label="Send message"
         icon={<Icon glyph={<SendIcon />} />}
         onClick={send}
@@ -893,10 +889,6 @@ export default function MessageInput({
       <SplitButtonTrigger
         ref={scheduleRef}
         open={openMenu === 'schedule'}
-        className={cls(
-          'message-input__send-dropdown',
-          openMenu === 'schedule' && 'message-input__send-dropdown--open',
-        )}
         aria-label="Send options"
         onClick={() => setOpenMenu(openMenu === 'schedule' ? null : 'schedule')}
       />

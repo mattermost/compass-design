@@ -27,12 +27,20 @@ import {
   SplitButtonTrigger,
   SplitIconButton,
 } from '@mattermost/compass-ui/components/split-button';
+import type { SplitButtonEmphasis } from '@mattermost/compass-ui/components/split-button';
 import { useOutsideClose } from '@mattermost/compass-ui/hooks/use-outside-close';
 import { usePopoverTransition } from '@mattermost/compass-ui/hooks/use-popover-transition';
 import styles from '@/styles/library-demo/components.module.scss';
 
 const ICON_SIZES: IconButtonSize[] = ['x-small', 'small', 'medium', 'large'];
 const PADDINGS: IconButtonPadding[] = ['default', 'compact'];
+const EMPHASES: SplitButtonEmphasis[] = [
+  'primary',
+  'secondary',
+  'tertiary',
+  'quaternary',
+  'dim',
+];
 
 function PortaledSpecimenMenu({
   anchorRef,
@@ -137,7 +145,11 @@ function InteractiveDemo() {
 
   return (
     <div className={styles['components__button-row']}>
-      <SplitIconButton aria-label="Send actions" size="small">
+      <SplitIconButton
+        aria-label="Send actions"
+        emphasis="primary"
+        size="small"
+      >
         <IconButton
           aria-label="Send message"
           icon={<Icon glyph={<SendIcon />} />}
@@ -250,6 +262,72 @@ function SplitIconButtonPermutationGrid({
   );
 }
 
+function SplitIconButtonEmphasisGrid({
+  appearance,
+  destructive,
+  disabled,
+}: {
+  appearance: IconButtonStyle;
+  destructive: boolean;
+  disabled: boolean;
+}) {
+  return (
+    <div className={styles['components__button-variant-matrix']}>
+      <div className={styles['components__button-variant-matrix__head']}>
+        <span
+          className={styles['components__button-variant-matrix__corner']}
+          aria-hidden
+        />
+        {ICON_SIZES.map((size) => (
+          <span
+            key={size}
+            className={
+              styles['components__button-variant-matrix__size-heading']
+            }
+          >
+            {size}
+          </span>
+        ))}
+      </div>
+      {([undefined, ...EMPHASES] as const).map((emphasis) => (
+        <div
+          key={emphasis ?? 'default'}
+          className={styles['components__button-variant-matrix__row']}
+        >
+          <span
+            className={
+              styles['components__button-variant-matrix__emphasis-label']
+            }
+          >
+            {emphasis ?? 'default'}
+          </span>
+          {ICON_SIZES.map((size) => (
+            <div
+              key={size}
+              className={styles['components__button-variant-matrix__cell']}
+            >
+              <SplitIconButton
+                aria-label={`Send ${emphasis ?? 'default'} ${size}`}
+                emphasis={emphasis}
+                appearance={appearance}
+                size={size}
+                destructive={destructive}
+                disabled={disabled}
+              >
+                <IconButton
+                  aria-label="Send message"
+                  icon={<Icon glyph={<SendIcon />} />}
+                />
+                <SplitButtonTrigger aria-label="Send options" />
+              </SplitIconButton>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function SplitIconButtonLibrary() {
   return (
     <div className={styles['components__button-block']}>
@@ -263,6 +341,15 @@ export default function SplitIconButtonLibrary() {
           Interactive (Message Input send)
         </h3>
         <InteractiveDemo />
+      </div>
+
+      <div className={styles['components__section']}>
+        <h3 className={styles['components__section-title']}>Emphasis</h3>
+        <SplitIconButtonEmphasisGrid
+          appearance="default"
+          destructive={false}
+          disabled={false}
+        />
       </div>
 
       <div className={styles['components__section']}>
