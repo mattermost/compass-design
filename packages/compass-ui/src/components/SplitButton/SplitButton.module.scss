@@ -107,6 +107,20 @@
     }
   }
 
+  // Match outer corners to the group radius so inset :focus-visible outlines
+  // follow the curve while inner seam corners stay square.
+  > :is(button, a):first-child#{$host-reset-boost},
+  > span:first-child :is(button, a)#{$host-reset-boost} {
+    border-start-start-radius: var(--radius-s);
+    border-end-start-radius: var(--radius-s);
+  }
+
+  > :is(button, a):last-child#{$host-reset-boost},
+  > span:last-child :is(button, a)#{$host-reset-boost} {
+    border-start-end-radius: var(--radius-s);
+    border-end-end-radius: var(--radius-s);
+  }
+
   &--appearance-inverted:not(&--emphasis-secondary)
     :is(button, a)#{$host-reset-boost} {
     --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
