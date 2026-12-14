@@ -347,7 +347,7 @@ describe('SplitIconButton', () => {
     expect(group.className).not.toMatch(/split-icon-button--emphasis-/);
   });
 
-  it.each(['primary', 'secondary', 'tertiary', 'quaternary', 'dim'] as const)(
+  it.each(['primary', 'secondary', 'tertiary'] as const)(
     'applies emphasis="%s" surface classes alongside destructive and inverted',
     (emphasis) => {
       const { container } = render(

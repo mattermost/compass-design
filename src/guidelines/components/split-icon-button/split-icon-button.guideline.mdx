@@ -45,11 +45,10 @@ focusable icon-only segments.
 
 ## Emphasis
 
-`emphasis` is optional (`'primary'` | `'secondary'` | `'tertiary'` |
-`'quaternary'` | `'dim'`). When omitted, `SplitIconButton` keeps the default
-transparent-at-rest `IconButton` surface. Set `emphasis="primary"` when the
-icon-only split action is the primary CTA of a surface (for example, the Message
-Input send button).
+`emphasis` is optional (`'primary'` | `'secondary'` | `'tertiary'`). When
+omitted, `SplitIconButton` keeps the default transparent-at-rest `IconButton`
+surface. Set `emphasis="primary"` when the icon-only split action is the primary
+CTA of a surface (for example, the Message Input send button).
 
 <SampleRow>
   <SplitIconButton aria-label="Default send actions" size="small">
@@ -86,24 +85,6 @@ Input send button).
     emphasis="tertiary"
     size="small"
   >
-    <IconButton
-      aria-label="Send message"
-      icon={<Icon glyph={<SendIcon />} />}
-    />
-    <SplitButtonTrigger aria-label="Send options" />
-  </SplitIconButton>
-  <SplitIconButton
-    aria-label="Quaternary send actions"
-    emphasis="quaternary"
-    size="small"
-  >
-    <IconButton
-      aria-label="Send message"
-      icon={<Icon glyph={<SendIcon />} />}
-    />
-    <SplitButtonTrigger aria-label="Send options" />
-  </SplitIconButton>
-  <SplitIconButton aria-label="Dim send actions" emphasis="dim" size="small">
     <IconButton
       aria-label="Send message"
       icon={<Icon glyph={<SendIcon />} />}

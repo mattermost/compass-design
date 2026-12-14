@@ -13,6 +13,9 @@ import type {
 /** Visual emphasis for `SplitButton` — mirrors `ButtonEmphasis` without `'link'`. */
 export type SplitButtonEmphasis = Exclude<ButtonEmphasis, 'link'>;
 
+/** Visual emphasis for `SplitIconButton` (omitting `emphasis` uses the default transparent `IconButton` surface). */
+export type SplitIconButtonEmphasis = 'primary' | 'secondary' | 'tertiary';
+
 export interface SplitButtonContextValue {
   kind: 'button';
   emphasis: SplitButtonEmphasis;
@@ -28,7 +31,7 @@ export interface SplitButtonContextValue {
 
 export interface SplitIconButtonContextValue {
   kind: 'icon-button';
-  emphasis?: SplitButtonEmphasis;
+  emphasis?: SplitIconButtonEmphasis;
   size: IconButtonSize;
   appearance: IconButtonStyle;
   padding: IconButtonPadding;

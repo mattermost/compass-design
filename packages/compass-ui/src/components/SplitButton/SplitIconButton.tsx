@@ -8,16 +8,16 @@ import { mergeClassNames } from '@/utils/props';
 import styles from './SplitIconButton.module.scss';
 import {
   SplitButtonContext,
-  type SplitButtonEmphasis,
   type SplitIconButtonContextValue,
+  type SplitIconButtonEmphasis,
 } from './splitButtonContext';
 
 export interface SplitIconButtonProps extends HTMLAttributes<HTMLDivElement> {
   /**
-   * Optional visual emphasis mirroring `SplitButton` (`'primary'` | `'secondary'` | `'tertiary'` | `'quaternary'` | `'dim'`).
+   * Optional visual emphasis (`'primary'` | `'secondary'` | `'tertiary'`).
    * When omitted, uses the default transparent-at-rest `IconButton` surface.
    */
-  emphasis?: SplitButtonEmphasis;
+  emphasis?: SplitIconButtonEmphasis;
   /** Size variant. Mirrors `IconButton`. Default: `'medium'`. */
   size?: IconButtonSize;
   /** `'default'` | `'inverted'` (for use on dark backgrounds). Default: `'default'`. */

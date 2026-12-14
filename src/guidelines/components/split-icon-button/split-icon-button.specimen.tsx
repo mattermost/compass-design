@@ -27,19 +27,17 @@ import {
   SplitButtonTrigger,
   SplitIconButton,
 } from '@mattermost/compass-ui/components/split-button';
-import type { SplitButtonEmphasis } from '@mattermost/compass-ui/components/split-button';
+import type { SplitIconButtonEmphasis } from '@mattermost/compass-ui/components/split-button';
 import { useOutsideClose } from '@mattermost/compass-ui/hooks/use-outside-close';
 import { usePopoverTransition } from '@mattermost/compass-ui/hooks/use-popover-transition';
 import styles from '@/styles/library-demo/components.module.scss';
 
 const ICON_SIZES: IconButtonSize[] = ['x-small', 'small', 'medium', 'large'];
 const PADDINGS: IconButtonPadding[] = ['default', 'compact'];
-const EMPHASES: SplitButtonEmphasis[] = [
+const EMPHASES: SplitIconButtonEmphasis[] = [
   'primary',
   'secondary',
   'tertiary',
-  'quaternary',
-  'dim',
 ];
 
 function PortaledSpecimenMenu({

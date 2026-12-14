@@ -26,16 +26,14 @@ import { useOutsideClose } from '@/hooks/useOutsideClose';
 import { usePopoverTransition } from '@/hooks/usePopoverTransition';
 import SplitButtonTrigger from './SplitButtonTrigger';
 import SplitIconButton, { type SplitIconButtonProps } from './SplitIconButton';
-import type { SplitButtonEmphasis } from './splitButtonContext';
+import type { SplitIconButtonEmphasis } from './splitButtonContext';
 
 const ICON_SIZES: IconButtonSize[] = ['x-small', 'small', 'medium', 'large'];
 const PADDINGS: IconButtonPadding[] = ['default', 'compact'];
-const EMPHASES: SplitButtonEmphasis[] = [
+const EMPHASES: SplitIconButtonEmphasis[] = [
   'primary',
   'secondary',
   'tertiary',
-  'quaternary',
-  'dim',
 ];
 
 type SplitIconButtonStoryArgs = Omit<SplitIconButtonProps, 'children'> & {
