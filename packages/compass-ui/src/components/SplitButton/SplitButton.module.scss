@@ -237,11 +237,11 @@
 
     &.split-button--compact {
       :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
-        padding-inline: var(--spacing-xxxs);
+        padding-inline: var(--spacing-xxs);
       }
 
       .split-button__trigger {
-        padding-inline: var(--spacing-xxxs);
+        padding-inline: var(--spacing-xxs);
       }
     }
   }
