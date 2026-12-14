@@ -9,7 +9,6 @@ import { BUTTON_ICON_SIZES } from '@/components/Button/buttonSizes';
 import Icon from '@/components/Icon/Icon';
 import IconButton from '@/components/IconButton/IconButton';
 import type { IconButtonSize } from '@/components/IconButton/IconButton';
-import { ICON_BUTTON_ICON_SIZES } from '@/components/IconButton/iconButtonSizes';
 import { click, keyDown, render } from '@/test-utils/render';
 import SplitButton from './SplitButton';
 import SplitButtonTrigger from './SplitButtonTrigger';
@@ -375,9 +374,14 @@ describe('SplitIconButton', () => {
     },
   );
 
-  it.each<IconButtonSize>(['x-small', 'small', 'medium', 'large'])(
-    'sizes the trigger chevron to match IconButton size "%s"',
-    (size) => {
+  it.each<[IconButtonSize, string]>([
+    ['x-small', '12'],
+    ['small', '16'],
+    ['medium', '16'],
+    ['large', '16'],
+  ])(
+    'sizes the trigger chevron for IconButton size "%s"',
+    (size, chevronSize) => {
       const { container } = render(
         <SplitIconButton size={size}>
           <IconButton
@@ -390,7 +394,7 @@ describe('SplitIconButton', () => {
       const trigger = container.querySelectorAll('button')[1];
       const iconEl = trigger.querySelector('[class*="icon--size-"]');
       expect(iconEl?.className).toMatch(
-        new RegExp(`icon--size-${ICON_BUTTON_ICON_SIZES[size]}`),
+        new RegExp(`icon--size-${chevronSize}`),
       );
     },
   );

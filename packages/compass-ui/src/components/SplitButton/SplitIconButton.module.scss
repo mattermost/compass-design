@@ -16,6 +16,10 @@
     var(--center-channel-color-rgb),
     var(--opacity-16)
   );
+  --split-icon-button-bg-hover: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-8)
+  );
   --split-focus-ring-color: var(--focus-ring-color);
 
   display: inline-flex;
@@ -35,6 +39,10 @@
       var(--sidebar-text-rgb),
       var(--opacity-16)
     );
+    --split-icon-button-bg-hover: rgba(
+      var(--sidebar-text-rgb),
+      var(--opacity-8)
+    );
     --split-focus-ring-color: var(--sidebar-text);
 
     &.split-icon-button--disabled {
@@ -50,7 +58,24 @@
       var(--error-text-color-rgb, var(--color-danger-rgb)),
       var(--opacity-24)
     );
+    --split-icon-button-bg-hover: rgba(
+      var(--error-text-color-rgb, var(--color-danger-rgb)),
+      var(--opacity-8)
+    );
     --split-focus-ring-color: var(--error-text, var(--color-danger));
+  }
+
+  // Default (transparent-at-rest) SplitIconButton follows the same parent hover
+  // pattern as quiet SplitButtons: show the group hover fill across both segments
+  // with the hovered/active segment's fill layered on top.
+  &:not(.split-icon-button--has-emphasis):not(.split-icon-button--disabled):is(
+      :hover,
+      :has([data-active='true']),
+      :has([aria-pressed='true']),
+      :has([aria-expanded='true']),
+      :has(:is(button, a):active:not(:disabled))
+    ) {
+    background-color: var(--split-icon-button-bg-hover);
   }
 
   &--disabled {
@@ -78,7 +103,8 @@
       --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
     }
 
-    :is(button, a)#{$host-reset-boost} {
+    // Double host-reset-boost outranks IconButton's multi-pseudo-class hover/active/inverted rules.
+    :is(button, a)#{$host-reset-boost}#{$host-reset-boost} {
       --icon-button-fg: var(--button-fg-rest);
 
       color: var(--button-fg-rest);
@@ -106,11 +132,15 @@
 
         color: var(--button-fg-disabled);
         background-color: var(--button-bg-disabled);
+        opacity: 1;
       }
     }
 
     &:not(.split-icon-button--disabled).split-icon-button--emphasis-primary
-      :is(button, a)#{$host-reset-boost}:is(:disabled, [aria-disabled='true']) {
+      :is(button, a)#{$host-reset-boost}#{$host-reset-boost}:is(
+        :disabled,
+        [aria-disabled='true']
+      ) {
       --icon-button-fg: color-mix(
         in srgb,
         var(--button-fg-rest) 64%,
@@ -123,6 +153,8 @@
 
   &--emphasis-primary {
     --split-focus-ring-color: var(--button-color);
+    --button-fg-hover: var(--button-fg-rest);
+    --button-fg-active: var(--button-fg-rest);
 
     &.split-icon-button--appearance-inverted {
       --split-focus-ring-color: var(--sidebar-bg);
@@ -154,7 +186,7 @@
 
   &--emphasis-quaternary,
   &--emphasis-dim {
-    :is(button, a)#{$host-reset-boost}:focus-visible:not(
+    :is(button, a)#{$host-reset-boost}#{$host-reset-boost}:focus-visible:not(
         :disabled,
         [aria-disabled='true'],
         [data-active='true'],

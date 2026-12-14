@@ -9,10 +9,18 @@ import { BUTTON_ICON_SIZES } from '@/components/Button/buttonSizes';
 import Icon from '@/components/Icon/Icon';
 import { IconSlotContext } from '@/components/Icon/iconSlot';
 import IconButton from '@/components/IconButton/IconButton';
+import type { IconButtonSize } from '@/components/IconButton/IconButton';
 import { mergeClassNames } from '@/utils/props';
 import splitButtonStyles from './SplitButton.module.scss';
 import splitIconButtonStyles from './SplitIconButton.module.scss';
 import { useSplitButtonContext } from './splitButtonContext';
+
+const ICON_BUTTON_CHEVRON_SIZES: Record<IconButtonSize, '12' | '16'> = {
+  'x-small': '12',
+  small: '16',
+  medium: '16',
+  large: '16',
+};
 
 export interface SplitButtonTriggerProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -61,7 +69,13 @@ const SplitButtonTrigger = forwardRef<
 ) {
   const splitCtx = useSplitButtonContext();
   const isDisabled = Boolean(disabled || splitCtx?.triggerDisabled);
-  const resolvedIcon = icon ?? <Icon glyph={<ChevronDownIcon />} />;
+  const iconButtonChevronSize =
+    splitCtx?.kind === 'icon-button'
+      ? ICON_BUTTON_CHEVRON_SIZES[splitCtx.size]
+      : undefined;
+  const resolvedIcon = icon ?? (
+    <Icon glyph={<ChevronDownIcon />} size={iconButtonChevronSize} />
+  );
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     onKeyDown?.(event);
