@@ -11,7 +11,10 @@
     --button-bg-rest: var(--button-bg);
     --button-bg-hover: color-mix(in srgb, black 8%, var(--button-bg));
     --button-bg-active: color-mix(in srgb, black 16%, var(--button-bg));
-    --button-bg-disabled: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    --button-bg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-8)
+    );
     --button-fg-disabled: rgba(
       var(--center-channel-color-rgb),
       var(--opacity-32)
@@ -51,7 +54,10 @@
     --button-bg-rest: rgba(var(--link-color-rgb), var(--opacity-8));
     --button-bg-hover: rgba(var(--link-color-rgb), var(--opacity-12));
     --button-bg-active: rgba(var(--link-color-rgb), var(--opacity-16));
-    --button-bg-disabled: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    --button-bg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-8)
+    );
     --button-fg-disabled: rgba(
       var(--center-channel-color-rgb),
       var(--opacity-32)
@@ -142,7 +148,11 @@
         var(--center-channel-color-rgb),
         var(--opacity-32)
       );
-      --button-divider: color-mix(in srgb, var(--button-color) 24%, transparent);
+      --button-divider: color-mix(
+        in srgb,
+        var(--button-color) 24%,
+        transparent
+      );
     }
 
     &.#{$block}--emphasis-secondary {
@@ -252,10 +262,7 @@
   // Appearance inverted + emphasis
   // ---------------------------------------------------------------------------
   &--appearance-inverted {
-    --button-divider-disabled: rgba(
-      var(--sidebar-text-rgb),
-      var(--opacity-16)
-    );
+    --button-divider-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-16));
 
     &.#{$block}--emphasis-primary {
       --button-fg-rest: var(--sidebar-bg);

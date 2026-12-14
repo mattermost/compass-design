@@ -213,7 +213,9 @@ describe('SplitButtonTrigger', () => {
         />
       </SplitButton>,
     );
-    expect(container.querySelector('[data-testid="custom-icon"]')).not.toBeNull();
+    expect(
+      container.querySelector('[data-testid="custom-icon"]'),
+    ).not.toBeNull();
   });
 
   it('forwards ref to the focusable button', () => {

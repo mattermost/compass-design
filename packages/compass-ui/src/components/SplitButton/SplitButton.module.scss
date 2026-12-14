@@ -102,7 +102,7 @@
 
     &:focus-visible {
       outline-color: var(--split-focus-ring-color);
-      outline-offset: -2px;
+      outline-offset: -3px;
     }
   }
 
@@ -134,7 +134,7 @@
     background-color: transparent;
     color: var(--button-fg);
     cursor: pointer;
-    @include focus-ring($color: var(--split-focus-ring-color), $offset: -2px);
+    @include focus-ring($color: var(--split-focus-ring-color), $offset: -3px);
 
     &:hover,
     &:active {

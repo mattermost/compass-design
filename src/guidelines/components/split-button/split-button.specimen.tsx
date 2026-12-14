@@ -93,7 +93,7 @@ function PortaledSpecimenMenu({
         : { top: rect.bottom + gap, bottom: 'auto' }),
       zIndex: 'var(--z-menu)',
       '--popover-transform-origin': flipAbove ? 'bottom left' : 'top left',
-    } as CSSProperties);
+    } as CSSProperties & Record<'--popover-transform-origin', string>);
   }, [anchorRef]);
 
   useLayoutEffect(() => {

@@ -117,7 +117,10 @@ const SplitButtonTrigger = forwardRef<
         className,
       )}
     >
-      <span className={splitButtonStyles['split-button__trigger-icon']} aria-hidden>
+      <span
+        className={splitButtonStyles['split-button__trigger-icon']}
+        aria-hidden
+      >
         <IconSlotContext.Provider value={{ size: iconSize }}>
           {resolvedIcon}
         </IconSlotContext.Provider>

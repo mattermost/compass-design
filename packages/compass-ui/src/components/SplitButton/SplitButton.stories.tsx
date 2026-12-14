@@ -78,7 +78,10 @@ const meta = {
   render: ({ label = 'Send', open = false, ...rest }) => (
     <SplitButton aria-label={`${label} actions`} {...rest}>
       <Button>{label}</Button>
-      <SplitButtonTrigger open={open} aria-label={`More ${label.toLowerCase()} options`} />
+      <SplitButtonTrigger
+        open={open}
+        aria-label={`More ${label.toLowerCase()} options`}
+      />
     </SplitButton>
   ),
 } satisfies Meta<SplitButtonStoryArgs>;
@@ -102,10 +105,7 @@ export const WithLeadingIcon: Story = {
       <Button leadingIcon={<Icon glyph={<SendIcon />} />}>
         {args.label ?? 'Send'}
       </Button>
-      <SplitButtonTrigger
-        open={args.open}
-        aria-label="More send options"
-      />
+      <SplitButtonTrigger open={args.open} aria-label="More send options" />
     </SplitButton>
   ),
 };
@@ -150,7 +150,7 @@ function PortaledMenu({
         : { top: rect.bottom + gap, bottom: 'auto' }),
       zIndex: 'var(--z-menu)',
       '--popover-transform-origin': flipAbove ? 'bottom left' : 'top left',
-    } as CSSProperties);
+    } as CSSProperties & Record<'--popover-transform-origin', string>);
   }, [anchorRef]);
 
   useLayoutEffect(() => {
@@ -272,7 +272,12 @@ export const SplitIconButtonWithMenu: Story = {
 
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <SplitIconButton aria-label="Call actions" size="small" padding="compact" rounded>
+        <SplitIconButton
+          aria-label="Call actions"
+          size="small"
+          padding="compact"
+          rounded
+        >
           <IconButton
             aria-label="Start call"
             icon={<Icon glyph={<PhoneIcon />} />}
@@ -323,7 +328,14 @@ export const SplitIconButtonWithMenu: Story = {
 export const States: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center' }}>
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 16,
+        alignItems: 'center',
+      }}
+    >
       <SplitButton aria-label="Default actions" emphasis="primary">
         <Button>Send</Button>
         <SplitButtonTrigger aria-label="More send options" />
@@ -340,7 +352,11 @@ export const States: Story = {
         <Button>Send</Button>
         <SplitButtonTrigger disabled aria-label="More send options" />
       </SplitButton>
-      <SplitButton aria-label="Disabled group actions" emphasis="primary" disabled>
+      <SplitButton
+        aria-label="Disabled group actions"
+        emphasis="primary"
+        disabled
+      >
         <Button>Send</Button>
         <SplitButtonTrigger aria-label="More send options" />
       </SplitButton>
@@ -388,7 +404,9 @@ function SplitButtonMatrix({
               size={size}
             >
               <Button>Send</Button>
-              <SplitButtonTrigger aria-label={`More ${emphasis} ${size} options`} />
+              <SplitButtonTrigger
+                aria-label={`More ${emphasis} ${size} options`}
+              />
             </SplitButton>
           ))}
         </div>
@@ -430,21 +448,13 @@ export const AllVariants: Story = {
         <h3 style={{ marginBottom: 12, color: 'var(--center-channel-color)' }}>
           Destructive
         </h3>
-        <SplitButtonMatrix
-          appearance="default"
-          destructive
-          disabled={false}
-        />
+        <SplitButtonMatrix appearance="default" destructive disabled={false} />
       </section>
       <section>
         <h3 style={{ marginBottom: 12, color: 'var(--center-channel-color)' }}>
           Disabled
         </h3>
-        <SplitButtonMatrix
-          appearance="default"
-          destructive={false}
-          disabled
-        />
+        <SplitButtonMatrix appearance="default" destructive={false} disabled />
       </section>
       <section
         style={{
