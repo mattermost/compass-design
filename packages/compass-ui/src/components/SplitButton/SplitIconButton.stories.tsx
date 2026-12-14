@@ -293,20 +293,22 @@ export const States: Story = {
 
 function SplitIconButtonMatrix({
   appearance,
+  padding = 'default',
   destructive,
   disabled,
   labelColor = 'var(--center-channel-color)',
 }: {
   appearance: IconButtonStyle;
+  padding?: IconButtonPadding;
   destructive: boolean;
   disabled: boolean;
   labelColor?: string;
 }) {
   return (
     <div style={{ display: 'grid', gap: 12 }}>
-      {PADDINGS.map((padding) => (
+      {([undefined, ...EMPHASES] as const).map((emphasis) => (
         <div
-          key={padding}
+          key={emphasis ?? 'default'}
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -315,13 +317,14 @@ function SplitIconButtonMatrix({
           }}
         >
           <span style={{ width: 96, fontSize: 12, color: labelColor }}>
-            {padding}
+            {emphasis ?? 'default'}
           </span>
           {ICON_SIZES.map((size) => (
             <SplitIconButton
               key={size}
-              aria-label={`Send ${padding} ${size}`}
+              aria-label={`Send ${emphasis ?? 'default'} ${padding} ${size}`}
               appearance={appearance}
+              emphasis={emphasis}
               padding={padding}
               size={size}
               destructive={destructive}
@@ -393,6 +396,17 @@ export const AllVariants: Story = {
         </h3>
         <SplitIconButtonMatrix
           appearance="default"
+          destructive={false}
+          disabled={false}
+        />
+      </section>
+      <section>
+        <h3 style={{ marginBottom: 12, color: 'var(--center-channel-color)' }}>
+          Compact
+        </h3>
+        <SplitIconButtonMatrix
+          appearance="default"
+          padding="compact"
           destructive={false}
           disabled={false}
         />
