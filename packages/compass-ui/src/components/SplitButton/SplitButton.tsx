@@ -1,4 +1,10 @@
-import { useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useMemo,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
 import type { ButtonAppearance, ButtonSize } from '@/components/Button/Button';
 import { mergeClassNames } from '@/utils/props';
 import { toKebab } from '@/utils/string';
@@ -33,62 +39,71 @@ export interface SplitButtonProps extends HTMLAttributes<HTMLDivElement> {
  * secondary actions. Owns the group border radius and clipping, and passes `Button`
  * variant props to its segments via context.
  */
-export default function SplitButton({
-  emphasis = 'primary',
-  size = 'medium',
-  appearance = 'default',
-  compact = false,
-  destructive = false,
-  disabled = false,
-  loading = false,
-  className,
-  children,
-  ...rest
-}: SplitButtonProps) {
-  const [childLoading, setChildLoading] = useState(false);
-  const isGroupDisabled = Boolean(disabled || loading || childLoading);
+const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(
+  function SplitButton(
+    {
+      emphasis = 'primary',
+      size = 'medium',
+      appearance = 'default',
+      compact = false,
+      destructive = false,
+      disabled = false,
+      loading = false,
+      className,
+      children,
+      ...rest
+    },
+    ref,
+  ) {
+    const [childLoading, setChildLoading] = useState(false);
+    const isGroupDisabled = Boolean(disabled || loading || childLoading);
 
-  const ctx = useMemo<SplitButtonContextValue>(
-    () => ({
-      kind: 'button',
-      emphasis,
-      size,
-      appearance,
-      compact,
-      destructive,
-      disabled,
-      loading,
-      triggerDisabled: isGroupDisabled,
-      onLoadingChange: setChildLoading,
-    }),
-    [
-      emphasis,
-      size,
-      appearance,
-      compact,
-      destructive,
-      disabled,
-      loading,
-      isGroupDisabled,
-    ],
-  );
+    const ctx = useMemo<SplitButtonContextValue>(
+      () => ({
+        kind: 'button',
+        emphasis,
+        size,
+        appearance,
+        compact,
+        destructive,
+        disabled,
+        loading,
+        triggerDisabled: isGroupDisabled,
+        onLoadingChange: setChildLoading,
+      }),
+      [
+        emphasis,
+        size,
+        appearance,
+        compact,
+        destructive,
+        disabled,
+        loading,
+        isGroupDisabled,
+      ],
+    );
 
-  const rootClass = mergeClassNames(
-    styles['split-button'],
-    styles[`split-button--emphasis-${toKebab(emphasis)}`],
-    styles[`split-button--size-${toKebab(size)}`],
-    appearance === 'inverted' && styles['split-button--appearance-inverted'],
-    compact && styles['split-button--compact'],
-    destructive && styles['split-button--destructive'],
-    isGroupDisabled && styles['split-button--disabled'],
-    className,
-  );
+    const rootClass = mergeClassNames(
+      styles['split-button'],
+      styles[`split-button--emphasis-${toKebab(emphasis)}`],
+      styles[`split-button--size-${toKebab(size)}`],
+      appearance === 'inverted' && styles['split-button--appearance-inverted'],
+      compact && styles['split-button--compact'],
+      destructive && styles['split-button--destructive'],
+      isGroupDisabled && styles['split-button--disabled'],
+      className,
+    );
 
-  return (
-    <SplitButtonContext.Provider value={ctx}>
-      <div {...rest} role="group" className={rootClass}>
-        {children}
-      </div>
-    </SplitButtonContext.Provider>
-  );
-}
+    return (
+      <SplitButtonContext.Provider value={ctx}>
+        <div {...rest} ref={ref} role="group" className={rootClass}>
+          {children}
+        </div>
+      </SplitButtonContext.Provider>
+    );
+  },
+);
+
+SplitButton.displayName = 'SplitButton';
+
+export default SplitButton;

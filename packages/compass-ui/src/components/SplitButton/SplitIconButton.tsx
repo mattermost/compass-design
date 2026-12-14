@@ -1,4 +1,10 @@
-import { useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useMemo,
+  useState,
+  type HTMLAttributes,
+  type ReactNode,
+} from 'react';
 import type {
   IconButtonPadding,
   IconButtonSize,
@@ -39,64 +45,73 @@ export interface SplitIconButtonProps extends HTMLAttributes<HTMLDivElement> {
  * for related secondary actions. Owns the group border radius and clipping
  * while propagating `IconButton` variant props via context.
  */
-export default function SplitIconButton({
-  emphasis,
-  size = 'medium',
-  appearance = 'default',
-  padding = 'default',
-  destructive = false,
-  disabled = false,
-  loading = false,
-  className,
-  children,
-  ...rest
-}: SplitIconButtonProps) {
-  const [childLoading, setChildLoading] = useState(false);
-  const isGroupDisabled = Boolean(disabled || loading || childLoading);
-
-  const ctx = useMemo<SplitIconButtonContextValue>(
-    () => ({
-      kind: 'icon-button',
+const SplitIconButton = forwardRef<HTMLDivElement, SplitIconButtonProps>(
+  function SplitIconButton(
+    {
       emphasis,
-      size,
-      appearance,
-      padding,
-      destructive,
-      disabled,
-      loading,
-      triggerDisabled: isGroupDisabled,
-      onLoadingChange: setChildLoading,
-    }),
-    [
-      emphasis,
-      size,
-      appearance,
-      padding,
-      destructive,
-      disabled,
-      loading,
-      isGroupDisabled,
-    ],
-  );
+      size = 'medium',
+      appearance = 'default',
+      padding = 'default',
+      destructive = false,
+      disabled = false,
+      loading = false,
+      className,
+      children,
+      ...rest
+    },
+    ref,
+  ) {
+    const [childLoading, setChildLoading] = useState(false);
+    const isGroupDisabled = Boolean(disabled || loading || childLoading);
 
-  const rootClass = mergeClassNames(
-    styles['split-icon-button'],
-    emphasis && styles['split-icon-button--has-emphasis'],
-    emphasis && styles[`split-icon-button--emphasis-${emphasis}`],
-    styles[`split-icon-button--size-${size}`],
-    padding === 'compact' && styles['split-icon-button--padding-compact'],
-    appearance === 'inverted' &&
-      styles['split-icon-button--appearance-inverted'],
-    destructive && styles['split-icon-button--destructive'],
-    isGroupDisabled && styles['split-icon-button--disabled'],
-    className,
-  );
+    const ctx = useMemo<SplitIconButtonContextValue>(
+      () => ({
+        kind: 'icon-button',
+        emphasis,
+        size,
+        appearance,
+        padding,
+        destructive,
+        disabled,
+        loading,
+        triggerDisabled: isGroupDisabled,
+        onLoadingChange: setChildLoading,
+      }),
+      [
+        emphasis,
+        size,
+        appearance,
+        padding,
+        destructive,
+        disabled,
+        loading,
+        isGroupDisabled,
+      ],
+    );
 
-  return (
-    <SplitButtonContext.Provider value={ctx}>
-      <div {...rest} role="group" className={rootClass}>
-        {children}
-      </div>
-    </SplitButtonContext.Provider>
-  );
-}
+    const rootClass = mergeClassNames(
+      styles['split-icon-button'],
+      emphasis && styles['split-icon-button--has-emphasis'],
+      emphasis && styles[`split-icon-button--emphasis-${emphasis}`],
+      styles[`split-icon-button--size-${size}`],
+      padding === 'compact' && styles['split-icon-button--padding-compact'],
+      appearance === 'inverted' &&
+        styles['split-icon-button--appearance-inverted'],
+      destructive && styles['split-icon-button--destructive'],
+      isGroupDisabled && styles['split-icon-button--disabled'],
+      className,
+    );
+
+    return (
+      <SplitButtonContext.Provider value={ctx}>
+        <div {...rest} ref={ref} role="group" className={rootClass}>
+          {children}
+        </div>
+      </SplitButtonContext.Provider>
+    );
+  },
+);
+
+SplitIconButton.displayName = 'SplitIconButton';
+
+export default SplitIconButton;

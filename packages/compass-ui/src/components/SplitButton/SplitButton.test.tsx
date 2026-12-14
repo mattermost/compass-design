@@ -416,4 +416,48 @@ describe('SplitIconButton', () => {
     expect(trigger.querySelector('[class*="spinner"]')).toBeNull();
     expect(trigger.querySelector('[class*="icon--size-"]')).not.toBeNull();
   });
+
+  it('keeps primary disabled while group is loading even if child passes loading={false}', () => {
+    const { container: btnContainer } = render(
+      <SplitButton loading>
+        <Button loading={false}>Send</Button>
+        <SplitButtonTrigger />
+      </SplitButton>,
+    );
+    expect(btnContainer.querySelectorAll('button')[0].disabled).toBe(true);
+
+    const { container: iconContainer } = render(
+      <SplitIconButton loading>
+        <IconButton
+          aria-label="Start call"
+          icon={<Icon glyph={<PhoneIcon />} />}
+          loading={false}
+        />
+        <SplitButtonTrigger />
+      </SplitIconButton>,
+    );
+    expect(iconContainer.querySelectorAll('button')[0].disabled).toBe(true);
+  });
+
+  it('forwards refs on SplitButton and SplitIconButton group containers', () => {
+    const buttonGroupRef = createRef<HTMLDivElement>();
+    const iconGroupRef = createRef<HTMLDivElement>();
+    render(
+      <>
+        <SplitButton ref={buttonGroupRef}>
+          <Button>Send</Button>
+          <SplitButtonTrigger />
+        </SplitButton>
+        <SplitIconButton ref={iconGroupRef}>
+          <IconButton
+            aria-label="Start call"
+            icon={<Icon glyph={<PhoneIcon />} />}
+          />
+          <SplitButtonTrigger />
+        </SplitIconButton>
+      </>,
+    );
+    expect(buttonGroupRef.current?.getAttribute('role')).toBe('group');
+    expect(iconGroupRef.current?.getAttribute('role')).toBe('group');
+  });
 });

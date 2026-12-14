@@ -69,13 +69,7 @@ const SplitButtonTrigger = forwardRef<
 ) {
   const splitCtx = useSplitButtonContext();
   const isDisabled = Boolean(disabled || splitCtx?.triggerDisabled);
-  const iconButtonChevronSize =
-    splitCtx?.kind === 'icon-button'
-      ? ICON_BUTTON_CHEVRON_SIZES[splitCtx.size]
-      : undefined;
-  const resolvedIcon = icon ?? (
-    <Icon glyph={<ChevronDownIcon />} size={iconButtonChevronSize} />
-  );
+  const resolvedIcon = icon ?? <Icon glyph={<ChevronDownIcon />} />;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
     onKeyDown?.(event);
@@ -91,6 +85,7 @@ const SplitButtonTrigger = forwardRef<
   };
 
   if (splitCtx?.kind === 'icon-button') {
+    const iconButtonChevronSize = ICON_BUTTON_CHEVRON_SIZES[splitCtx.size];
     return (
       <IconButton
         {...rest}
@@ -103,7 +98,11 @@ const SplitButtonTrigger = forwardRef<
         aria-haspopup={ariaHaspopup}
         aria-expanded={open}
         onKeyDown={handleKeyDown}
-        icon={resolvedIcon}
+        icon={
+          <IconSlotContext.Provider value={{ size: iconButtonChevronSize }}>
+            {resolvedIcon}
+          </IconSlotContext.Provider>
+        }
         className={mergeClassNames(
           splitIconButtonStyles['split-icon-button__trigger'],
           className,
