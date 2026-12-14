@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { IconSlotContext } from '@/components/Icon/iconSlot';
 import Spinner from '@/components/Spinner/Spinner';
+import { useSplitButtonContext } from '@/components/SplitButton/splitButtonContext';
 import { renderAsChild } from '@/utils/slot';
 import { toKebab } from '@/utils/string';
 import styles from './IconButton.module.scss';
@@ -149,18 +150,21 @@ const IconButton = forwardRef(function IconButton(
   props: IconButtonProps | IconButtonAsChildProps,
   ref: Ref<HTMLButtonElement | HTMLElement>,
 ) {
+  const splitCtx = useSplitButtonContext();
+  const iconSplit = splitCtx?.kind === 'icon-button' ? splitCtx : null;
+
   if (props.asChild) {
     const {
       active = false,
       className = '',
       count,
-      destructive = false,
+      destructive = iconSplit?.destructive ?? false,
       icon,
       loading = false,
-      padding = 'default',
-      rounded = false,
-      size = 'medium',
-      style = 'default',
+      padding = iconSplit?.padding ?? 'default',
+      rounded = iconSplit?.rounded ?? false,
+      size = iconSplit?.size ?? 'medium',
+      style = iconSplit?.appearance ?? 'default',
       unreadBadge = false,
       disabled,
       children,
@@ -181,7 +185,7 @@ const IconButton = forwardRef(function IconButton(
       active,
     });
     const spinnerSize = ICON_BUTTON_ICON_SIZES[size];
-    const isDisabled = Boolean(disabled || loading);
+    const isDisabled = Boolean(disabled || iconSplit?.disabled || loading);
     const hasCount = count !== undefined;
 
     const anatomy = (
@@ -225,13 +229,13 @@ const IconButton = forwardRef(function IconButton(
     active = false,
     className = '',
     count,
-    destructive = false,
+    destructive = iconSplit?.destructive ?? false,
     icon,
     loading = false,
-    padding = 'default',
-    rounded = false,
-    size = 'medium',
-    style = 'default',
+    padding = iconSplit?.padding ?? 'default',
+    rounded = iconSplit?.rounded ?? false,
+    size = iconSplit?.size ?? 'medium',
+    style = iconSplit?.appearance ?? 'default',
     toggled,
     unreadBadge = false,
     disabled,
@@ -254,7 +258,7 @@ const IconButton = forwardRef(function IconButton(
     toggled,
   });
   const spinnerSize = ICON_BUTTON_ICON_SIZES[size];
-  const isDisabled = Boolean(disabled || loading);
+  const isDisabled = Boolean(disabled || iconSplit?.disabled || loading);
   const hasCount = count !== undefined;
 
   return (

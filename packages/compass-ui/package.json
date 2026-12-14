@@ -292,6 +292,9 @@
       "components/spinner": [
         "./dist/components/spinner/index.d.ts"
       ],
+      "components/split-button": [
+        "./dist/components/split-button/index.d.ts"
+      ],
       "components/status-badge": [
         "./dist/components/status-badge/index.d.ts"
       ],

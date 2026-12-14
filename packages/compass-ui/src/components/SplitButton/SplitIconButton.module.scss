@@ -1,0 +1,72 @@
+// ---------------------------------------------------------------------------
+// Block
+// ---------------------------------------------------------------------------
+.split-icon-button {
+  --split-icon-button-divider: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-16)
+  );
+  --split-focus-ring-color: var(--focus-ring-color);
+
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+
+  // Let tooltip wrappers (e.g. WithTooltip) stretch to match the group height.
+  > span {
+    display: inline-flex;
+    align-items: stretch;
+  }
+
+  &--rounded {
+    border-radius: var(--radius-pill);
+  }
+
+  &--appearance-inverted {
+    --split-icon-button-divider: rgba(
+      var(--sidebar-text-rgb),
+      var(--opacity-16)
+    );
+    --split-focus-ring-color: var(--sidebar-text);
+
+    &.split-icon-button--disabled {
+      --split-icon-button-divider: rgba(
+        var(--sidebar-text-rgb),
+        var(--opacity-12)
+      );
+    }
+  }
+
+  &--destructive {
+    --split-icon-button-divider: rgba(
+      var(--error-text-color-rgb, var(--color-danger-rgb)),
+      var(--opacity-24)
+    );
+    --split-focus-ring-color: var(--error-text, var(--color-danger));
+  }
+
+  &--disabled {
+    --split-icon-button-divider: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-12)
+    );
+  }
+
+  // Child IconButtons surrender border-radius to the container and draw an
+  // inset focus ring so overflow: hidden never clips it.
+  // Specificity (0,3,1) outranks IconButton's $host-reset-boost (0,3,0).
+  :is(button, a)#{$host-reset-boost} {
+    border-radius: 0;
+
+    &:focus-visible {
+      outline-color: var(--split-focus-ring-color);
+      outline-offset: -2px;
+    }
+  }
+
+  &__trigger {
+    border-inline-start: 1px solid var(--split-icon-button-divider);
+  }
+}
