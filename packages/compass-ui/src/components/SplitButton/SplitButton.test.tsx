@@ -104,7 +104,7 @@ describe('SplitButton', () => {
     expect(buttons[1].disabled).toBe(true);
   });
 
-  it('supports independent segment loading and disabled states', () => {
+  it('disables the trigger when the primary Button is loading', () => {
     const { container } = render(
       <SplitButton>
         <Button loading>Sending</Button>
@@ -113,8 +113,37 @@ describe('SplitButton', () => {
     );
     const [primary, trigger] = container.querySelectorAll('button');
     expect(primary.disabled).toBe(true);
-    expect(trigger.disabled).toBe(false);
+    expect(trigger.disabled).toBe(true);
     expect(primary.querySelector('[class*="spinner"]')).not.toBeNull();
+  });
+
+  it('propagates loading from SplitButton to the primary Button and disables the trigger', () => {
+    const { container } = render(
+      <SplitButton loading>
+        <Button>Sending</Button>
+        <SplitButtonTrigger aria-label="More send options" />
+      </SplitButton>,
+    );
+    const [primary, trigger] = container.querySelectorAll('button');
+    expect(primary.disabled).toBe(true);
+    expect(trigger.disabled).toBe(true);
+    expect(primary.querySelector('[class*="spinner"]')).not.toBeNull();
+  });
+
+  it('disables the trigger when SplitIconButton or its primary IconButton is loading', () => {
+    const { container } = render(
+      <SplitIconButton aria-label="Send actions">
+        <IconButton
+          loading
+          aria-label="Send message"
+          icon={<Icon glyph={<SendIcon />} />}
+        />
+        <SplitButtonTrigger aria-label="Send options" />
+      </SplitIconButton>,
+    );
+    const [primary, trigger] = container.querySelectorAll('button');
+    expect(primary.disabled).toBe(true);
+    expect(trigger.disabled).toBe(true);
   });
 
   it.each<ButtonSize>(['x-small', 'small', 'medium', 'large'])(
@@ -240,7 +269,6 @@ describe('SplitIconButton', () => {
         size="small"
         appearance="inverted"
         padding="compact"
-        rounded
         destructive
       >
         <IconButton
@@ -253,7 +281,6 @@ describe('SplitIconButton', () => {
     const group = container.firstElementChild as HTMLElement;
     expect(group.getAttribute('role')).toBe('group');
     expect(group.getAttribute('aria-label')).toBe('Call actions');
-    expect(group.className).toMatch(/split-icon-button--rounded/);
     expect(group.className).toMatch(/split-icon-button--appearance-inverted/);
     expect(group.className).toMatch(/split-icon-button--destructive/);
 
@@ -262,7 +289,6 @@ describe('SplitIconButton', () => {
       expect(btn.className).toMatch(/icon-button--size-small/);
       expect(btn.className).toMatch(/icon-button--style-inverted/);
       expect(btn.className).toMatch(/icon-button--padding-compact/);
-      expect(btn.className).toMatch(/icon-button--rounded/);
       expect(btn.className).toMatch(/icon-button--destructive/);
     }
   });

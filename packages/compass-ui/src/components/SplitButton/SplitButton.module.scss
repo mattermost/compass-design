@@ -174,15 +174,51 @@
     color: var(--button-fg);
   }
 
-  // Quiet emphases also tint the trigger on keyboard focus-visible.
+  // Quiet emphases: inset resting divider that grows to full height when the
+  // surface is shown, parent hover/active fill behind the hovered segment, and
+  // keyboard focus-visible tint on the trigger.
   &--emphasis-quaternary,
   &--emphasis-dim {
-    .split-button__trigger:focus-visible:not(:disabled):not(
-        .split-button__trigger--active
-      ):not(:active) {
-      --button-fg: var(--button-fg-hover);
+    .split-button__trigger {
+      position: relative;
+      border-inline-start: 0;
 
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: 0;
+        top: var(--spacing-xs);
+        bottom: var(--spacing-xs);
+        width: 1px;
+        background-color: var(--button-divider);
+        pointer-events: none;
+      }
+
+      &:focus-visible:not(:disabled):not(.split-button__trigger--active):not(
+          :active
+        ) {
+        --button-fg: var(--button-fg-hover);
+
+        background-color: var(--button-bg-hover);
+      }
+    }
+
+    &.split-button--size-x-small .split-button__trigger::before {
+      top: var(--spacing-xxxs);
+      bottom: var(--spacing-xxxs);
+    }
+
+    &:not(.split-button--disabled):is(
+        :hover,
+        :has(.split-button__trigger--active),
+        :has(:is(button, a):active:not(:disabled))
+      ) {
       background-color: var(--button-bg-hover);
+
+      .split-button__trigger::before {
+        top: 0;
+        bottom: 0;
+      }
     }
   }
 

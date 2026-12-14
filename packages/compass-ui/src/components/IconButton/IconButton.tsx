@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useEffect,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type ReactElement,
@@ -152,6 +153,13 @@ const IconButton = forwardRef(function IconButton(
 ) {
   const splitCtx = useSplitButtonContext();
   const iconSplit = splitCtx?.kind === 'icon-button' ? splitCtx : null;
+  const ownLoading = Boolean(props.loading);
+
+  useEffect(() => {
+    if (!iconSplit || !ownLoading) return;
+    iconSplit.onLoadingChange(true);
+    return () => iconSplit.onLoadingChange(false);
+  }, [iconSplit, ownLoading]);
 
   if (props.asChild) {
     const {
@@ -160,9 +168,9 @@ const IconButton = forwardRef(function IconButton(
       count,
       destructive = iconSplit?.destructive ?? false,
       icon,
-      loading = false,
+      loading = iconSplit?.loading ?? false,
       padding = iconSplit?.padding ?? 'default',
-      rounded = iconSplit?.rounded ?? false,
+      rounded = false,
       size = iconSplit?.size ?? 'medium',
       style = iconSplit?.appearance ?? 'default',
       unreadBadge = false,
@@ -231,9 +239,9 @@ const IconButton = forwardRef(function IconButton(
     count,
     destructive = iconSplit?.destructive ?? false,
     icon,
-    loading = false,
+    loading = iconSplit?.loading ?? false,
     padding = iconSplit?.padding ?? 'default',
-    rounded = iconSplit?.rounded ?? false,
+    rounded = false,
     size = iconSplit?.size ?? 'medium',
     style = iconSplit?.appearance ?? 'default',
     toggled,

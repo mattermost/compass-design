@@ -42,10 +42,10 @@
       var(--center-channel-color-rgb),
       var(--opacity-32)
     );
-    --button-divider: var(--link-color);
+    --button-divider: rgba(var(--link-color-rgb), var(--opacity-24));
     --button-divider-disabled: rgba(
       var(--center-channel-color-rgb),
-      var(--opacity-32)
+      var(--opacity-16)
     );
   }
 
@@ -174,7 +174,10 @@
         var(--center-channel-color-rgb),
         var(--opacity-32)
       );
-      --button-divider: var(--error-text, var(--color-danger));
+      --button-divider: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-24)
+      );
     }
 
     &.#{$block}--emphasis-tertiary {
@@ -287,7 +290,7 @@
         var(--center-channel-color-rgb),
         var(--opacity-32)
       );
-      --button-divider: var(--sidebar-text);
+      --button-divider: rgba(var(--sidebar-text-rgb), var(--opacity-24));
     }
 
     &.#{$block}--emphasis-tertiary {

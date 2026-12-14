@@ -9,20 +9,11 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { expect, userEvent, within } from 'storybook/test';
-import BookmarkOutlineIcon from '@mattermost/compass-icons/components/bookmark-outline';
-import ClockOutlineIcon from '@mattermost/compass-icons/components/clock-outline';
 import PhoneIcon from '@mattermost/compass-icons/components/phone';
-import SendIcon from '@mattermost/compass-icons/components/send';
 import VideoOutlineIcon from '@mattermost/compass-icons/components/video-outline';
 import Button from '@/components/Button/Button';
 import type { ButtonAppearance, ButtonSize } from '@/components/Button/Button';
 import Icon from '@/components/Icon/Icon';
-import IconButton from '@/components/IconButton/IconButton';
-import type {
-  IconButtonPadding,
-  IconButtonSize,
-  IconButtonStyle,
-} from '@/components/IconButton/IconButton';
 import MenuItem from '@/components/MenuItem/MenuItem';
 import PopoverMenu, {
   PopoverMenuGroup,
@@ -31,7 +22,6 @@ import { useOutsideClose } from '@/hooks/useOutsideClose';
 import { usePopoverTransition } from '@/hooks/usePopoverTransition';
 import SplitButton, { type SplitButtonProps } from './SplitButton';
 import SplitButtonTrigger from './SplitButtonTrigger';
-import SplitIconButton from './SplitIconButton';
 import type { SplitButtonEmphasis } from './splitButtonContext';
 
 const EMPHASES: SplitButtonEmphasis[] = [
@@ -43,8 +33,6 @@ const EMPHASES: SplitButtonEmphasis[] = [
 ];
 
 const SIZES: ButtonSize[] = ['x-small', 'small', 'medium', 'large'];
-const ICON_SIZES: IconButtonSize[] = ['x-small', 'small', 'medium', 'large'];
-const PADDINGS: IconButtonPadding[] = ['default', 'compact'];
 
 type SplitButtonStoryArgs = Omit<SplitButtonProps, 'children'> & {
   label?: string;
@@ -62,6 +50,7 @@ const meta = {
     compact: { control: 'boolean' },
     destructive: { control: 'boolean' },
     disabled: { control: 'boolean' },
+    loading: { control: 'boolean' },
     open: { control: 'boolean' },
     label: { control: 'text' },
   },
@@ -72,10 +61,11 @@ const meta = {
     compact: false,
     destructive: false,
     disabled: false,
+    loading: false,
     open: false,
-    label: 'Send',
+    label: 'Start call',
   },
-  render: ({ label = 'Send', open = false, ...rest }) => (
+  render: ({ label = 'Start call', open = false, ...rest }) => (
     <SplitButton aria-label={`${label} actions`} {...rest}>
       <Button>{label}</Button>
       <SplitButtonTrigger
@@ -94,18 +84,19 @@ export const Default: Story = {};
 export const WithLeadingIcon: Story = {
   render: (args) => (
     <SplitButton
-      aria-label="Send actions"
+      aria-label="Start call actions"
       emphasis={args.emphasis}
       size={args.size}
       appearance={args.appearance}
       compact={args.compact}
       destructive={args.destructive}
       disabled={args.disabled}
+      loading={args.loading}
     >
-      <Button leadingIcon={<Icon glyph={<SendIcon />} />}>
-        {args.label ?? 'Send'}
+      <Button leadingIcon={<Icon glyph={<PhoneIcon />} />}>
+        {args.label ?? 'Start call'}
       </Button>
-      <SplitButtonTrigger open={args.open} aria-label="More send options" />
+      <SplitButtonTrigger open={args.open} aria-label="Call options" />
     </SplitButton>
   ),
 };
@@ -195,7 +186,7 @@ function PortaledMenu({
 
   return createPortal(
     <div ref={menuRef} style={layerStyle}>
-      <PopoverMenu open={visible} aria-label="Secondary actions">
+      <PopoverMenu open={visible} aria-label="Call options">
         {children}
       </PopoverMenu>
     </div>,
@@ -213,95 +204,24 @@ export const WithPortaledMenu: Story = {
 
     return (
       <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <SplitButton aria-label="Send actions" emphasis="primary" size="medium">
+        <SplitButton
+          aria-label="Start call actions"
+          emphasis="primary"
+          size="medium"
+        >
           <Button
-            leadingIcon={<Icon glyph={<SendIcon />} />}
-            onClick={() => setLastAction('Send now')}
+            leadingIcon={<Icon glyph={<PhoneIcon />} />}
+            onClick={() => setLastAction('Start audio call')}
           >
-            Send
+            Start call
           </Button>
-          <SplitButtonTrigger
-            ref={triggerRef}
-            open={open}
-            aria-label="More send options"
-            onClick={() => setOpen((v) => !v)}
-          />
-        </SplitButton>
-        <span
-          style={{
-            fontSize: 'var(--font-size-75)',
-            color: 'var(--center-channel-color)',
-          }}
-        >
-          Last action: {lastAction}
-        </span>
-        <PortaledMenu anchorRef={triggerRef} open={open} onClose={close}>
-          <PopoverMenuGroup>
-            <MenuItem
-              label="Schedule send"
-              leadingVisual={<Icon glyph={<ClockOutlineIcon />} />}
-              onClick={() => {
-                setLastAction('Schedule send');
-                close();
-                triggerRef.current?.focus();
-              }}
-            />
-            <MenuItem
-              label="Save as draft"
-              leadingVisual={<Icon glyph={<BookmarkOutlineIcon />} />}
-              onClick={() => {
-                setLastAction('Save as draft');
-                close();
-                triggerRef.current?.focus();
-              }}
-            />
-          </PopoverMenuGroup>
-        </PortaledMenu>
-      </div>
-    );
-  },
-  play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const trigger = canvas.getByRole('button', { name: 'More send options' });
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-
-    await userEvent.click(trigger);
-    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-
-    await userEvent.keyboard('{Escape}');
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
-    await expect(trigger).toHaveFocus();
-  },
-};
-
-export const SplitIconButtonWithMenu: Story = {
-  parameters: { controls: { disable: true } },
-  render: function Render() {
-    const [open, setOpen] = useState(false);
-    const [lastAction, setLastAction] = useState('None');
-    const triggerRef = useRef<HTMLButtonElement>(null);
-    const close = useCallback(() => setOpen(false), []);
-
-    return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-        <SplitIconButton
-          aria-label="Call actions"
-          size="small"
-          padding="compact"
-          rounded
-        >
-          <IconButton
-            aria-label="Start call"
-            icon={<Icon glyph={<PhoneIcon />} />}
-            onClick={() => setLastAction('Start call')}
-          />
           <SplitButtonTrigger
             ref={triggerRef}
             open={open}
             aria-label="Call options"
             onClick={() => setOpen((v) => !v)}
           />
-        </SplitIconButton>
+        </SplitButton>
         <span
           style={{
             fontSize: 'var(--font-size-75)',
@@ -335,6 +255,18 @@ export const SplitIconButtonWithMenu: Story = {
       </div>
     );
   },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole('button', { name: 'Call options' });
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    await userEvent.click(trigger);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+    await userEvent.keyboard('{Escape}');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(trigger).toHaveFocus();
+  },
 };
 
 export const States: Story = {
@@ -349,28 +281,28 @@ export const States: Story = {
       }}
     >
       <SplitButton aria-label="Default actions" emphasis="primary">
-        <Button>Send</Button>
-        <SplitButtonTrigger aria-label="More send options" />
+        <Button>Start call</Button>
+        <SplitButtonTrigger aria-label="Call options" />
       </SplitButton>
       <SplitButton aria-label="Open menu actions" emphasis="primary">
-        <Button>Send</Button>
-        <SplitButtonTrigger open aria-label="More send options" />
+        <Button>Start call</Button>
+        <SplitButtonTrigger open aria-label="Call options" />
       </SplitButton>
-      <SplitButton aria-label="Loading actions" emphasis="primary">
-        <Button loading>Sending</Button>
-        <SplitButtonTrigger aria-label="More send options" />
+      <SplitButton aria-label="Loading actions" emphasis="primary" loading>
+        <Button>Starting</Button>
+        <SplitButtonTrigger aria-label="Call options" />
       </SplitButton>
       <SplitButton aria-label="Disabled trigger actions" emphasis="primary">
-        <Button>Send</Button>
-        <SplitButtonTrigger disabled aria-label="More send options" />
+        <Button>Start call</Button>
+        <SplitButtonTrigger disabled aria-label="Call options" />
       </SplitButton>
       <SplitButton
         aria-label="Disabled group actions"
         emphasis="primary"
         disabled
       >
-        <Button>Send</Button>
-        <SplitButtonTrigger aria-label="More send options" />
+        <Button>Start call</Button>
+        <SplitButtonTrigger aria-label="Call options" />
       </SplitButton>
     </div>
   ),
@@ -415,7 +347,7 @@ function SplitButtonMatrix({
               disabled={disabled}
               size={size}
             >
-              <Button>Send</Button>
+              <Button>Start call</Button>
               <SplitButtonTrigger
                 aria-label={`More ${emphasis} ${size} options`}
               />
@@ -482,128 +414,6 @@ export const AllVariants: Story = {
           appearance="inverted"
           destructive={false}
           disabled={false}
-          labelColor="var(--sidebar-text)"
-        />
-      </section>
-    </div>
-  ),
-};
-
-function SplitIconButtonMatrix({
-  appearance,
-  destructive,
-  disabled,
-  rounded,
-  labelColor = 'var(--center-channel-color)',
-}: {
-  appearance: IconButtonStyle;
-  destructive: boolean;
-  disabled: boolean;
-  rounded: boolean;
-  labelColor?: string;
-}) {
-  return (
-    <div style={{ display: 'grid', gap: 12 }}>
-      {PADDINGS.map((padding) => (
-        <div
-          key={padding}
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            gap: 12,
-            alignItems: 'center',
-          }}
-        >
-          <span style={{ width: 96, fontSize: 12, color: labelColor }}>
-            {padding}
-          </span>
-          {ICON_SIZES.map((size) => (
-            <SplitIconButton
-              key={size}
-              aria-label={`Call ${padding} ${size}`}
-              appearance={appearance}
-              padding={padding}
-              size={size}
-              rounded={rounded}
-              destructive={destructive}
-              disabled={disabled}
-            >
-              <IconButton
-                aria-label="Start call"
-                icon={<Icon glyph={<PhoneIcon />} />}
-              />
-              <SplitButtonTrigger aria-label="Call options" />
-            </SplitIconButton>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export const SplitIconButtonVariants: Story = {
-  parameters: { controls: { disable: true } },
-  render: () => (
-    <div style={{ display: 'grid', gap: 32 }}>
-      <section>
-        <h3 style={{ marginBottom: 12, color: 'var(--center-channel-color)' }}>
-          Default
-        </h3>
-        <SplitIconButtonMatrix
-          appearance="default"
-          destructive={false}
-          disabled={false}
-          rounded={false}
-        />
-      </section>
-      <section>
-        <h3 style={{ marginBottom: 12, color: 'var(--center-channel-color)' }}>
-          Rounded
-        </h3>
-        <SplitIconButtonMatrix
-          appearance="default"
-          destructive={false}
-          disabled={false}
-          rounded
-        />
-      </section>
-      <section>
-        <h3 style={{ marginBottom: 12, color: 'var(--center-channel-color)' }}>
-          Destructive
-        </h3>
-        <SplitIconButtonMatrix
-          appearance="default"
-          destructive
-          disabled={false}
-          rounded={false}
-        />
-      </section>
-      <section>
-        <h3 style={{ marginBottom: 12, color: 'var(--center-channel-color)' }}>
-          Disabled
-        </h3>
-        <SplitIconButtonMatrix
-          appearance="default"
-          destructive={false}
-          disabled
-          rounded={false}
-        />
-      </section>
-      <section
-        style={{
-          padding: 16,
-          borderRadius: 8,
-          background: 'var(--sidebar-header-bg)',
-        }}
-      >
-        <h3 style={{ marginBottom: 12, color: 'var(--sidebar-text)' }}>
-          Inverted
-        </h3>
-        <SplitIconButtonMatrix
-          appearance="inverted"
-          destructive={false}
-          disabled={false}
-          rounded={false}
           labelColor="var(--sidebar-text)"
         />
       </section>

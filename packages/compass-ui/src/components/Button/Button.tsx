@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useEffect,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type ReactElement,
@@ -151,6 +152,13 @@ const Button = forwardRef(function Button(
 ) {
   const splitCtx = useSplitButtonContext();
   const buttonSplit = splitCtx?.kind === 'button' ? splitCtx : null;
+  const ownLoading = Boolean(props.loading);
+
+  useEffect(() => {
+    if (!buttonSplit || !ownLoading) return;
+    buttonSplit.onLoadingChange(true);
+    return () => buttonSplit.onLoadingChange(false);
+  }, [buttonSplit, ownLoading]);
 
   if (props.asChild) {
     const {
@@ -161,7 +169,7 @@ const Button = forwardRef(function Button(
       emphasis = buttonSplit?.emphasis ?? 'primary',
       children,
       leadingIcon,
-      loading = false,
+      loading = buttonSplit?.loading ?? false,
       size = buttonSplit?.size ?? 'medium',
       trailingIcon,
       disabled,
@@ -240,7 +248,7 @@ const Button = forwardRef(function Button(
     emphasis = buttonSplit?.emphasis ?? 'primary',
     children,
     leadingIcon,
-    loading = false,
+    loading = buttonSplit?.loading ?? false,
     size = buttonSplit?.size ?? 'medium',
     trailingIcon,
     disabled,

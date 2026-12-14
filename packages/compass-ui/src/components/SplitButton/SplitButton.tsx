@@ -1,4 +1,4 @@
-import { useMemo, type HTMLAttributes, type ReactNode } from 'react';
+import { useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
 import type { ButtonAppearance, ButtonSize } from '@/components/Button/Button';
 import { mergeClassNames } from '@/utils/props';
 import { toKebab } from '@/utils/string';
@@ -22,6 +22,8 @@ export interface SplitButtonProps extends HTMLAttributes<HTMLDivElement> {
   destructive?: boolean;
   /** Disables every segment in the split button. Default: `false`. */
   disabled?: boolean;
+  /** Shows a loading spinner on the primary `Button` and disables the trigger. Default: `false`. */
+  loading?: boolean;
   /** Segments — typically a `<Button>` followed by a `<SplitButtonTrigger>`. */
   children: ReactNode;
 }
@@ -38,10 +40,14 @@ export default function SplitButton({
   compact = false,
   destructive = false,
   disabled = false,
+  loading = false,
   className,
   children,
   ...rest
 }: SplitButtonProps) {
+  const [childLoading, setChildLoading] = useState(false);
+  const isGroupDisabled = Boolean(disabled || loading || childLoading);
+
   const ctx = useMemo<SplitButtonContextValue>(
     () => ({
       kind: 'button',
@@ -51,8 +57,20 @@ export default function SplitButton({
       compact,
       destructive,
       disabled,
+      loading,
+      triggerDisabled: isGroupDisabled,
+      onLoadingChange: setChildLoading,
     }),
-    [emphasis, size, appearance, compact, destructive, disabled],
+    [
+      emphasis,
+      size,
+      appearance,
+      compact,
+      destructive,
+      disabled,
+      loading,
+      isGroupDisabled,
+    ],
   );
 
   const rootClass = mergeClassNames(
@@ -62,7 +80,7 @@ export default function SplitButton({
     appearance === 'inverted' && styles['split-button--appearance-inverted'],
     compact && styles['split-button--compact'],
     destructive && styles['split-button--destructive'],
-    disabled && styles['split-button--disabled'],
+    isGroupDisabled && styles['split-button--disabled'],
     className,
   );
 

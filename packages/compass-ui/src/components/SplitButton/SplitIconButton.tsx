@@ -1,4 +1,4 @@
-import { useMemo, type HTMLAttributes, type ReactNode } from 'react';
+import { useMemo, useState, type HTMLAttributes, type ReactNode } from 'react';
 import type {
   IconButtonPadding,
   IconButtonSize,
@@ -18,12 +18,12 @@ export interface SplitIconButtonProps extends HTMLAttributes<HTMLDivElement> {
   appearance?: IconButtonStyle;
   /** Padding variant. Mirrors `IconButton`. Default: `'default'`. */
   padding?: IconButtonPadding;
-  /** When true, uses pill border radius on the group container. Default: `false`. */
-  rounded?: boolean;
   /** When true, uses destructive (danger) styling. Default: `false`. */
   destructive?: boolean;
   /** Disables every segment in the split icon button. Default: `false`. */
   disabled?: boolean;
+  /** Shows a loading spinner on the primary `IconButton` and disables the trigger. Default: `false`. */
+  loading?: boolean;
   /** Segments — typically an `<IconButton>` followed by a `<SplitButtonTrigger>`. */
   children: ReactNode;
 }
@@ -37,33 +37,45 @@ export default function SplitIconButton({
   size = 'medium',
   appearance = 'default',
   padding = 'default',
-  rounded = false,
   destructive = false,
   disabled = false,
+  loading = false,
   className,
   children,
   ...rest
 }: SplitIconButtonProps) {
+  const [childLoading, setChildLoading] = useState(false);
+  const isGroupDisabled = Boolean(disabled || loading || childLoading);
+
   const ctx = useMemo<SplitIconButtonContextValue>(
     () => ({
       kind: 'icon-button',
       size,
       appearance,
       padding,
-      rounded,
       destructive,
       disabled,
+      loading,
+      triggerDisabled: isGroupDisabled,
+      onLoadingChange: setChildLoading,
     }),
-    [size, appearance, padding, rounded, destructive, disabled],
+    [
+      size,
+      appearance,
+      padding,
+      destructive,
+      disabled,
+      loading,
+      isGroupDisabled,
+    ],
   );
 
   const rootClass = mergeClassNames(
     styles['split-icon-button'],
     appearance === 'inverted' &&
       styles['split-icon-button--appearance-inverted'],
-    rounded && styles['split-icon-button--rounded'],
     destructive && styles['split-icon-button--destructive'],
-    disabled && styles['split-icon-button--disabled'],
+    isGroupDisabled && styles['split-icon-button--disabled'],
     className,
   );
 

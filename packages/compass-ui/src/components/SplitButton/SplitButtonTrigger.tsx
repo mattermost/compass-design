@@ -60,7 +60,7 @@ const SplitButtonTrigger = forwardRef<
   ref,
 ) {
   const splitCtx = useSplitButtonContext();
-  const isDisabled = Boolean(disabled || splitCtx?.disabled);
+  const isDisabled = Boolean(disabled || splitCtx?.triggerDisabled);
   const resolvedIcon = icon ?? <Icon glyph={<ChevronDownIcon />} />;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {

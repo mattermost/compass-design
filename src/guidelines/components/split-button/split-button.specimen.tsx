@@ -9,10 +9,7 @@ import {
   type RefObject,
 } from 'react';
 import { createPortal } from 'react-dom';
-import BookmarkOutlineIcon from '@mattermost/compass-icons/components/bookmark-outline';
-import ClockOutlineIcon from '@mattermost/compass-icons/components/clock-outline';
 import PhoneIcon from '@mattermost/compass-icons/components/phone';
-import SendIcon from '@mattermost/compass-icons/components/send';
 import VideoOutlineIcon from '@mattermost/compass-icons/components/video-outline';
 import { Button } from '@mattermost/compass-ui/components/button';
 import type {
@@ -20,12 +17,6 @@ import type {
   ButtonSize,
 } from '@mattermost/compass-ui/components/button';
 import { Icon } from '@mattermost/compass-ui/components/icon';
-import { IconButton } from '@mattermost/compass-ui/components/icon-button';
-import type {
-  IconButtonPadding,
-  IconButtonSize,
-  IconButtonStyle,
-} from '@mattermost/compass-ui/components/icon-button';
 import { MenuItem } from '@mattermost/compass-ui/components/menu-item';
 import {
   PopoverMenu,
@@ -34,7 +25,6 @@ import {
 import {
   SplitButton,
   SplitButtonTrigger,
-  SplitIconButton,
 } from '@mattermost/compass-ui/components/split-button';
 import type { SplitButtonEmphasis } from '@mattermost/compass-ui/components/split-button';
 import { useOutsideClose } from '@mattermost/compass-ui/hooks/use-outside-close';
@@ -50,8 +40,6 @@ const EMPHASES: SplitButtonEmphasis[] = [
 ];
 
 const SIZES: ButtonSize[] = ['x-small', 'small', 'medium', 'large'];
-const ICON_SIZES: IconButtonSize[] = ['x-small', 'small', 'medium', 'large'];
-const PADDINGS: IconButtonPadding[] = ['default', 'compact'];
 
 function PortaledSpecimenMenu({
   anchorRef,
@@ -146,86 +134,39 @@ function PortaledSpecimenMenu({
   );
 }
 
-function InteractiveDemos() {
-  const [sendOpen, setSendOpen] = useState(false);
-  const [callOpen, setCallOpen] = useState(false);
-  const [status, setStatus] = useState('Click a primary action or open a menu');
-  const sendTriggerRef = useRef<HTMLButtonElement>(null);
-  const callTriggerRef = useRef<HTMLButtonElement>(null);
-
-  const closeSend = useCallback(() => setSendOpen(false), []);
-  const closeCall = useCallback(() => setCallOpen(false), []);
+function InteractiveDemo() {
+  const [open, setOpen] = useState(false);
+  const [status, setStatus] = useState('Click Start call or open the menu');
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const close = useCallback(() => setOpen(false), []);
 
   return (
     <div className={styles['components__button-row']}>
-      <SplitButton aria-label="Send actions" emphasis="primary" size="medium">
+      <SplitButton
+        aria-label="Start call actions"
+        emphasis="primary"
+        size="medium"
+      >
         <Button
-          leadingIcon={<Icon glyph={<SendIcon />} />}
-          onClick={() => setStatus('Sent message')}
+          leadingIcon={<Icon glyph={<PhoneIcon />} />}
+          onClick={() => setStatus('Started audio call')}
         >
-          Send
+          Start call
         </Button>
         <SplitButtonTrigger
-          ref={sendTriggerRef}
-          open={sendOpen}
-          aria-label="More send options"
-          onClick={() => setSendOpen((v) => !v)}
+          ref={triggerRef}
+          open={open}
+          aria-label="Call options"
+          onClick={() => setOpen((v) => !v)}
         />
       </SplitButton>
-
-      <SplitIconButton
-        aria-label="Call actions"
-        size="small"
-        padding="compact"
-        rounded
-      >
-        <IconButton
-          aria-label="Start call"
-          icon={<Icon glyph={<PhoneIcon />} />}
-          onClick={() => setStatus('Started audio call')}
-        />
-        <SplitButtonTrigger
-          ref={callTriggerRef}
-          open={callOpen}
-          aria-label="Call options"
-          onClick={() => setCallOpen((v) => !v)}
-        />
-      </SplitIconButton>
 
       <span className={styles['components__instance-label']}>{status}</span>
 
       <PortaledSpecimenMenu
-        anchorRef={sendTriggerRef}
-        open={sendOpen}
-        onClose={closeSend}
-        ariaLabel="More send options"
-      >
-        <PopoverMenuGroup>
-          <MenuItem
-            label="Schedule send"
-            leadingVisual={<Icon glyph={<ClockOutlineIcon />} />}
-            onClick={() => {
-              setStatus('Scheduled send');
-              closeSend();
-              sendTriggerRef.current?.focus();
-            }}
-          />
-          <MenuItem
-            label="Save as draft"
-            leadingVisual={<Icon glyph={<BookmarkOutlineIcon />} />}
-            onClick={() => {
-              setStatus('Saved as draft');
-              closeSend();
-              sendTriggerRef.current?.focus();
-            }}
-          />
-        </PopoverMenuGroup>
-      </PortaledSpecimenMenu>
-
-      <PortaledSpecimenMenu
-        anchorRef={callTriggerRef}
-        open={callOpen}
-        onClose={closeCall}
+        anchorRef={triggerRef}
+        open={open}
+        onClose={close}
         ariaLabel="Call options"
       >
         <PopoverMenuGroup>
@@ -234,8 +175,8 @@ function InteractiveDemos() {
             leadingVisual={<Icon glyph={<VideoOutlineIcon />} />}
             onClick={() => {
               setStatus('Started video call');
-              closeCall();
-              callTriggerRef.current?.focus();
+              close();
+              triggerRef.current?.focus();
             }}
           />
           <MenuItem
@@ -243,8 +184,8 @@ function InteractiveDemos() {
             leadingVisual={<Icon glyph={<PhoneIcon />} />}
             onClick={() => {
               setStatus('Opened audio settings');
-              closeCall();
-              callTriggerRef.current?.focus();
+              close();
+              triggerRef.current?.focus();
             }}
           />
         </PopoverMenuGroup>
@@ -308,7 +249,7 @@ function SplitButtonPermutationGrid({
                 disabled={disabled}
                 size={size}
               >
-                <Button>Send</Button>
+                <Button>Start call</Button>
                 <SplitButtonTrigger
                   aria-label={`More ${emphasis} ${size} options`}
                 />
@@ -321,94 +262,23 @@ function SplitButtonPermutationGrid({
   );
 }
 
-function SplitIconButtonPermutationGrid({
-  appearance,
-  destructive,
-  disabled,
-  rounded,
-}: {
-  appearance: IconButtonStyle;
-  destructive: boolean;
-  disabled: boolean;
-  rounded: boolean;
-}) {
-  return (
-    <div className={styles['components__button-variant-matrix']}>
-      <div className={styles['components__button-variant-matrix__head']}>
-        <span
-          className={styles['components__button-variant-matrix__corner']}
-          aria-hidden
-        />
-        {ICON_SIZES.map((size) => (
-          <span
-            key={size}
-            className={
-              styles['components__button-variant-matrix__size-heading']
-            }
-          >
-            {size}
-          </span>
-        ))}
-      </div>
-      {PADDINGS.map((padding) => (
-        <div
-          key={padding}
-          className={styles['components__button-variant-matrix__row']}
-        >
-          <span
-            className={
-              styles['components__button-variant-matrix__emphasis-label']
-            }
-          >
-            {padding}
-          </span>
-          {ICON_SIZES.map((size) => (
-            <div
-              key={size}
-              className={styles['components__button-variant-matrix__cell']}
-            >
-              <SplitIconButton
-                aria-label={`Call ${padding} ${size}`}
-                appearance={appearance}
-                padding={padding}
-                size={size}
-                rounded={rounded}
-                destructive={destructive}
-                disabled={disabled}
-              >
-                <IconButton
-                  aria-label="Start call"
-                  icon={<Icon glyph={<PhoneIcon />} />}
-                />
-                <SplitButtonTrigger aria-label="Call options" />
-              </SplitIconButton>
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function SplitButtonLibrary() {
   return (
     <div className={styles['components__button-block']}>
       <p className={styles['components__paragraph']}>
-        Interactive portaled menu demos and full prop matrices for{' '}
-        <code>SplitButton</code> and <code>SplitIconButton</code>.
+        Interactive portaled menu demo and full prop matrices for{' '}
+        <code>SplitButton</code>.
       </p>
 
       <div className={styles['components__section']}>
         <h3 className={styles['components__section-title']}>
           Interactive (portaled menu)
         </h3>
-        <InteractiveDemos />
+        <InteractiveDemo />
       </div>
 
       <div className={styles['components__section']}>
-        <h3 className={styles['components__section-title']}>
-          SplitButton — Default
-        </h3>
+        <h3 className={styles['components__section-title']}>Default</h3>
         <SplitButtonPermutationGrid
           appearance="default"
           destructive={false}
@@ -417,9 +287,7 @@ export default function SplitButtonLibrary() {
       </div>
 
       <div className={styles['components__section']}>
-        <h3 className={styles['components__section-title']}>
-          SplitButton — Compact
-        </h3>
+        <h3 className={styles['components__section-title']}>Compact</h3>
         <SplitButtonPermutationGrid
           appearance="default"
           compact
@@ -429,9 +297,7 @@ export default function SplitButtonLibrary() {
       </div>
 
       <div className={styles['components__section']}>
-        <h3 className={styles['components__section-title']}>
-          SplitButton — Destructive
-        </h3>
+        <h3 className={styles['components__section-title']}>Destructive</h3>
         <SplitButtonPermutationGrid
           appearance="default"
           destructive
@@ -440,9 +306,7 @@ export default function SplitButtonLibrary() {
       </div>
 
       <div className={styles['components__section']}>
-        <h3 className={styles['components__section-title']}>
-          SplitButton — Disabled
-        </h3>
+        <h3 className={styles['components__section-title']}>Disabled</h3>
         <SplitButtonPermutationGrid
           appearance="default"
           destructive={false}
@@ -451,64 +315,12 @@ export default function SplitButtonLibrary() {
       </div>
 
       <div className={styles['components__section']}>
-        <h3 className={styles['components__section-title']}>
-          SplitButton — Inverted
-        </h3>
+        <h3 className={styles['components__section-title']}>Inverted</h3>
         <div className={styles['components__button-inverted-stage']}>
           <SplitButtonPermutationGrid
             appearance="inverted"
             destructive={false}
             disabled={false}
-          />
-        </div>
-      </div>
-
-      <div className={styles['components__section']}>
-        <h3 className={styles['components__section-title']}>
-          SplitIconButton — Default
-        </h3>
-        <SplitIconButtonPermutationGrid
-          appearance="default"
-          destructive={false}
-          disabled={false}
-          rounded={false}
-        />
-      </div>
-
-      <div className={styles['components__section']}>
-        <h3 className={styles['components__section-title']}>
-          SplitIconButton — Rounded
-        </h3>
-        <SplitIconButtonPermutationGrid
-          appearance="default"
-          destructive={false}
-          disabled={false}
-          rounded
-        />
-      </div>
-
-      <div className={styles['components__section']}>
-        <h3 className={styles['components__section-title']}>
-          SplitIconButton — Destructive
-        </h3>
-        <SplitIconButtonPermutationGrid
-          appearance="default"
-          destructive
-          disabled={false}
-          rounded={false}
-        />
-      </div>
-
-      <div className={styles['components__section']}>
-        <h3 className={styles['components__section-title']}>
-          SplitIconButton — Inverted
-        </h3>
-        <div className={styles['components__button-inverted-stage']}>
-          <SplitIconButtonPermutationGrid
-            appearance="inverted"
-            destructive={false}
-            disabled={false}
-            rounded={false}
           />
         </div>
       </div>

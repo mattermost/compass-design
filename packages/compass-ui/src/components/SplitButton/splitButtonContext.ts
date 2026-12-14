@@ -21,6 +21,9 @@ export interface SplitButtonContextValue {
   compact: boolean;
   destructive: boolean;
   disabled: boolean;
+  loading: boolean;
+  triggerDisabled: boolean;
+  onLoadingChange: (loading: boolean) => void;
 }
 
 export interface SplitIconButtonContextValue {
@@ -28,9 +31,11 @@ export interface SplitIconButtonContextValue {
   size: IconButtonSize;
   appearance: IconButtonStyle;
   padding: IconButtonPadding;
-  rounded: boolean;
   destructive: boolean;
   disabled: boolean;
+  loading: boolean;
+  triggerDisabled: boolean;
+  onLoadingChange: (loading: boolean) => void;
 }
 
 export type SplitContextValue =

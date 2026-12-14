@@ -59,6 +59,7 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'emoji-button',
         'icon-button',
         'split-button',
+        'split-icon-button',
         'tile-button',
       ],
     },

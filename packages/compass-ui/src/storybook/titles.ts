@@ -15,6 +15,8 @@ export const TITLE_ACTIONS_TILE_BUTTON = 'Components/Actions/Tile Button';
 export const TITLE_ACTIONS_BUTTON = 'Components/Actions/Button';
 export const TITLE_ACTIONS_ICON_BUTTON = 'Components/Actions/Icon Button';
 export const TITLE_ACTIONS_SPLIT_BUTTON = 'Components/Actions/Split Button';
+export const TITLE_ACTIONS_SPLIT_ICON_BUTTON =
+  'Components/Actions/Split Icon Button';
 
 export const TITLE_FEEDBACK_ERROR_MESSAGE =
   'Components/Feedback and Notices/Error Message';

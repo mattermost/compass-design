@@ -18,7 +18,6 @@ import SpellcheckIcon from '@mattermost/compass-icons/components/spellcheck';
 import TextLongIcon from '@mattermost/compass-icons/components/text-long';
 import TextShortIcon from '@mattermost/compass-icons/components/text-short';
 import AlertCircleOutlineIcon from '@mattermost/compass-icons/components/alert-circle-outline';
-import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
 import CodeTagsIcon from '@mattermost/compass-icons/components/code-tags';
 import CreationOutlineIcon from '@mattermost/compass-icons/components/creation-outline';
@@ -43,6 +42,10 @@ import SendIcon from '@mattermost/compass-icons/components/send';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
 import { MenuItem } from '@mattermost/compass-ui/components/menu-item';
+import {
+  SplitButtonTrigger,
+  SplitIconButton,
+} from '@mattermost/compass-ui/components/split-button';
 import {
   PopoverMenu,
   PopoverMenuDivider,
@@ -853,12 +856,12 @@ export default function MessageInput({
     >
       <Icon glyph={<SquareIcon />} size="16" />
     </button>
-  ) : (
+  ) : agentMode ? (
     <div
       className={cls(
         'message-input__send',
         !hasSendValue && 'message-input__send--disabled',
-        agentMode && 'message-input__send--agent',
+        'message-input__send--agent',
       )}
     >
       <button
@@ -870,26 +873,34 @@ export default function MessageInput({
       >
         <Icon glyph={<SendIcon />} size="16" />
       </button>
-      {!agentMode && (
-        <button
-          ref={scheduleRef}
-          type="button"
-          className={cls(
-            'message-input__send-dropdown',
-            openMenu === 'schedule' && 'message-input__send-dropdown--open',
-          )}
-          aria-label="Send options"
-          aria-haspopup="menu"
-          aria-expanded={openMenu === 'schedule'}
-          disabled={!hasSendValue}
-          onClick={() =>
-            setOpenMenu(openMenu === 'schedule' ? null : 'schedule')
-          }
-        >
-          <Icon glyph={<ChevronDownIcon />} size="16" />
-        </button>
-      )}
     </div>
+  ) : (
+    <SplitIconButton
+      size="small"
+      disabled={!hasSendValue}
+      aria-label="Send actions"
+      className={cls(
+        'message-input__send',
+        !hasSendValue && 'message-input__send--disabled',
+      )}
+    >
+      <IconButton
+        className={styles['message-input__send-main']}
+        aria-label="Send message"
+        icon={<Icon glyph={<SendIcon />} />}
+        onClick={send}
+      />
+      <SplitButtonTrigger
+        ref={scheduleRef}
+        open={openMenu === 'schedule'}
+        className={cls(
+          'message-input__send-dropdown',
+          openMenu === 'schedule' && 'message-input__send-dropdown--open',
+        )}
+        aria-label="Send options"
+        onClick={() => setOpenMenu(openMenu === 'schedule' ? null : 'schedule')}
+      />
+    </SplitIconButton>
   );
 
   const rootClass = [
