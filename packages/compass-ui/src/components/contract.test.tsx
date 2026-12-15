@@ -6,12 +6,14 @@ import { click, render } from '@/test-utils/render';
 import type { BuiltInButtonProps } from '@/utils/props';
 import AdminPanel from './AdminPanel/AdminPanel';
 import AdminPanelFooter from './AdminPanelFooter/AdminPanelFooter';
+import Button from './Button/Button';
 import DateRangePicker from './DateRangePicker/DateRangePicker';
 import Combobox from './Combobox/Combobox';
 import EmptyState from './EmptyState/EmptyState';
 import ErrorMessage from './ErrorMessage/ErrorMessage';
 import FieldMessage from './FieldMessage/FieldMessage';
 import GlobalBanner from './GlobalBanner/GlobalBanner';
+import IconButton from './IconButton/IconButton';
 import MessageActions from './MessageActions/MessageActions';
 import Modal from './Modal/Modal';
 import ModalOverlay from './Modal/ModalOverlay';
@@ -23,6 +25,9 @@ import RightSidebarHeader from './RightSidebarHeader/RightSidebarHeader';
 import SearchInput from './SearchInput/SearchInput';
 import SectionNotice from './SectionNotice/SectionNotice';
 import SegmentedControl from './SegmentedControl/SegmentedControl';
+import SplitButton from './SplitButton/SplitButton';
+import SplitButtonTrigger from './SplitButton/SplitButtonTrigger';
+import SplitIconButton from './SplitButton/SplitIconButton';
 import Tabs from './Tabs/Tabs';
 import ChannelSidebarItem from './ChannelSidebarItem/ChannelSidebarItem';
 import Tag from './Tag/Tag';
@@ -81,6 +86,18 @@ const ROOT_CASES: Record<string, (attrs: RootAttrs) => ReactElement> = {
     <PopoverNotice title="New" {...a}>
       Body
     </PopoverNotice>
+  ),
+  SplitButton: (a) => (
+    <SplitButton aria-label="Send actions" {...a}>
+      <Button>Send</Button>
+      <SplitButtonTrigger />
+    </SplitButton>
+  ),
+  SplitIconButton: (a) => (
+    <SplitIconButton aria-label="Call actions" {...a}>
+      <IconButton icon={null} aria-label="Start call" />
+      <SplitButtonTrigger />
+    </SplitIconButton>
   ),
 };
 

@@ -1,10 +1,11 @@
-import { lazy, Suspense, useMemo } from 'react';
+import { Suspense, useMemo } from 'react';
 import {
   Navigate,
   useLocation,
   useNavigate,
   useParams,
 } from 'react-router-dom';
+import { cachedLazy } from '@/utils/cachedLazy';
 import { findTopic, type Topic, type TopicCategory } from '@/manifests/topics';
 import {
   firstTopicInNextCategory,
@@ -56,11 +57,11 @@ export default function TopicRoute() {
     : 'guidelines';
 
   const GuidelinePage = useMemo(
-    () => (topic ? lazy(topic.guidelinePage) : null),
+    () => (topic ? cachedLazy(topic.guidelinePage) : null),
     [topic],
   );
   const SpecimenPage = useMemo(
-    () => (topic && topic.specimenPage ? lazy(topic.specimenPage) : null),
+    () => (topic && topic.specimenPage ? cachedLazy(topic.specimenPage) : null),
     [topic],
   );
 
