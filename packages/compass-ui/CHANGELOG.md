@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+## [0.1.0-alpha.38] - 2026-12-14
+
 ### Added
 
 - **`SplitButton`, `SplitIconButton`, and `SplitButtonTrigger` ([#445](https://github.com/mattermost/compass-design/issues/445)):** composable split-button containers (`role="group"`) and icon-only chevron menu trigger exported from `@mattermost/compass-ui/components/split-button` and the root barrel. `SplitButton` propagates `Button` variants (`emphasis` excluding `'link'`, `size`, `appearance`, `compact`, `destructive`, `disabled`) and shares surface tokens via `_button-surfaces.scss`; `SplitIconButton` propagates `IconButton` variants (`size`, `appearance`, `padding`, `destructive`, `disabled`). Both segments are focusable `<button>` elements with inset `:focus-visible` rings; `SplitButtonTrigger` sets `aria-haspopup="menu"`, `aria-expanded`, active styling via `open`, and a translatable `aria-label` (default `'More options'`). Standalone `Button` and `IconButton` default markup and visuals are unchanged.
@@ -30,10 +32,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 - **`Chip` `onRemove` no longer nests a focusable button in the chip:** the remove control is now a presentational `span[data-chip-remove]` (still `aria-hidden`, not in the tab order) inside the chip's `role="button"`, which fixes an axe `nested-interactive` violation. The chip itself is the single control: click the icon, or press Delete, Backspace or Enter on the chip, as before. `onRemove` still receives the click event, typed `MouseEvent<HTMLButtonElement>` for compatibility, but its `currentTarget` is now the `span`, so don't read button-only members from it. A chip inside a disabled `<fieldset>` still doesn't remove, as the old button didn't. Default markup changes (`button` to `span`).
 - **`PaginationDots` hit area:** each dot's button is now 24×24px (was 20×20), the WCAG 2.2 minimum target size. The visible dot stays 6px; the row is 4px wider per dot.
 - **`IconButton` `destructive` with `active`:** a destructive button held `active` keeps the danger color with a tinted background (16%, 24% on hover) instead of falling back to the link-colored active look.
-- **`StatusBadge` renders a real `Icon`:** the glyph is now `<Icon glyph={…} size={…} />`, as in the Figma Status Badge (an `Icon` at the badge's size), instead of a raw SVG at the box size. The glyph SVG is drawn at `SVG_SIZE_MAP[size]` (10→12, 12→14, 16→18, 20→24, 28→32, 32→36), so the visible circle matches the nominal size instead of being about 17% smaller from the compass-icons clear-space padding. Badge dimensions and props are unchanged; the inner `status-badge__glyph` span is replaced by `Icon`'s own markup, and the badge's pill clips the glyph overscan. `x-large` renders as before.
-- **`UserAvatar` status ring:** the badge gets a 2px ring (`--spacing-xxxxs`; 1.5px on 48–72px and 1px on up to 40px avatars via `--user-avatar-status-ring`) in `--status-badge-bg` (default `--center-channel-bg`) drawn outside the badge box, so it still separates from the avatar now that the `StatusBadge` glyph fills its box. Badge position and size are unchanged.
-- **`UserAvatar` status badge sizes:** avatars under 20px (`12`, `16`) never show a status badge, whatever `status` is. 20–28px use the smallest badge (`xx-small`, 10px `Icon`), 32–40px use `x-small`, 48–72px use `small`, 80–120px use `medium` and 128px uses `large`. They were `xx-small` up to 20px, `x-small` at 24–28px, `small` at 32–50px, `medium` at 56–80px, `large` at 96–120px and `x-large` at 128px. On 20–28px avatars the badge box is the 10px glyph (it was a 12px box that left a 1px margin of badge background inside the ring), the 96 and 120px avatars get the same 20px `medium` box as 80px, and badges keep their centre where the previous size had it (offsets: up to 40px flush, 48–50px flush, 56–72px 2px, 80px 1px, 96px 4px, 120px 7px, 128px 4px).
-- **`PopoverMenu` transform origin:** transition uses `transform-origin: var(--popover-transform-origin, top left)` so hosts that end-align or flip a menu can set the origin toward the trigger (e.g. `top right` / `bottom right`) on the portaled layer. Default remains `top left`.
 - **`DateRangePicker` opens on the selected month ([#284](https://github.com/mattermost/compass-design/issues/284)):** the calendar now opens on the month of the selected date, or of the range start, instead of always today's month. With no value it still opens on today. No markup change.
 - **`DateRangePicker` long values and RTL spacing:** a value too long for the field now ends in an ellipsis (the value element is `display: block` instead of `flex`, so `text-overflow: ellipsis` applies; vertical centering is unchanged), and the chevron's end margin uses `margin-inline-end` so it sits on the correct side in RTL. A date or range given with a time suffix (`2031-03-15T10:00`) now highlights its day. Default markup is unchanged.
 
@@ -682,7 +680,8 @@ First alpha on npm (`@alpha` dist-tag). Extracted from `mattermost-proto-playgro
 - **Peer dependencies:** `react`, `react-dom`, `@mattermost/compass-icons`, `simplebar-react` (optional meta for simplebar).
 - **Webapp integration** (webpack) validated separately; switch from `file:` to `@mattermost/compass-ui@alpha` for mergeable PRs.
 
-[Unreleased]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.37...HEAD
+[Unreleased]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.38...HEAD
+[0.1.0-alpha.38]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.37...0.1.0-alpha.38
 [0.1.0-alpha.37]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.36...0.1.0-alpha.37
 [0.1.0-alpha.36]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.35...0.1.0-alpha.36
 [0.1.0-alpha.35]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.34...0.1.0-alpha.35
