@@ -212,7 +212,7 @@ const Button = forwardRef(function Button(
     ) : null;
 
     const trailing =
-      !loading && hasSlotContent(trailingIcon) ? (
+      !buttonSplit && !loading && hasSlotContent(trailingIcon) ? (
         <span className={styles['button__icon-slot']}>
           <IconSlotContext.Provider value={{ size: iconSize }}>
             {trailingIcon}
@@ -300,7 +300,7 @@ const Button = forwardRef(function Button(
         </span>
       ) : null}
       <span className={styles['button__label']}>{children}</span>
-      {!loading && hasSlotContent(trailingIcon) ? (
+      {!buttonSplit && !loading && hasSlotContent(trailingIcon) ? (
         <span className={styles['button__icon-slot']}>
           <IconSlotContext.Provider value={{ size: iconSize }}>
             {trailingIcon}
