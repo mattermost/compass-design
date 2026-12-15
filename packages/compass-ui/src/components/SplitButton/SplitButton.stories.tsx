@@ -105,6 +105,24 @@ export const WithLeadingIcon: Story = {
   args: {
     leadingIcon: 'phone',
   },
+  render: ({
+    appearance = 'default',
+    compact = false,
+    destructive = false,
+    disabled = false,
+    leadingIcon = 'phone',
+  }) => (
+    <SplitButtonMatrix
+      appearance={appearance}
+      compact={compact}
+      destructive={destructive}
+      disabled={disabled}
+      leadingIcon={resolveStoryIcon(leadingIcon, {
+        defaultMode: 'wrapped',
+        wrapIcon: true,
+      })}
+    />
+  ),
 };
 
 interface PortaledMenuProps {
@@ -320,12 +338,14 @@ function SplitButtonMatrix({
   destructive,
   disabled,
   labelColor = 'var(--center-channel-color)',
+  leadingIcon,
 }: {
   appearance: ButtonAppearance;
   compact?: boolean;
   destructive: boolean;
   disabled: boolean;
   labelColor?: string;
+  leadingIcon?: React.ReactNode;
 }) {
   return (
     <div style={{ display: 'grid', gap: 12 }}>
@@ -353,7 +373,7 @@ function SplitButtonMatrix({
               disabled={disabled}
               size={size}
             >
-              <Button>Start call</Button>
+              <Button leadingIcon={leadingIcon}>Start call</Button>
               <SplitButtonTrigger
                 aria-label={`More ${emphasis} ${size} options`}
               />
