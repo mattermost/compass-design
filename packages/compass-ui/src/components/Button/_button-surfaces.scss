@@ -1,0 +1,331 @@
+// Internal shared surface tokens for Button and SplitButton.
+// Emits emphasis, destructive, and inverted custom properties on the given
+// BEM block (e.g. 'button' or 'split-button') so both components stay in sync.
+
+@mixin button-surface-variants($block, $include-link: false) {
+  // ---------------------------------------------------------------------------
+  // Emphasis modifiers
+  // ---------------------------------------------------------------------------
+  &--emphasis-primary {
+    --button-fg-rest: var(--button-color);
+    --button-bg-rest: var(--button-bg);
+    --button-bg-hover: color-mix(in srgb, black 8%, var(--button-bg));
+    --button-bg-active: color-mix(in srgb, black 16%, var(--button-bg));
+    --button-bg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-8)
+    );
+    --button-fg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-32)
+    );
+    --button-divider: color-mix(in srgb, var(--button-color) 24%, transparent);
+    --button-divider-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-16)
+    );
+  }
+
+  &--emphasis-secondary {
+    --focus-ring-color: var(--link-color);
+    --button-fg-rest: var(--link-color);
+    --button-bg-rest: transparent;
+    --button-bg-hover: rgba(var(--link-color-rgb), var(--opacity-8));
+    --button-bg-active: rgba(var(--link-color-rgb), var(--opacity-16));
+    --button-bg-disabled: transparent;
+    --button-border-rest: var(--link-color);
+    --button-border-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-32)
+    );
+    --button-fg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-32)
+    );
+    --button-divider: rgba(var(--link-color-rgb), var(--opacity-24));
+    --button-divider-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-16)
+    );
+  }
+
+  &--emphasis-tertiary {
+    --button-fg-rest: var(--link-color);
+    --button-bg-rest: rgba(var(--link-color-rgb), var(--opacity-8));
+    --button-bg-hover: rgba(var(--link-color-rgb), var(--opacity-12));
+    --button-bg-active: rgba(var(--link-color-rgb), var(--opacity-16));
+    --button-bg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-8)
+    );
+    --button-fg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-32)
+    );
+    --button-divider: rgba(var(--link-color-rgb), var(--opacity-24));
+    --button-divider-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-16)
+    );
+  }
+
+  &--emphasis-quaternary {
+    --button-fg-rest: var(--link-color);
+    --button-bg-rest: transparent;
+    --button-bg-hover: rgba(var(--link-color-rgb), var(--opacity-8));
+    --button-bg-active: rgba(var(--link-color-rgb), var(--opacity-12));
+    --button-bg-disabled: transparent;
+    --button-fg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-32)
+    );
+    --button-divider: rgba(var(--link-color-rgb), var(--opacity-24));
+    --button-divider-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-16)
+    );
+  }
+
+  // Quiet toolbar / view-header actions (e.g. Properties, Filter, Sort).
+  &--emphasis-dim {
+    --button-fg-rest: rgba(var(--center-channel-color-rgb), var(--opacity-75));
+    --button-fg-hover: rgba(var(--center-channel-color-rgb), var(--opacity-88));
+    --button-fg-active: var(--button-bg);
+    --button-bg-rest: transparent;
+    --button-bg-hover: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    --button-bg-active: rgba(var(--button-bg-rgb), var(--opacity-8));
+    --button-bg-disabled: transparent;
+    --button-fg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-32)
+    );
+    --button-divider: rgba(var(--center-channel-color-rgb), var(--opacity-16));
+    --button-divider-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-12)
+    );
+  }
+
+  @if $include-link {
+    &--emphasis-link {
+      --focus-ring-color: var(--link-color);
+      --button-fg-rest: var(--link-color);
+      --button-bg-rest: transparent;
+      --button-bg-hover: transparent;
+      --button-bg-active: transparent;
+      --button-bg-disabled: transparent;
+      --button-fg-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-32)
+      );
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Destructive + emphasis
+  // ---------------------------------------------------------------------------
+  &--destructive {
+    --focus-ring-color: var(--error-text, var(--color-danger));
+
+    &.#{$block}--emphasis-primary {
+      --button-fg-rest: var(--button-color);
+      --button-bg-rest: var(--error-text, var(--color-danger));
+      --button-bg-hover: color-mix(
+        in srgb,
+        black 8%,
+        var(--error-text, var(--color-danger))
+      );
+      --button-bg-active: color-mix(
+        in srgb,
+        black 16%,
+        var(--error-text, var(--color-danger))
+      );
+      --button-bg-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-8)
+      );
+      --button-fg-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-32)
+      );
+      --button-divider: color-mix(
+        in srgb,
+        var(--button-color) 24%,
+        transparent
+      );
+    }
+
+    &.#{$block}--emphasis-secondary {
+      --button-fg-rest: var(--error-text, var(--color-danger));
+      --button-bg-hover: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-8)
+      );
+      --button-bg-active: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-16)
+      );
+      --button-border-rest: var(--error-text, var(--color-danger));
+      --button-border-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-32)
+      );
+      --button-fg-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-32)
+      );
+      --button-divider: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-24)
+      );
+    }
+
+    &.#{$block}--emphasis-tertiary {
+      --button-fg-rest: var(--error-text, var(--color-danger));
+      --button-bg-rest: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-8)
+      );
+      --button-bg-hover: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-12)
+      );
+      --button-bg-active: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-16)
+      );
+      --button-bg-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-8)
+      );
+      --button-fg-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-32)
+      );
+      --button-divider: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-24)
+      );
+    }
+
+    &.#{$block}--emphasis-quaternary {
+      --button-fg-rest: var(--error-text, var(--color-danger));
+      --button-bg-hover: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-8)
+      );
+      --button-bg-active: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-16)
+      );
+      --button-fg-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-32)
+      );
+      --button-divider: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-24)
+      );
+    }
+
+    &.#{$block}--emphasis-dim {
+      --button-fg-rest: var(--error-text, var(--color-danger));
+      --button-fg-hover: var(--error-text, var(--color-danger));
+      --button-fg-active: var(--error-text, var(--color-danger));
+      --button-bg-hover: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-8)
+      );
+      --button-bg-active: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-12)
+      );
+      --button-fg-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-32)
+      );
+      --button-divider: rgba(
+        var(--error-text-color-rgb, var(--color-danger-rgb)),
+        var(--opacity-24)
+      );
+    }
+
+    @if $include-link {
+      &.#{$block}--emphasis-link {
+        --button-fg-rest: var(--error-text, var(--color-danger));
+        --button-fg-disabled: rgba(
+          var(--center-channel-color-rgb),
+          var(--opacity-32)
+        );
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Appearance inverted + emphasis
+  // ---------------------------------------------------------------------------
+  &--appearance-inverted {
+    --button-divider-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-16));
+
+    &.#{$block}--emphasis-primary {
+      --button-fg-rest: var(--sidebar-bg);
+      --button-bg-rest: var(--sidebar-text);
+      --button-bg-hover: rgba(var(--sidebar-text-rgb), 0.92);
+      --button-bg-active: rgba(var(--sidebar-text-rgb), var(--opacity-88));
+      --button-bg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+      --button-divider: color-mix(in srgb, var(--sidebar-bg) 24%, transparent);
+    }
+
+    &.#{$block}--emphasis-secondary {
+      --button-fg-rest: var(--sidebar-text);
+      --button-bg-hover: rgba(var(--sidebar-text-rgb), var(--opacity-12));
+      --button-bg-active: rgba(var(--sidebar-text-rgb), var(--opacity-20));
+      --button-border-rest: var(--sidebar-text);
+      --button-border-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-32)
+      );
+      --button-fg-disabled: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-32)
+      );
+      --button-divider: rgba(var(--sidebar-text-rgb), var(--opacity-24));
+    }
+
+    &.#{$block}--emphasis-tertiary {
+      --button-fg-rest: var(--sidebar-text);
+      --button-bg-rest: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+      --button-bg-hover: rgba(var(--sidebar-text-rgb), var(--opacity-12));
+      --button-bg-active: rgba(var(--sidebar-text-rgb), var(--opacity-16));
+      --button-bg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+      --button-divider: rgba(var(--sidebar-text-rgb), var(--opacity-24));
+    }
+
+    &.#{$block}--emphasis-quaternary {
+      --button-fg-rest: var(--sidebar-text);
+      --button-bg-hover: rgba(var(--sidebar-text-rgb), var(--opacity-12));
+      --button-bg-active: rgba(var(--sidebar-text-rgb), var(--opacity-20));
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+      --button-divider: rgba(var(--sidebar-text-rgb), var(--opacity-24));
+    }
+
+    &.#{$block}--emphasis-dim {
+      --button-fg-rest: rgba(var(--sidebar-text-rgb), var(--opacity-75));
+      --button-fg-hover: var(--sidebar-text);
+      --button-fg-active: var(--sidebar-text);
+      --button-bg-hover: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+      --button-bg-active: rgba(var(--sidebar-text-rgb), var(--opacity-12));
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+      --button-divider: rgba(var(--sidebar-text-rgb), var(--opacity-16));
+    }
+
+    @if $include-link {
+      &.#{$block}--emphasis-link {
+        --button-fg-rest: var(--sidebar-text);
+        --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-32));
+      }
+    }
+  }
+}
