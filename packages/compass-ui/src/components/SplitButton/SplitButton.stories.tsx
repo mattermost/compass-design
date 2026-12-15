@@ -20,6 +20,11 @@ import PopoverMenu, {
 } from '@/components/PopoverMenu/PopoverMenu';
 import { useOutsideClose } from '@/hooks/useOutsideClose';
 import { usePopoverTransition } from '@/hooks/usePopoverTransition';
+import {
+  ICON_NONE,
+  iconSelectArgType,
+  resolveStoryIcon,
+} from '../../storybook/icons';
 import SplitButton, { type SplitButtonProps } from './SplitButton';
 import SplitButtonTrigger from './SplitButtonTrigger';
 import type { SplitButtonEmphasis } from './splitButtonContext';
@@ -36,6 +41,7 @@ const SIZES: ButtonSize[] = ['x-small', 'small', 'medium', 'large'];
 
 type SplitButtonStoryArgs = Omit<SplitButtonProps, 'children'> & {
   label?: string;
+  leadingIcon?: string;
   open?: boolean;
 };
 
@@ -53,6 +59,12 @@ const meta = {
     loading: { control: 'boolean' },
     open: { control: 'boolean' },
     label: { control: 'text' },
+    leadingIcon: iconSelectArgType({
+      optional: true,
+      includeDefault: true,
+      description:
+        'Leading icon on the primary Button. None hides it; Default uses the built-in Icon glyph.',
+    }),
   },
   args: {
     emphasis: 'primary',
@@ -64,10 +76,18 @@ const meta = {
     loading: false,
     open: false,
     label: 'Start call',
+    leadingIcon: ICON_NONE,
   },
-  render: ({ label = 'Start call', open = false, ...rest }) => (
+  render: ({ label = 'Start call', leadingIcon, open = false, ...rest }) => (
     <SplitButton aria-label={`${label} actions`} {...rest}>
-      <Button>{label}</Button>
+      <Button
+        leadingIcon={resolveStoryIcon(leadingIcon, {
+          defaultMode: 'wrapped',
+          wrapIcon: true,
+        })}
+      >
+        {label}
+      </Button>
       <SplitButtonTrigger
         open={open}
         aria-label={`More ${label.toLowerCase()} options`}
@@ -82,23 +102,9 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const WithLeadingIcon: Story = {
-  render: (args) => (
-    <SplitButton
-      aria-label="Start call actions"
-      emphasis={args.emphasis}
-      size={args.size}
-      appearance={args.appearance}
-      compact={args.compact}
-      destructive={args.destructive}
-      disabled={args.disabled}
-      loading={args.loading}
-    >
-      <Button leadingIcon={<Icon glyph={<PhoneIcon />} />}>
-        {args.label ?? 'Start call'}
-      </Button>
-      <SplitButtonTrigger open={args.open} aria-label="Call options" />
-    </SplitButton>
-  ),
+  args: {
+    leadingIcon: 'phone',
+  },
 };
 
 interface PortaledMenuProps {

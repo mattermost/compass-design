@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- **2026-12-14 · `ChannelHeader` Start call:** the call control is a compact quaternary `SplitButton` (small) with a `Button` that has a phone `leadingIcon` and the "Start call" label, plus the "More call options" trigger. It replaces the icon-only `SplitIconButton`.
 - **2026-12-08 · Internal module split:** `STANDARD_PRIORITY` moved from `MessagePriorityPopover` to `MessageInput/messagePriority.ts`, and `DEFAULT_PRODUCT_SWITCHER_PRODUCTS` to `ProductSwitcherMenu/productSwitcherProducts.tsx` (still exported from the `ProductSwitcherMenu` index), so component files export only components. No behavior change.
 - **2026-12-04 · `Message` bold text:** `strong` / `b` inside `message__body-text` use the bold weight (640). `ProductRail` badge uses semibold (600) instead of the old bold token, which is now 640.
 
