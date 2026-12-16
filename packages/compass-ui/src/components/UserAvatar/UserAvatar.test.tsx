@@ -89,7 +89,7 @@ describe('UserAvatar ref', () => {
 });
 
 describe('UserAvatar Proposal D fallbacks', () => {
-  it('hashes names deterministically across the 8 semantic fallback colours', () => {
+  it('hashes names deterministically across the 12 semantic fallback colours', () => {
     const seen = new Set<string>();
     const names = [
       'Aiko Tan',

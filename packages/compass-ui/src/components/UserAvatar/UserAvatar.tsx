@@ -29,18 +29,22 @@ export type UserAvatarSize =
   | '128';
 
 /**
- * Eight Proposal D theme-aware semantic fallback colours.
+ * Twelve Proposal D theme-aware semantic fallback colours.
  * Picked by the deterministic name hash when `fallbackColor` is omitted.
  */
 export const USER_AVATAR_FALLBACK_COLORS = [
   'teal',
   'lagoon',
+  'jade',
   'cornflower',
+  'violet',
   'fuchsia',
+  'berry',
   'pink',
+  'caramel',
   'ochre',
-  'neutral',
   'bark',
+  'neutral',
 ] as const;
 
 /** Semantic Proposal D fallback colour variants. */

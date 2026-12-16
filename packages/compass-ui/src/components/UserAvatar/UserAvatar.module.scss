@@ -39,41 +39,53 @@
     box-shadow: 0 0 0 1px var(--avatar-fallback-outline);
   }
 
-  // Eight Proposal D semantic fallback colour modifiers.
+  // Twelve Proposal D semantic fallback colour modifiers.
   &__fallback--teal {
     background-color: var(--avatar-fallback-teal);
   }
   &__fallback--lagoon {
     background-color: var(--avatar-fallback-lagoon);
   }
+  &__fallback--jade {
+    background-color: var(--avatar-fallback-jade);
+  }
   &__fallback--cornflower {
     background-color: var(--avatar-fallback-cornflower);
+  }
+  &__fallback--violet {
+    background-color: var(--avatar-fallback-violet);
   }
   &__fallback--fuchsia {
     background-color: var(--avatar-fallback-fuchsia);
   }
+  &__fallback--berry {
+    background-color: var(--avatar-fallback-berry);
+  }
   &__fallback--pink {
     background-color: var(--avatar-fallback-pink);
+  }
+  &__fallback--caramel {
+    background-color: var(--avatar-fallback-caramel);
   }
   &__fallback--ochre {
     background-color: var(--avatar-fallback-ochre);
   }
-  &__fallback--neutral {
-    background-color: var(--avatar-fallback-neutral);
-  }
   &__fallback--bark {
     background-color: var(--avatar-fallback-bark);
+  }
+  &__fallback--neutral {
+    background-color: var(--avatar-fallback-neutral);
   }
 
   // Legacy fallback colour modifiers mapped to the nearest safe semantic token.
   &__fallback--red {
-    background-color: var(--avatar-fallback-pink);
+    background-color: var(--avatar-fallback-berry);
   }
   &__fallback--charcoal {
     background-color: var(--avatar-fallback-neutral);
   }
   &__fallback--indigo {
-    background-color: var(--avatar-fallback-cornflower);
+    background-color: var(--avatar-fallback-violet);
   }
   &__fallback--blue {
     background-color: var(--avatar-fallback-cornflower);
@@ -85,10 +97,10 @@
     background-color: var(--avatar-fallback-ochre);
   }
   &__fallback--green {
-    background-color: var(--avatar-fallback-lagoon);
+    background-color: var(--avatar-fallback-jade);
   }
   &__fallback--orange {
-    background-color: var(--avatar-fallback-bark);
+    background-color: var(--avatar-fallback-caramel);
   }
 
   // Ring that separates the badge from the avatar. StatusBadge's glyph fills its box (it renders
