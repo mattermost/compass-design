@@ -102,7 +102,7 @@ const FALLBACK_COLORS: UserAvatarSemanticFallbackColor[] = [
   'neutral',
 ];
 
-const PROPOSAL_D_SAMPLES: Record<
+const FALLBACK_SAMPLES: Record<
   UserAvatarSemanticFallbackColor,
   { name: string; lightHex: string; darkHex: string }
 > = {
@@ -117,7 +117,7 @@ const PROPOSAL_D_SAMPLES: Record<
   caramel: { name: 'Lukas Meyer', lightHex: '#9c6d2b', darkHex: '#bf801f' },
   ochre: { name: 'Emma Novak', lightHex: '#5f5c20', darkHex: '#838154' },
   bark: { name: 'Marco Rinaldi', lightHex: '#5d2c0c', darkHex: '#e6bda8' },
-  neutral: { name: 'Darius Cole', lightHex: '#5a6072', darkHex: '#7a8198' },
+  neutral: { name: 'Darius Cole', lightHex: '#606678', darkHex: '#7a8198' },
 };
 
 const CLASSIFICATION_MARKINGS = [
@@ -487,7 +487,7 @@ export const FallbackPalette: Story = {
 
           <div style={{ display: 'grid', gap: 16 }}>
             {FALLBACK_COLORS.map((color) => {
-              const sample = PROPOSAL_D_SAMPLES[color];
+              const sample = FALLBACK_SAMPLES[color];
               const hex = isDark ? sample.darkHex : sample.lightHex;
               return (
                 <div
@@ -586,7 +586,7 @@ export const FallbackPalette: Story = {
               }}
             >
               {FALLBACK_COLORS.map((color) => {
-                const sample = PROPOSAL_D_SAMPLES[color];
+                const sample = FALLBACK_SAMPLES[color];
                 return (
                   <UserAvatar
                     key={color}
@@ -640,7 +640,7 @@ export const FallbackPalette: Story = {
             }}
           >
             {FALLBACK_COLORS.map((color) => {
-              const sample = PROPOSAL_D_SAMPLES[color];
+              const sample = FALLBACK_SAMPLES[color];
               return (
                 <UserAvatar
                   key={color}
@@ -698,7 +698,7 @@ export const AllCandidateHues: Story = {
             <strong style={{ fontSize: 13 }}>Selected 12-hue tokens</strong>
             <div style={{ display: 'grid', gap: 8 }}>
               {FALLBACK_COLORS.map((color) => {
-                const sample = PROPOSAL_D_SAMPLES[color];
+                const sample = FALLBACK_SAMPLES[color];
                 const hex = isDark ? sample.darkHex : sample.lightHex;
                 return (
                   <div
