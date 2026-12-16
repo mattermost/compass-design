@@ -35,12 +35,12 @@ export type UserAvatarSize =
 export const USER_AVATAR_FALLBACK_COLORS = [
   'teal',
   'lagoon',
-  'steel',
-  'purple',
+  'cornflower',
   'fuchsia',
   'pink',
+  'ochre',
   'neutral',
-  'taupe',
+  'bark',
 ] as const;
 
 /** Semantic Proposal D fallback colour variants. */

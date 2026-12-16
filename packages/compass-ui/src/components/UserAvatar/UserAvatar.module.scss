@@ -46,11 +46,8 @@
   &__fallback--lagoon {
     background-color: var(--avatar-fallback-lagoon);
   }
-  &__fallback--steel {
-    background-color: var(--avatar-fallback-steel);
-  }
-  &__fallback--purple {
-    background-color: var(--avatar-fallback-purple);
+  &__fallback--cornflower {
+    background-color: var(--avatar-fallback-cornflower);
   }
   &__fallback--fuchsia {
     background-color: var(--avatar-fallback-fuchsia);
@@ -58,11 +55,14 @@
   &__fallback--pink {
     background-color: var(--avatar-fallback-pink);
   }
+  &__fallback--ochre {
+    background-color: var(--avatar-fallback-ochre);
+  }
   &__fallback--neutral {
     background-color: var(--avatar-fallback-neutral);
   }
-  &__fallback--taupe {
-    background-color: var(--avatar-fallback-taupe);
+  &__fallback--bark {
+    background-color: var(--avatar-fallback-bark);
   }
 
   // Legacy fallback colour modifiers mapped to the nearest safe semantic token.
@@ -73,22 +73,22 @@
     background-color: var(--avatar-fallback-neutral);
   }
   &__fallback--indigo {
-    background-color: var(--avatar-fallback-purple);
+    background-color: var(--avatar-fallback-cornflower);
   }
   &__fallback--blue {
-    background-color: var(--avatar-fallback-steel);
+    background-color: var(--avatar-fallback-cornflower);
   }
   &__fallback--cyan {
-    background-color: var(--avatar-fallback-steel);
+    background-color: var(--avatar-fallback-teal);
   }
   &__fallback--yellow {
-    background-color: var(--avatar-fallback-taupe);
+    background-color: var(--avatar-fallback-ochre);
   }
   &__fallback--green {
     background-color: var(--avatar-fallback-lagoon);
   }
   &__fallback--orange {
-    background-color: var(--avatar-fallback-taupe);
+    background-color: var(--avatar-fallback-bark);
   }
 
   // Ring that separates the badge from the avatar. StatusBadge's glyph fills its box (it renders
