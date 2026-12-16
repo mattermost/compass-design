@@ -117,9 +117,9 @@ const PROPOSAL_D_SAMPLES: Record<
   berry: { name: 'Leonard Riley', lightHex: '#9b176b', darkHex: '#d7559f' },
   pink: { name: 'Leila Haddad', lightHex: '#c4237a', darkHex: '#ff87bb' },
   caramel: { name: 'Lukas Meyer', lightHex: '#9c6d2b', darkHex: '#bf801f' },
-  ochre: { name: 'Emma Novak', lightHex: '#786228', darkHex: '#a58e56' },
+  ochre: { name: 'Emma Novak', lightHex: '#5f5c20', darkHex: '#838154' },
   bark: { name: 'Marco Rinaldi', lightHex: '#5d2c0c', darkHex: '#e6bda8' },
-  neutral: { name: 'Darius Cole', lightHex: '#363a45', darkHex: '#767d93' },
+  neutral: { name: 'Darius Cole', lightHex: '#5a6072', darkHex: '#7a8198' },
 };
 
 const CLASSIFICATION_MARKINGS = [
