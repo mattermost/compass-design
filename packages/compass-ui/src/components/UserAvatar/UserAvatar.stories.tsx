@@ -662,8 +662,8 @@ export const AllCandidateHues: Story = {
   name: 'All candidate hues',
   parameters: {
     controls: { disable: true },
-    // a11y (todo): intentionally renders failing-contrast candidate swatches for visual comparison.
-    a11y: { test: 'todo' },
+    // Rejected candidate swatches kept for side-by-side comparison only; they are never shipped.
+    a11y: { test: 'off' },
   },
   render: () => {
     const renderPanel = (theme: 'denim' | 'onyx', heading: string) => {
