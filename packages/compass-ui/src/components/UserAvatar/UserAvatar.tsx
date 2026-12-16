@@ -29,7 +29,7 @@ export type UserAvatarSize =
   | '128';
 
 /**
- * Twelve Proposal D theme-aware semantic fallback colours.
+ * Twelve theme-aware semantic fallback colours.
  * Picked by the deterministic name hash when `fallbackColor` is omitted.
  */
 export const USER_AVATAR_FALLBACK_COLORS = [
@@ -47,17 +47,18 @@ export const USER_AVATAR_FALLBACK_COLORS = [
   'neutral',
 ] as const;
 
-/** Semantic Proposal D fallback colour variants. */
+/** Semantic fallback colour variants. */
 export type UserAvatarSemanticFallbackColor =
   (typeof USER_AVATAR_FALLBACK_COLORS)[number];
 
 /**
  * Legacy fallback colour names kept for backwards compatibility; each maps to
- * one of the eight semantic Proposal D tokens in CSS.
+ * one of the twelve semantic fallback tokens in CSS.
  * @deprecated Use `UserAvatarSemanticFallbackColor` or omit `fallbackColor` for automatic hashing.
  */
 export type LegacyUserAvatarFallbackColor =
   | 'red'
+  | 'purple'
   | 'charcoal'
   | 'indigo'
   | 'blue'

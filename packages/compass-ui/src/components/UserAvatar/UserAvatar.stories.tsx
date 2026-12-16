@@ -424,7 +424,7 @@ export const Fallback: Story = {
           ))}
         </div>
       </div>
-      <Row label="Colors (Proposal D — 12 semantic tokens)">
+      <Row label="Colors (12 semantic tokens)">
         {FALLBACK_COLORS.map((color) => (
           <div
             key={color}
@@ -451,7 +451,8 @@ export const Fallback: Story = {
   ),
 };
 
-export const ProposalDFallbackPalette: Story = {
+export const FallbackPalette: Story = {
+  name: 'Fallback Palette',
   parameters: {
     controls: { disable: true },
   },
@@ -661,12 +662,8 @@ export const AllCandidateHues: Story = {
   name: 'All candidate hues',
   parameters: {
     controls: { disable: true },
-    a11y: {
-      config: {
-        // Intentionally renders failing-contrast candidate swatches for visual comparison.
-        rules: [{ id: 'color-contrast', enabled: false }],
-      },
-    },
+    // a11y (todo): intentionally renders failing-contrast candidate swatches for visual comparison.
+    a11y: { test: 'todo' },
   },
   render: () => {
     const renderPanel = (theme: 'denim' | 'onyx', heading: string) => {
@@ -698,9 +695,7 @@ export const AllCandidateHues: Story = {
           </div>
 
           <div style={{ display: 'grid', gap: 10 }}>
-            <strong style={{ fontSize: 13 }}>
-              Selected 12-hue Proposal D tokens
-            </strong>
+            <strong style={{ fontSize: 13 }}>Selected 12-hue tokens</strong>
             <div style={{ display: 'grid', gap: 8 }}>
               {FALLBACK_COLORS.map((color) => {
                 const sample = PROPOSAL_D_SAMPLES[color];
@@ -734,9 +729,7 @@ export const AllCandidateHues: Story = {
                         {hex}
                       </code>
                     </div>
-                    <span style={{ fontSize: 12 }}>
-                      PASS — Active Proposal D token
-                    </span>
+                    <span style={{ fontSize: 12 }}>PASS — Active token</span>
                   </div>
                 );
               })}

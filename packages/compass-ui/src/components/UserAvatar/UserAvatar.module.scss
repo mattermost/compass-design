@@ -39,7 +39,7 @@
     box-shadow: 0 0 0 1px var(--avatar-fallback-outline);
   }
 
-  // Twelve Proposal D semantic fallback colour modifiers.
+  // Twelve semantic fallback colour modifiers.
   &__fallback--teal {
     background-color: var(--avatar-fallback-teal);
   }
@@ -80,6 +80,9 @@
   // Legacy fallback colour modifiers mapped to the nearest safe semantic token.
   &__fallback--red {
     background-color: var(--avatar-fallback-berry);
+  }
+  &__fallback--purple {
+    background-color: var(--avatar-fallback-violet);
   }
   &__fallback--charcoal {
     background-color: var(--avatar-fallback-neutral);

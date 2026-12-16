@@ -88,7 +88,7 @@ describe('UserAvatar ref', () => {
   });
 });
 
-describe('UserAvatar Proposal D fallbacks', () => {
+describe('UserAvatar semantic fallbacks', () => {
   it('hashes names deterministically across the 12 semantic fallback colours', () => {
     const seen = new Set<string>();
     const names = [
@@ -128,7 +128,15 @@ describe('UserAvatar Proposal D fallbacks', () => {
     expect(seen.size).toBeGreaterThanOrEqual(6);
   });
 
-  it('applies each explicit Proposal D semantic fallbackColor modifier', () => {
+  it('keeps the legacy purple fallbackColor mapped to a fill', () => {
+    const { container } = render(
+      <UserAvatar alt="Sofia Bauer" fallbackColor="purple" />,
+    );
+    const fallback = container.querySelector('[role="img"]')!;
+    expect(fallback.className).toContain('user-avatar__fallback--purple');
+  });
+
+  it('applies each explicit semantic fallbackColor modifier', () => {
     for (const color of USER_AVATAR_FALLBACK_COLORS) {
       const { container } = render(
         <UserAvatar alt="Sofia Bauer" fallbackColor={color} />,
