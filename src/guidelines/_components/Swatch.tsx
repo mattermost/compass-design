@@ -52,7 +52,7 @@ function cssColorToHex(computed: string): string {
 function hexToRgbTriplet(hex: string): string | null {
   const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim());
   if (!m) return null;
-  return `${parseInt(m[1], 10)}, ${parseInt(m[2], 10)}, ${parseInt(m[3], 10)}`;
+  return `${parseInt(m[1], 16)}, ${parseInt(m[2], 16)}, ${parseInt(m[3], 16)}`;
 }
 
 function formatRgbForDisplay(
