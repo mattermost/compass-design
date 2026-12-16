@@ -97,14 +97,14 @@ const PROPOSAL_D_SAMPLES: Record<
   UserAvatarSemanticFallbackColor,
   { name: string; lightHex: string; darkHex: string }
 > = {
-  teal: { name: 'Aiko Tan', lightHex: '#0d6e6e', darkHex: '#15b7b7' },
-  cyan: { name: 'Arjun Patel', lightHex: '#1279ba', darkHex: '#32a4ec' },
-  neutral: { name: 'Darius Cole', lightHex: '#63697e', darkHex: '#989dae' },
-  purple: { name: 'Emma Novak', lightHex: '#6167bd', darkHex: '#9a9ed5' },
-  plum: { name: 'Isabella Cruz', lightHex: '#8b4486', darkHex: '#cb7fc5' },
-  rose: { name: 'Leila Haddad', lightHex: '#85506a', darkHex: '#c58aa5' },
-  taupe: { name: 'Marco Rinaldi', lightHex: '#7d5b40', darkHex: '#bb9679' },
-  steel: { name: 'Sofia Bauer', lightHex: '#006e8e', darkHex: '#4fabcd' },
+  teal: { name: 'Aiko Tan', lightHex: '#108282', darkHex: '#36e7e7' },
+  lagoon: { name: 'Arjun Patel', lightHex: '#0b5d66', darkHex: '#3db393' },
+  steel: { name: 'Sofia Bauer', lightHex: '#1472ad', darkHex: '#6dc0f0' },
+  purple: { name: 'Emma Novak', lightHex: '#6167bd', darkHex: '#7e83c9' },
+  fuchsia: { name: 'Isabella Cruz', lightHex: '#9426a8', darkHex: '#e570e0' },
+  pink: { name: 'Leila Haddad', lightHex: '#c4237a', darkHex: '#ff88bc' },
+  neutral: { name: 'Darius Cole', lightHex: '#363a45', darkHex: '#767d93' },
+  taupe: { name: 'Marco Rinaldi', lightHex: '#7d5b40', darkHex: '#cfa682' },
 };
 
 const CLASSIFICATION_MARKINGS = [
@@ -346,7 +346,7 @@ export const ProposalDFallbackPalette: Story = {
               }}
             >
               Initials token: <code>--avatar-fallback-color</code> (
-              {isDark ? '#1b1d22' : '#ffffff'})
+              {isDark ? '#090a0b' : '#ffffff'})
             </span>
           </div>
 

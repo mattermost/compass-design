@@ -74,14 +74,14 @@
     --calls-bg-rgb: var(--color-indigo-600-rgb);
 
     // Avatar fallbacks (light theme)
-    --avatar-fallback-teal: var(--color-teal-800);
-    --avatar-fallback-cyan: var(--color-cyan-600);
-    --avatar-fallback-neutral: var(--color-neutral-700);
+    --avatar-fallback-teal: #108282;
+    --avatar-fallback-lagoon: #0b5d66;
+    --avatar-fallback-steel: #1472ad;
     --avatar-fallback-purple: var(--color-purple-400);
-    --avatar-fallback-plum: #8b4486;
-    --avatar-fallback-rose: #85506a;
+    --avatar-fallback-fuchsia: #9426a8;
+    --avatar-fallback-pink: #c4237a;
+    --avatar-fallback-neutral: var(--color-neutral-950);
     --avatar-fallback-taupe: #7d5b40;
-    --avatar-fallback-steel: #006e8e;
     --avatar-fallback-color: var(--color-neutral-0);
     --avatar-fallback-outline: rgba(
       var(--center-channel-color-rgb),
@@ -150,14 +150,14 @@
     --calls-bg-rgb: 9, 29, 72;
 
     // Avatar fallbacks (light theme)
-    --avatar-fallback-teal: var(--color-teal-800);
-    --avatar-fallback-cyan: var(--color-cyan-600);
-    --avatar-fallback-neutral: var(--color-neutral-700);
+    --avatar-fallback-teal: #108282;
+    --avatar-fallback-lagoon: #0b5d66;
+    --avatar-fallback-steel: #1472ad;
     --avatar-fallback-purple: var(--color-purple-400);
-    --avatar-fallback-plum: #8b4486;
-    --avatar-fallback-rose: #85506a;
+    --avatar-fallback-fuchsia: #9426a8;
+    --avatar-fallback-pink: #c4237a;
+    --avatar-fallback-neutral: var(--color-neutral-950);
     --avatar-fallback-taupe: #7d5b40;
-    --avatar-fallback-steel: #006e8e;
     --avatar-fallback-color: var(--color-neutral-0);
     --avatar-fallback-outline: rgba(
       var(--center-channel-color-rgb),
@@ -226,14 +226,14 @@
     --calls-bg-rgb: var(--color-neutral-1050-rgb);
 
     // Avatar fallbacks (light theme)
-    --avatar-fallback-teal: var(--color-teal-800);
-    --avatar-fallback-cyan: var(--color-cyan-600);
-    --avatar-fallback-neutral: var(--color-neutral-700);
+    --avatar-fallback-teal: #108282;
+    --avatar-fallback-lagoon: #0b5d66;
+    --avatar-fallback-steel: #1472ad;
     --avatar-fallback-purple: var(--color-purple-400);
-    --avatar-fallback-plum: #8b4486;
-    --avatar-fallback-rose: #85506a;
+    --avatar-fallback-fuchsia: #9426a8;
+    --avatar-fallback-pink: #c4237a;
+    --avatar-fallback-neutral: var(--color-neutral-950);
     --avatar-fallback-taupe: #7d5b40;
-    --avatar-fallback-steel: #006e8e;
     --avatar-fallback-color: var(--color-neutral-0);
     --avatar-fallback-outline: rgba(
       var(--center-channel-color-rgb),
@@ -302,15 +302,15 @@
     --calls-bg-rgb: 34, 44, 63;
 
     // Avatar fallbacks (dark theme)
-    --avatar-fallback-teal: var(--color-teal-600);
-    --avatar-fallback-cyan: var(--color-cyan-400);
-    --avatar-fallback-neutral: var(--color-neutral-450);
-    --avatar-fallback-purple: var(--color-purple-200);
-    --avatar-fallback-plum: #cb7fc5;
-    --avatar-fallback-rose: #c58aa5;
-    --avatar-fallback-taupe: #bb9679;
-    --avatar-fallback-steel: #4fabcd;
-    --avatar-fallback-color: var(--color-neutral-1100);
+    --avatar-fallback-teal: var(--color-teal-400);
+    --avatar-fallback-lagoon: #3db393;
+    --avatar-fallback-steel: #6dc0f0;
+    --avatar-fallback-purple: var(--color-purple-300);
+    --avatar-fallback-fuchsia: #e570e0;
+    --avatar-fallback-pink: #ff88bc;
+    --avatar-fallback-neutral: var(--color-neutral-600);
+    --avatar-fallback-taupe: #cfa682;
+    --avatar-fallback-color: var(--color-neutral-1200);
     --avatar-fallback-outline: rgba(
       var(--center-channel-color-rgb),
       var(--opacity-32)
@@ -378,15 +378,15 @@
     --calls-bg-rgb: 36, 38, 45;
 
     // Avatar fallbacks (dark theme)
-    --avatar-fallback-teal: var(--color-teal-600);
-    --avatar-fallback-cyan: var(--color-cyan-400);
-    --avatar-fallback-neutral: var(--color-neutral-450);
-    --avatar-fallback-purple: var(--color-purple-200);
-    --avatar-fallback-plum: #cb7fc5;
-    --avatar-fallback-rose: #c58aa5;
-    --avatar-fallback-taupe: #bb9679;
-    --avatar-fallback-steel: #4fabcd;
-    --avatar-fallback-color: var(--color-neutral-1100);
+    --avatar-fallback-teal: var(--color-teal-400);
+    --avatar-fallback-lagoon: #3db393;
+    --avatar-fallback-steel: #6dc0f0;
+    --avatar-fallback-purple: var(--color-purple-300);
+    --avatar-fallback-fuchsia: #e570e0;
+    --avatar-fallback-pink: #ff88bc;
+    --avatar-fallback-neutral: var(--color-neutral-600);
+    --avatar-fallback-taupe: #cfa682;
+    --avatar-fallback-color: var(--color-neutral-1200);
     --avatar-fallback-outline: rgba(
       var(--center-channel-color-rgb),
       var(--opacity-32)

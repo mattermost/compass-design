@@ -43,31 +43,31 @@
   &__fallback--teal {
     background-color: var(--avatar-fallback-teal);
   }
-  &__fallback--cyan {
-    background-color: var(--avatar-fallback-cyan);
-  }
-  &__fallback--neutral {
-    background-color: var(--avatar-fallback-neutral);
-  }
-  &__fallback--purple {
-    background-color: var(--avatar-fallback-purple);
-  }
-  &__fallback--plum {
-    background-color: var(--avatar-fallback-plum);
-  }
-  &__fallback--rose {
-    background-color: var(--avatar-fallback-rose);
-  }
-  &__fallback--taupe {
-    background-color: var(--avatar-fallback-taupe);
+  &__fallback--lagoon {
+    background-color: var(--avatar-fallback-lagoon);
   }
   &__fallback--steel {
     background-color: var(--avatar-fallback-steel);
   }
+  &__fallback--purple {
+    background-color: var(--avatar-fallback-purple);
+  }
+  &__fallback--fuchsia {
+    background-color: var(--avatar-fallback-fuchsia);
+  }
+  &__fallback--pink {
+    background-color: var(--avatar-fallback-pink);
+  }
+  &__fallback--neutral {
+    background-color: var(--avatar-fallback-neutral);
+  }
+  &__fallback--taupe {
+    background-color: var(--avatar-fallback-taupe);
+  }
 
   // Legacy fallback colour modifiers mapped to the nearest safe semantic token.
   &__fallback--red {
-    background-color: var(--avatar-fallback-rose);
+    background-color: var(--avatar-fallback-pink);
   }
   &__fallback--charcoal {
     background-color: var(--avatar-fallback-neutral);
@@ -78,11 +78,14 @@
   &__fallback--blue {
     background-color: var(--avatar-fallback-steel);
   }
+  &__fallback--cyan {
+    background-color: var(--avatar-fallback-steel);
+  }
   &__fallback--yellow {
     background-color: var(--avatar-fallback-taupe);
   }
   &__fallback--green {
-    background-color: var(--avatar-fallback-teal);
+    background-color: var(--avatar-fallback-lagoon);
   }
   &__fallback--orange {
     background-color: var(--avatar-fallback-taupe);

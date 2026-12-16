@@ -34,13 +34,13 @@ export type UserAvatarSize =
  */
 export const USER_AVATAR_FALLBACK_COLORS = [
   'teal',
-  'cyan',
-  'neutral',
-  'purple',
-  'plum',
-  'rose',
-  'taupe',
+  'lagoon',
   'steel',
+  'purple',
+  'fuchsia',
+  'pink',
+  'neutral',
+  'taupe',
 ] as const;
 
 /** Semantic Proposal D fallback colour variants. */
@@ -57,6 +57,7 @@ export type LegacyUserAvatarFallbackColor =
   | 'charcoal'
   | 'indigo'
   | 'blue'
+  | 'cyan'
   | 'yellow'
   | 'green'
   | 'orange';
