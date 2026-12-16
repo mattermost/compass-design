@@ -262,8 +262,8 @@ export const ImageSizes: Story = {
 export const Fallback: Story = {
   args: {
     src: undefined,
-    alt: 'Danielle Okoro',
-    name: 'Danielle Okoro',
+    alt: 'Leonard Riley',
+    name: 'Leonard Riley',
   },
   parameters: {
     controls: { include: ['name', 'fallbackColor'] },
@@ -292,7 +292,7 @@ export const Fallback: Story = {
               }}
             >
               <UserAvatar
-                alt={name ?? 'Danielle Okoro'}
+                alt={name ?? 'Leonard Riley'}
                 name={name}
                 fallbackColor={fallbackColor}
                 size={size}
@@ -315,7 +315,7 @@ export const Fallback: Story = {
             }}
           >
             <UserAvatar
-              alt={name ?? 'Danielle Okoro'}
+              alt={name ?? 'Leonard Riley'}
               name={name}
               fallbackColor={color}
               size="40"
@@ -504,8 +504,8 @@ export const AllVariants: Story = {
         {IMAGE_SIZES.map((size) => (
           <UserAvatar
             key={size}
-            alt="Danielle Okoro"
-            name="Danielle Okoro"
+            alt="Leonard Riley"
+            name="Leonard Riley"
             size={size}
           />
         ))}
@@ -514,8 +514,8 @@ export const AllVariants: Story = {
         {STATUS_SIZES.map((size) => (
           <UserAvatar
             key={size}
-            alt="Danielle Okoro"
-            name="Danielle Okoro"
+            alt="Leonard Riley"
+            name="Leonard Riley"
             size={size}
             status="online"
           />

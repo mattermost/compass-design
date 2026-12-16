@@ -134,8 +134,8 @@ export default function UserAvatarLibrary() {
                 {size === '48' ? '48 (default)' : size}
               </span>
               <UserAvatar
-                alt="Danielle Okoro"
-                name="Danielle Okoro"
+                alt="Leonard Riley"
+                name="Leonard Riley"
                 size={size}
               />
             </div>
