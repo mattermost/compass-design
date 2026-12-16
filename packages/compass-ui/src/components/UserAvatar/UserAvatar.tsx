@@ -160,20 +160,34 @@ function getInitials(name: string): string {
 }
 
 type RgbTuple = [number, number, number];
+type RgbaTuple = [number, number, number, number];
 
-function parseOpaqueRgb(cssColor: string): RgbTuple | null {
+function parseRgba(cssColor: string): RgbaTuple | null {
   const match = cssColor.match(
     /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i,
   );
   if (!match) return null;
+  let alpha = 1;
   if (match[4] !== undefined) {
     const rawAlpha = match[4];
-    const alpha = rawAlpha.endsWith('%')
+    alpha = rawAlpha.endsWith('%')
       ? parseFloat(rawAlpha) / 100
       : parseFloat(rawAlpha);
-    if (Number.isNaN(alpha) || alpha === 0) return null;
+    if (Number.isNaN(alpha) || alpha <= 0) return null;
+    if (alpha > 1) alpha = 1;
   }
-  return [Number(match[1]), Number(match[2]), Number(match[3])];
+  return [Number(match[1]), Number(match[2]), Number(match[3]), alpha];
+}
+
+function compositeOver(fg: RgbaTuple, bg: RgbTuple): RgbTuple {
+  const a = fg[3];
+  if (a >= 1) return [fg[0], fg[1], fg[2]];
+  const inv = 1 - a;
+  return [
+    fg[0] * a + bg[0] * inv,
+    fg[1] * a + bg[1] * inv,
+    fg[2] * a + bg[2] * inv,
+  ];
 }
 
 function relativeLuminance([r, g, b]: RgbTuple): number {
@@ -191,13 +205,26 @@ function contrastRatio(a: RgbTuple, b: RgbTuple): number {
 }
 
 function resolveSurfaceRgb(el: HTMLElement): RgbTuple | null {
+  const layers: RgbaTuple[] = [];
+  let base: RgbTuple | null = null;
   let node: HTMLElement | null = el.parentElement;
   while (node) {
-    const parsed = parseOpaqueRgb(getComputedStyle(node).backgroundColor);
-    if (parsed) return parsed;
+    const parsed = parseRgba(getComputedStyle(node).backgroundColor);
+    if (parsed) {
+      if (parsed[3] >= 1) {
+        base = [parsed[0], parsed[1], parsed[2]];
+        break;
+      }
+      layers.push(parsed);
+    }
     node = node.parentElement;
   }
-  return null;
+  if (!base) return null;
+  let result = base;
+  for (let i = layers.length - 1; i >= 0; i--) {
+    result = compositeOver(layers[i]!, result);
+  }
+  return result;
 }
 
 /**
@@ -256,12 +283,13 @@ const UserAvatar = forwardRef<HTMLDivElement, UserAvatarProps>(
       if (!el) return;
 
       const evaluate = () => {
-        const fillRgb = parseOpaqueRgb(getComputedStyle(el).backgroundColor);
+        const fillRgba = parseRgba(getComputedStyle(el).backgroundColor);
         const surfaceRgb = resolveSurfaceRgb(el);
-        if (!fillRgb || !surfaceRgb) {
+        if (!fillRgba || !surfaceRgb) {
           setAutoOutlined(false);
           return;
         }
+        const fillRgb = compositeOver(fillRgba, surfaceRgb);
         setAutoOutlined(
           contrastRatio(fillRgb, surfaceRgb) < MIN_SURFACE_CONTRAST,
         );
@@ -271,10 +299,15 @@ const UserAvatar = forwardRef<HTMLDivElement, UserAvatarProps>(
 
       if (typeof MutationObserver === 'undefined') return;
       const observer = new MutationObserver(evaluate);
-      observer.observe(el.ownerDocument.documentElement, {
+      const observeOpts: MutationObserverInit = {
         attributes: true,
         attributeFilter: ['data-theme', 'style', 'class'],
-      });
+      };
+      let ancestor: HTMLElement | null = el.parentElement;
+      while (ancestor) {
+        observer.observe(ancestor, observeOpts);
+        ancestor = ancestor.parentElement;
+      }
       return () => observer.disconnect();
     }, [isFallback, fallbackOutline, color]);
 

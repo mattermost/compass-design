@@ -212,4 +212,103 @@ describe('UserAvatar Proposal D fallbacks', () => {
       spy.mockRestore();
     }
   });
+
+  it('composites translucent ancestor backgrounds over the opaque surface behind them', () => {
+    const origGetComputedStyle = window.getComputedStyle;
+    const spy = vi
+      .spyOn(window, 'getComputedStyle')
+      .mockImplementation((el: Element) => {
+        const base = origGetComputedStyle(el);
+        if (el.getAttribute('role') === 'img') {
+          return {
+            ...base,
+            backgroundColor: 'rgb(99, 105, 126)',
+          } as CSSStyleDeclaration;
+        }
+        if ((el as HTMLElement).dataset?.surface === 'translucent') {
+          return {
+            ...base,
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+          } as CSSStyleDeclaration;
+        }
+        if ((el as HTMLElement).dataset?.surface === 'white') {
+          return {
+            ...base,
+            backgroundColor: 'rgb(255, 255, 255)',
+          } as CSSStyleDeclaration;
+        }
+        return {
+          ...base,
+          backgroundColor: 'rgba(0, 0, 0, 0)',
+        } as CSSStyleDeclaration;
+      });
+
+    try {
+      const { container } = render(
+        <div data-surface="white">
+          <div data-surface="translucent">
+            <UserAvatar alt="Darius Cole" fallbackColor="neutral" />
+          </div>
+        </div>,
+      );
+      expect(
+        container
+          .querySelector('[role="img"]')!
+          .getAttribute('data-fallback-outlined'),
+      ).toBe('true');
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it('re-evaluates auto outline when an ancestor surface attribute changes', async () => {
+    const origGetComputedStyle = window.getComputedStyle;
+    const spy = vi
+      .spyOn(window, 'getComputedStyle')
+      .mockImplementation((el: Element) => {
+        const base = origGetComputedStyle(el);
+        if (el.getAttribute('role') === 'img') {
+          return {
+            ...base,
+            backgroundColor: 'rgb(99, 105, 126)',
+          } as CSSStyleDeclaration;
+        }
+        if (el.classList.contains('surface-midtone')) {
+          return {
+            ...base,
+            backgroundColor: 'rgb(119, 123, 136)',
+          } as CSSStyleDeclaration;
+        }
+        if (el.classList.contains('surface-white')) {
+          return {
+            ...base,
+            backgroundColor: 'rgb(255, 255, 255)',
+          } as CSSStyleDeclaration;
+        }
+        return {
+          ...base,
+          backgroundColor: 'rgba(0, 0, 0, 0)',
+        } as CSSStyleDeclaration;
+      });
+
+    try {
+      const { container } = render(
+        <div className="surface-white">
+          <UserAvatar alt="Darius Cole" fallbackColor="neutral" />
+        </div>,
+      );
+      const wrapper = container.firstElementChild as HTMLElement;
+      const fallback = container.querySelector('[role="img"]')!;
+      expect(fallback.hasAttribute('data-fallback-outlined')).toBe(false);
+
+      await act(async () => {
+        wrapper.className = 'surface-midtone';
+        await Promise.resolve();
+      });
+
+      expect(fallback.getAttribute('data-fallback-outlined')).toBe('true');
+    } finally {
+      spy.mockRestore();
+    }
+  });
 });
