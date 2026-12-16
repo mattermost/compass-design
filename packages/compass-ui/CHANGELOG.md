@@ -8,12 +8,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Added
 
-- **Avatar fallback semantic tokens (`--avatar-fallback-teal`, `--avatar-fallback-lagoon`, `--avatar-fallback-jade`, `--avatar-fallback-cornflower`, `--avatar-fallback-violet`, `--avatar-fallback-fuchsia`, `--avatar-fallback-berry`, `--avatar-fallback-pink`, `--avatar-fallback-caramel`, `--avatar-fallback-ochre`, `--avatar-fallback-bark`, `--avatar-fallback-neutral`, `--avatar-fallback-color`):** theme-aware semantic fallback tokens (light defaults in `tokens.scss`, light/dark theme overrides in `themes.scss`) meeting WCAG AA initials contrast (`≥ 4.5:1`), surface contrast (`≥ 3:1`), and OKLab ΔE `≥ 10` from all six US classification markings.
-- **`USER_AVATAR_FALLBACK_COLORS` export:** ordered list of the twelve semantic fallback token keys.
+- **Avatar fallback palette tokens (`--avatar-fallback-teal`, `--avatar-fallback-lagoon`, `--avatar-fallback-jade`, `--avatar-fallback-cornflower`, `--avatar-fallback-violet`, `--avatar-fallback-fuchsia`, `--avatar-fallback-berry`, `--avatar-fallback-pink`, `--avatar-fallback-caramel`, `--avatar-fallback-ochre`, `--avatar-fallback-bark`, `--avatar-fallback-neutral`, `--avatar-fallback-color`):** theme-aware palette tokens (light defaults in `tokens.scss`, light/dark theme overrides in `themes.scss`) meeting WCAG AA initials contrast (`≥ 4.5:1`), surface contrast (`≥ 3:1`), and OKLab ΔE `≥ 10` from all six US classification markings.
+- **`USER_AVATAR_FALLBACK_COLORS` export:** ordered list of the twelve fallback palette token keys.
 
 ### Changed
 
-- **`UserAvatar` fallback colours and initials:** deterministic name hashing now selects from the twelve semantic fallback tokens (`teal`, `lagoon`, `jade`, `cornflower`, `violet`, `fuchsia`, `berry`, `pink`, `caramel`, `ochre`, `bark`, `neutral`) with opaque `--avatar-fallback-color` initials (`#ffffff` on light fills, `#090a0b` on dark fills) instead of `rgba(255, 255, 255, 0.92)`. Legacy `fallbackColor` values (`red`, `purple`, `charcoal`, `indigo`, `blue`, `cyan`, `yellow`, `green`, `orange`) remain accepted for backwards compatibility and map to the nearest safe semantic token in CSS. Default markup changes only in the fallback colour modifier class.
+- **`UserAvatar` fallback colours and initials:** deterministic name hashing now selects from the twelve fallback palette tokens (`teal`, `lagoon`, `jade`, `cornflower`, `violet`, `fuchsia`, `berry`, `pink`, `caramel`, `ochre`, `bark`, `neutral`) with opaque `--avatar-fallback-color` initials (`#ffffff` on light fills, `#090a0b` on dark fills) instead of `rgba(255, 255, 255, 0.92)`. Legacy `fallbackColor` values (`red`, `purple`, `charcoal`, `indigo`, `blue`, `cyan`, `yellow`, `green`, `orange`) remain accepted for backwards compatibility and map to the nearest safe palette token in CSS. Default markup changes only in the fallback colour modifier class.
 
 ## [0.1.0-alpha.38] - 2026-12-14
 

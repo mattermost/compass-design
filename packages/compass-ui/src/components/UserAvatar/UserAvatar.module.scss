@@ -34,7 +34,7 @@
     user-select: none;
   }
 
-  // Twelve semantic fallback colour modifiers.
+  // Twelve fallback palette colour modifiers.
   &__fallback--teal {
     background-color: var(--avatar-fallback-teal);
   }
@@ -72,7 +72,7 @@
     background-color: var(--avatar-fallback-neutral);
   }
 
-  // Legacy fallback colour modifiers mapped to the nearest safe semantic token.
+  // Legacy fallback colour modifiers mapped to the nearest safe palette token.
   &__fallback--red {
     background-color: var(--avatar-fallback-berry);
   }

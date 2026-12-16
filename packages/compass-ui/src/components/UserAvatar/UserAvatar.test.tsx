@@ -88,8 +88,8 @@ describe('UserAvatar ref', () => {
   });
 });
 
-describe('UserAvatar semantic fallbacks', () => {
-  it('hashes names deterministically across the 12 semantic fallback colours', () => {
+describe('UserAvatar fallback palette', () => {
+  it('hashes names deterministically across the 12 fallback palette colours', () => {
     const seen = new Set<string>();
     const names = [
       'Aiko Tan',
@@ -136,7 +136,7 @@ describe('UserAvatar semantic fallbacks', () => {
     expect(fallback.className).toContain('user-avatar__fallback--purple');
   });
 
-  it('applies each explicit semantic fallbackColor modifier', () => {
+  it('applies each explicit fallbackColor modifier', () => {
     for (const color of USER_AVATAR_FALLBACK_COLORS) {
       const { container } = render(
         <UserAvatar alt="Sofia Bauer" fallbackColor={color} />,

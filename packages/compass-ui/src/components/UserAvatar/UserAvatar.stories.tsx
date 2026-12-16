@@ -302,7 +302,7 @@ export const Fallback: Story = {
           ))}
         </div>
       </div>
-      <Row label="Colors (12 semantic tokens)">
+      <Row label="Colors (12 palette tokens)">
         {FALLBACK_COLORS.map((color) => (
           <div
             key={color}
