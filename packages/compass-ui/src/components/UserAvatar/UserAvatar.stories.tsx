@@ -98,16 +98,16 @@ const PROPOSAL_D_SAMPLES: Record<
   { name: string; lightHex: string; darkHex: string }
 > = {
   teal: { name: 'Aiko Tan', lightHex: '#108282', darkHex: '#36e7e7' },
-  lagoon: { name: 'Arjun Patel', lightHex: '#0e6b92', darkHex: '#8db9c3' },
-  jade: { name: 'David Liang', lightHex: '#587364', darkHex: '#41a47b' },
-  cornflower: { name: 'Sofia Bauer', lightHex: '#1e5ba8', darkHex: '#6a93ec' },
-  violet: { name: 'Ethan Brooks', lightHex: '#7b3ec4', darkHex: '#bc5ddf' },
-  fuchsia: { name: 'Isabella Cruz', lightHex: '#9426a8', darkHex: '#d737bb' },
+  lagoon: { name: 'Arjun Patel', lightHex: '#0e6b92', darkHex: '#96b6c9' },
+  jade: { name: 'David Liang', lightHex: '#587364', darkHex: '#46a478' },
+  cornflower: { name: 'Sofia Bauer', lightHex: '#1e5ba8', darkHex: '#5a98eb' },
+  violet: { name: 'Ethan Brooks', lightHex: '#7b3ec4', darkHex: '#a26af1' },
+  fuchsia: { name: 'Isabella Cruz', lightHex: '#9426a8', darkHex: '#bb56ce' },
   berry: { name: 'Leonard Riley', lightHex: '#9b176b', darkHex: '#d7559f' },
-  pink: { name: 'Leila Haddad', lightHex: '#c4237a', darkHex: '#ff88bc' },
-  caramel: { name: 'Lukas Meyer', lightHex: '#a26a0c', darkHex: '#c17f10' },
-  ochre: { name: 'Emma Novak', lightHex: '#786228', darkHex: '#a78e58' },
-  bark: { name: 'Marco Rinaldi', lightHex: '#5d2c0c', darkHex: '#e3bfa0' },
+  pink: { name: 'Leila Haddad', lightHex: '#c4237a', darkHex: '#ff87bb' },
+  caramel: { name: 'Lukas Meyer', lightHex: '#a26a0c', darkHex: '#c17f0e' },
+  ochre: { name: 'Emma Novak', lightHex: '#786228', darkHex: '#a58e56' },
+  bark: { name: 'Marco Rinaldi', lightHex: '#5d2c0c', darkHex: '#e6bda8' },
   neutral: { name: 'Darius Cole', lightHex: '#363a45', darkHex: '#767d93' },
 };
 
