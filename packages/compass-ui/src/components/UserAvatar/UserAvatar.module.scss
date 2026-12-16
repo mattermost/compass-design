@@ -28,6 +28,9 @@
     height: 100%;
     border-radius: var(--radius-pill);
     color: var(--avatar-fallback-color);
+    box-sizing: border-box;
+    // Offset Metropolis cap-height (687/1000 UPM, ascent 795, descent -205) to optically centre uppercase initials.
+    padding-top: 0.097em;
     font-family: var(--font-family-heading);
     font-weight: var(--font-weight-semibold);
     line-height: 1;

@@ -420,18 +420,18 @@
     // User Avatar fallback colors (theme-aware palette tokens)
     // Light-theme defaults; dark themes override in themes.scss.
     // ============================================================
-    --avatar-fallback-teal: #108282;
-    --avatar-fallback-lagoon: #0e6b92;
-    --avatar-fallback-jade: #587364;
-    --avatar-fallback-cornflower: #1e5ba8;
-    --avatar-fallback-violet: #7b3ec4;
-    --avatar-fallback-fuchsia: #9426a8;
-    --avatar-fallback-berry: #9b176b;
-    --avatar-fallback-pink: #c4237a;
-    --avatar-fallback-caramel: #9c6d2b;
-    --avatar-fallback-ochre: #5f5c20;
-    --avatar-fallback-bark: #5d2c0c;
-    --avatar-fallback-neutral: #606678;
+    --avatar-fallback-teal: #2d9297;
+    --avatar-fallback-lagoon: #28a8f1;
+    --avatar-fallback-jade: #617d64;
+    --avatar-fallback-cornflower: #155784;
+    --avatar-fallback-violet: #8e37dc;
+    --avatar-fallback-fuchsia: #bd0cae;
+    --avatar-fallback-berry: #87105c;
+    --avatar-fallback-pink: #f13075;
+    --avatar-fallback-caramel: #b77b1e;
+    --avatar-fallback-ochre: #5f5b28;
+    --avatar-fallback-bark: #492a0f;
+    --avatar-fallback-neutral: #9aa1ad;
     --avatar-fallback-color: var(--color-neutral-0);
   }
 }

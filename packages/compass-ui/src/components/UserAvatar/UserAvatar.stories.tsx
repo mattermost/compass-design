@@ -106,18 +106,18 @@ const FALLBACK_SAMPLES: Record<
   UserAvatarSemanticFallbackColor,
   { name: string; lightHex: string; darkHex: string }
 > = {
-  teal: { name: 'Aiko Tan', lightHex: '#108282', darkHex: '#36e7e7' },
-  lagoon: { name: 'Arjun Patel', lightHex: '#0e6b92', darkHex: '#96b6c9' },
-  jade: { name: 'David Liang', lightHex: '#587364', darkHex: '#46a478' },
-  cornflower: { name: 'Sofia Bauer', lightHex: '#1e5ba8', darkHex: '#5a98eb' },
-  violet: { name: 'Ethan Brooks', lightHex: '#7b3ec4', darkHex: '#a26af1' },
-  fuchsia: { name: 'Isabella Cruz', lightHex: '#9426a8', darkHex: '#bb56ce' },
-  berry: { name: 'Leonard Riley', lightHex: '#9b176b', darkHex: '#d7559f' },
-  pink: { name: 'Leila Haddad', lightHex: '#c4237a', darkHex: '#ff87bb' },
-  caramel: { name: 'Lukas Meyer', lightHex: '#9c6d2b', darkHex: '#bf801f' },
-  ochre: { name: 'Emma Novak', lightHex: '#5f5c20', darkHex: '#838154' },
-  bark: { name: 'Marco Rinaldi', lightHex: '#5d2c0c', darkHex: '#e6bda8' },
-  neutral: { name: 'Darius Cole', lightHex: '#606678', darkHex: '#7a8198' },
+  teal: { name: 'Aiko Tan', lightHex: '#2d9297', darkHex: '#21f4f9' },
+  lagoon: { name: 'Arjun Patel', lightHex: '#28a8f1', darkHex: '#70c9f7' },
+  jade: { name: 'David Liang', lightHex: '#617d64', darkHex: '#76ba81' },
+  cornflower: { name: 'Sofia Bauer', lightHex: '#155784', darkHex: '#5e99d4' },
+  violet: { name: 'Ethan Brooks', lightHex: '#8e37dc', darkHex: '#ab4de2' },
+  fuchsia: { name: 'Isabella Cruz', lightHex: '#bd0cae', darkHex: '#ba40ab' },
+  berry: { name: 'Leonard Riley', lightHex: '#87105c', darkHex: '#fd4ac0' },
+  pink: { name: 'Leila Haddad', lightHex: '#f13075', darkHex: '#f5a0bf' },
+  caramel: { name: 'Lukas Meyer', lightHex: '#b77b1e', darkHex: '#bd8933' },
+  ochre: { name: 'Emma Novak', lightHex: '#5f5b28', darkHex: '#6f774e' },
+  bark: { name: 'Marco Rinaldi', lightHex: '#492a0f', darkHex: '#fccbbd' },
+  neutral: { name: 'Darius Cole', lightHex: '#9aa1ad', darkHex: '#888993' },
 };
 
 const CLASSIFICATION_MARKINGS = [
