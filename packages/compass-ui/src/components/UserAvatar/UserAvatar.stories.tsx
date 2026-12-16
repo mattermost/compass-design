@@ -13,7 +13,7 @@ import avatarLukasMeyer from '@/assets/avatars/Lukas Meyer.png';
 import avatarMarcoRinaldi from '@/assets/avatars/Marco Rinaldi.png';
 import avatarMatty from '@/assets/avatars/Matty.png';
 import avatarSofiaBauer from '@/assets/avatars/Sofia Bauer.png';
-import UserAvatar, { USER_AVATAR_FALLBACK_COLORS } from './UserAvatar';
+import UserAvatar from './UserAvatar';
 import type {
   UserAvatarSemanticFallbackColor,
   UserAvatarSize,
@@ -88,7 +88,18 @@ const STATUS_SIZES: UserAvatarSize[] = [
 ];
 const STATUSES = ['online', 'away', 'do-not-disturb', 'offline'] as const;
 const FALLBACK_COLORS: UserAvatarSemanticFallbackColor[] = [
-  ...USER_AVATAR_FALLBACK_COLORS,
+  'pink',
+  'berry',
+  'bark',
+  'caramel',
+  'ochre',
+  'jade',
+  'teal',
+  'lagoon',
+  'cornflower',
+  'violet',
+  'fuchsia',
+  'neutral',
 ];
 
 const PROPOSAL_D_SIZES: UserAvatarSize[] = ['24', '32', '40', '56'];
@@ -105,7 +116,7 @@ const PROPOSAL_D_SAMPLES: Record<
   fuchsia: { name: 'Isabella Cruz', lightHex: '#9426a8', darkHex: '#bb56ce' },
   berry: { name: 'Leonard Riley', lightHex: '#9b176b', darkHex: '#d7559f' },
   pink: { name: 'Leila Haddad', lightHex: '#c4237a', darkHex: '#ff87bb' },
-  caramel: { name: 'Lukas Meyer', lightHex: '#a26a0c', darkHex: '#c17f0e' },
+  caramel: { name: 'Lukas Meyer', lightHex: '#9c6d2b', darkHex: '#bf801f' },
   ochre: { name: 'Emma Novak', lightHex: '#786228', darkHex: '#a58e56' },
   bark: { name: 'Marco Rinaldi', lightHex: '#5d2c0c', darkHex: '#e6bda8' },
   neutral: { name: 'Darius Cole', lightHex: '#363a45', darkHex: '#767d93' },
