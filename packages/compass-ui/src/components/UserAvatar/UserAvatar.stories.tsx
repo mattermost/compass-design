@@ -86,6 +86,7 @@ const STATUS_SIZES: UserAvatarSize[] = [
   '120',
   '128',
 ];
+const PALETTE_SIZES: UserAvatarSize[] = ['32', '36', '40', '48', '50', '56'];
 const STATUSES = ['online', 'away', 'do-not-disturb', 'offline'] as const;
 const FALLBACK_COLORS: UserAvatarSemanticFallbackColor[] = [
   'pink',
@@ -399,7 +400,7 @@ export const FallbackPalette: Story = {
                       alignItems: 'flex-end',
                     }}
                   >
-                    {IMAGE_SIZES.map((size) => (
+                    {PALETTE_SIZES.map((size) => (
                       <div
                         key={size}
                         style={{
