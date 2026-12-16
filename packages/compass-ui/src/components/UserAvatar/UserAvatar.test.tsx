@@ -24,7 +24,7 @@ describe('UserAvatar image failure', () => {
     expect(onError).toHaveBeenCalledTimes(1);
     expect(container.querySelector('img')).toBeNull();
     expect(root.getAttribute('data-image-failed')).toBe('true');
-    expect(root.textContent).toBe('So');
+    expect(root.textContent).toBe('SB');
   });
 
   it('tries a new src after one failed', () => {
@@ -143,6 +143,21 @@ describe('UserAvatar fallback palette', () => {
       );
       const fallback = container.querySelector('[role="img"]')!;
       expect(fallback.className).toContain(`user-avatar__fallback--${color}`);
+    }
+  });
+
+  it('derives two-letter uppercase initials from first/last name or single token', () => {
+    const cases: [string, string][] = [
+      ['Jordan Lee', 'JL'],
+      ['Jordan', 'JO'],
+      ['jlee', 'JL'],
+      ['J', 'J'],
+    ];
+    for (const [name, expected] of cases) {
+      const { container } = render(<UserAvatar alt={name} name={name} />);
+      expect(container.querySelector('[role="img"]')!.textContent).toBe(
+        expected,
+      );
     }
   });
 });

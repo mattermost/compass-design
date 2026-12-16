@@ -147,8 +147,13 @@ function hashFallbackColor(s: string): UserAvatarSemanticFallbackColor {
 function getInitials(name: string): string {
   const trimmed = name.trim();
   if (!trimmed) return '';
-  const firstName = trimmed.split(/\s+/)[0]!;
-  return firstName[0]!.toUpperCase() + (firstName[1]?.toLowerCase() ?? '');
+  const parts = trimmed.split(/\s+/);
+  if (parts.length >= 2) {
+    const first = Array.from(parts[0]!)[0] ?? '';
+    const last = Array.from(parts[parts.length - 1]!)[0] ?? '';
+    return (first + last).toUpperCase();
+  }
+  return Array.from(parts[0]!).slice(0, 2).join('').toUpperCase();
 }
 
 /**
