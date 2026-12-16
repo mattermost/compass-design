@@ -87,10 +87,6 @@
     --avatar-fallback-bark: #5d2c0c;
     --avatar-fallback-neutral: #606678;
     --avatar-fallback-color: var(--color-neutral-0);
-    --avatar-fallback-outline: rgba(
-      var(--center-channel-color-rgb),
-      var(--opacity-32)
-    );
   }
 
   // ============================================================
@@ -167,10 +163,6 @@
     --avatar-fallback-bark: #5d2c0c;
     --avatar-fallback-neutral: #606678;
     --avatar-fallback-color: var(--color-neutral-0);
-    --avatar-fallback-outline: rgba(
-      var(--center-channel-color-rgb),
-      var(--opacity-32)
-    );
   }
 
   // ============================================================
@@ -247,10 +239,6 @@
     --avatar-fallback-bark: #5d2c0c;
     --avatar-fallback-neutral: #606678;
     --avatar-fallback-color: var(--color-neutral-0);
-    --avatar-fallback-outline: rgba(
-      var(--center-channel-color-rgb),
-      var(--opacity-32)
-    );
   }
 
   // ============================================================
@@ -327,10 +315,6 @@
     --avatar-fallback-bark: #e6bda8;
     --avatar-fallback-neutral: #7a8198;
     --avatar-fallback-color: var(--color-neutral-1200);
-    --avatar-fallback-outline: rgba(
-      var(--center-channel-color-rgb),
-      var(--opacity-32)
-    );
   }
 
   // ============================================================
@@ -407,9 +391,5 @@
     --avatar-fallback-bark: #e6bda8;
     --avatar-fallback-neutral: #7a8198;
     --avatar-fallback-color: var(--color-neutral-1200);
-    --avatar-fallback-outline: rgba(
-      var(--center-channel-color-rgb),
-      var(--opacity-32)
-    );
   }
 }

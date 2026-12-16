@@ -267,9 +267,9 @@ export const Fallback: Story = {
     name: 'Danielle Okoro',
   },
   parameters: {
-    controls: { include: ['name', 'fallbackColor', 'fallbackOutline'] },
+    controls: { include: ['name', 'fallbackColor'] },
   },
-  render: ({ name, fallbackColor, fallbackOutline }) => (
+  render: ({ name, fallbackColor }) => (
     <div style={{ display: 'grid', gap: 24 }}>
       <div style={{ display: 'grid', gap: 8 }}>
         <span style={labelStyle}>Sizes</span>
@@ -296,7 +296,6 @@ export const Fallback: Story = {
                 alt={name ?? 'Danielle Okoro'}
                 name={name}
                 fallbackColor={fallbackColor}
-                fallbackOutline={fallbackOutline}
                 size={size}
               />
               <span>{size}</span>
@@ -320,7 +319,6 @@ export const Fallback: Story = {
               alt={name ?? 'Danielle Okoro'}
               name={name}
               fallbackColor={color}
-              fallbackOutline={fallbackOutline}
               size="40"
             />
             <span>{color}</span>
@@ -495,44 +493,6 @@ export const FallbackPalette: Story = {
           {renderThemePanel('denim', 'Light Theme (Denim — #ffffff)')}
           {renderThemePanel('onyx', 'Dark Theme (Onyx — #191b1f)')}
         </div>
-
-        <section
-          style={{
-            display: 'grid',
-            gap: 8,
-            color: 'var(--center-channel-color)',
-          }}
-        >
-          <span style={{ fontSize: 13, fontWeight: 600 }}>
-            Conditional 1px neutral outline on low-contrast mid-tone surface
-            (&lt; 3:1 fill contrast)
-          </span>
-          <div
-            data-theme="denim"
-            style={{
-              backgroundColor: '#777b88',
-              borderRadius: 12,
-              padding: 16,
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: 16,
-              alignItems: 'center',
-            }}
-          >
-            {FALLBACK_COLORS.map((color) => {
-              const sample = FALLBACK_SAMPLES[color];
-              return (
-                <UserAvatar
-                  key={color}
-                  alt={sample.name}
-                  name={sample.name}
-                  fallbackColor={color}
-                  size="40"
-                />
-              );
-            })}
-          </div>
-        </section>
       </div>
     );
   },

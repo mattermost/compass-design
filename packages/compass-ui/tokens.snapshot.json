@@ -302,7 +302,6 @@
       "--avatar-fallback-bark": "#5d2c0c",
       "--avatar-fallback-neutral": "#606678",
       "--avatar-fallback-color": "var(--color-neutral-0)",
-      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )",
       "--z-sidebar": "100",
       "--z-modal": "1050",
       "--z-confirm-modal": "1060",
@@ -396,8 +395,7 @@
       "--avatar-fallback-ochre": "#5f5c20",
       "--avatar-fallback-bark": "#5d2c0c",
       "--avatar-fallback-neutral": "#606678",
-      "--avatar-fallback-color": "var(--color-neutral-0)",
-      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
+      "--avatar-fallback-color": "var(--color-neutral-0)"
     },
     "@layer compass-ui.themes [data-theme=sapphire]": {
       "--sidebar-bg": "#1543a3",
@@ -453,8 +451,7 @@
       "--avatar-fallback-ochre": "#5f5c20",
       "--avatar-fallback-bark": "#5d2c0c",
       "--avatar-fallback-neutral": "#606678",
-      "--avatar-fallback-color": "var(--color-neutral-0)",
-      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
+      "--avatar-fallback-color": "var(--color-neutral-0)"
     },
     "@layer compass-ui.themes [data-theme=quartz]": {
       "--sidebar-bg": "var(--color-neutral-50)",
@@ -510,8 +507,7 @@
       "--avatar-fallback-ochre": "#5f5c20",
       "--avatar-fallback-bark": "#5d2c0c",
       "--avatar-fallback-neutral": "#606678",
-      "--avatar-fallback-color": "var(--color-neutral-0)",
-      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
+      "--avatar-fallback-color": "var(--color-neutral-0)"
     },
     "@layer compass-ui.themes [data-theme=indigo]": {
       "--sidebar-bg": "#151e32",
@@ -567,8 +563,7 @@
       "--avatar-fallback-ochre": "#838154",
       "--avatar-fallback-bark": "#e6bda8",
       "--avatar-fallback-neutral": "#7a8198",
-      "--avatar-fallback-color": "var(--color-neutral-1200)",
-      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
+      "--avatar-fallback-color": "var(--color-neutral-1200)"
     },
     "@layer compass-ui.themes [data-theme=onyx]": {
       "--sidebar-bg": "#202228",
@@ -624,8 +619,7 @@
       "--avatar-fallback-ochre": "#838154",
       "--avatar-fallback-bark": "#e6bda8",
       "--avatar-fallback-neutral": "#7a8198",
-      "--avatar-fallback-color": "var(--color-neutral-1200)",
-      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
+      "--avatar-fallback-color": "var(--color-neutral-1200)"
     }
   }
 }

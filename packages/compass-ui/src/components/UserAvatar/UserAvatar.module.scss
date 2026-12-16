@@ -34,11 +34,6 @@
     user-select: none;
   }
 
-  // Subtle 1px neutral outline when fill contrast against its surface is < 3:1.
-  &__fallback--outlined {
-    box-shadow: 0 0 0 1px var(--avatar-fallback-outline);
-  }
-
   // Twelve semantic fallback colour modifiers.
   &__fallback--teal {
     background-color: var(--avatar-fallback-teal);
