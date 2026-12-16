@@ -387,6 +387,24 @@
     --attachment-orange: var(--color-orange-500); // powerpoint
 
     // ============================================================
+    // User Avatar fallback colors (Proposal D — theme-aware semantic tokens)
+    // Light-theme defaults; dark themes override in themes.scss.
+    // ============================================================
+    --avatar-fallback-teal: var(--color-teal-800);
+    --avatar-fallback-cyan: var(--color-cyan-600);
+    --avatar-fallback-neutral: var(--color-neutral-700);
+    --avatar-fallback-purple: var(--color-purple-400);
+    --avatar-fallback-plum: #8b4486;
+    --avatar-fallback-rose: #85506a;
+    --avatar-fallback-taupe: #7d5b40;
+    --avatar-fallback-steel: #006e8e;
+    --avatar-fallback-color: var(--color-neutral-0);
+    --avatar-fallback-outline: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-32)
+    );
+
+    // ============================================================
     // Z-index
     // ============================================================
     // Overlay layers match the Mattermost webapp scale (--z-index-* in its

@@ -1,4 +1,4 @@
-import { forwardRef, useState } from 'react';
+import { forwardRef, useEffect, useRef, useState } from 'react';
 import type { ImgHTMLAttributes } from 'react';
 import StatusBadge from '@/components/StatusBadge/StatusBadge';
 import type {
@@ -28,19 +28,43 @@ export type UserAvatarSize =
   | '120'
   | '128';
 
-/** Figma User Avatar Fallback colour variants. */
-export type UserAvatarFallbackColor =
+/**
+ * Eight Proposal D theme-aware semantic fallback colours.
+ * Picked by the deterministic name hash when `fallbackColor` is omitted.
+ */
+export const USER_AVATAR_FALLBACK_COLORS = [
+  'teal',
+  'cyan',
+  'neutral',
+  'purple',
+  'plum',
+  'rose',
+  'taupe',
+  'steel',
+] as const;
+
+/** Semantic Proposal D fallback colour variants. */
+export type UserAvatarSemanticFallbackColor =
+  (typeof USER_AVATAR_FALLBACK_COLORS)[number];
+
+/**
+ * Legacy fallback colour names kept for backwards compatibility; each maps to
+ * one of the eight semantic Proposal D tokens in CSS.
+ * @deprecated Use `UserAvatarSemanticFallbackColor` or omit `fallbackColor` for automatic hashing.
+ */
+export type LegacyUserAvatarFallbackColor =
   | 'red'
-  | 'purple'
-  | 'neutral'
   | 'charcoal'
   | 'indigo'
-  | 'teal'
   | 'blue'
-  | 'cyan'
   | 'yellow'
   | 'green'
   | 'orange';
+
+/** User Avatar Fallback colour variants. */
+export type UserAvatarFallbackColor =
+  | UserAvatarSemanticFallbackColor
+  | LegacyUserAvatarFallbackColor;
 
 export interface UserAvatarProps extends Omit<
   ImgHTMLAttributes<HTMLImageElement>,
@@ -63,6 +87,13 @@ export interface UserAvatarProps extends Omit<
   name?: string;
   /** Force a specific fallback colour. Hashed from `name`/`alt` if omitted. */
   fallbackColor?: UserAvatarFallbackColor;
+  /**
+   * Subtle 1px neutral outline around fallback avatars.
+   * `'auto'` (default) shows the outline only when the fallback fill has
+   * less than 3:1 contrast against its surface background; `true`/`false`
+   * forces it on or off.
+   */
+  fallbackOutline?: 'auto' | boolean;
   /** Size variant. Figma: Size. Default: 48. */
   size?: UserAvatarSize;
   /**
@@ -75,21 +106,6 @@ export interface UserAvatarProps extends Omit<
   /** Accessible name for the status badge. Defaults to the status value; pass a translated string. */
   statusLabel?: string;
 }
-
-/** Colours picked by the name hash when `fallbackColor` is not set. */
-const FALLBACK_COLORS: readonly UserAvatarFallbackColor[] = [
-  'red',
-  'purple',
-  'neutral',
-  'blue',
-  'cyan',
-  'yellow',
-  'green',
-  'orange',
-  'charcoal',
-  'indigo',
-  'teal',
-];
 
 /**
  * Map UserAvatar size to StatusBadge size (Figma scale). Avatars under 20px (`12`, `16`) have no
@@ -119,12 +135,16 @@ const USER_AVATAR_TO_BADGE_SIZE: Record<
   '128': 'large',
 };
 
-function hashFallbackColor(s: string): UserAvatarFallbackColor {
+const MIN_SURFACE_CONTRAST = 3;
+
+function hashFallbackColor(s: string): UserAvatarSemanticFallbackColor {
   let h = 0;
   for (let i = 0; i < s.length; i++) {
     h = (h * 31 + s.charCodeAt(i)) | 0;
   }
-  return FALLBACK_COLORS[Math.abs(h) % FALLBACK_COLORS.length];
+  return USER_AVATAR_FALLBACK_COLORS[
+    Math.abs(h) % USER_AVATAR_FALLBACK_COLORS.length
+  ]!;
 }
 
 function getInitials(name: string): string {
@@ -132,6 +152,47 @@ function getInitials(name: string): string {
   if (!trimmed) return '';
   const firstName = trimmed.split(/\s+/)[0]!;
   return firstName[0]!.toUpperCase() + (firstName[1]?.toLowerCase() ?? '');
+}
+
+type RgbTuple = [number, number, number];
+
+function parseOpaqueRgb(cssColor: string): RgbTuple | null {
+  const match = cssColor.match(
+    /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/i,
+  );
+  if (!match) return null;
+  if (match[4] !== undefined) {
+    const rawAlpha = match[4];
+    const alpha = rawAlpha.endsWith('%')
+      ? parseFloat(rawAlpha) / 100
+      : parseFloat(rawAlpha);
+    if (Number.isNaN(alpha) || alpha === 0) return null;
+  }
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+function relativeLuminance([r, g, b]: RgbTuple): number {
+  const lin = (channel: number) => {
+    const v = channel / 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function contrastRatio(a: RgbTuple, b: RgbTuple): number {
+  const la = relativeLuminance(a);
+  const lb = relativeLuminance(b);
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+}
+
+function resolveSurfaceRgb(el: HTMLElement): RgbTuple | null {
+  let node: HTMLElement | null = el.parentElement;
+  while (node) {
+    const parsed = parseOpaqueRgb(getComputedStyle(node).backgroundColor);
+    if (parsed) return parsed;
+    node = node.parentElement;
+  }
+  return null;
 }
 
 /**
@@ -148,6 +209,7 @@ const UserAvatar = forwardRef<HTMLDivElement, UserAvatarProps>(
       src,
       name,
       fallbackColor,
+      fallbackOutline = 'auto',
       size = '48',
       status,
       statusLabel,
@@ -158,6 +220,9 @@ const UserAvatar = forwardRef<HTMLDivElement, UserAvatarProps>(
   ) {
     // The src that failed to load; a new src is tried again.
     const [failedSrc, setFailedSrc] = useState<string>();
+    const [autoOutlined, setAutoOutlined] = useState(false);
+    const fallbackRef = useRef<HTMLSpanElement>(null);
+
     const sizeClass = styles[`user-avatar--size-${toKebab(size)}`];
     const rootClass = [styles['user-avatar'], sizeClass, className]
       .filter(Boolean)
@@ -171,6 +236,47 @@ const UserAvatar = forwardRef<HTMLDivElement, UserAvatarProps>(
     const fallbackColorClass = isFallback
       ? styles[`user-avatar__fallback--${toKebab(color)}`]
       : '';
+
+    useEffect(() => {
+      if (
+        !isFallback ||
+        fallbackOutline !== 'auto' ||
+        typeof window === 'undefined' ||
+        typeof window.getComputedStyle !== 'function'
+      ) {
+        return;
+      }
+
+      const el = fallbackRef.current;
+      if (!el) return;
+
+      const evaluate = () => {
+        const fillRgb = parseOpaqueRgb(getComputedStyle(el).backgroundColor);
+        const surfaceRgb = resolveSurfaceRgb(el);
+        if (!fillRgb || !surfaceRgb) {
+          setAutoOutlined(false);
+          return;
+        }
+        setAutoOutlined(
+          contrastRatio(fillRgb, surfaceRgb) < MIN_SURFACE_CONTRAST,
+        );
+      };
+
+      evaluate();
+
+      if (typeof MutationObserver === 'undefined') return;
+      const observer = new MutationObserver(evaluate);
+      observer.observe(el.ownerDocument.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'style', 'class'],
+      });
+      return () => observer.disconnect();
+    }, [isFallback, fallbackOutline, color]);
+
+    const showOutline =
+      isFallback &&
+      (fallbackOutline === true ||
+        (fallbackOutline === 'auto' && autoOutlined));
 
     // No badge on avatars under 20px (they have no badge size).
     const badgeSize = USER_AVATAR_TO_BADGE_SIZE[size];
@@ -189,9 +295,15 @@ const UserAvatar = forwardRef<HTMLDivElement, UserAvatarProps>(
       >
         {isFallback ? (
           <span
-            className={[styles['user-avatar__fallback'], fallbackColorClass]
+            ref={fallbackRef}
+            className={[
+              styles['user-avatar__fallback'],
+              fallbackColorClass,
+              showOutline ? styles['user-avatar__fallback--outlined'] : '',
+            ]
               .filter(Boolean)
               .join(' ')}
+            data-fallback-outlined={showOutline ? 'true' : undefined}
             role="img"
             aria-label={alt}
           >

@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@/test-utils/render';
-import UserAvatar from './UserAvatar';
+import UserAvatar, { USER_AVATAR_FALLBACK_COLORS } from './UserAvatar';
 import type { UserAvatarSize } from './UserAvatar';
 
 function fireError(img: Element) {
@@ -85,5 +85,131 @@ describe('UserAvatar ref', () => {
     expect(ref.current).toBe(container.firstElementChild);
     rerender(<UserAvatar alt="Sofia Bauer" ref={ref} />);
     expect(ref.current).toBe(container.firstElementChild);
+  });
+});
+
+describe('UserAvatar Proposal D fallbacks', () => {
+  it('hashes names deterministically across the 8 semantic fallback colours', () => {
+    const seen = new Set<string>();
+    const names = [
+      'Aiko Tan',
+      'Arjun Patel',
+      'Darius Cole',
+      'David Liang',
+      'Emma Novak',
+      'Ethan Brooks',
+      'Isabella Cruz',
+      'Leila Haddad',
+      'Leonard Riley',
+      'Lukas Meyer',
+      'Marco Rinaldi',
+      'Sofia Bauer',
+      'Danielle Okoro',
+      'Nadia Hassan',
+      'Owen Park',
+      'Priya Nair',
+    ];
+
+    for (const name of names) {
+      const first = render(<UserAvatar alt={name} name={name} />);
+      const second = render(<UserAvatar alt={name} name={name} />);
+      const firstClass =
+        first.container.querySelector('[role="img"]')!.className;
+      const secondClass =
+        second.container.querySelector('[role="img"]')!.className;
+      expect(firstClass).toBe(secondClass);
+
+      const match = firstClass.match(/user-avatar__fallback--([a-z]+)/);
+      expect(match).not.toBeNull();
+      expect(USER_AVATAR_FALLBACK_COLORS).toContain(match![1]);
+      seen.add(match![1]!);
+    }
+
+    expect(seen.size).toBeGreaterThanOrEqual(6);
+  });
+
+  it('applies each explicit Proposal D semantic fallbackColor modifier', () => {
+    for (const color of USER_AVATAR_FALLBACK_COLORS) {
+      const { container } = render(
+        <UserAvatar alt="Sofia Bauer" fallbackColor={color} />,
+      );
+      const fallback = container.querySelector('[role="img"]')!;
+      expect(fallback.className).toContain(`user-avatar__fallback--${color}`);
+    }
+  });
+
+  it('applies or omits the 1px outline when fallbackOutline is forced', () => {
+    const { container, rerender } = render(
+      <UserAvatar alt="Sofia Bauer" fallbackOutline={true} />,
+    );
+    expect(
+      container
+        .querySelector('[role="img"]')!
+        .getAttribute('data-fallback-outlined'),
+    ).toBe('true');
+
+    rerender(<UserAvatar alt="Sofia Bauer" fallbackOutline={false} />);
+    expect(
+      container
+        .querySelector('[role="img"]')!
+        .hasAttribute('data-fallback-outlined'),
+    ).toBe(false);
+  });
+
+  it('auto-applies the 1px outline when computed fill contrast vs surface is < 3:1', () => {
+    const origGetComputedStyle = window.getComputedStyle;
+    const spy = vi
+      .spyOn(window, 'getComputedStyle')
+      .mockImplementation((el: Element) => {
+        const base = origGetComputedStyle(el);
+        if (el.getAttribute('role') === 'img') {
+          return {
+            ...base,
+            backgroundColor: 'rgb(99, 105, 126)',
+          } as CSSStyleDeclaration;
+        }
+        if ((el as HTMLElement).dataset?.surface === 'midtone') {
+          return {
+            ...base,
+            backgroundColor: 'rgb(119, 123, 136)',
+          } as CSSStyleDeclaration;
+        }
+        if ((el as HTMLElement).dataset?.surface === 'white') {
+          return {
+            ...base,
+            backgroundColor: 'rgb(255, 255, 255)',
+          } as CSSStyleDeclaration;
+        }
+        return {
+          ...base,
+          backgroundColor: 'rgba(0, 0, 0, 0)',
+        } as CSSStyleDeclaration;
+      });
+
+    try {
+      const lowContrast = render(
+        <div data-surface="midtone">
+          <UserAvatar alt="Darius Cole" fallbackColor="neutral" />
+        </div>,
+      );
+      expect(
+        lowContrast.container
+          .querySelector('[role="img"]')!
+          .getAttribute('data-fallback-outlined'),
+      ).toBe('true');
+
+      const highContrast = render(
+        <div data-surface="white">
+          <UserAvatar alt="Darius Cole" fallbackColor="neutral" />
+        </div>,
+      );
+      expect(
+        highContrast.container
+          .querySelector('[role="img"]')!
+          .hasAttribute('data-fallback-outlined'),
+      ).toBe(false);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

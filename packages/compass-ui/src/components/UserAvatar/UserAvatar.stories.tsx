@@ -13,8 +13,11 @@ import avatarLukasMeyer from '@/assets/avatars/Lukas Meyer.png';
 import avatarMarcoRinaldi from '@/assets/avatars/Marco Rinaldi.png';
 import avatarMatty from '@/assets/avatars/Matty.png';
 import avatarSofiaBauer from '@/assets/avatars/Sofia Bauer.png';
-import UserAvatar from './UserAvatar';
-import type { UserAvatarFallbackColor, UserAvatarSize } from './UserAvatar';
+import UserAvatar, { USER_AVATAR_FALLBACK_COLORS } from './UserAvatar';
+import type {
+  UserAvatarSemanticFallbackColor,
+  UserAvatarSize,
+} from './UserAvatar';
 
 /** Sentinel the `src` control maps "Custom URL" to; resolved by `resolveSrc`. */
 const CUSTOM_URL = '__custom-url__';
@@ -84,19 +87,34 @@ const STATUS_SIZES: UserAvatarSize[] = [
   '128',
 ];
 const STATUSES = ['online', 'away', 'do-not-disturb', 'offline'] as const;
-const FALLBACK_COLORS: UserAvatarFallbackColor[] = [
-  'red',
-  'purple',
-  'neutral',
-  'charcoal',
-  'indigo',
-  'teal',
-  'blue',
-  'cyan',
-  'yellow',
-  'green',
-  'orange',
+const FALLBACK_COLORS: UserAvatarSemanticFallbackColor[] = [
+  ...USER_AVATAR_FALLBACK_COLORS,
 ];
+
+const PROPOSAL_D_SIZES: UserAvatarSize[] = ['24', '32', '40', '56'];
+
+const PROPOSAL_D_SAMPLES: Record<
+  UserAvatarSemanticFallbackColor,
+  { name: string; lightHex: string; darkHex: string }
+> = {
+  teal: { name: 'Aiko Tan', lightHex: '#0d6e6e', darkHex: '#15b7b7' },
+  cyan: { name: 'Arjun Patel', lightHex: '#1279ba', darkHex: '#32a4ec' },
+  neutral: { name: 'Darius Cole', lightHex: '#63697e', darkHex: '#989dae' },
+  purple: { name: 'Emma Novak', lightHex: '#6167bd', darkHex: '#9a9ed5' },
+  plum: { name: 'Isabella Cruz', lightHex: '#8b4486', darkHex: '#cb7fc5' },
+  rose: { name: 'Leila Haddad', lightHex: '#85506a', darkHex: '#c58aa5' },
+  taupe: { name: 'Marco Rinaldi', lightHex: '#7d5b40', darkHex: '#bb9679' },
+  steel: { name: 'Sofia Bauer', lightHex: '#006e8e', darkHex: '#4fabcd' },
+};
+
+const CLASSIFICATION_MARKINGS = [
+  { label: 'UNCLASSIFIED', bg: '#007A33', fg: '#ffffff' },
+  { label: 'CUI', bg: '#502B85', fg: '#ffffff' },
+  { label: 'CONFIDENTIAL', bg: '#0033A0', fg: '#ffffff' },
+  { label: 'SECRET', bg: '#C8102E', fg: '#ffffff' },
+  { label: 'TOP SECRET', bg: '#FF8C00', fg: '#1b1d22' },
+  { label: 'TS//SCI', bg: '#FCE83A', fg: '#1b1d22' },
+] as const;
 
 const labelStyle = {
   width: '100%',
@@ -235,11 +253,9 @@ export const Fallback: Story = {
     name: 'Danielle Okoro',
   },
   parameters: {
-    // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
-    a11y: { test: 'todo' },
-    controls: { include: ['name', 'fallbackColor'] },
+    controls: { include: ['name', 'fallbackColor', 'fallbackOutline'] },
   },
-  render: ({ name, fallbackColor }) => (
+  render: ({ name, fallbackColor, fallbackOutline }) => (
     <div style={{ display: 'grid', gap: 24 }}>
       <div style={{ display: 'grid', gap: 8 }}>
         <span style={labelStyle}>Sizes</span>
@@ -266,6 +282,7 @@ export const Fallback: Story = {
                 alt={name ?? 'Danielle Okoro'}
                 name={name}
                 fallbackColor={fallbackColor}
+                fallbackOutline={fallbackOutline}
                 size={size}
               />
               <span>{size}</span>
@@ -273,7 +290,7 @@ export const Fallback: Story = {
           ))}
         </div>
       </div>
-      <Row label="Colors">
+      <Row label="Colors (Proposal D — 8 semantic tokens)">
         {FALLBACK_COLORS.map((color) => (
           <div
             key={color}
@@ -289,6 +306,7 @@ export const Fallback: Story = {
               alt={name ?? 'Danielle Okoro'}
               name={name}
               fallbackColor={color}
+              fallbackOutline={fallbackOutline}
               size="40"
             />
             <span>{color}</span>
@@ -299,10 +317,216 @@ export const Fallback: Story = {
   ),
 };
 
+export const ProposalDFallbackPalette: Story = {
+  parameters: {
+    controls: { disable: true },
+  },
+  render: () => {
+    const renderThemePanel = (theme: 'denim' | 'onyx', heading: string) => {
+      const isDark = theme === 'onyx';
+      return (
+        <section
+          data-theme={theme}
+          style={{
+            backgroundColor: 'var(--center-channel-bg)',
+            color: 'var(--center-channel-color)',
+            border: '1px solid rgba(var(--center-channel-color-rgb), 0.16)',
+            borderRadius: 12,
+            padding: 20,
+            display: 'grid',
+            gap: 20,
+          }}
+        >
+          <div style={{ display: 'grid', gap: 4 }}>
+            <strong style={{ fontSize: 15 }}>{heading}</strong>
+            <span
+              style={{
+                fontSize: 12,
+                color: 'var(--center-channel-color-muted)',
+              }}
+            >
+              Initials token: <code>--avatar-fallback-color</code> (
+              {isDark ? '#1b1d22' : '#ffffff'})
+            </span>
+          </div>
+
+          <div style={{ display: 'grid', gap: 12 }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: '140px repeat(4, 64px)',
+                gap: 12,
+                alignItems: 'center',
+                fontSize: 11,
+                color: 'var(--center-channel-color-muted)',
+              }}
+            >
+              <span>Token</span>
+              {PROPOSAL_D_SIZES.map((size) => (
+                <span key={size} style={{ textAlign: 'center' }}>
+                  {size}px
+                </span>
+              ))}
+            </div>
+
+            {FALLBACK_COLORS.map((color) => {
+              const sample = PROPOSAL_D_SAMPLES[color];
+              const hex = isDark ? sample.darkHex : sample.lightHex;
+              return (
+                <div
+                  key={color}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '140px repeat(4, 64px)',
+                    gap: 12,
+                    alignItems: 'center',
+                  }}
+                >
+                  <div style={{ display: 'grid', gap: 2 }}>
+                    <span style={{ fontSize: 13, fontWeight: 600 }}>
+                      {color}
+                    </span>
+                    <code
+                      style={{
+                        fontSize: 11,
+                        color: 'var(--center-channel-color-muted)',
+                      }}
+                    >
+                      {hex}
+                    </code>
+                  </div>
+                  {PROPOSAL_D_SIZES.map((size) => (
+                    <div
+                      key={size}
+                      style={{ display: 'flex', justifyContent: 'center' }}
+                    >
+                      <UserAvatar
+                        alt={sample.name}
+                        name={sample.name}
+                        fallbackColor={color}
+                        size={size}
+                      />
+                    </div>
+                  ))}
+                </div>
+              );
+            })}
+          </div>
+
+          <div style={{ display: 'grid', gap: 10 }}>
+            <span style={{ fontSize: 12, fontWeight: 600 }}>
+              Side-by-side with US Classification Marking banners (OKLab ΔE ≥
+              10)
+            </span>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                gap: 8,
+              }}
+            >
+              {CLASSIFICATION_MARKINGS.map((marking) => (
+                <div
+                  key={marking.label}
+                  style={{
+                    backgroundColor: marking.bg,
+                    color: marking.fg,
+                    fontSize: 11,
+                    fontWeight: 700,
+                    letterSpacing: '0.06em',
+                    textAlign: 'center',
+                    padding: '6px 10px',
+                    borderRadius: 4,
+                  }}
+                >
+                  {marking.label}
+                </div>
+              ))}
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: 12,
+                alignItems: 'center',
+                paddingTop: 4,
+              }}
+            >
+              {FALLBACK_COLORS.map((color) => {
+                const sample = PROPOSAL_D_SAMPLES[color];
+                return (
+                  <UserAvatar
+                    key={color}
+                    alt={sample.name}
+                    name={sample.name}
+                    fallbackColor={color}
+                    size="40"
+                  />
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+    };
+
+    return (
+      <div style={{ display: 'grid', gap: 24 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))',
+            gap: 24,
+          }}
+        >
+          {renderThemePanel('denim', 'Light Theme (Denim — #ffffff)')}
+          {renderThemePanel('onyx', 'Dark Theme (Onyx — #191b1f)')}
+        </div>
+
+        <section
+          style={{
+            display: 'grid',
+            gap: 8,
+            color: 'var(--center-channel-color)',
+          }}
+        >
+          <span style={{ fontSize: 13, fontWeight: 600 }}>
+            Conditional 1px neutral outline on low-contrast mid-tone surface
+            (&lt; 3:1 fill contrast)
+          </span>
+          <div
+            data-theme="denim"
+            style={{
+              backgroundColor: '#777b88',
+              borderRadius: 12,
+              padding: 16,
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 16,
+              alignItems: 'center',
+            }}
+          >
+            {FALLBACK_COLORS.map((color) => {
+              const sample = PROPOSAL_D_SAMPLES[color];
+              return (
+                <UserAvatar
+                  key={color}
+                  alt={sample.name}
+                  name={sample.name}
+                  fallbackColor={color}
+                  size="40"
+                />
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    );
+  },
+};
+
 export const AllVariants: Story = {
   parameters: {
-    // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
-    a11y: { test: 'todo' },
     controls: { include: ['src', 'customSrc'] },
   },
   render: (args) => (

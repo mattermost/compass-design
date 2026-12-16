@@ -289,6 +289,16 @@
       "--attachment-green": "var(--color-green-600)",
       "--attachment-red": "var(--color-red-500)",
       "--attachment-orange": "var(--color-orange-500)",
+      "--avatar-fallback-teal": "var(--color-teal-800)",
+      "--avatar-fallback-cyan": "var(--color-cyan-600)",
+      "--avatar-fallback-neutral": "var(--color-neutral-700)",
+      "--avatar-fallback-purple": "var(--color-purple-400)",
+      "--avatar-fallback-plum": "#8b4486",
+      "--avatar-fallback-rose": "#85506a",
+      "--avatar-fallback-taupe": "#7d5b40",
+      "--avatar-fallback-steel": "#006e8e",
+      "--avatar-fallback-color": "var(--color-neutral-0)",
+      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )",
       "--z-sidebar": "100",
       "--z-modal": "1050",
       "--z-confirm-modal": "1060",
@@ -369,7 +379,17 @@
       "--away-indicator": "var(--color-yellow-500)",
       "--dnd-indicator": "var(--color-red-400)",
       "--calls-bg": "var(--color-indigo-600)",
-      "--calls-bg-rgb": "var(--color-indigo-600-rgb)"
+      "--calls-bg-rgb": "var(--color-indigo-600-rgb)",
+      "--avatar-fallback-teal": "var(--color-teal-800)",
+      "--avatar-fallback-cyan": "var(--color-cyan-600)",
+      "--avatar-fallback-neutral": "var(--color-neutral-700)",
+      "--avatar-fallback-purple": "var(--color-purple-400)",
+      "--avatar-fallback-plum": "#8b4486",
+      "--avatar-fallback-rose": "#85506a",
+      "--avatar-fallback-taupe": "#7d5b40",
+      "--avatar-fallback-steel": "#006e8e",
+      "--avatar-fallback-color": "var(--color-neutral-0)",
+      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
     },
     "@layer compass-ui.themes [data-theme=sapphire]": {
       "--sidebar-bg": "#1543a3",
@@ -412,7 +432,17 @@
       "--away-indicator": "var(--color-yellow-500)",
       "--dnd-indicator": "var(--color-red-400)",
       "--calls-bg": "#091d48",
-      "--calls-bg-rgb": "9, 29, 72"
+      "--calls-bg-rgb": "9, 29, 72",
+      "--avatar-fallback-teal": "var(--color-teal-800)",
+      "--avatar-fallback-cyan": "var(--color-cyan-600)",
+      "--avatar-fallback-neutral": "var(--color-neutral-700)",
+      "--avatar-fallback-purple": "var(--color-purple-400)",
+      "--avatar-fallback-plum": "#8b4486",
+      "--avatar-fallback-rose": "#85506a",
+      "--avatar-fallback-taupe": "#7d5b40",
+      "--avatar-fallback-steel": "#006e8e",
+      "--avatar-fallback-color": "var(--color-neutral-0)",
+      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
     },
     "@layer compass-ui.themes [data-theme=quartz]": {
       "--sidebar-bg": "var(--color-neutral-50)",
@@ -455,7 +485,17 @@
       "--away-indicator": "var(--color-yellow-500)",
       "--dnd-indicator": "var(--color-red-400)",
       "--calls-bg": "var(--color-neutral-1050)",
-      "--calls-bg-rgb": "var(--color-neutral-1050-rgb)"
+      "--calls-bg-rgb": "var(--color-neutral-1050-rgb)",
+      "--avatar-fallback-teal": "var(--color-teal-800)",
+      "--avatar-fallback-cyan": "var(--color-cyan-600)",
+      "--avatar-fallback-neutral": "var(--color-neutral-700)",
+      "--avatar-fallback-purple": "var(--color-purple-400)",
+      "--avatar-fallback-plum": "#8b4486",
+      "--avatar-fallback-rose": "#85506a",
+      "--avatar-fallback-taupe": "#7d5b40",
+      "--avatar-fallback-steel": "#006e8e",
+      "--avatar-fallback-color": "var(--color-neutral-0)",
+      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
     },
     "@layer compass-ui.themes [data-theme=indigo]": {
       "--sidebar-bg": "#151e32",
@@ -498,7 +538,17 @@
       "--away-indicator": "var(--color-yellow-500)",
       "--dnd-indicator": "var(--color-red-400)",
       "--calls-bg": "#222c3f",
-      "--calls-bg-rgb": "34, 44, 63"
+      "--calls-bg-rgb": "34, 44, 63",
+      "--avatar-fallback-teal": "var(--color-teal-600)",
+      "--avatar-fallback-cyan": "var(--color-cyan-400)",
+      "--avatar-fallback-neutral": "var(--color-neutral-450)",
+      "--avatar-fallback-purple": "var(--color-purple-200)",
+      "--avatar-fallback-plum": "#cb7fc5",
+      "--avatar-fallback-rose": "#c58aa5",
+      "--avatar-fallback-taupe": "#bb9679",
+      "--avatar-fallback-steel": "#4fabcd",
+      "--avatar-fallback-color": "var(--color-neutral-1100)",
+      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
     },
     "@layer compass-ui.themes [data-theme=onyx]": {
       "--sidebar-bg": "#202228",
@@ -541,7 +591,17 @@
       "--away-indicator": "var(--color-yellow-500)",
       "--dnd-indicator": "var(--color-red-400)",
       "--calls-bg": "#24262d",
-      "--calls-bg-rgb": "36, 38, 45"
+      "--calls-bg-rgb": "36, 38, 45",
+      "--avatar-fallback-teal": "var(--color-teal-600)",
+      "--avatar-fallback-cyan": "var(--color-cyan-400)",
+      "--avatar-fallback-neutral": "var(--color-neutral-450)",
+      "--avatar-fallback-purple": "var(--color-purple-200)",
+      "--avatar-fallback-plum": "#cb7fc5",
+      "--avatar-fallback-rose": "#c58aa5",
+      "--avatar-fallback-taupe": "#bb9679",
+      "--avatar-fallback-steel": "#4fabcd",
+      "--avatar-fallback-color": "var(--color-neutral-1100)",
+      "--avatar-fallback-outline": "rgba( var(--center-channel-color-rgb), var(--opacity-32) )"
     }
   }
 }
