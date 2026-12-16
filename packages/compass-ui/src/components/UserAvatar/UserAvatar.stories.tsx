@@ -102,8 +102,6 @@ const FALLBACK_COLORS: UserAvatarSemanticFallbackColor[] = [
   'neutral',
 ];
 
-const PROPOSAL_D_SIZES: UserAvatarSize[] = ['24', '32', '40', '56'];
-
 const PROPOSAL_D_SAMPLES: Record<
   UserAvatarSemanticFallbackColor,
   { name: string; lightHex: string; darkHex: string }
@@ -486,25 +484,7 @@ export const ProposalDFallbackPalette: Story = {
             </span>
           </div>
 
-          <div style={{ display: 'grid', gap: 12 }}>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: '140px repeat(4, 64px)',
-                gap: 12,
-                alignItems: 'center',
-                fontSize: 11,
-                color: 'var(--center-channel-color-muted)',
-              }}
-            >
-              <span>Token</span>
-              {PROPOSAL_D_SIZES.map((size) => (
-                <span key={size} style={{ textAlign: 'center' }}>
-                  {size}px
-                </span>
-              ))}
-            </div>
-
+          <div style={{ display: 'grid', gap: 16 }}>
             {FALLBACK_COLORS.map((color) => {
               const sample = PROPOSAL_D_SAMPLES[color];
               const hex = isDark ? sample.darkHex : sample.lightHex;
@@ -513,9 +493,9 @@ export const ProposalDFallbackPalette: Story = {
                   key={color}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '140px repeat(4, 64px)',
+                    gridTemplateColumns: '120px minmax(0, 1fr)',
                     gap: 12,
-                    alignItems: 'center',
+                    alignItems: 'start',
                   }}
                 >
                   <div style={{ display: 'grid', gap: 2 }}>
@@ -531,19 +511,35 @@ export const ProposalDFallbackPalette: Story = {
                       {hex}
                     </code>
                   </div>
-                  {PROPOSAL_D_SIZES.map((size) => (
-                    <div
-                      key={size}
-                      style={{ display: 'flex', justifyContent: 'center' }}
-                    >
-                      <UserAvatar
-                        alt={sample.name}
-                        name={sample.name}
-                        fallbackColor={color}
-                        size={size}
-                      />
-                    </div>
-                  ))}
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: 12,
+                      alignItems: 'flex-end',
+                    }}
+                  >
+                    {IMAGE_SIZES.map((size) => (
+                      <div
+                        key={size}
+                        style={{
+                          display: 'grid',
+                          justifyItems: 'center',
+                          gap: 4,
+                          fontSize: 10,
+                          color: 'var(--center-channel-color-muted)',
+                        }}
+                      >
+                        <UserAvatar
+                          alt={sample.name}
+                          name={sample.name}
+                          fallbackColor={color}
+                          size={size}
+                        />
+                        <span>{size}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               );
             })}
