@@ -86,7 +86,6 @@ const STATUS_SIZES: UserAvatarSize[] = [
   '120',
   '128',
 ];
-const PALETTE_SIZES: UserAvatarSize[] = ['32', '36', '40', '48', '50', '56'];
 const STATUSES = ['online', 'away', 'do-not-disturb', 'offline'] as const;
 const FALLBACK_COLORS: UserAvatarSemanticFallbackColor[] = [
   'pink',
@@ -334,166 +333,142 @@ export const FallbackPalette: Story = {
   parameters: {
     controls: { disable: true },
   },
-  render: () => {
-    const renderThemePanel = (theme: 'denim' | 'onyx', heading: string) => {
-      const isDark = theme === 'onyx';
-      return (
-        <section
-          data-theme={theme}
-          style={{
-            backgroundColor: 'var(--center-channel-bg)',
-            color: 'var(--center-channel-color)',
-            border: '1px solid rgba(var(--center-channel-color-rgb), 0.16)',
-            borderRadius: 12,
-            padding: 20,
-            display: 'grid',
-            gap: 20,
-          }}
-        >
-          <div style={{ display: 'grid', gap: 4 }}>
-            <strong style={{ fontSize: 15 }}>{heading}</strong>
-            <span
-              style={{
-                fontSize: 12,
-                color: 'var(--center-channel-color-muted)',
-              }}
-            >
-              Initials token: <code>--avatar-fallback-color</code> (
-              {isDark ? '#090a0b' : '#ffffff'})
-            </span>
-          </div>
+  render: (_args, context) => {
+    const theme = (context.globals.theme as string | undefined) ?? 'denim';
+    const isDark = theme === 'onyx' || theme === 'indigo';
 
-          <div style={{ display: 'grid', gap: 16 }}>
-            {FALLBACK_COLORS.map((color) => {
-              const sample = FALLBACK_SAMPLES[color];
-              const hex = isDark ? sample.darkHex : sample.lightHex;
-              return (
+    return (
+      <section
+        style={{
+          color: 'var(--center-channel-color)',
+          display: 'grid',
+          gap: 20,
+        }}
+      >
+        <div style={{ display: 'grid', gap: 4 }}>
+          <span
+            style={{
+              fontSize: 12,
+              color: 'var(--center-channel-color-muted)',
+            }}
+          >
+            Initials token: <code>--avatar-fallback-color</code> (
+            {isDark ? '#090a0b' : '#ffffff'})
+          </span>
+        </div>
+
+        <div style={{ display: 'grid', gap: 16 }}>
+          {FALLBACK_COLORS.map((color) => {
+            const sample = FALLBACK_SAMPLES[color];
+            const hex = isDark ? sample.darkHex : sample.lightHex;
+            return (
+              <div
+                key={color}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '120px minmax(0, 1fr)',
+                  gap: 12,
+                  alignItems: 'start',
+                }}
+              >
+                <div style={{ display: 'grid', gap: 2 }}>
+                  <span style={{ fontSize: 13, fontWeight: 600 }}>{color}</span>
+                  <code
+                    style={{
+                      fontSize: 11,
+                      color: 'var(--center-channel-color-muted)',
+                    }}
+                  >
+                    {hex}
+                  </code>
+                </div>
                 <div
-                  key={color}
                   style={{
-                    display: 'grid',
-                    gridTemplateColumns: '120px minmax(0, 1fr)',
+                    display: 'flex',
+                    flexWrap: 'wrap',
                     gap: 12,
-                    alignItems: 'start',
+                    alignItems: 'flex-end',
                   }}
                 >
-                  <div style={{ display: 'grid', gap: 2 }}>
-                    <span style={{ fontSize: 13, fontWeight: 600 }}>
-                      {color}
-                    </span>
-                    <code
+                  {IMAGE_SIZES.map((size) => (
+                    <div
+                      key={size}
                       style={{
-                        fontSize: 11,
+                        display: 'grid',
+                        justifyItems: 'center',
+                        gap: 4,
+                        fontSize: 10,
                         color: 'var(--center-channel-color-muted)',
                       }}
                     >
-                      {hex}
-                    </code>
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      gap: 12,
-                      alignItems: 'flex-end',
-                    }}
-                  >
-                    {PALETTE_SIZES.map((size) => (
-                      <div
-                        key={size}
-                        style={{
-                          display: 'grid',
-                          justifyItems: 'center',
-                          gap: 4,
-                          fontSize: 10,
-                          color: 'var(--center-channel-color-muted)',
-                        }}
-                      >
-                        <UserAvatar
-                          alt={sample.name}
-                          name={sample.name}
-                          fallbackColor={color}
-                          size={size}
-                        />
-                        <span>{size}</span>
-                      </div>
-                    ))}
-                  </div>
+                      <UserAvatar
+                        alt={sample.name}
+                        name={sample.name}
+                        fallbackColor={color}
+                        size={size}
+                      />
+                      <span>{size}</span>
+                    </div>
+                  ))}
                 </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div style={{ display: 'grid', gap: 10 }}>
+          <span style={{ fontSize: 12, fontWeight: 600 }}>
+            Side-by-side with US Classification Marking banners (OKLab ΔE ≥ 10)
+          </span>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+              gap: 8,
+            }}
+          >
+            {CLASSIFICATION_MARKINGS.map((marking) => (
+              <div
+                key={marking.label}
+                style={{
+                  backgroundColor: marking.bg,
+                  color: marking.fg,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: '0.06em',
+                  textAlign: 'center',
+                  padding: '6px 10px',
+                  borderRadius: 4,
+                }}
+              >
+                {marking.label}
+              </div>
+            ))}
+          </div>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 12,
+              alignItems: 'center',
+              paddingTop: 4,
+            }}
+          >
+            {FALLBACK_COLORS.map((color) => {
+              const sample = FALLBACK_SAMPLES[color];
+              return (
+                <UserAvatar
+                  key={color}
+                  alt={sample.name}
+                  name={sample.name}
+                  fallbackColor={color}
+                  size="40"
+                />
               );
             })}
           </div>
-
-          <div style={{ display: 'grid', gap: 10 }}>
-            <span style={{ fontSize: 12, fontWeight: 600 }}>
-              Side-by-side with US Classification Marking banners (OKLab ΔE ≥
-              10)
-            </span>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
-                gap: 8,
-              }}
-            >
-              {CLASSIFICATION_MARKINGS.map((marking) => (
-                <div
-                  key={marking.label}
-                  style={{
-                    backgroundColor: marking.bg,
-                    color: marking.fg,
-                    fontSize: 11,
-                    fontWeight: 700,
-                    letterSpacing: '0.06em',
-                    textAlign: 'center',
-                    padding: '6px 10px',
-                    borderRadius: 4,
-                  }}
-                >
-                  {marking.label}
-                </div>
-              ))}
-            </div>
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: 12,
-                alignItems: 'center',
-                paddingTop: 4,
-              }}
-            >
-              {FALLBACK_COLORS.map((color) => {
-                const sample = FALLBACK_SAMPLES[color];
-                return (
-                  <UserAvatar
-                    key={color}
-                    alt={sample.name}
-                    name={sample.name}
-                    fallbackColor={color}
-                    size="40"
-                  />
-                );
-              })}
-            </div>
-          </div>
-        </section>
-      );
-    };
-
-    return (
-      <div style={{ display: 'grid', gap: 24 }}>
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))',
-            gap: 24,
-          }}
-        >
-          {renderThemePanel('denim', 'Light Theme (Denim — #ffffff)')}
-          {renderThemePanel('onyx', 'Dark Theme (Onyx — #191b1f)')}
         </div>
-      </div>
+      </section>
     );
   },
 };
