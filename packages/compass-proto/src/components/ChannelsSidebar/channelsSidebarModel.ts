@@ -16,6 +16,7 @@ export type ChannelsSidebarItemModel = Omit<
     | 'leadingVisual'
     | 'active'
     | 'status'
+    | 'callActive'
     | 'mentionCount'
     | 'memberCount'
     | 'avatarSrc'
