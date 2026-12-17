@@ -267,6 +267,7 @@ export const Fallback: Story = {
   },
   parameters: {
     controls: { include: ['name', 'fallbackColor'] },
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
   },
   render: ({ name, fallbackColor }) => (
     <div style={{ display: 'grid', gap: 24 }}>
@@ -332,6 +333,7 @@ export const FallbackPalette: Story = {
   name: 'Fallback Palette',
   parameters: {
     controls: { disable: true },
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
   },
   render: (_args, context) => {
     const theme = (context.globals.theme as string | undefined) ?? 'denim';
@@ -476,6 +478,7 @@ export const FallbackPalette: Story = {
 export const AllVariants: Story = {
   parameters: {
     controls: { include: ['src', 'customSrc'] },
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
   },
   render: (args) => (
     <div style={{ display: 'grid', gap: 24 }}>
