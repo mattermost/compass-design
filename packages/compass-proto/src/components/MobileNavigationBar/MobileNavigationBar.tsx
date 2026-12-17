@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import ArrowBackIosIcon from '@mattermost/compass-icons/components/arrow-back-ios';
 import ChevronRightIcon from '@mattermost/compass-icons/components/chevron-right';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
-import MagnifyIcon from '@mattermost/compass-icons/components/magnify';
+import PhoneIcon from '@mattermost/compass-icons/components/phone';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
 import { MentionBadge } from '@mattermost/compass-ui/components/mention-badge';
@@ -24,7 +24,7 @@ export interface MobileNavigationBarProps {
   customStatusText?: string;
   onBackClick?: () => void;
   onTitleClick?: () => void;
-  onSearchClick?: () => void;
+  onCallClick?: () => void;
   onMoreClick?: () => void;
   className?: string;
 }
@@ -48,7 +48,7 @@ export default function MobileNavigationBar({
   customStatusText,
   onBackClick,
   onTitleClick,
-  onSearchClick,
+  onCallClick,
   onMoreClick,
   className = '',
 }: MobileNavigationBarProps) {
@@ -151,11 +151,11 @@ export default function MobileNavigationBar({
 
         <div className={styles['mobile-navigation-bar__right']}>
           <IconButton
-            aria-label="Search"
+            aria-label="Start call"
             size="medium"
             style="inverted"
-            onClick={onSearchClick}
-            icon={<Icon size="20" glyph={<MagnifyIcon />} />}
+            onClick={onCallClick}
+            icon={<Icon glyph={<PhoneIcon />} />}
           />
           <IconButton
             aria-label="More options"
