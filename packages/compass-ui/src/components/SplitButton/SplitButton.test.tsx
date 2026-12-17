@@ -460,4 +460,22 @@ describe('SplitIconButton', () => {
     expect(buttonGroupRef.current?.getAttribute('role')).toBe('group');
     expect(iconGroupRef.current?.getAttribute('role')).toBe('group');
   });
+
+  it('suppresses trailingIcon on a Button inside SplitButton', () => {
+    const { container } = render(
+      <SplitButton aria-label="Start call actions">
+        <Button
+          leadingIcon={<span data-testid="leading-icon" />}
+          trailingIcon={<span data-testid="trailing-icon" />}
+        >
+          Start call
+        </Button>
+        <SplitButtonTrigger aria-label="More call options" />
+      </SplitButton>,
+    );
+    expect(
+      container.querySelector('[data-testid="leading-icon"]'),
+    ).toBeTruthy();
+    expect(container.querySelector('[data-testid="trailing-icon"]')).toBeNull();
+  });
 });

@@ -28,19 +28,49 @@ export type UserAvatarSize =
   | '120'
   | '128';
 
-/** Figma User Avatar Fallback colour variants. */
-export type UserAvatarFallbackColor =
+/**
+ * Twelve theme-aware fallback palette colours.
+ * Picked by the deterministic name hash when `fallbackColor` is omitted.
+ */
+export const USER_AVATAR_FALLBACK_COLORS = [
+  'teal',
+  'lagoon',
+  'jade',
+  'cornflower',
+  'violet',
+  'fuchsia',
+  'berry',
+  'pink',
+  'caramel',
+  'ochre',
+  'bark',
+  'neutral',
+] as const;
+
+/** Fallback palette colour variants. */
+export type UserAvatarSemanticFallbackColor =
+  (typeof USER_AVATAR_FALLBACK_COLORS)[number];
+
+/**
+ * Legacy fallback colour names kept for backwards compatibility; each maps to
+ * one of the twelve fallback palette tokens in CSS.
+ * @deprecated Use `UserAvatarSemanticFallbackColor` or omit `fallbackColor` for automatic hashing.
+ */
+export type LegacyUserAvatarFallbackColor =
   | 'red'
   | 'purple'
-  | 'neutral'
   | 'charcoal'
   | 'indigo'
-  | 'teal'
   | 'blue'
   | 'cyan'
   | 'yellow'
   | 'green'
   | 'orange';
+
+/** User Avatar Fallback colour variants. */
+export type UserAvatarFallbackColor =
+  | UserAvatarSemanticFallbackColor
+  | LegacyUserAvatarFallbackColor;
 
 export interface UserAvatarProps extends Omit<
   ImgHTMLAttributes<HTMLImageElement>,
@@ -76,21 +106,6 @@ export interface UserAvatarProps extends Omit<
   statusLabel?: string;
 }
 
-/** Colours picked by the name hash when `fallbackColor` is not set. */
-const FALLBACK_COLORS: readonly UserAvatarFallbackColor[] = [
-  'red',
-  'purple',
-  'neutral',
-  'blue',
-  'cyan',
-  'yellow',
-  'green',
-  'orange',
-  'charcoal',
-  'indigo',
-  'teal',
-];
-
 /**
  * Map UserAvatar size to StatusBadge size (Figma scale). Avatars under 20px (`12`, `16`) have no
  * status badge. 20–28px use the smallest badge (`xx-small`), 32–40px use `x-small`, 48–72px use
@@ -119,19 +134,26 @@ const USER_AVATAR_TO_BADGE_SIZE: Record<
   '128': 'large',
 };
 
-function hashFallbackColor(s: string): UserAvatarFallbackColor {
+function hashFallbackColor(s: string): UserAvatarSemanticFallbackColor {
   let h = 0;
   for (let i = 0; i < s.length; i++) {
     h = (h * 31 + s.charCodeAt(i)) | 0;
   }
-  return FALLBACK_COLORS[Math.abs(h) % FALLBACK_COLORS.length];
+  return USER_AVATAR_FALLBACK_COLORS[
+    Math.abs(h) % USER_AVATAR_FALLBACK_COLORS.length
+  ]!;
 }
 
 function getInitials(name: string): string {
   const trimmed = name.trim();
   if (!trimmed) return '';
-  const firstName = trimmed.split(/\s+/)[0]!;
-  return firstName[0]!.toUpperCase() + (firstName[1]?.toLowerCase() ?? '');
+  const parts = trimmed.split(/\s+/);
+  if (parts.length >= 2) {
+    const first = Array.from(parts[0]!)[0] ?? '';
+    const last = Array.from(parts[parts.length - 1]!)[0] ?? '';
+    return (first + last).toUpperCase();
+  }
+  return Array.from(parts[0]!).slice(0, 2).join('').toUpperCase();
 }
 
 /**
@@ -158,6 +180,7 @@ const UserAvatar = forwardRef<HTMLDivElement, UserAvatarProps>(
   ) {
     // The src that failed to load; a new src is tried again.
     const [failedSrc, setFailedSrc] = useState<string>();
+
     const sizeClass = styles[`user-avatar--size-${toKebab(size)}`];
     const rootClass = [styles['user-avatar'], sizeClass, className]
       .filter(Boolean)
