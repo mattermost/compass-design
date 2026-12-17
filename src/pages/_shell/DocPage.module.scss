@@ -129,7 +129,8 @@
     margin-bottom: var(--spacing-m);
   }
 
-  p:not([class]) {
+  p:not([class]),
+  > div:not([class]) {
     margin-bottom: var(--spacing-m);
   }
 
