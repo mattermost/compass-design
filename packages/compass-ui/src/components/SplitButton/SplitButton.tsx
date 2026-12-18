@@ -28,8 +28,13 @@ export interface SplitButtonProps extends HTMLAttributes<HTMLDivElement> {
   destructive?: boolean;
   /** Disables every segment in the split button. Default: `false`. */
   disabled?: boolean;
-  /** Shows a loading spinner on the primary `Button` and disables the trigger. Default: `false`. */
+  /** Shows a loading spinner on the primary `Button`. Default: `false`. */
   loading?: boolean;
+  /**
+   * When true, disables the `SplitButtonTrigger` while the primary action is
+   * loading (via group `loading` or child `loading`). Default: `false`.
+   */
+  disableTriggerWhileLoading?: boolean;
   /** Segments — typically a `<Button>` followed by a `<SplitButtonTrigger>`. */
   children: ReactNode;
 }
@@ -49,6 +54,7 @@ const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(
       destructive = false,
       disabled = false,
       loading = false,
+      disableTriggerWhileLoading = false,
       className,
       children,
       ...rest
@@ -56,7 +62,9 @@ const SplitButton = forwardRef<HTMLDivElement, SplitButtonProps>(
     ref,
   ) {
     const [childLoading, setChildLoading] = useState(false);
-    const isGroupDisabled = Boolean(disabled || loading || childLoading);
+    const isGroupDisabled = Boolean(
+      disabled || (disableTriggerWhileLoading && (loading || childLoading)),
+    );
 
     const ctx = useMemo<SplitButtonContextValue>(
       () => ({

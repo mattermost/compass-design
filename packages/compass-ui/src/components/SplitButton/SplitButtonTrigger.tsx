@@ -69,6 +69,8 @@ const SplitButtonTrigger = forwardRef<
 ) {
   const splitCtx = useSplitButtonContext();
   const isDisabled = Boolean(disabled || splitCtx?.triggerDisabled);
+  const isAriaDisabled =
+    rest['aria-disabled'] === true || rest['aria-disabled'] === 'true';
   const resolvedIcon = icon ?? <Icon glyph={<ChevronDownIcon />} />;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -77,7 +79,8 @@ const SplitButtonTrigger = forwardRef<
       !event.defaultPrevented &&
       event.key === 'ArrowDown' &&
       !open &&
-      !isDisabled
+      !isDisabled &&
+      !isAriaDisabled
     ) {
       event.preventDefault();
       event.currentTarget.click();

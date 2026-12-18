@@ -10,10 +10,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 - **Avatar fallback palette tokens (`--avatar-fallback-teal`, `--avatar-fallback-lagoon`, `--avatar-fallback-jade`, `--avatar-fallback-cornflower`, `--avatar-fallback-violet`, `--avatar-fallback-fuchsia`, `--avatar-fallback-berry`, `--avatar-fallback-pink`, `--avatar-fallback-caramel`, `--avatar-fallback-ochre`, `--avatar-fallback-bark`, `--avatar-fallback-neutral`, `--avatar-fallback-color`):** theme-aware palette tokens (light defaults in `tokens.scss`, light/dark theme overrides in `themes.scss`) with widened lightness variety across twelve hues, OKLab ΔE `≥ 10` from all six US classification markings, and pairwise CVD separation across normal, deuteranopia, and tritanopia vision. Under protanopia, `cornflower` and `pink` are a documented exception (OKLab ΔE 5.99, below the 7.25 target).
 - **`USER_AVATAR_FALLBACK_COLORS` export:** ordered list of the twelve fallback palette token keys.
+- **`SplitButton` and `SplitIconButton` `disableTriggerWhileLoading` ([#454](https://github.com/mattermost/compass-design/issues/454)):** optional boolean (default `false`) to opt into disabling `SplitButtonTrigger` while the primary segment is loading. Default markup is unchanged.
 
 ### Changed
 
 - **`UserAvatar` fallback colours and initials:** deterministic name hashing now selects from the twelve fallback palette tokens (`teal`, `lagoon`, `jade`, `cornflower`, `violet`, `fuchsia`, `berry`, `pink`, `caramel`, `ochre`, `bark`, `neutral`) with opaque `--avatar-fallback-color` initials (`#ffffff` on light fills, `#090a0b` on dark fills) instead of `rgba(255, 255, 255, 0.92)`. Legacy `fallbackColor` values (`red`, `purple`, `charcoal`, `indigo`, `blue`, `cyan`, `yellow`, `green`, `orange`) remain accepted for backwards compatibility and map to the nearest safe palette token in CSS. Default markup changes only in the fallback colour modifier class.
+
+### Fixed
+
+- **`Button`, `IconButton`, `SplitButton`, `SplitIconButton`, and `SplitButtonTrigger` loading focus and `aria-disabled` styling ([#454](https://github.com/mattermost/compass-design/issues/454)):** `loading` on `Button` and `IconButton` now uses `aria-disabled="true"`, `aria-busy="true"`, and click suppression instead of native `disabled` so keyboard focus stays on the button; only an explicit `disabled` prop sets native `disabled`. A loading primary inside `SplitButton` or `SplitIconButton` no longer disables `SplitButtonTrigger` by default (opt in via `disableTriggerWhileLoading`). `Button`, `IconButton`, and `SplitButtonTrigger` now style `[aria-disabled='true']` like `:disabled`, including hover/active guards. Default (non-loading) markup is unchanged.
 
 ## [0.1.0-alpha.38] - 2026-12-14
 
