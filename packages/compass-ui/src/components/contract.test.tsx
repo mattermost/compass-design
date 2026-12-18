@@ -30,6 +30,7 @@ import SplitButtonTrigger from './SplitButton/SplitButtonTrigger';
 import SplitIconButton from './SplitButton/SplitIconButton';
 import Tabs from './Tabs/Tabs';
 import ChannelSidebarItem from './ChannelSidebarItem/ChannelSidebarItem';
+import Chip from './Chip/Chip';
 import Tag from './Tag/Tag';
 import TextInput from './TextInput/TextInput';
 import TileButton from './TileButton/TileButton';
@@ -49,6 +50,7 @@ const ROOT_CASES: Record<string, (attrs: RootAttrs) => ReactElement> = {
     </TourPoint>
   ),
   EmptyState: (a) => <EmptyState title="Nothing here" {...a} />,
+  Chip: (a) => <Chip {...a}>Design</Chip>,
   Tag: (a) => <Tag label="Beta" {...a} />,
   RightSidebarHeader: (a) => <RightSidebarHeader title="Thread" {...a} />,
   Modal: (a) => (
