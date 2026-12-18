@@ -5,6 +5,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--spacing-xxxxs);
   border-radius: var(--radius-m);
   font-family: var(--font-family-body);
   font-weight: var(--font-weight-semibold);
@@ -13,6 +14,12 @@
   // Default location: Sidebar
   background-color: var(--mention-bg);
   color: var(--mention-color);
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
 
   // ---------------------------------------------------------------------------
   // Size modifiers (Figma: Small, Medium, Large)
@@ -67,6 +74,11 @@
 
   &--location-channel {
     background-color: var(--button-bg);
+    color: var(--button-color);
+  }
+
+  &--urgent {
+    background-color: var(--dnd-indicator, var(--color-danger));
     color: var(--button-color);
   }
 }
