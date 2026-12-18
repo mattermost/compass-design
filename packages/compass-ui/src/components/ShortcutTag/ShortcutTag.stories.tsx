@@ -4,7 +4,7 @@ import ShortcutTag, { ShortcutTagGroup } from './ShortcutTag';
 import type { ShortcutTagLocation, ShortcutTagSize } from './ShortcutTag';
 
 const SIZES: ShortcutTagSize[] = ['small', 'medium', 'large'];
-const LOCATIONS: ShortcutTagLocation[] = ['default', 'tooltips'];
+const LOCATIONS: ShortcutTagLocation[] = ['default', 'tooltips', 'inverted'];
 
 const meta = {
   title: 'Components/Status Indicators/Shortcut Tag',

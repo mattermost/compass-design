@@ -8,11 +8,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Added
 
+- **`ShortcutTag` and `ShortcutTagGroup` `location="inverted"`, `ref` forwarding, and HTML attribute pass-through:** added the `'inverted'` location variant (solid `--center-channel-color` background with `--center-channel-bg` text for high-contrast keycaps such as shortcut modals), `forwardRef` to the `<kbd>` / `<span>` root, and `HTMLAttributes` (`...rest`) pass-through. Default markup is unchanged.
 - **Avatar fallback palette tokens (`--avatar-fallback-teal`, `--avatar-fallback-lagoon`, `--avatar-fallback-jade`, `--avatar-fallback-cornflower`, `--avatar-fallback-violet`, `--avatar-fallback-fuchsia`, `--avatar-fallback-berry`, `--avatar-fallback-pink`, `--avatar-fallback-caramel`, `--avatar-fallback-ochre`, `--avatar-fallback-bark`, `--avatar-fallback-neutral`, `--avatar-fallback-color`):** theme-aware palette tokens (light defaults in `tokens.scss`, light/dark theme overrides in `themes.scss`) with widened lightness variety across twelve hues, OKLab ΔE `≥ 10` from all six US classification markings, and pairwise CVD separation across normal, deuteranopia, and tritanopia vision. Under protanopia, `cornflower` and `pink` are a documented exception (OKLab ΔE 5.99, below the 7.25 target).
 - **`USER_AVATAR_FALLBACK_COLORS` export:** ordered list of the twelve fallback palette token keys.
 
 ### Changed
 
+- **`ShortcutTag` `label` and `ShortcutTagGroup` `labels`:** widened from `string` / `string[]` to `ReactNode` / `ReactNode[]` so translated nodes (such as `<FormattedMessage />`) can be passed directly. Default markup is unchanged.
 - **`UserAvatar` fallback colours and initials:** deterministic name hashing now selects from the twelve fallback palette tokens (`teal`, `lagoon`, `jade`, `cornflower`, `violet`, `fuchsia`, `berry`, `pink`, `caramel`, `ochre`, `bark`, `neutral`) with opaque `--avatar-fallback-color` initials (`#ffffff` on light fills, `#090a0b` on dark fills) instead of `rgba(255, 255, 255, 0.92)`. Legacy `fallbackColor` values (`red`, `purple`, `charcoal`, `indigo`, `blue`, `cyan`, `yellow`, `green`, `orange`) remain accepted for backwards compatibility and map to the nearest safe palette token in CSS. Default markup changes only in the fallback colour modifier class.
 
 ## [0.1.0-alpha.38] - 2026-12-14

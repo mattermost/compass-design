@@ -1,13 +1,20 @@
+import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
+import { mergeClassNames } from '@/utils/props';
 import styles from './ShortcutTag.module.scss';
 
 export type ShortcutTagSize = 'small' | 'medium' | 'large';
-export type ShortcutTagLocation = 'default' | 'tooltips';
+export type ShortcutTagLocation = 'default' | 'tooltips' | 'inverted';
 
-export type ShortcutTagProps = {
-  /** Key label (e.g. `⌘`, `Shift`, `K`). */
-  label: string;
+export type ShortcutTagProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
+  /** Key label (e.g. `⌘`, `Shift`, `K`). Accepts translated nodes (e.g. `<FormattedMessage/>`). */
+  label: ReactNode;
   size?: ShortcutTagSize;
-  /** Default for menus and light surfaces; Tooltips for dark overlays. */
+  /**
+   * Surface/emphasis variant. Default: `'default'`.
+   * - `'default'` for menus, inline content, and light surfaces
+   * - `'tooltips'` for dark tooltip overlays
+   * - `'inverted'` for solid high-contrast keycaps (`--center-channel-color` fill with `--center-channel-bg` text)
+   */
   location?: ShortcutTagLocation;
   className?: string;
 };
@@ -21,6 +28,7 @@ const SIZE_CLASS: Record<ShortcutTagSize, string> = {
 const LOCATION_CLASS: Record<ShortcutTagLocation, string> = {
   default: styles['shortcut-tag__key--location-default'],
   tooltips: styles['shortcut-tag__key--location-tooltips'],
+  inverted: styles['shortcut-tag__key--location-inverted'],
 };
 
 /**
@@ -28,48 +36,58 @@ const LOCATION_CLASS: Record<ShortcutTagLocation, string> = {
  *
  * @see Figma Shortcut Tag (Source: xkm54Q9IQcyo3c0pGeNIMH)
  */
-export default function ShortcutTag({
-  label,
-  size = 'small',
-  location = 'default',
-  className = '',
-}: ShortcutTagProps) {
-  const rootClass = [
-    styles['shortcut-tag__key'],
-    SIZE_CLASS[size],
-    LOCATION_CLASS[location],
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+const ShortcutTag = forwardRef<HTMLElement, ShortcutTagProps>(
+  function ShortcutTag(
+    { label, size = 'small', location = 'default', className, ...rest },
+    ref,
+  ) {
+    const rootClass = mergeClassNames(
+      styles['shortcut-tag__key'],
+      SIZE_CLASS[size],
+      LOCATION_CLASS[location],
+      className,
+    );
 
-  return <kbd className={rootClass}>{label}</kbd>;
-}
+    return (
+      <kbd {...rest} ref={ref} className={rootClass}>
+        {label}
+      </kbd>
+    );
+  },
+);
 
-export type ShortcutTagGroupProps = {
-  /** Individual key labels (e.g. `['Ctrl', 'K']`). */
-  labels: string[];
+export default ShortcutTag;
+
+export type ShortcutTagGroupProps = Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  'children'
+> & {
+  /** Individual key labels (e.g. `['Ctrl', 'K']`). Accepts translated nodes. */
+  labels: ReactNode[];
   size?: ShortcutTagSize;
   location?: ShortcutTagLocation;
   className?: string;
 };
 
 /** Inline row of shortcut tags for prose and notice copy. */
-export function ShortcutTagGroup({
-  labels,
-  size = 'small',
-  location = 'default',
-  className = '',
-}: ShortcutTagGroupProps) {
-  const groupClass = [styles['shortcut-tag-group'], className]
-    .filter(Boolean)
-    .join(' ');
+export const ShortcutTagGroup = forwardRef<
+  HTMLSpanElement,
+  ShortcutTagGroupProps
+>(function ShortcutTagGroup(
+  { labels, size = 'small', location = 'default', className, ...rest },
+  ref,
+) {
+  const groupClass = mergeClassNames(styles['shortcut-tag-group'], className);
 
   return (
-    <span className={groupClass}>
+    <span {...rest} ref={ref} className={groupClass}>
       {labels.map((label, index) => (
         <ShortcutTag
-          key={`${label}-${index}`}
+          key={
+            typeof label === 'string' || typeof label === 'number'
+              ? `${label}-${index}`
+              : index
+          }
           label={label}
           size={size}
           location={location}
@@ -77,4 +95,4 @@ export function ShortcutTagGroup({
       ))}
     </span>
   );
-}
+});
