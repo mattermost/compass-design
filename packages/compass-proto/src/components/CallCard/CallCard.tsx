@@ -91,7 +91,13 @@ export default function CallCard({
     ) : null;
   } else if (state === 'calling') {
     right = onCancel ? (
-      <Button emphasis="primary" destructive size="medium" onClick={onCancel}>
+      <Button
+        emphasis="primary"
+        destructive
+        size="medium"
+        leadingIcon={<Icon size="16" glyph={<PhoneHangupIcon />} />}
+        onClick={onCancel}
+      >
         {cancelLabel}
       </Button>
     ) : null;
