@@ -2,7 +2,11 @@ import { useState, type ReactNode } from 'react';
 import { Button } from '@mattermost/compass-ui/components/button';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { TeamAvatar } from '@mattermost/compass-ui/components/team-avatar';
-import { MobileBottomSheet, MobileMenuItem } from '@mattermost/compass-proto';
+import {
+  DeviceFrame,
+  MobileBottomSheet,
+  MobileMenuItem,
+} from '@mattermost/compass-proto';
 import AccountOutlineIcon from '@mattermost/compass-icons/components/account-outline';
 import BellOutlineIcon from '@mattermost/compass-icons/components/bell-outline';
 import CameraOutlineIcon from '@mattermost/compass-icons/components/camera-outline';
@@ -11,7 +15,6 @@ import EmoticonHappyOutlineIcon from '@mattermost/compass-icons/components/emoti
 import FolderOutlineIcon from '@mattermost/compass-icons/components/folder-outline';
 import ImageOutlineIcon from '@mattermost/compass-icons/components/image-outline';
 import VideoOutlineIcon from '@mattermost/compass-icons/components/video-outline';
-import DeviceFrame from '@/components/layout/DeviceFrame';
 import avatarStaffTeam from '@/assets/avatars/Staff Team.png';
 import styles from './mobile-bottom-sheet.specimen.module.scss';
 
