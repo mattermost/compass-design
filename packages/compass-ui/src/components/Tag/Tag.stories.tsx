@@ -15,10 +15,11 @@ const TYPES: TagType[] = [
   'info',
   'info-dim',
   'danger',
+  'danger-dim',
   'success',
   'warning',
 ];
-const SIZES: TagSize[] = ['x-small', 'small'];
+const SIZES: TagSize[] = ['x-small', 'xs-plus', 'small'];
 const CASINGS: TagCasing[] = ['title-case', 'all-caps'];
 
 type TagStoryArgs = Omit<TagProps, 'leadingIcon'> & {
