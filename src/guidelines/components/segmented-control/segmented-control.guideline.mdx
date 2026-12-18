@@ -85,12 +85,19 @@ default text color. Unselected labels are quieter.
 
 <Divider />
 
-## Sizes
+## Sizes and variants
 
 Small is the default. It uses the same label size and icon size as a small
 [Button](/components/button). Medium uses the same label size and icon size
 as a medium Button. Pass `size="medium"` when the control sits with medium
 type.
+
+- **Icon-only** — omit `label` and supply `icon` with an `aria-label` on
+  each option for compact square toggles (such as switching between preview
+  and raw code). Pair icon-only segments with a host tooltip via
+  `renderOption` so pointer users can see the name too.
+- **Inverted** — pass `appearance="inverted"` on dark chrome surfaces such
+  as media headers or sidebars.
 
 <Divider />
 
