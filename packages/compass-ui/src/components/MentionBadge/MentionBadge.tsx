@@ -1,3 +1,7 @@
+import { forwardRef } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
+import type { IconSize } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import { toKebab } from '@/utils/string';
 import styles from './MentionBadge.module.scss';
 
@@ -11,7 +15,13 @@ export type MentionBadgeLocation =
 /** Figma Mention Badge size. */
 export type MentionBadgeSize = 'small' | 'medium' | 'large';
 
-export interface MentionBadgeProps {
+const MENTION_BADGE_ICON_SIZE: Record<MentionBadgeSize, IconSize> = {
+  small: '10',
+  medium: '12',
+  large: '12',
+};
+
+export interface MentionBadgeProps extends HTMLAttributes<HTMLSpanElement> {
   /** Optional CSS class name. */
   className?: string;
   /** Mention count. Displays as-is up to 99; shows "99+" above that. */
@@ -20,6 +30,10 @@ export interface MentionBadgeProps {
   location?: MentionBadgeLocation;
   /** Size variant. Figma: Size. Default: Small. */
   size?: MentionBadgeSize;
+  /** Highlights the badge with urgent styling. Default: false. */
+  urgent?: boolean;
+  /** Optional leading icon — pass `<Icon glyph={<SomeIcon />} />`; MentionBadge provides the correct size via context (`"10"` for small, `"12"` for medium and large). */
+  leadingIcon?: ReactNode;
   /** Accessible name. Default: `{count} mention(s)`. */
   formatLabel?: (count: number) => string;
 }
@@ -33,31 +47,59 @@ const defaultFormatMentionLabel = (count: number) =>
  * such as thread rows — small, high-contrast pills that pull the eye without dominating the
  * row.
  */
-export default function MentionBadge({
-  className = '',
-  count,
-  location = 'sidebar',
-  size = 'small',
-  formatLabel = defaultFormatMentionLabel,
-}: MentionBadgeProps) {
-  const displayText = count > 99 ? '99+' : String(count);
-  const digitCount = displayText.length; // 1, 2, or 3 (for "99+")
+const MentionBadge = forwardRef<HTMLSpanElement, MentionBadgeProps>(
+  function MentionBadge(
+    {
+      className = '',
+      count,
+      location = 'sidebar',
+      size = 'small',
+      urgent = false,
+      leadingIcon,
+      formatLabel = defaultFormatMentionLabel,
+      'aria-label': ariaLabel,
+      ...rest
+    },
+    ref,
+  ) {
+    const displayText = count > 99 ? '99+' : String(count);
+    const digitCount = displayText.length; // 1, 2, or 3 (for "99+")
 
-  const rootClass = [
-    styles['mention-badge'],
-    styles[`mention-badge--size-${toKebab(size)}`],
-    styles[`mention-badge--digits-${digitCount}`],
-    location !== 'sidebar'
-      ? styles[`mention-badge--location-${toKebab(location)}`]
-      : '',
-    className,
-  ]
-    .filter(Boolean)
-    .join(' ');
+    const rootClass = [
+      styles['mention-badge'],
+      styles[`mention-badge--size-${toKebab(size)}`],
+      styles[`mention-badge--digits-${digitCount}`],
+      location !== 'sidebar'
+        ? styles[`mention-badge--location-${toKebab(location)}`]
+        : '',
+      urgent ? styles['mention-badge--urgent'] : '',
+      className,
+    ]
+      .filter(Boolean)
+      .join(' ');
 
-  return (
-    <span className={rootClass} aria-label={formatLabel(count)}>
-      {displayText}
-    </span>
-  );
-}
+    return (
+      <span
+        {...rest}
+        ref={ref}
+        className={rootClass}
+        aria-label={ariaLabel ?? formatLabel(count)}
+      >
+        {leadingIcon && (
+          <span className={styles['mention-badge__icon']} aria-hidden>
+            <IconSlotContext.Provider
+              value={{ size: MENTION_BADGE_ICON_SIZE[size] }}
+            >
+              {leadingIcon}
+            </IconSlotContext.Provider>
+          </span>
+        )}
+        {displayText}
+      </span>
+    );
+  },
+);
+
+MentionBadge.displayName = 'MentionBadge';
+
+export default MentionBadge;

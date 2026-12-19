@@ -1,0 +1,94 @@
+import { createRef } from 'react';
+import { describe, expect, it, vi } from 'vitest';
+import { render } from '@/test-utils/render';
+import Icon from '@/components/Icon/Icon';
+import MentionBadge from './MentionBadge';
+import styles from './MentionBadge.module.scss';
+
+describe('MentionBadge', () => {
+  it('renders count up to 99 and caps above 99 as 99+', () => {
+    const { container, rerender } = render(<MentionBadge count={1} />);
+    const badge = container.querySelector('span');
+    expect(badge?.textContent).toBe('1');
+    expect(badge?.getAttribute('aria-label')).toBe('1 mention');
+
+    rerender(<MentionBadge count={99} />);
+    expect(badge?.textContent).toBe('99');
+    expect(badge?.getAttribute('aria-label')).toBe('99 mentions');
+
+    rerender(<MentionBadge count={120} />);
+    expect(badge?.textContent).toBe('99+');
+    expect(badge?.getAttribute('aria-label')).toBe('120 mentions');
+  });
+
+  it('applies urgent modifier when urgent is true', () => {
+    const { container, rerender } = render(<MentionBadge count={3} />);
+    const badge = container.querySelector('span');
+    expect(badge?.classList.contains(styles['mention-badge--urgent'])).toBe(
+      false,
+    );
+
+    rerender(<MentionBadge count={3} urgent />);
+    expect(badge?.classList.contains(styles['mention-badge--urgent'])).toBe(
+      true,
+    );
+  });
+
+  it('renders leadingIcon with context-provided size and omits wrapper when unset', () => {
+    const { container, rerender } = render(<MentionBadge count={2} />);
+    expect(
+      container.querySelector(`.${styles['mention-badge__icon']}`),
+    ).toBeNull();
+
+    rerender(
+      <MentionBadge
+        count={2}
+        size="small"
+        leadingIcon={<Icon glyph={<svg data-testid="glyph" />} />}
+      />,
+    );
+    const iconWrapper = container.querySelector(
+      `.${styles['mention-badge__icon']}`,
+    );
+    expect(iconWrapper).not.toBeNull();
+    expect(iconWrapper?.getAttribute('aria-hidden')).toBe('true');
+    expect(iconWrapper?.querySelector('[data-testid="glyph"]')).not.toBeNull();
+
+    rerender(
+      <MentionBadge
+        count={2}
+        size="medium"
+        leadingIcon={<Icon glyph={<svg data-testid="glyph" />} />}
+      />,
+    );
+    expect(container.querySelector('[data-testid="glyph"]')).not.toBeNull();
+  });
+
+  it('forwards ref to the root <span> element', () => {
+    const ref = createRef<HTMLSpanElement>();
+    render(<MentionBadge ref={ref} count={5} />);
+    expect(ref.current).toBeInstanceOf(HTMLSpanElement);
+    expect(ref.current?.textContent).toBe('5');
+  });
+
+  it('passes through HTML attributes such as id, data-testid, and event handlers', () => {
+    const onMouseEnter = vi.fn();
+    const { container } = render(
+      <MentionBadge
+        count={4}
+        id="unreadMentions"
+        data-testid="scheduled-post-badge"
+        onMouseEnter={onMouseEnter}
+      />,
+    );
+    const badge = container.querySelector('span');
+    expect(badge?.id).toBe('unreadMentions');
+    expect(badge?.getAttribute('data-testid')).toBe('scheduled-post-badge');
+    badge?.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+    expect(onMouseEnter).toHaveBeenCalledTimes(1);
+  });
+
+  it('sets displayName', () => {
+    expect(MentionBadge.displayName).toBe('MentionBadge');
+  });
+});

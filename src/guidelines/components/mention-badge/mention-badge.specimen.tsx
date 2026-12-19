@@ -1,3 +1,5 @@
+import PencilOutlineIcon from '@mattermost/compass-icons/components/pencil-outline';
+import { Icon } from '@mattermost/compass-ui/components/icon';
 import { MentionBadge } from '@mattermost/compass-ui/components/mention-badge';
 import styles from '@/styles/library-demo/components.module.scss';
 
@@ -88,6 +90,39 @@ export default function MentionBadgeLibrary() {
           <MentionBadge count={1} location="icon-button" size="large" />
           <MentionBadge count={22} location="icon-button" size="large" />
           <MentionBadge count={100} location="icon-button" size="large" />
+        </div>
+        <div
+          className={`${styles['components__button-row']} ${styles['components__button-row--inverted-bg']}`}
+        >
+          <span className={styles['components__instance-label']}>Urgent</span>
+          <MentionBadge count={1} location="sidebar" size="small" urgent />
+          <MentionBadge count={22} location="sidebar" size="medium" urgent />
+          <MentionBadge count={100} location="sidebar" size="large" urgent />
+        </div>
+        <div
+          className={`${styles['components__button-row']} ${styles['components__button-row--inverted-bg']}`}
+        >
+          <span className={styles['components__instance-label']}>
+            Leading Icon
+          </span>
+          <MentionBadge
+            count={1}
+            location="sidebar"
+            size="small"
+            leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
+          />
+          <MentionBadge
+            count={22}
+            location="sidebar"
+            size="medium"
+            leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
+          />
+          <MentionBadge
+            count={100}
+            location="sidebar"
+            size="large"
+            leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
+          />
         </div>
       </div>
     </>
