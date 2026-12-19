@@ -1,5 +1,5 @@
 export {
-  default,
+  default as DeviceFrame,
   DEVICE_FRAME_WIDTH,
   DEVICE_FRAME_HEIGHT,
   DEVICE_SAFE_TOP,

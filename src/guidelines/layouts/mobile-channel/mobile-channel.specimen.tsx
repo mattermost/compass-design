@@ -2,10 +2,10 @@ import { useStickToBottom } from '@/hooks/useStickToBottom';
 import { useState } from 'react';
 import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
 import {
+  DeviceFrame,
   MobileMessageInput,
   MobileNavigationBar,
 } from '@mattermost/compass-proto';
-import DeviceFrame from '@/components/layout/DeviceFrame';
 import { MobileChannelPosts } from './mobileChannelFixtures';
 import { mobileChannelLayoutChannel as channel } from './mobileChannelData';
 import styles from './mobile-channel.specimen.module.scss';

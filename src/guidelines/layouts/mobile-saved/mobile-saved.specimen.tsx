@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
 import {
+  DeviceFrame,
   MobileMessage,
   type MobileTabBarTab,
   MobileSavedMessages,
   MobileTabBar,
   mobileMessageStyles,
 } from '@mattermost/compass-proto';
-import DeviceFrame from '@/components/layout/DeviceFrame';
 import {
   mobileProfile,
   mobileSavedPosts,
