@@ -74,6 +74,43 @@ describe('Button', () => {
       container.querySelectorAll('[class*="button__icon-slot"]'),
     ).toHaveLength(0);
   });
+
+  it('keeps focus, sets aria-disabled and aria-busy, and suppresses clicks when loading', () => {
+    const onClick = vi.fn();
+    const { container, rerender } = render(
+      <Button onClick={onClick}>Save</Button>,
+    );
+    const button = container.querySelector('button')!;
+    button.focus();
+    expect(document.activeElement).toBe(button);
+
+    rerender(
+      <Button loading onClick={onClick}>
+        Save
+      </Button>,
+    );
+    expect(button.disabled).toBe(false);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(document.activeElement).toBe(button);
+
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    button.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('sets native disabled only when disabled is explicitly true', () => {
+    const { container } = render(
+      <Button disabled loading>
+        Save
+      </Button>,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.disabled).toBe(true);
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.hasAttribute('aria-disabled')).toBe(false);
+  });
 });
 
 describe('Button asChild', () => {

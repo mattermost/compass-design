@@ -55,11 +55,15 @@ describe('SectionNotice action states', () => {
   });
 
   it('shows a spinner and disables an action while loading', () => {
-    const { primary, secondary } = renderNotice({
+    const { primary, secondary, onSecondary } = renderNotice({
       secondaryActionLoading: true,
     });
-    expect(secondary.disabled).toBe(true);
+    expect(secondary.disabled).toBe(false);
+    expect(secondary.getAttribute('aria-disabled')).toBe('true');
+    expect(secondary.getAttribute('aria-busy')).toBe('true');
     expect(secondary.querySelector('[role="status"]')).not.toBeNull();
+    click(secondary);
+    expect(onSecondary).not.toHaveBeenCalled();
     expect(primary.disabled).toBe(false);
     expect(primary.querySelector('[role="status"]')).toBeNull();
   });
@@ -69,7 +73,9 @@ describe('SectionNotice action states', () => {
       primaryActionLoading: true,
       secondaryActionDisabled: true,
     });
-    expect(primary.disabled).toBe(true);
+    expect(primary.disabled).toBe(false);
+    expect(primary.getAttribute('aria-disabled')).toBe('true');
+    expect(primary.getAttribute('aria-busy')).toBe('true');
     expect(primary.querySelector('[role="status"]')).not.toBeNull();
     expect(secondary.disabled).toBe(true);
   });

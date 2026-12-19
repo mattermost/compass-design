@@ -33,14 +33,16 @@
     text-decoration: none;
   }
 
-  &:is(:disabled, .icon-button--disabled) {
+  &:is(:disabled, .icon-button--disabled, [aria-disabled='true']) {
     cursor: not-allowed;
     opacity: 0.5;
   }
 
-  &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
-      :active
-    ):not(.icon-button--active):not(.icon-button--toggled) {
+  &:is(:hover, :focus-visible):not(
+      :disabled,
+      .icon-button--disabled,
+      [aria-disabled='true']
+    ):not(:active):not(.icon-button--active):not(.icon-button--toggled) {
     background-color: rgba(var(--center-channel-color-rgb), 0.08);
     --icon-button-fg: var(
       --icon-button-hover-fg,
@@ -49,7 +51,9 @@
     color: var(--icon-button-fg);
   }
 
-  &:active:not(:disabled, .icon-button--disabled):not(.icon-button--toggled) {
+  &:active:not(:disabled, .icon-button--disabled, [aria-disabled='true']):not(
+      .icon-button--toggled
+    ) {
     background-color: rgba(var(--button-bg-rgb), 0.08);
     --icon-button-fg: var(--link-color);
     color: var(--link-color);
@@ -188,20 +192,22 @@
   // ---------------------------------------------------------------------------
   // Forced active/pressed state — subtler than toggled.
   // ---------------------------------------------------------------------------
-  &--active:not(:disabled, .icon-button--disabled) {
+  &--active:not(:disabled, .icon-button--disabled, [aria-disabled='true']) {
     background-color: rgba(var(--button-bg-rgb), 0.08);
     --icon-button-fg: var(--link-color);
     color: var(--link-color);
 
-    &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
-        :active
-      ) {
+    &:is(:hover, :focus-visible):not(
+        :disabled,
+        .icon-button--disabled,
+        [aria-disabled='true']
+      ):not(:active) {
       background-color: rgba(var(--button-bg-rgb), 0.12);
       --icon-button-fg: var(--link-color);
       color: var(--link-color);
     }
 
-    &:active:not(:disabled, .icon-button--disabled) {
+    &:active:not(:disabled, .icon-button--disabled, [aria-disabled='true']) {
       background-color: rgba(var(--button-bg-rgb), 0.16);
       --icon-button-fg: var(--link-color);
       color: var(--link-color);
@@ -216,15 +222,17 @@
     --icon-button-fg: var(--button-color);
     color: var(--button-color);
 
-    &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
-        :active
-      ) {
+    &:is(:hover, :focus-visible):not(
+        :disabled,
+        .icon-button--disabled,
+        [aria-disabled='true']
+      ):not(:active) {
       background-color: color-mix(in srgb, black 8%, var(--button-bg));
       --icon-button-fg: var(--button-color);
       color: var(--button-color);
     }
 
-    &:active:not(:disabled, .icon-button--disabled) {
+    &:active:not(:disabled, .icon-button--disabled, [aria-disabled='true']) {
       background-color: color-mix(in srgb, black 16%, var(--button-bg));
       --icon-button-fg: var(--button-color);
       color: var(--button-color);
@@ -253,33 +261,43 @@
       box-shadow: 0 0 0 2px var(--sidebar-header-bg);
     }
 
-    &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
-        :active
-      ):not(.icon-button--toggled):not(.icon-button--active) {
+    &:is(:hover, :focus-visible):not(
+        :disabled,
+        .icon-button--disabled,
+        [aria-disabled='true']
+      ):not(:active):not(.icon-button--toggled):not(.icon-button--active) {
       background-color: rgba(var(--sidebar-text-rgb), 0.08);
       --icon-button-fg: var(--sidebar-text);
       color: var(--sidebar-text);
     }
-    &:active:not(:disabled, .icon-button--disabled):not(.icon-button--toggled) {
+    &:active:not(:disabled, .icon-button--disabled, [aria-disabled='true']):not(
+        .icon-button--toggled
+      ) {
       background-color: rgba(var(--sidebar-text-rgb), 0.16);
       --icon-button-fg: var(--sidebar-text);
       color: var(--sidebar-text);
     }
 
-    &.icon-button--active:not(:disabled, .icon-button--disabled) {
+    &.icon-button--active:not(
+        :disabled,
+        .icon-button--disabled,
+        [aria-disabled='true']
+      ) {
       background-color: rgba(var(--sidebar-text-rgb), 0.16);
       --icon-button-fg: var(--sidebar-text);
       color: var(--sidebar-text);
 
-      &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
-          :active
-        ) {
+      &:is(:hover, :focus-visible):not(
+          :disabled,
+          .icon-button--disabled,
+          [aria-disabled='true']
+        ):not(:active) {
         background-color: rgba(var(--sidebar-text-rgb), 0.2);
         --icon-button-fg: var(--sidebar-text);
         color: var(--sidebar-text);
       }
 
-      &:active:not(:disabled, .icon-button--disabled) {
+      &:active:not(:disabled, .icon-button--disabled, [aria-disabled='true']) {
         background-color: rgba(var(--sidebar-text-rgb), 0.24);
         --icon-button-fg: var(--sidebar-text);
         color: var(--sidebar-text);
@@ -290,15 +308,17 @@
       --icon-button-fg: var(--sidebar-bg);
       color: var(--sidebar-bg);
 
-      &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
-          :active
-        ) {
+      &:is(:hover, :focus-visible):not(
+          :disabled,
+          .icon-button--disabled,
+          [aria-disabled='true']
+        ):not(:active) {
         background-color: rgba(var(--sidebar-text-rgb), 0.92);
         --icon-button-fg: var(--sidebar-bg);
         color: var(--sidebar-bg);
       }
 
-      &:active:not(:disabled, .icon-button--disabled) {
+      &:active:not(:disabled, .icon-button--disabled, [aria-disabled='true']) {
         background-color: rgba(var(--sidebar-text-rgb), 0.88);
         --icon-button-fg: var(--sidebar-bg);
         color: var(--sidebar-bg);
@@ -317,9 +337,11 @@
       --icon-button-fg: var(--error-text, var(--color-danger));
       color: var(--error-text, var(--color-danger));
 
-      &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
-          :active
-        ) {
+      &:is(:hover, :focus-visible):not(
+          :disabled,
+          .icon-button--disabled,
+          [aria-disabled='true']
+        ):not(:active) {
         background-color: rgba(
           var(--error-text-color-rgb, var(--color-danger-rgb)),
           0.08
@@ -327,9 +349,11 @@
         --icon-button-fg: var(--error-text, var(--color-danger));
         color: var(--error-text, var(--color-danger));
       }
-      &:active:not(:disabled, .icon-button--disabled):not(
-          .icon-button--toggled
-        ) {
+      &:active:not(
+          :disabled,
+          .icon-button--disabled,
+          [aria-disabled='true']
+        ):not(.icon-button--toggled) {
         background-color: rgba(
           var(--error-text-color-rgb, var(--color-danger-rgb)),
           0.16
@@ -351,9 +375,11 @@
     --icon-button-fg: var(--error-text, var(--color-danger));
     color: var(--error-text, var(--color-danger));
 
-    &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
-        :active
-      ) {
+    &:is(:hover, :focus-visible):not(
+        :disabled,
+        .icon-button--disabled,
+        [aria-disabled='true']
+      ):not(:active) {
       background-color: rgba(
         var(--error-text-color-rgb, var(--color-danger-rgb)),
         0.08
@@ -361,7 +387,9 @@
       --icon-button-fg: var(--error-text, var(--color-danger));
       color: var(--error-text, var(--color-danger));
     }
-    &:active:not(:disabled, .icon-button--disabled):not(.icon-button--toggled) {
+    &:active:not(:disabled, .icon-button--disabled, [aria-disabled='true']):not(
+        .icon-button--toggled
+      ) {
       background-color: rgba(
         var(--error-text-color-rgb, var(--color-danger-rgb)),
         0.16
@@ -371,7 +399,11 @@
     }
 
     // Forced active keeps the danger color (the plain active rule is link-colored).
-    &.icon-button--active:not(:disabled, .icon-button--disabled) {
+    &.icon-button--active:not(
+        :disabled,
+        .icon-button--disabled,
+        [aria-disabled='true']
+      ) {
       background-color: rgba(
         var(--error-text-color-rgb, var(--color-danger-rgb)),
         0.16
@@ -379,9 +411,11 @@
       --icon-button-fg: var(--error-text, var(--color-danger));
       color: var(--error-text, var(--color-danger));
 
-      &:is(:hover, :focus-visible):not(:disabled, .icon-button--disabled):not(
-          :active
-        ) {
+      &:is(:hover, :focus-visible):not(
+          :disabled,
+          .icon-button--disabled,
+          [aria-disabled='true']
+        ):not(:active) {
         background-color: rgba(
           var(--error-text-color-rgb, var(--color-danger-rgb)),
           0.24
