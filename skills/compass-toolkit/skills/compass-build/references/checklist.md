@@ -7,7 +7,7 @@ Walk every item. Fix failures, then report which items you checked. Items tagged
 - [ ] The screen has one job and one clear focal point.
 - [ ] At most one primary Button in the view (none is fine for a read-only view); the rest are lower emphasis. `Button` defaults to `emphasis="primary"`, so a Button with no `emphasis` prop, or with `emphasis={undefined}`, counts as primary.
 - [ ] If this UI sits in a host shell with a sticky/footer primary Save, there is no second in-tab Cancel/Save primary. `[manual]`
-- [ ] Compared to the nearest sibling in the same product surface (named in the report); save / empty / error / width patterns match unless intentionally different. If this is the first view in the surface, say so in the report instead of inventing a sibling. `[manual]`
+- [ ] Compared to the nearest sibling in the same product surface (named in the report); save / empty / error / width patterns match unless intentionally different. If none applies (first view, or no comparable sibling), say why in the report instead of inventing one. `[manual]`
 - [ ] Groups use smaller gaps than the gaps between groups; sections use larger still.
 - [ ] No box, border, shadow or fill where spacing alone separates content.
 - [ ] Every element survived the "can I delete this?" pass (`simplicity-and-disclosure.md`).

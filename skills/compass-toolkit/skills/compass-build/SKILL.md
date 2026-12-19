@@ -32,7 +32,7 @@ Rules tagged **[proposed]** are not yet in the Compass guidelines. Follow them, 
 
 1. **Pick the context** (core feature, plugin, or prototype). Read `references/context.md`. It changes imports, what you may reuse and how strict to be.
 2. **Plan before markup.** Write, in a few lines: the one job of the screen, its primary action (if it has one), its sections, and what is hidden until asked for.
-3. **If the screen lives in a host shell**, identify the shell’s save model and the nearest sibling view (same product surface) before composing. Copy those patterns; do not invent parallel chrome. If there is no sibling yet (first view in the surface), say so and proceed from the shell alone.
+3. **If the screen lives in a host shell**, identify the shell’s save model and the nearest sibling view (same product surface) before composing. Copy those patterns; do not invent parallel chrome. If no comparable sibling applies (first view, or nothing similar nearby), say why and proceed from the shell alone.
 4. **Compose from components.** Layer order: Foundations, Components, Patterns, Layouts. Prefer an existing Pattern before assembling Components.
 5. **Apply the rules** from the references that match what you are building (table below).
 6. **Run `references/checklist.md`** and fix every failure before reporting done. Also run the project's own lint and tests (see "Checks to run" in the checklist); report any that are not available.
@@ -44,7 +44,9 @@ Building a new tab, panel or form **inside** an existing product shell is not th
 1. **Find the shell.** Modal with sticky Cancel/Save, tabbed agent/settings editor, RHS with pinned footer, product page with a Save bar — note who owns Save and the content width.
 2. **Find the nearest sibling.** Another tab or list in the same shell (e.g. Skills next to a new Routines tab). Open those files and match save / empty / error / width behavior, not only which Compass components they import.
 3. **Do not add a second primary Save.** If the parent already has a primary Save (`ViewFooter`, SaveBar, sticky footer), child views must not render their own Cancel/Save row with another `emphasis="primary"`. Persist via the shell save model (draft flush on Save) or use lower-emphasis actions that do not stack a second primary.
-4. **Empty states.** Prefer `references/writing.md`: full-view empty → `EmptyState` with the create CTA on `action` / `actionSlot` (do not keep a competing list-header primary). Inline empty inside a panel that already has other content → muted secondary line only, not `EmptyState`. Never drop the only create CTA without moving it onto the EmptyState first.
+4. **Empty states.** Prefer `references/writing.md`:
+   - **Full-view empty** → `EmptyState` with create on `action` / `actionSlot`. While empty, hide a competing list-header primary; when the list has items, show the header create again (EmptyState is gone).
+   - **Inline empty** (panel that already has other content) → muted secondary line only, not `EmptyState`. Keep any create CTA in the header/toolbar — do not put it on a muted line.
 5. **Errors — stable copy, associated fields.** Never put raw exception strings (`e.message`, `err.message`, `String(e)`) in notices or toasts. Form-level failures use a stable i18n `SectionNotice` (wrap transient danger notices in `role="alert"` when they appear after an action). Field failures use the control’s `message` / `messageTone` (or the host’s per-field `error=`), not browser HTML `required` chrome as the only validation UX. Prefer a dedicated `loadFailed` path over conflating load errors with feature-off gates.
 
 ## Retrofitting existing UI
