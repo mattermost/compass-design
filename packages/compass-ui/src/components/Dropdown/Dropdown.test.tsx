@@ -30,7 +30,7 @@ describe('Dropdown', () => {
     expect(button?.textContent).toContain('Town square');
   });
 
-  it('lets the host override aria-haspopup', () => {
+  it('lets aria-haspopup be overridable', () => {
     const { container } = render(
       <Dropdown aria-haspopup="dialog">Filters</Dropdown>,
     );
