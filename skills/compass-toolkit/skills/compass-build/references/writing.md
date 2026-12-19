@@ -39,6 +39,6 @@ Proper nouns keep their capitals. Examples: "Log in", "Send invitation".
   - **Full view** (nothing on the page): use `EmptyState`, with a title and optionally an illustration, description and action.
   - **Subtle, inside a section, list or panel that has other content**: a single line of secondary-style text (text alpha at least 0.75) with no illustration, no heading and no button. Don't use `EmptyState` for this; it is too heavy.
   - Don't invent an action just to fill the slot.
-  - Don't keep a list-header primary (e.g. “Add …”) next to an `EmptyState` that has no `action` — put the create CTA on the EmptyState, or drop the empty EmptyState.
+  - Don't keep a list-header primary (e.g. “Add …”) next to an `EmptyState` that has no `action` — move the create CTA onto the EmptyState first, then drop the header primary (never leave the view with no create path).
 - Button labels name the outcome ("Create channel"), not the mechanism ("Submit", "OK").
 - Destructive confirmations repeat the object being affected.
