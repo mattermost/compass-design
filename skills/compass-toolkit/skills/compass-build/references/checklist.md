@@ -6,6 +6,8 @@ Walk every item. Fix failures, then report which items you checked. Items tagged
 
 - [ ] The screen has one job and one clear focal point.
 - [ ] At most one primary Button in the view (none is fine for a read-only view); the rest are lower emphasis. `Button` defaults to `emphasis="primary"`, so a Button with no `emphasis` prop, or with `emphasis={undefined}`, counts as primary.
+- [ ] If this UI sits in a host shell with a sticky/footer primary Save, there is no second in-tab Cancel/Save primary. `[manual]`
+- [ ] Compared to the nearest sibling in the same product surface (named in the report); save / empty / error / width patterns match unless intentionally different. `[manual]`
 - [ ] Groups use smaller gaps than the gaps between groups; sections use larger still.
 - [ ] No box, border, shadow or fill where spacing alone separates content.
 - [ ] Every element survived the "can I delete this?" pass (`simplicity-and-disclosure.md`).
@@ -50,6 +52,8 @@ Walk every item. Fix failures, then report which items you checked. Items tagged
 
 - [ ] Sentence case; buttons verb-first and 4 words or fewer; no trailing periods on buttons/labels; no colons on input labels.
 - [ ] Errors say what happened and what to do; no user blame.
+- [ ] No raw exception strings (`e.message` / `err.message`) in notices or toasts — stable i18n copy only. `[manual]`
+- [ ] Field errors use the control’s `message` / `messageTone` (or host `error=`), not HTML `required` alone as the validation UX. `[manual]`
 - [ ] No filler ("please", "oops", "successfully", exclamation marks). **[proposed]**
 - [ ] Visible and accessible text is translatable (`ReactNode`, label props), not hardcoded in components. `[lint]`
 

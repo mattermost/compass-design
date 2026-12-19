@@ -31,7 +31,7 @@ Proper nouns keep their capitals. Examples: "Log in", "Send invitation".
 - **Notification:** informs, no input needed. Sentence phrase or full sentence. "Member added to channel"
 - **Confirmation:** blocks until answered. Full sentence, yes/no question. "Delete this channel?" with a destructive verb button, not "Yes".
 - **Warning:** what happened, what could go wrong. Full sentences.
-- **Error:** what went wrong (if not obvious, one sentence), plus a fix if not obvious.
+- **Error:** what went wrong (if not obvious, one sentence), plus a fix if not obvious. Use stable, translated copy — never dump `Error.message` / API exception text into a `SectionNotice` or toast. Form-level errors: `SectionNotice` (and `role="alert"` when the notice appears after an action). Field-level errors: the input’s `message` / `messageTone` (or the host’s per-field `error=`).
 
 ## Empty states and buttons **[proposed]**
 
@@ -39,5 +39,6 @@ Proper nouns keep their capitals. Examples: "Log in", "Send invitation".
   - **Full view** (nothing on the page): use `EmptyState`, with a title and optionally an illustration, description and action.
   - **Subtle, inside a section, list or panel that has other content**: a single line of secondary-style text (text alpha at least 0.75) with no illustration, no heading and no button. Don't use `EmptyState` for this; it is too heavy.
   - Don't invent an action just to fill the slot.
+  - Don't keep a list-header primary (e.g. “Add …”) next to an `EmptyState` that has no `action` — put the create CTA on the EmptyState, or drop the empty EmptyState.
 - Button labels name the outcome ("Create channel"), not the mechanism ("Submit", "OK").
 - Destructive confirmations repeat the object being affected.

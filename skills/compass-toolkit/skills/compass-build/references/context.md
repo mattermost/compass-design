@@ -19,6 +19,7 @@ Decide which you are building before writing code. Ask the user if unclear.
 - Use theme tokens so the plugin follows the user's theme. Don't assume a theme.
 - RHS panels: 24px padding, header fixed, tab bar sticky once it reaches the top, footer pinned (see `spacing-and-hierarchy.md`).
 - Fit the host: use the host's surfaces (RHS, modal, channel header actions, App Bar) before inventing new chrome. Plugin UI should not look like a separate product. **[proposed]**
+- New UI inside a host shell (tabbed editor, settings modal, product page with Save bar): clone the nearest sibling’s save / empty / error / width patterns before inventing a parallel form. If the shell owns Save, do not add a second primary Save in the child. See compass-build “Host shells and siblings”. **[proposed]**
 
 ## Core feature rules
 
