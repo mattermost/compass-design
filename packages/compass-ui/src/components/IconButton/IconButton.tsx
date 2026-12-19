@@ -262,7 +262,6 @@ const IconButton = forwardRef(function IconButton(
     'aria-disabled': ariaDisabled,
     'aria-busy': ariaBusy,
     onClick,
-    onAuxClick,
     asChild,
     ...rest
   } = props;
@@ -296,7 +295,6 @@ const IconButton = forwardRef(function IconButton(
       aria-pressed={toggled === undefined ? undefined : toggled}
       data-active={active ? 'true' : undefined}
       onClick={isLoading ? blockLoadingClick : onClick}
-      onAuxClick={isLoading ? blockLoadingClick : onAuxClick}
       {...rest}
     >
       <span className={styles['icon-button__icon-slot']} aria-hidden>

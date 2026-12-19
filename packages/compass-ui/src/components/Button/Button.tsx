@@ -265,7 +265,6 @@ const Button = forwardRef(function Button(
     type = 'button',
     asChild,
     onClick,
-    onAuxClick,
     'aria-disabled': ariaDisabled,
     'aria-busy': ariaBusy,
     ...rest
@@ -294,7 +293,6 @@ const Button = forwardRef(function Button(
       aria-disabled={isLoading && !isNativelyDisabled ? true : ariaDisabled}
       aria-busy={isLoading ? true : ariaBusy}
       onClick={isLoading ? blockLoadingClick : onClick}
-      onAuxClick={isLoading ? blockLoadingClick : onAuxClick}
       {...rest}
     >
       {showLeadingSlot ? (
