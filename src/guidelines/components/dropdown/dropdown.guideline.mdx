@@ -123,7 +123,9 @@ sets trigger inset: `Tight` (default), `Compact`, or `Default` for the roomiest
 trigger next to other controls.
 
 The trigger sets `aria-haspopup="menu"` and `aria-expanded` from `isOpen`. The
-host owns the popup: render it as a `PopoverMenu` with `role="menu"`, give each
-row `role="menuitem"`, and portal it against the trigger. Dropdown is a menu
-button for actions and navigation. To let people choose a value, use
-[Select](/components/select) instead.
+host owns the popup: render it as a `PopoverMenu` with `role="menu"` and
+portal it against the trigger. Give each row the menu item role that fits it:
+`menuitem` for an action or link, `menuitemradio` (with `aria-checked`) for one
+choice in a set, such as a team or sort order, and `menuitemcheckbox` for an
+on/off option. Dropdown is a menu button. To fill a form field with a value,
+use [Select](/components/select) instead.

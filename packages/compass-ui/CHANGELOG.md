@@ -17,7 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Fixed
 
-- **`Dropdown` `aria-haspopup`:** the trigger now defaults to `aria-haspopup="menu"` instead of `"listbox"`, matching its guideline (a Dropdown opens a Popover Menu) and the WAI-ARIA menu button pattern, where `aria-haspopup` must match the popup's role. Default markup changes only in this attribute; a host can still override it by passing `aria-haspopup`. Put `role="menu"` on the `PopoverMenu` and `role="menuitem"` on its rows. To pick a value from a list, use `Select` (a combobox with a listbox popup), not `Dropdown`.
+- **`Dropdown` `aria-haspopup`:** the trigger now defaults to `aria-haspopup="menu"` instead of `"listbox"`, matching its guideline (a Dropdown opens a Popover Menu) and the WAI-ARIA menu button pattern, where `aria-haspopup` must match the popup's role. Default markup changes only in this attribute; a host can still override it by passing `aria-haspopup`. Put `role="menu"` on the `PopoverMenu` and give each row `menuitem`, `menuitemradio` or `menuitemcheckbox` (with `aria-checked`) as fits. To fill a form field with a value, use `Select` (a combobox with a listbox popup), not `Dropdown`.
 
 ## [0.1.0-alpha.38] - 2026-12-14
 
