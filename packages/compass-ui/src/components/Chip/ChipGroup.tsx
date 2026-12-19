@@ -7,7 +7,12 @@ import {
   type ReactNode,
 } from 'react';
 import styles from './ChipGroup.module.scss';
-import { activateChip, chipsIn, ChipGroupContext } from './chipGroupContext';
+import {
+  activateChip,
+  chipsIn,
+  ChipGroupContext,
+  isChipDisabled,
+} from './chipGroupContext';
 
 export interface ChipGroupProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode;
@@ -33,27 +38,47 @@ export default function ChipGroup({
   useLayoutEffect(() => {
     const toolbar = ref.current;
     if (toolbar == null) return;
-    const chips = chipsIn(toolbar);
-    if (chips.length === 0) return;
-    if (disabled) {
-      chips.forEach((chip) => {
+
+    const syncTabStop = () => {
+      const all = chipsIn(toolbar);
+      all.filter(isChipDisabled).forEach((chip) => {
         chip.tabIndex = -1;
       });
-      return;
-    }
-    const focused = chips.find((chip) => chip === document.activeElement);
-    if (focused != null) {
-      chips.forEach((chip) => {
-        chip.tabIndex = chip === focused ? 0 : -1;
-      });
-      return;
-    }
-    if (!chips.some((chip) => chip.tabIndex === 0)) {
-      chips[0].tabIndex = 0;
-      chips.slice(1).forEach((chip) => {
-        chip.tabIndex = -1;
-      });
-    }
+      const chips = all.filter((chip) => !isChipDisabled(chip));
+      if (chips.length === 0) return;
+      if (disabled) {
+        chips.forEach((chip) => {
+          chip.tabIndex = -1;
+        });
+        return;
+      }
+      const focused = chips.find((chip) => chip === document.activeElement);
+      if (focused != null) {
+        chips.forEach((chip) => {
+          chip.tabIndex = chip === focused ? 0 : -1;
+        });
+        return;
+      }
+      if (!chips.some((chip) => chip.tabIndex === 0)) {
+        chips[0].tabIndex = 0;
+        chips.slice(1).forEach((chip) => {
+          chip.tabIndex = -1;
+        });
+      }
+    };
+
+    syncTabStop();
+
+    // A chip can toggle `disabled` / `aria-disabled` on its own (a wrapper with
+    // local state) without re-rendering the group, so watch for it.
+    if (typeof MutationObserver === 'undefined') return;
+    const observer = new MutationObserver(syncTabStop);
+    observer.observe(toolbar, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['disabled', 'aria-disabled'],
+    });
+    return () => observer.disconnect();
   }, [children, disabled]);
 
   const handleFocus = (e: FocusEvent<HTMLDivElement>) => {
@@ -63,7 +88,7 @@ export default function ChipGroup({
     if (!(target instanceof HTMLElement)) return;
     const chip = target.closest<HTMLElement>('[data-chip]');
     const toolbar = e.currentTarget;
-    if (chip == null || !toolbar.contains(chip)) return;
+    if (chip == null || !toolbar.contains(chip) || isChipDisabled(chip)) return;
     chipsIn(toolbar).forEach((c) => {
       c.tabIndex = c === chip ? 0 : -1;
     });
@@ -75,7 +100,7 @@ export default function ChipGroup({
 
     const toolbar = ref.current;
     if (toolbar == null) return;
-    const chips = chipsIn(toolbar);
+    const chips = chipsIn(toolbar).filter((c) => !isChipDisabled(c));
     if (chips.length === 0) return;
 
     const active = document.activeElement;
