@@ -121,3 +121,9 @@ For props, variants, and copy-ready examples, see the
 [Dropdown specimen page](/components/dropdown/specimen). The `padding` prop
 sets trigger inset: `Tight` (default), `Compact`, or `Default` for the roomiest
 trigger next to other controls.
+
+The trigger sets `aria-haspopup="menu"` and `aria-expanded` from `isOpen`. The
+host owns the popup: render it as a `PopoverMenu` with `role="menu"`, give each
+row `role="menuitem"`, and portal it against the trigger. Dropdown is a menu
+button for actions and navigation. To let people choose a value, use
+[Select](/components/select) instead.
