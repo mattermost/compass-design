@@ -39,7 +39,7 @@ Proper nouns keep their capitals. Examples: "Log in", "Send invitation".
   - **Full view** (nothing on the page): use `EmptyState`, with a title and optionally an illustration, description and action.
   - **Subtle, inside a section, list or panel that has other content**: a single line of secondary-style text (text alpha at least 0.75) with no illustration, no heading and no button. Don't use `EmptyState` for this; it is too heavy.
   - Don't invent an action just to fill the slot.
-  - Full-view: don't keep a list-header primary (e.g. “Add …”) next to an `EmptyState` that has no `action` — put create on the EmptyState while empty, and keep (or restore) the header create when the list has items.
+  - Full-view: don't keep a list-header primary (e.g. “Add …”) next to an `EmptyState` that has no `action` — put create on the EmptyState while empty, and keep (or restore) the header create when the list has items. Exception: if the nearest sibling in the same host shell keeps create only in the header (no EmptyState action), match that sibling — never show both.
   - Inline empty (muted line): keep create in the header/toolbar; never rely on the muted line for the action.
 - Button labels name the outcome ("Create channel"), not the mechanism ("Submit", "OK").
 - Destructive confirmations repeat the object being affected.
