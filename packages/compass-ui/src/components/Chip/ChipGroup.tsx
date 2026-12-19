@@ -108,9 +108,24 @@ export default function ChipGroup({
         moveTo(chips.length - 1);
         break;
       case 'Delete':
-      case 'Backspace':
+      case 'Backspace': {
+        if (chip?.dataset.chipRemoveKeys === 'none') break;
+        const btn = chip?.querySelector<HTMLElement>('[data-chip-remove]');
+        if (btn != null) {
+          e.preventDefault();
+          e.stopPropagation();
+          btn.click();
+        }
+        break;
+      }
       case 'Enter':
       case ' ': {
+        if (
+          chip?.dataset.chipRemoveKeys === 'delete' ||
+          chip?.dataset.chipRemoveKeys === 'none'
+        ) {
+          break;
+        }
         const btn = chip?.querySelector<HTMLElement>('[data-chip-remove]');
         if (btn != null) {
           e.preventDefault();

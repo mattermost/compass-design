@@ -1,6 +1,6 @@
 import { act } from 'react';
 import { useState } from 'react';
-import type { KeyboardEvent, ReactElement } from 'react';
+import type { KeyboardEvent, MouseEvent, ReactElement } from 'react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { focus, getByRole, render } from '@/test-utils/render';
@@ -347,5 +347,245 @@ describe('ChipGroup focus after a chip is removed', () => {
     await user.keyboard('{Backspace}');
     await settle();
     expect(document.activeElement).toBe(chip('Bob'));
+  });
+});
+
+describe('Chip removeKeys', () => {
+  describe('removeKeys="delete"', () => {
+    it.each([
+      ['Delete', '{Delete}'],
+      ['Backspace', '{Backspace}'],
+    ])('removes on %s and keeps it from reaching the host', async (_, keys) => {
+      const onRemove = vi.fn();
+      const user = setupUser();
+      const hostKeys = renderInHost(
+        <Chip onRemove={onRemove} removeKeys="delete">
+          Alice
+        </Chip>,
+      );
+      focus(chip('Alice'));
+      await user.keyboard(keys);
+      expect(onRemove).toHaveBeenCalledTimes(1);
+      expect(hostKeys).toEqual([]);
+      expect(documentKeys).toEqual([]);
+    });
+
+    it.each([
+      ['Enter', '{Enter}'],
+      ['Space', ' '],
+    ])(
+      'lets %s reach the host without removing (standalone)',
+      async (_, keys) => {
+        const onRemove = vi.fn();
+        const user = setupUser();
+        const hostKeys = renderInHost(
+          <Chip onRemove={onRemove} removeKeys="delete">
+            Alice
+          </Chip>,
+        );
+        focus(chip('Alice'));
+        await user.keyboard(keys);
+        expect(onRemove).not.toHaveBeenCalled();
+        expect(hostKeys).toHaveLength(1);
+        expect(documentKeys).toHaveLength(1);
+      },
+    );
+
+    it.each([
+      ['Enter', '{Enter}'],
+      ['Space', ' '],
+    ])(
+      'lets %s reach the host without removing inside ChipGroup',
+      async (_, keys) => {
+        const onRemove = vi.fn();
+        const user = setupUser();
+        const hostKeys = renderInHost(
+          <ChipGroup aria-label="Filters">
+            <Chip onRemove={onRemove} removeKeys="delete">
+              Alice
+            </Chip>
+          </ChipGroup>,
+        );
+        focus(chip('Alice'));
+        await user.keyboard(keys);
+        expect(onRemove).not.toHaveBeenCalled();
+        expect(hostKeys).toHaveLength(1);
+        expect(documentKeys).toHaveLength(1);
+      },
+    );
+
+    it('still removes on Delete inside ChipGroup', async () => {
+      const onRemove = vi.fn();
+      const user = setupUser();
+      const hostKeys = renderInHost(
+        <ChipGroup aria-label="Filters">
+          <Chip onRemove={onRemove} removeKeys="delete">
+            Alice
+          </Chip>
+        </ChipGroup>,
+      );
+      focus(chip('Alice'));
+      await user.keyboard('{Delete}');
+      expect(onRemove).toHaveBeenCalledTimes(1);
+      expect(hostKeys).toEqual([]);
+    });
+  });
+
+  describe('removeKeys="none"', () => {
+    it('does not add role="button", tabIndex, or Delete aria-label to the chip', () => {
+      const { container } = render(
+        <Chip onRemove={vi.fn()} removeKeys="none">
+          Confidential
+        </Chip>,
+      );
+      const chipEl = container.querySelector<HTMLElement>('[data-chip]')!;
+      expect(chipEl.getAttribute('role')).toBeNull();
+      expect(chipEl.hasAttribute('tabindex')).toBe(false);
+      expect(chipEl.getAttribute('aria-label')).toBeNull();
+      expect(chipEl.querySelector('[data-chip-remove]')).not.toBeNull();
+    });
+
+    it('works inside a menu trigger without nested role="button" or stealing focus on remove', async () => {
+      const onTriggerClick = vi.fn();
+      const onTriggerKeyDown = vi.fn();
+      const onTriggerMouseDown = vi.fn();
+      const user = userEvent.setup();
+
+      function MenuTriggerWithChips() {
+        const [items, setItems] = useState(['Alpha', 'Beta']);
+        return (
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label="Edit attribute"
+            onClick={onTriggerClick}
+            onKeyDown={onTriggerKeyDown}
+            onMouseDown={onTriggerMouseDown}
+          >
+            {items.map((item) => (
+              <Chip
+                key={item}
+                removeKeys="none"
+                onRemove={() =>
+                  setItems((curr) => curr.filter((x) => x !== item))
+                }
+                removeButtonProps={{
+                  'data-testid': `remove-${item}`,
+                  'data-menu-prevent-open': true,
+                  'data-menu-prevent-close': true,
+                  onMouseDown: (e) => e.stopPropagation(),
+                  onClick: (e) => e.stopPropagation(),
+                }}
+              >
+                {item}
+              </Chip>
+            ))}
+          </div>
+        );
+      }
+
+      render(<MenuTriggerWithChips />);
+      const trigger = getByRole('button', 'Edit attribute');
+      // Only the outer trigger has role="button", no nested interactive chip.
+      expect(trigger.querySelector('[role="button"]')).toBeNull();
+
+      // Enter / Space on the trigger reach the trigger's key handler.
+      focus(trigger);
+      await act(() => user.keyboard('{Enter}'));
+      expect(onTriggerKeyDown).toHaveBeenCalledTimes(1);
+
+      // Clicking the remove control removes Alpha without opening the menu or
+      // moving focus to the sibling Beta chip.
+      const removeAlpha = document.querySelector<HTMLElement>(
+        '[data-testid="remove-Alpha"]',
+      )!;
+      expect(removeAlpha.getAttribute('data-menu-prevent-open')).toBe('true');
+      expect(removeAlpha.getAttribute('data-menu-prevent-close')).toBe('true');
+
+      await act(() => user.click(removeAlpha));
+      await act(() => new Promise<void>((resolve) => setTimeout(resolve, 0)));
+
+      expect(onTriggerMouseDown).not.toHaveBeenCalled();
+      expect(onTriggerClick).not.toHaveBeenCalled();
+      expect(document.querySelectorAll('[data-chip]')).toHaveLength(1);
+      expect(document.activeElement).toBe(trigger);
+    });
+  });
+});
+
+describe('Chip removeButtonProps', () => {
+  it('forwards data-* attributes, merges className, and composes onMouseDown and onClick', async () => {
+    const onRemove = vi.fn();
+    const onRemoveClick = vi.fn((e: MouseEvent<HTMLSpanElement>) => {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+    const onRemoveMouseDown = vi.fn((e: MouseEvent<HTMLSpanElement>) => {
+      e.stopPropagation();
+    });
+    const onParentMouseDown = vi.fn();
+    const onParentClick = vi.fn();
+    const user = userEvent.setup();
+
+    render(
+      // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events -- stands in for a host menu trigger
+      <div onMouseDown={onParentMouseDown} onClick={onParentClick}>
+        <Chip
+          onRemove={onRemove}
+          removeButtonProps={{
+            'data-testid': 'custom-remove',
+            'data-menu-prevent-open': true,
+            className: 'host-remove',
+            onMouseDown: onRemoveMouseDown,
+            onClick: onRemoveClick,
+          }}
+        >
+          Alice
+        </Chip>
+      </div>,
+    );
+
+    const removeEl = document.querySelector<HTMLElement>(
+      '[data-testid="custom-remove"]',
+    )!;
+    expect(removeEl).not.toBeNull();
+    expect(removeEl.hasAttribute('data-chip-remove')).toBe(true);
+    expect(removeEl.getAttribute('aria-hidden')).toBe('true');
+    expect(removeEl.getAttribute('data-menu-prevent-open')).toBe('true');
+    expect(removeEl.classList).toContain('host-remove');
+    expect(removeEl.classList.length).toBeGreaterThan(1);
+
+    await act(() => user.click(removeEl));
+
+    expect(onRemoveMouseDown).toHaveBeenCalledTimes(1);
+    expect(onRemoveClick).toHaveBeenCalledTimes(1);
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(onParentMouseDown).not.toHaveBeenCalled();
+    expect(onParentClick).not.toHaveBeenCalled();
+  });
+
+  it('does not invoke removeButtonProps.onClick inside a disabled fieldset', async () => {
+    const onRemove = vi.fn();
+    const onRemoveClick = vi.fn();
+    render(
+      <fieldset disabled>
+        <Chip
+          onRemove={onRemove}
+          removeButtonProps={{
+            'data-testid': 'custom-remove',
+            onClick: onRemoveClick,
+          }}
+        >
+          Alice
+        </Chip>
+      </fieldset>,
+    );
+    await act(async () => {
+      document
+        .querySelector<HTMLElement>('[data-testid="custom-remove"]')!
+        .click();
+    });
+    expect(onRemoveClick).not.toHaveBeenCalled();
+    expect(onRemove).not.toHaveBeenCalled();
   });
 });
