@@ -1,9 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { act } from 'react';
+import { act, cloneElement, type ReactElement, type Ref } from 'react';
 import { click, focus, getByRole, keyDown, render } from '@/test-utils/render';
 import Icon from '@/components/Icon/Icon';
 import SegmentedControl from './SegmentedControl';
-import type { SegmentedControlOption } from './SegmentedControl';
+import type {
+  SegmentedControlOption,
+  SegmentedControlOptionState,
+} from './SegmentedControl';
 
 const OPTIONS: SegmentedControlOption[] = [
   { key: 'channels', label: 'Channels' },
@@ -358,5 +361,181 @@ describe('SegmentedControl options', () => {
     expect(container.querySelector('[class*="icon"]')).not.toBeNull();
     click(getByRole('tab', 'Channels'));
     expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('SegmentedControl appearance', () => {
+  it('omits the inverted modifier by default', () => {
+    const { container } = render(
+      <SegmentedControl
+        aria-label="Search mode"
+        options={OPTIONS}
+        value="channels"
+        onChange={vi.fn()}
+      />,
+    );
+    expect(container.firstElementChild?.className).not.toMatch(
+      /segmented-control--appearance-inverted/,
+    );
+  });
+
+  it('applies the inverted modifier when appearance="inverted"', () => {
+    const { container } = render(
+      <SegmentedControl
+        aria-label="Search mode"
+        appearance="inverted"
+        options={OPTIONS}
+        value="channels"
+        onChange={vi.fn()}
+      />,
+    );
+    expect(container.firstElementChild?.className).toMatch(
+      /segmented-control--appearance-inverted/,
+    );
+  });
+});
+
+describe('SegmentedControl icon-only segments', () => {
+  const ICON_OPTIONS: SegmentedControlOption[] = [
+    {
+      key: 'rendered',
+      icon: <Icon glyph={null} />,
+      'aria-label': 'Preview',
+    },
+    {
+      key: 'raw',
+      icon: <Icon glyph={null} />,
+      'aria-label': 'Code',
+    },
+  ];
+
+  it('renders square icon-only segments without a label span and uses 16px icons at small', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <SegmentedControl
+        aria-label="Markdown view"
+        role="radiogroup"
+        options={ICON_OPTIONS}
+        value="rendered"
+        onChange={onChange}
+      />,
+    );
+
+    const preview = getByRole('radio', 'Preview');
+    const code = getByRole('radio', 'Code');
+    expect(preview.className).toMatch(/segmented-control__segment--icon-only/);
+    expect(
+      container.querySelector('[class*="segmented-control__label"]'),
+    ).toBeNull();
+    expect(container.querySelectorAll('[class*="icon--size-16"]')).toHaveLength(
+      2,
+    );
+
+    focus(preview);
+    keyDown(preview, 'ArrowRight');
+    expect(document.activeElement).toBe(code);
+    expect(onChange).toHaveBeenCalledWith('raw');
+  });
+
+  it('uses 20px icons for icon-only segments at medium size', () => {
+    const { container } = render(
+      <SegmentedControl
+        aria-label="Markdown view"
+        size="medium"
+        options={ICON_OPTIONS}
+        value="rendered"
+        onChange={vi.fn()}
+      />,
+    );
+    expect(container.querySelectorAll('[class*="icon--size-20"]')).toHaveLength(
+      2,
+    );
+  });
+
+  it('falls back to buttonProps aria-label when option aria-label is omitted', () => {
+    render(
+      <SegmentedControl
+        aria-label="Markdown view"
+        options={[
+          {
+            key: 'rendered',
+            icon: <Icon glyph={null} />,
+            buttonProps: { 'aria-label': 'Preview via buttonProps' },
+          },
+        ]}
+        value="rendered"
+        onChange={vi.fn()}
+      />,
+    );
+    expect(getByRole('tab', 'Preview via buttonProps')).not.toBeNull();
+  });
+});
+
+describe('SegmentedControl renderOption', () => {
+  it('wraps each segment button while preserving role, roving tabindex, keyboard navigation, and refs', () => {
+    const onChange = vi.fn();
+    const seen: Array<{ key: string; state: SegmentedControlOptionState }> = [];
+    const capturedRefs: Array<HTMLButtonElement | null> = [];
+
+    function TooltipLikeWrapper({
+      tooltipId,
+      children,
+    }: {
+      tooltipId: string;
+      children: ReactElement<{ ref?: Ref<HTMLButtonElement> }>;
+    }) {
+      const childRef = children.props.ref;
+      return (
+        <>
+          {cloneElement(children, {
+            'aria-describedby': tooltipId,
+            ref: (node: HTMLButtonElement | null) => {
+              capturedRefs.push(node);
+              if (typeof childRef === 'function') childRef(node);
+            },
+          } as Record<string, unknown>)}
+          <span id={tooltipId} role="tooltip">
+            Tooltip
+          </span>
+        </>
+      );
+    }
+
+    render(
+      <SegmentedControl
+        aria-label="Search mode"
+        role="radiogroup"
+        options={OPTIONS}
+        value="channels"
+        onChange={onChange}
+        renderOption={(button, option, state) => {
+          seen.push({ key: option.key, state });
+          return (
+            <TooltipLikeWrapper tooltipId={`tip-${option.key}`}>
+              {button}
+            </TooltipLikeWrapper>
+          );
+        }}
+      />,
+    );
+
+    expect(seen).toEqual([
+      { key: 'channels', state: { selected: true, disabled: false } },
+      { key: 'files', state: { selected: false, disabled: true } },
+      { key: 'people', state: { selected: false, disabled: false } },
+    ]);
+
+    const channels = getByRole('radio', 'Channels');
+    const people = getByRole('radio', 'People');
+    expect(channels.getAttribute('aria-describedby')).toBe('tip-channels');
+    expect(channels.tabIndex).toBe(0);
+    expect(people.tabIndex).toBe(-1);
+    expect(capturedRefs).toContain(channels);
+    expect(capturedRefs).toContain(people);
+
+    focus(channels);
+    keyDown(channels, 'ArrowRight');
+    expect(document.activeElement).toBe(people);
+    expect(onChange).toHaveBeenCalledWith('people');
   });
 });

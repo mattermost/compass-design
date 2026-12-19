@@ -1,12 +1,17 @@
 import { useState } from 'react';
 import AccountOutlineIcon from '@mattermost/compass-icons/components/account-outline';
+import CodeTagsIcon from '@mattermost/compass-icons/components/code-tags';
 import CreationOutlineIcon from '@mattermost/compass-icons/components/creation-outline';
+import EyeOutlineIcon from '@mattermost/compass-icons/components/eye-outline';
 import FileTextOutlineIcon from '@mattermost/compass-icons/components/file-text-outline';
 import MessageTextOutlineIcon from '@mattermost/compass-icons/components/message-text-outline';
 import PoundIcon from '@mattermost/compass-icons/components/pound';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { SegmentedControl } from '@mattermost/compass-ui/components/segmented-control';
-import type { SegmentedControlOption } from '@mattermost/compass-ui/components/segmented-control';
+import type {
+  SegmentedControlAppearance,
+  SegmentedControlOption,
+} from '@mattermost/compass-ui/components/segmented-control';
 import styles from '@/styles/library-demo/components.module.scss';
 
 const SEARCH_MODES: SegmentedControlOption[] = [
@@ -84,6 +89,40 @@ function Range() {
   );
 }
 
+const ICON_ONLY_MODES: SegmentedControlOption[] = [
+  {
+    key: 'rendered',
+    icon: <Icon glyph={<EyeOutlineIcon />} />,
+    'aria-label': 'Preview',
+  },
+  {
+    key: 'raw',
+    icon: <Icon glyph={<CodeTagsIcon />} />,
+    'aria-label': 'Code',
+  },
+];
+
+function IconOnly({
+  size = 'small',
+  appearance = 'default',
+}: {
+  size?: 'small' | 'medium';
+  appearance?: SegmentedControlAppearance;
+}) {
+  const [value, setValue] = useState('rendered');
+  return (
+    <SegmentedControl
+      aria-label="Markdown view"
+      role="radiogroup"
+      options={ICON_ONLY_MODES}
+      size={size}
+      appearance={appearance}
+      value={value}
+      onChange={setValue}
+    />
+  );
+}
+
 export default function SegmentedControlLibrary() {
   return (
     <div className={styles['components__button-block']}>
@@ -104,6 +143,21 @@ export default function SegmentedControlLibrary() {
       <div className={styles['components__button-row']}>
         <span className={styles['components__instance-label']}>Disabled</span>
         <WithDisabled />
+      </div>
+      <div className={styles['components__button-row']}>
+        <span className={styles['components__instance-label']}>Icon-only</span>
+        <IconOnly />
+        <IconOnly size="medium" />
+      </div>
+      <div
+        className={[
+          styles['components__button-row'],
+          styles['components__button-row--inverted-bg'],
+        ].join(' ')}
+      >
+        <span className={styles['components__instance-label']}>Inverted</span>
+        <IconOnly appearance="inverted" />
+        <IconOnly size="medium" appearance="inverted" />
       </div>
     </div>
   );
