@@ -24,10 +24,19 @@ describe('Dropdown', () => {
     expect(button?.className).toContain('host');
     expect(button?.className).not.toMatch(/button--/);
     expect(button?.querySelector('[class*="button__label"]')).toBeNull();
-    expect(button?.getAttribute('aria-haspopup')).toBe('listbox');
+    expect(button?.getAttribute('aria-haspopup')).toBe('menu');
     expect(button?.getAttribute('aria-expanded')).toBe('false');
     expect(button?.getAttribute('aria-label')).toBe('Channel');
     expect(button?.textContent).toContain('Town square');
+  });
+
+  it('lets aria-haspopup be overridable', () => {
+    const { container } = render(
+      <Dropdown aria-haspopup="dialog">Filters</Dropdown>,
+    );
+    expect(
+      container.querySelector('button')?.getAttribute('aria-haspopup'),
+    ).toBe('dialog');
   });
 
   it('keeps disabled, the open state, and the leading icon', () => {
