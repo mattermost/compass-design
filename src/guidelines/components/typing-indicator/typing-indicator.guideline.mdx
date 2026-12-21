@@ -11,7 +11,8 @@ when to show it, and when to hide it.
 
 ## Anatomy
 
-Three dots that bounce in sequence, followed by an optional text label.
+Three dots that rise in a wave, followed by an optional text label. The wave
+matches the agent thinking indicator.
 
 <AnatomyStage style={{ gap: '1.5rem', flexWrap: 'wrap' }}>
   <TypingIndicator label="Alice is typing" />
@@ -42,8 +43,7 @@ visually hidden "Typing" is announced to screen readers; override it with
   an immediate announcement should keep a live region mounted and update its
   text rather than conditionally mounting the indicator with text already inside.
 - The dots are decorative and hidden from assistive technology.
-- Under `prefers-reduced-motion`, the dots stop bouncing and stay at a steady
-  opacity.
+- Under `prefers-reduced-motion`, the dots stop moving and stay visible.
 
 <Divider />
 

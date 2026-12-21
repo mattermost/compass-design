@@ -1,3 +1,7 @@
+// Matches the agent thinking wave in mattermost-plugin-agents. No compass token
+// covers a looping ambient animation (--duration-* is for one-shot transitions).
+$wave-cycle: 1200ms;
+
 .typing-indicator {
   display: inline-flex;
   align-items: center;
@@ -7,28 +11,26 @@
   &__dots {
     display: inline-flex;
     align-items: center;
-    gap: var(--spacing-xxxxs);
+    gap: var(--spacing-xxxs);
   }
 
   &__dot {
-    width: var(--spacing-xxxs);
-    height: var(--spacing-xxxs);
+    width: var(--spacing-xxs);
+    height: var(--spacing-xxs);
     border-radius: var(--radius-pill);
-    background-color: currentcolor;
-    animation: typing-indicator-bounce var(--duration-moderate)
-      var(--ease-transition) infinite alternate;
+    background-color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+    animation: typing-indicator-wave $wave-cycle var(--ease-transition) infinite;
 
     &:nth-child(2) {
-      animation-delay: var(--duration-quick);
+      animation-delay: calc($wave-cycle / 6);
     }
 
     &:nth-child(3) {
-      animation-delay: calc(var(--duration-quick) * 2);
+      animation-delay: calc($wave-cycle / 3);
     }
 
     @media (prefers-reduced-motion: reduce) {
       animation: none;
-      opacity: var(--opacity-64);
     }
   }
 
@@ -42,13 +44,14 @@
   }
 }
 
-@keyframes typing-indicator-bounce {
-  from {
-    opacity: var(--opacity-40);
+@keyframes typing-indicator-wave {
+  0%,
+  60%,
+  100% {
     transform: translateY(0);
   }
-  to {
-    opacity: 1;
-    transform: translateY(calc(var(--spacing-xxxxs) * -1));
+
+  30% {
+    transform: translateY(calc(var(--spacing-xxxs) * -1));
   }
 }
