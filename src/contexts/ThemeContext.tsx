@@ -86,7 +86,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       if (e.key === STORAGE_KEY) {
         setManualTheme(readChoice(STORAGE_KEY, THEME_IDS, 'denim'));
       } else if (e.key === SYNC_KEY) {
-        setSyncState(e.newValue === 'true');
+        setSyncState(localStorage.getItem(SYNC_KEY) === 'true');
       } else if (e.key === LIGHT_KEY) {
         setLightState(
           readChoice(LIGHT_KEY, LIGHT_THEME_IDS, DEFAULT_LIGHT_THEME),
