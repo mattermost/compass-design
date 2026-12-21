@@ -37,8 +37,17 @@ visually hidden "Typing" is announced to screen readers; override it with
 
 ## Accessibility
 
-- It renders `role="status"`, a polite live region, so the label is announced
-  when it appears.
+- It renders `role="status"` (a polite live region). Because assistive technology
+  may not announce a live region that mounts already populated, hosts that need
+  an immediate announcement should keep a live region mounted and update its
+  text rather than conditionally mounting the indicator with text already inside.
 - The dots are decorative and hidden from assistive technology.
 - Under `prefers-reduced-motion`, the dots stop bouncing and stay at a steady
   opacity.
+
+<Divider />
+
+## Implementation
+
+See the [Typing Indicator specimen](/components/typing-indicator/specimen) for
+interactive examples with and without a visible label.

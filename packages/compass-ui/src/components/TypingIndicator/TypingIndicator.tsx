@@ -31,8 +31,8 @@ export default function TypingIndicator({
 }: TypingIndicatorProps) {
   return (
     <span
-      role="status"
       {...rest}
+      role="status"
       className={mergeClassNames(styles['typing-indicator'], className)}
     >
       <span className={styles['typing-indicator__dots']} aria-hidden="true">
