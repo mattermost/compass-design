@@ -33,8 +33,8 @@ const SEARCH_MODES: SegmentedControlOption[] = [
     icon: <Icon glyph={<AccountOutlineIcon />} />,
   },
   {
-    key: 'copilot',
-    label: 'Copilot',
+    key: 'agents',
+    label: 'Agents',
     icon: <Icon glyph={<CreationOutlineIcon />} />,
   },
 ];
