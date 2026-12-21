@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import AccountOutlineIcon from '@mattermost/compass-icons/components/account-outline';
+import CodeTagsIcon from '@mattermost/compass-icons/components/code-tags';
+import EyeOutlineIcon from '@mattermost/compass-icons/components/eye-outline';
 import FileTextOutlineIcon from '@mattermost/compass-icons/components/file-text-outline';
 import MessageTextOutlineIcon from '@mattermost/compass-icons/components/message-text-outline';
 import PoundIcon from '@mattermost/compass-icons/components/pound';
@@ -46,33 +48,60 @@ the center-channel surface with a light shadow, and its label uses the
 default text color. Unselected labels are quieter.
 
 <AnatomyStage>
-  <SegmentedControl
-    aria-label="Search mode"
-    value="channels"
-    onChange={() => {}}
-    options={[
-      {
-        key: 'channels',
-        label: 'Channels',
-        icon: <Icon glyph={<PoundIcon />} />,
-      },
-      {
-        key: 'messages',
-        label: 'Messages',
-        icon: <Icon glyph={<MessageTextOutlineIcon />} />,
-      },
-      {
-        key: 'files',
-        label: 'Files',
-        icon: <Icon glyph={<FileTextOutlineIcon />} />,
-      },
-      {
-        key: 'people',
-        label: 'People',
-        icon: <Icon glyph={<AccountOutlineIcon />} />,
-      },
-    ]}
-  />
+  <div
+    style={{
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 16,
+      alignItems: 'flex-start',
+    }}
+  >
+    <SegmentedControl
+      aria-label="Search mode"
+      value="channels"
+      onChange={() => {}}
+      options={[
+        {
+          key: 'channels',
+          label: 'Channels',
+          icon: <Icon glyph={<PoundIcon />} />,
+        },
+        {
+          key: 'messages',
+          label: 'Messages',
+          icon: <Icon glyph={<MessageTextOutlineIcon />} />,
+        },
+        {
+          key: 'files',
+          label: 'Files',
+          icon: <Icon glyph={<FileTextOutlineIcon />} />,
+        },
+        {
+          key: 'people',
+          label: 'People',
+          icon: <Icon glyph={<AccountOutlineIcon />} />,
+        },
+      ]}
+    />
+    <SegmentedControl
+      aria-label="Markdown view"
+      role="radiogroup"
+      value="rendered"
+      onChange={() => {}}
+      options={[
+        {
+          key: 'rendered',
+          icon: <Icon glyph={<EyeOutlineIcon />} />,
+          'aria-label': 'Preview',
+        },
+        {
+          key: 'raw',
+          icon: <Icon glyph={<CodeTagsIcon />} />,
+          'aria-label': 'Code',
+        },
+      ]}
+    />
+  </div>
 </AnatomyStage>
 
 - <Num>1</Num> **Track** — groups the segments.
@@ -92,12 +121,20 @@ Small is the default. It uses the same label size and icon size as a small
 as a medium Button. Pass `size="medium"` when the control sits with medium
 type.
 
+- **Default** — labeled segments on standard light or dark theme surfaces,
+  used for settings rows (`AdminSettingsSegmentedRow`) and dashboard
+  grouping filters (`GroupByControl`).
 - **Icon-only** — omit `label` and supply `icon` with an `aria-label` on
-  each option for compact square toggles (such as switching between preview
-  and raw code). Pair icon-only segments with a host tooltip via
-  `renderOption` so pointer users can see the name too.
-- **Inverted** — pass `appearance="inverted"` on dark chrome surfaces such
-  as media headers or sidebars.
+  each option for compact square toggles (such as `MarkdownViewToggle`,
+  switching between preview and raw code). At `size="small"`, icon-only
+  segments are 24×24 (32px track height), matching compact overlays such as
+  the code-block overlay. At `size="medium"`, icon-only segments are 28×28
+  (36px track height), matching larger toolbar controls such as the file
+  preview header. Pair icon-only segments with a host tooltip via
+  `renderOption` so pointer users can see each option's name.
+- **Inverted** — pass `appearance="inverted"` on dark chrome surfaces that
+  stay dark across themes, such as the file preview header (`onDark`),
+  media headers, or dark sidebars.
 
 <Divider />
 
@@ -156,3 +193,43 @@ Files search is unavailable.
   / Weekly / This month".
 - Always start with one segment selected.
 - If you need more than five options, use a [Select](/components/select).
+
+<Divider />
+
+## Implementation
+
+Use `renderOption` to wrap each rendered segment `<button>` in a host
+tooltip (such as `WithTooltip`) without losing `role`, roving `tabIndex`,
+keyboard navigation, or sliding indicator measurement. `renderOption`
+receives `(button, option, { selected, disabled })` and should return the
+provided `button` element. Prefer Fragment-based tooltip wrappers so
+`tablist` and `radiogroup` direct-child ARIA ownership stays intact.
+
+```tsx
+<SegmentedControl
+  aria-label="Markdown view"
+  role="radiogroup"
+  appearance="inverted"
+  size="medium"
+  value={view}
+  onChange={setView}
+  options={[
+    {
+      key: 'rendered',
+      icon: <Icon glyph={<EyeOutlineIcon />} />,
+      'aria-label': 'Preview',
+    },
+    {
+      key: 'raw',
+      icon: <Icon glyph={<CodeTagsIcon />} />,
+      'aria-label': 'Code',
+    },
+  ]}
+  renderOption={(button, option) => (
+    <WithTooltip title={option['aria-label']}>{button}</WithTooltip>
+  )}
+/>
+```
+
+See the Specimen tab for live examples of all sizes, states, icon-only
+toggles, inverted surfaces, and tooltip-wrapped segments.

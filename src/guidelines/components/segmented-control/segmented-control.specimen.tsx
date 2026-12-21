@@ -6,6 +6,7 @@ import EyeOutlineIcon from '@mattermost/compass-icons/components/eye-outline';
 import FileTextOutlineIcon from '@mattermost/compass-icons/components/file-text-outline';
 import MessageTextOutlineIcon from '@mattermost/compass-icons/components/message-text-outline';
 import PoundIcon from '@mattermost/compass-icons/components/pound';
+import { WithTooltip } from '@mattermost/compass-proto';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { SegmentedControl } from '@mattermost/compass-ui/components/segmented-control';
 import type {
@@ -105,9 +106,11 @@ const ICON_ONLY_MODES: SegmentedControlOption[] = [
 function IconOnly({
   size = 'small',
   appearance = 'default',
+  withTooltips = false,
 }: {
   size?: 'small' | 'medium';
   appearance?: SegmentedControlAppearance;
+  withTooltips?: boolean;
 }) {
   const [value, setValue] = useState('rendered');
   return (
@@ -119,6 +122,15 @@ function IconOnly({
       appearance={appearance}
       value={value}
       onChange={setValue}
+      renderOption={
+        withTooltips
+          ? (button, option) => (
+              <WithTooltip label={option['aria-label'] ?? option.key}>
+                {button}
+              </WithTooltip>
+            )
+          : undefined
+      }
     />
   );
 }
@@ -149,6 +161,13 @@ export default function SegmentedControlLibrary() {
         <IconOnly />
         <IconOnly size="medium" />
       </div>
+      <div className={styles['components__button-row']}>
+        <span className={styles['components__instance-label']}>
+          With tooltips
+        </span>
+        <IconOnly withTooltips />
+        <IconOnly size="medium" withTooltips />
+      </div>
       <div
         className={[
           styles['components__button-row'],
@@ -156,8 +175,8 @@ export default function SegmentedControlLibrary() {
         ].join(' ')}
       >
         <span className={styles['components__instance-label']}>Inverted</span>
-        <IconOnly appearance="inverted" />
-        <IconOnly size="medium" appearance="inverted" />
+        <IconOnly appearance="inverted" withTooltips />
+        <IconOnly size="medium" appearance="inverted" withTooltips />
       </div>
     </div>
   );
