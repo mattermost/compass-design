@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import ArrowBackIosIcon from '@mattermost/compass-icons/components/arrow-back-ios';
 import ChevronRightIcon from '@mattermost/compass-icons/components/chevron-right';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
-import MagnifyIcon from '@mattermost/compass-icons/components/magnify';
+import PhoneIcon from '@mattermost/compass-icons/components/phone';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
 import { MentionBadge } from '@mattermost/compass-ui/components/mention-badge';
@@ -15,17 +15,24 @@ export interface MobileNavigationBarProps {
   variant?: MobileNavigationBarVariant;
   /** Channel, DM, GM, or bot display name. */
   name: string;
-  /** Channel / GM member count — drives “N members” subtitle when no custom status. */
+  /** Channel / GM member count — drives "N members" subtitle when no custom status. */
   memberCount?: number;
   /** When set, shows a mention badge next to the back button. */
   mentionCount?: number;
-  /** DM only — when both set, replaces “View info” with emoji + text (no chevron). */
+  /** DM only — when both set, replaces "View info" with emoji + text (no chevron). */
   customStatusEmoji?: string;
   customStatusText?: string;
   onBackClick?: () => void;
   onTitleClick?: () => void;
-  onSearchClick?: () => void;
+  /** Handler for the default Call button in the right action area. */
+  onCallClick?: () => void;
   onMoreClick?: () => void;
+  /**
+   * Replace the default Call + ••• buttons with fully custom actions.
+   * Pass <IconButton> elements using style="inverted" and size="medium".
+   * When omitted the default Call and More-options buttons are shown.
+   */
+  trailingActions?: ReactNode;
   className?: string;
 }
 
@@ -48,8 +55,9 @@ export default function MobileNavigationBar({
   customStatusText,
   onBackClick,
   onTitleClick,
-  onSearchClick,
+  onCallClick,
   onMoreClick,
+  trailingActions,
   className = '',
 }: MobileNavigationBarProps) {
   const showCustomStatus =
@@ -124,7 +132,7 @@ export default function MobileNavigationBar({
             size="medium"
             style="inverted"
             onClick={onBackClick}
-            icon={<Icon size="20" glyph={<ArrowBackIosIcon />} />}
+            icon={<Icon glyph={<ArrowBackIosIcon />} />}
           />
           {mentionCount != null && mentionCount > 0 && (
             <MentionBadge
@@ -150,20 +158,24 @@ export default function MobileNavigationBar({
         )}
 
         <div className={styles['mobile-navigation-bar__right']}>
-          <IconButton
-            aria-label="Search"
-            size="medium"
-            style="inverted"
-            onClick={onSearchClick}
-            icon={<Icon size="20" glyph={<MagnifyIcon />} />}
-          />
-          <IconButton
-            aria-label="More options"
-            size="medium"
-            style="inverted"
-            onClick={onMoreClick}
-            icon={<Icon size="20" glyph={<DotsHorizontalIcon />} />}
-          />
+          {trailingActions ?? (
+            <>
+              <IconButton
+                aria-label="Start call"
+                size="medium"
+                style="inverted"
+                onClick={onCallClick}
+                icon={<Icon glyph={<PhoneIcon />} />}
+              />
+              <IconButton
+                aria-label="More options"
+                size="medium"
+                style="inverted"
+                onClick={onMoreClick}
+                icon={<Icon glyph={<DotsHorizontalIcon />} />}
+              />
+            </>
+          )}
         </div>
       </div>
     </header>

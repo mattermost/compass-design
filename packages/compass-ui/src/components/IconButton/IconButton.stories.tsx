@@ -36,6 +36,7 @@ const meta = {
     style: { control: 'select', options: ['default', 'inverted'] },
     size: { control: 'select', options: SIZES },
     loading: { control: 'boolean' },
+    menu: { control: 'boolean' },
     padding: { control: 'select', options: ['default', 'compact'] },
     icon: iconSelectArgType({
       description: 'Icon glyph shown inside the button.',
@@ -61,6 +62,15 @@ export const Default: Story = {
     'aria-label': 'Open menu',
     size: 'medium',
     style: 'default',
+  },
+};
+
+export const Menu: Story = {
+  args: {
+    'aria-label': 'Start call options',
+    'aria-expanded': false,
+    size: 'medium',
+    menu: true,
   },
 };
 
@@ -304,6 +314,49 @@ export const AllVariants: Story = {
               unreadBadge
               icon={<Icon glyph={<GlobeIcon />} />}
             />
+          </Row>
+        </div>
+      </section>
+      <section>
+        <h3 style={{ marginBottom: 12 }}>Menu</h3>
+        <div style={{ display: 'grid', gap: 12 }}>
+          <Row label="Default">
+            {SIZES.map((size) => (
+              <IconButton
+                key={size}
+                aria-label={`Menu, ${size}`}
+                aria-expanded={false}
+                size={size}
+                menu
+                icon={<Icon glyph={<GlobeIcon />} />}
+              />
+            ))}
+          </Row>
+          <Row label="Compact">
+            {SIZES.map((size) => (
+              <IconButton
+                key={size}
+                aria-label={`Menu compact, ${size}`}
+                aria-expanded={false}
+                size={size}
+                padding="compact"
+                menu
+                icon={<Icon glyph={<GlobeIcon />} />}
+              />
+            ))}
+          </Row>
+          <Row label="Active">
+            {SIZES.map((size) => (
+              <IconButton
+                key={size}
+                aria-label={`Menu open, ${size}`}
+                aria-expanded
+                size={size}
+                menu
+                active
+                icon={<Icon glyph={<GlobeIcon />} />}
+              />
+            ))}
           </Row>
         </div>
       </section>

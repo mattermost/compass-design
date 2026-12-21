@@ -9,12 +9,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 ### Added
 
 - **`Chip` pressable mode (`as="button"`) with `disabled` and `ref`:** optional. `as="button"` renders the root as a native `<button type="button">` so a chip can be an action: tab stop, Enter/Space activation, pointer cursor, focus ring, and a native `disabled` that blocks clicks and leaves the tab order. `ref` is now accepted in `ChipProps` and forwarded to the root element (the `<button>` in pressable mode). With `onRemove` it stays one control (`div role="button"`, like removable chips, since a button can't nest one): click and Enter/Space run `onClick`, Delete/Backspace or the × remove. Default `as="div"` keeps the current markup and behavior, including `ChipGroup` roving tabindex.
+- **`IconButton` `menu` variant ([#467](https://github.com/mattermost/compass-design/issues/467)):** optional `menu` boolean prop (default `false`) renders a trailing down chevron sized to match `SplitIconButton` (`12px` for `x-small`, `16px` for `small` / `medium` / `large`), widens the button while preserving height, and defaults `aria-haspopup` to `'menu'`. Default markup is unchanged when `menu` is omitted.
 - **Avatar fallback palette tokens (`--avatar-fallback-teal`, `--avatar-fallback-lagoon`, `--avatar-fallback-jade`, `--avatar-fallback-cornflower`, `--avatar-fallback-violet`, `--avatar-fallback-fuchsia`, `--avatar-fallback-berry`, `--avatar-fallback-pink`, `--avatar-fallback-caramel`, `--avatar-fallback-ochre`, `--avatar-fallback-bark`, `--avatar-fallback-neutral`, `--avatar-fallback-color`):** theme-aware palette tokens (light defaults in `tokens.scss`, light/dark theme overrides in `themes.scss`) with widened lightness variety across twelve hues, OKLab ΔE `≥ 10` from all six US classification markings, and pairwise CVD separation across normal, deuteranopia, and tritanopia vision. Under protanopia, `cornflower` and `pink` are a documented exception (OKLab ΔE 5.99, below the 7.25 target).
 - **`USER_AVATAR_FALLBACK_COLORS` export:** ordered list of the twelve fallback palette token keys.
 
 ### Changed
 
 - **`UserAvatar` fallback colours and initials:** deterministic name hashing now selects from the twelve fallback palette tokens (`teal`, `lagoon`, `jade`, `cornflower`, `violet`, `fuchsia`, `berry`, `pink`, `caramel`, `ochre`, `bark`, `neutral`) with opaque `--avatar-fallback-color` initials (`#ffffff` on light fills, `#090a0b` on dark fills) instead of `rgba(255, 255, 255, 0.92)`. Legacy `fallbackColor` values (`red`, `purple`, `charcoal`, `indigo`, `blue`, `cyan`, `yellow`, `green`, `orange`) remain accepted for backwards compatibility and map to the nearest safe palette token in CSS. Default markup changes only in the fallback colour modifier class.
+
+### Fixed
+
+- **`Dropdown` `aria-haspopup`:** the trigger now defaults to `aria-haspopup="menu"` instead of `"listbox"`, matching its guideline (a Dropdown opens a Popover Menu) and the WAI-ARIA menu button pattern, where `aria-haspopup` must match the popup's role. Default markup changes only in this attribute; a host can still override it by passing `aria-haspopup`. Put `role="menu"` on the `PopoverMenu` and give each row `menuitem`, `menuitemradio` or `menuitemcheckbox` (with `aria-checked`) as fits. To fill a form field with a value, use `Select` (a combobox with a listbox popup), not `Dropdown`.
 
 ## [0.1.0-alpha.38] - 2026-12-14
 
