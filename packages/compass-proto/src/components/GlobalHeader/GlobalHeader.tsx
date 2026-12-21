@@ -12,7 +12,6 @@ import CheckboxMultipleMarkedOutlineIcon from '@mattermost/compass-icons/compone
 import { Button } from '@mattermost/compass-ui/components/button';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
-import { StatusBadge } from '@mattermost/compass-ui/components/status-badge';
 import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
 import type {
   ComponentType,
@@ -385,13 +384,8 @@ export default function GlobalHeader({
               src={userAvatarSrc}
               alt={userAvatarAlt}
               size="24"
-              status={status === 'online'}
+              status={status}
             />
-            {status !== 'online' && (
-              <span className={styles['global-header__status']}>
-                <StatusBadge status={status} size="small" />
-              </span>
-            )}
           </span>
         </button>
       </div>
