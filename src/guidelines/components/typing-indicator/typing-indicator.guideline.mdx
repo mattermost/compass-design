@@ -15,7 +15,7 @@ Three dots that rise in a wave, followed by an optional text label. The wave
 matches the agent thinking indicator.
 
 <AnatomyStage style={{ gap: '1.5rem', flexWrap: 'wrap' }}>
-  <TypingIndicator label="Alice is typing" />
+  <TypingIndicator size="small" label="Alice is typing" />
   <TypingIndicator />
 </AnatomyStage>
 
@@ -25,8 +25,10 @@ visually hidden "Typing" is announced to screen readers; override it with
 
 ## Sizes
 
-Use `medium` (the default) in message lists and composers. Use `small` where
-space is tight, such as a sidebar row or a compact header.
+- **`small`** — used above the message input (typically with a label) and in
+  tight spaces such as a sidebar row or compact header.
+- **`medium`** (default) — used inline in message lists, such as in agent chat
+  before an agent starts streaming (typically dots-only, without a label).
 
 ## Appearance
 
