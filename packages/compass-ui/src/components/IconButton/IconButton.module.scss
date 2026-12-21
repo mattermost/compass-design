@@ -83,6 +83,13 @@
     color: inherit;
   }
 
+  &__chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
   // ---------------------------------------------------------------------------
   // Size modifiers (Default padding). Compact overrides below.
   // ---------------------------------------------------------------------------
@@ -175,6 +182,53 @@
     // after the size rules, so compact count buttons still grow with the label.
     &.icon-button--padding-compact {
       width: auto;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Menu modifier — widens to fit a trailing chevron, matching SplitIconButton
+  // trigger padding so toolbar footprints align.
+  // ---------------------------------------------------------------------------
+  &--menu {
+    width: auto;
+    gap: var(--spacing-xxxs);
+
+    &.icon-button--padding-compact {
+      width: auto;
+    }
+
+    &.icon-button--size-x-small {
+      gap: var(--spacing-xxxxs);
+      padding-inline-end: var(--spacing-xxxs);
+
+      &.icon-button--padding-compact {
+        padding-inline-end: var(--spacing-xxxxs);
+      }
+    }
+
+    &.icon-button--size-small {
+      gap: var(--spacing-xxxxs);
+      padding-inline-end: var(--spacing-xxxs);
+
+      &.icon-button--padding-compact {
+        padding-inline-end: var(--spacing-xxxxs);
+      }
+    }
+
+    &.icon-button--size-medium {
+      padding-inline-end: var(--spacing-xxs);
+
+      &.icon-button--padding-compact {
+        padding-inline-end: var(--spacing-xxxs);
+      }
+    }
+
+    &.icon-button--size-large {
+      padding-inline-end: var(--spacing-xs);
+
+      &.icon-button--padding-compact {
+        padding-inline-end: var(--spacing-xxs);
+      }
     }
   }
 

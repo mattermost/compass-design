@@ -26,14 +26,28 @@ Rules tagged **[proposed]** are not yet in the Compass guidelines. Follow them, 
 6. **Keyboard and screen reader first.** Every control is focusable, labelled and shows a focus ring.
 7. **Sentence case, short.** Buttons are 4 words or fewer and start with a verb.
 8. **Small controls by default** **[proposed]**. `medium` (40px IconButton, Button) is the exception. Use `small` + compact in rows and `small` in toolbars and headers; see the sizing table in `references/components.md`.
+9. **Host shell before greenfield.** New UI inside an existing shell (modal, tabbed editor, RHS with pinned footer) clones the nearest sibling’s **save, width, empty, and error** patterns first; Compass components second; invent nothing in between. See “Host shells and siblings” below.
 
 ## Workflow
 
 1. **Pick the context** (core feature, plugin, or prototype). Read `references/context.md`. It changes imports, what you may reuse and how strict to be.
 2. **Plan before markup.** Write, in a few lines: the one job of the screen, its primary action (if it has one), its sections, and what is hidden until asked for.
-3. **Compose from components.** Layer order: Foundations, Components, Patterns, Layouts. Prefer an existing Pattern before assembling Components.
-4. **Apply the rules** from the references that match what you are building (table below).
-5. **Run `references/checklist.md`** and fix every failure before reporting done. Also run the project's own lint and tests (see "Checks to run" in the checklist); report any that are not available.
+3. **If the screen lives in a host shell**, identify the shell’s save model and the nearest sibling view (same product surface) before composing. Copy those patterns; do not invent parallel chrome. If no comparable sibling applies (first view, or nothing similar nearby), say why and proceed from the shell alone.
+4. **Compose from components.** Layer order: Foundations, Components, Patterns, Layouts. Prefer an existing Pattern before assembling Components.
+5. **Apply the rules** from the references that match what you are building (table below).
+6. **Run `references/checklist.md`** and fix every failure before reporting done. Also run the project's own lint and tests (see "Checks to run" in the checklist); report any that are not available.
+
+## Host shells and siblings **[proposed]**
+
+Building a new tab, panel or form **inside** an existing product shell is not the same as shipping a standalone page.
+
+1. **Find the shell.** Modal with sticky Cancel/Save, tabbed agent/settings editor, RHS with pinned footer, product page with a Save bar — note who owns Save and the content width.
+2. **Find the nearest sibling.** Another tab or list in the same shell (e.g. Skills next to a new Routines tab). Open those files and match save / empty / error / width behavior, not only which Compass components they import.
+3. **Do not add a second primary Save.** If the parent already has a primary Save (`ViewFooter`, SaveBar, sticky footer), child views must not render their own Cancel/Save row with another `emphasis="primary"`. Persist via the shell save model (draft flush on Save) or use lower-emphasis actions that do not stack a second primary.
+4. **Empty states.** Prefer `references/writing.md`:
+   - **Full-view empty** → `EmptyState`; put create on `action` / `actionSlot` only when the user can create. While empty, hide a competing list-header primary; when the list has items, show the header create again (EmptyState is gone). If the nearest sibling keeps create only in the header (no EmptyState action), match that sibling — never show both.
+   - **Inline empty** (panel that already has other content) → muted secondary line only, not `EmptyState`. Keep any create CTA in the header/toolbar — do not put it on a muted line.
+5. **Errors — stable copy, associated fields.** Never put raw exception strings (`e.message`, `err.message`, `String(e)`) in notices or toasts. Form-level failures use a stable i18n `SectionNotice` (wrap transient danger notices in `role="alert"` when they appear after an action). Field failures use the control’s `message` / `messageTone` (or the host’s per-field `error=`), not browser HTML `required` chrome as the only validation UX. Prefer a dedicated `loadFailed` path over conflating load errors with feature-off gates.
 
 ## Retrofitting existing UI
 
@@ -72,6 +86,9 @@ Reasoning and visuals live in the Compass guidelines (`/foundations/*`). These r
 
 - Hardcode colors, spacing, font sizes, radii, shadows, durations or easing.
 - Use more than one primary Button in a view (zero is fine for a view with no main action), or make every action primary "so it stands out".
+- Add an in-tab or in-panel primary Save/Cancel when the host shell already has a sticky primary Save.
+- Surface raw exception strings (`e.message` / `err.message`) in the UI.
+- Invent a new error, empty or save pattern for a tab when a sibling in the same shell already has one — clone the sibling first.
 - Style a Compass component from outside with deep selectors, `!important` or inline `style`.
 - Pass a raw compass-icons glyph to `IconButton`, or (preferably) set `size` on an `Icon` inside a Compass slot; the host component sizes it, and an explicit size is allowed only for a deliberate override.
 - Leave `IconButton` or `Button` at the default `medium` in a table row, list row or dense toolbar.
