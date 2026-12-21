@@ -40,10 +40,11 @@ that signals the tag's intent.
 
 ## Sizes
 
-Three sizes. Reach for **X-Small** by default — tags are meant to sit
-quietly inside a row of text. Use **XS-Plus** (18px tall, 10px text) when
-aligning with post attribute chips. Use **Small** when the tag stands alone or
-sits in a target where the smaller form would be hard to hit.
+Two sizes. Reach for **X-Small** by default — tags are meant to sit
+quietly inside a row of text. Add `compact` on **X-Small** (18px tall, 10px
+text) when aligning with compact post attribute chips. Use **Small** when the
+tag stands alone or sits in a target where the smaller form would be hard to
+hit.
 
 <div
   style={{
@@ -56,15 +57,15 @@ sits in a target where the smaller form would be hard to hit.
   }}
 >
   <Tag label="X-Small" type="default" size="x-small" />
-  <Tag label="XS-Plus" type="default" size="xs-plus" />
+  <Tag label="X-Small (Compact)" type="default" size="x-small" compact />
   <Tag label="Small" type="default" size="small" />
 </div>
 
-| Size    | Use when                                                      |
-| ------- | ------------------------------------------------------------- |
-| X-Small | Inline next to a name or title (Bot tag in a Message Header). |
-| XS-Plus | Alongside post attribute chips (18px height, 10px text).      |
-| Small   | Standalone in cards, lists, and Feature Discovery surfaces.   |
+| Size              | Use when                                                         |
+| ----------------- | ---------------------------------------------------------------- |
+| X-Small           | Inline next to a name or title (Bot tag in a Message Header).    |
+| X-Small (compact) | Alongside compact post attribute chips (18px height, 10px text). |
+| Small             | Standalone in cards, lists, and Feature Discovery surfaces.      |
 
 <Divider />
 

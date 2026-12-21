@@ -19,7 +19,7 @@ const TYPES: TagType[] = [
   'success',
   'warning',
 ];
-const SIZES: TagSize[] = ['x-small', 'xs-plus', 'small'];
+const SIZES: TagSize[] = ['x-small', 'small'];
 const CASINGS: TagCasing[] = ['title-case', 'all-caps'];
 
 type TagStoryArgs = Omit<TagProps, 'leadingIcon'> & {
@@ -33,10 +33,12 @@ const meta = {
   argTypes: {
     casing: { control: 'select', options: CASINGS },
     size: { control: 'select', options: SIZES },
+    compact: { control: 'boolean' },
     type: { control: 'select', options: TYPES },
     leadingIcon: iconSelectArgType({ optional: true }),
   },
   args: {
+    compact: false,
     leadingIcon: ICON_NONE,
   },
   render: ({ leadingIcon: leadingIcon, size = 'x-small', ...rest }) => (
@@ -108,6 +110,11 @@ export const AllVariants: Story = {
           ))}
         </Row>
       ))}
+      <Row label="Compact / x-small">
+        {TYPES.map((type) => (
+          <Tag key={type} label={type} type={type} size="x-small" compact />
+        ))}
+      </Row>
       <Row label="All caps">
         {TYPES.map((type) => (
           <Tag key={type} label="Tag" type={type} casing="all-caps" />

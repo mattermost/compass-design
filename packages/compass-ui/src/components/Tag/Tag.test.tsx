@@ -11,14 +11,26 @@ function IconSlotProbe() {
 }
 
 describe('Tag', () => {
-  it('applies the xs-plus size modifier and provides size 10 via IconSlotContext', () => {
+  it('applies the compact modifier on x-small and provides size 10 via IconSlotContext', () => {
     const { container } = render(
-      <Tag label="Attribute" size="xs-plus" leadingIcon={<IconSlotProbe />} />,
+      <Tag
+        label="Attribute"
+        size="x-small"
+        compact
+        leadingIcon={<IconSlotProbe />}
+      />,
     );
     const root = container.firstElementChild as HTMLElement;
-    expect(root.classList.contains(styles['tag--size-xs-plus'])).toBe(true);
+    expect(root.classList.contains(styles['tag--size-x-small'])).toBe(true);
+    expect(root.classList.contains(styles['tag--compact'])).toBe(true);
     const probe = container.querySelector('[data-slot-size]');
     expect(probe?.getAttribute('data-slot-size')).toBe('10');
+  });
+
+  it('omits the compact modifier by default', () => {
+    const { container } = render(<Tag label="Beta" />);
+    const root = container.firstElementChild as HTMLElement;
+    expect(root.classList.contains(styles['tag--compact'])).toBe(false);
   });
 
   it('applies the danger-dim type modifier', () => {

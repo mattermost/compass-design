@@ -34,15 +34,15 @@ export default function TagLibrary() {
           </div>
           <div className={styles['components__button-row']}>
             <span className={styles['components__instance-label']}>
-              XS-Plus
+              X-Small (Compact)
             </span>
-            <Tag label="default" type="default" size="xs-plus" />
-            <Tag label="Info" type="info" size="xs-plus" />
-            <Tag label="Info Dim" type="info-dim" size="xs-plus" />
-            <Tag label="Danger" type="danger" size="xs-plus" />
-            <Tag label="Danger Dim" type="danger-dim" size="xs-plus" />
-            <Tag label="Success" type="success" size="xs-plus" />
-            <Tag label="Warning" type="warning" size="xs-plus" />
+            <Tag label="default" type="default" size="x-small" compact />
+            <Tag label="Info" type="info" size="x-small" compact />
+            <Tag label="Info Dim" type="info-dim" size="x-small" compact />
+            <Tag label="Danger" type="danger" size="x-small" compact />
+            <Tag label="Danger Dim" type="danger-dim" size="x-small" compact />
+            <Tag label="Success" type="success" size="x-small" compact />
+            <Tag label="Warning" type="warning" size="x-small" compact />
           </div>
           <div className={styles['components__button-row']}>
             <span className={styles['components__instance-label']}>Small</span>

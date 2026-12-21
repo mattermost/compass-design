@@ -31,11 +31,8 @@
     letter-spacing: 0.1px;
   }
 
-  &--size-xs-plus {
-    gap: var(--spacing-xxxs);
+  &--size-x-small#{&}--compact {
     padding: calc(var(--spacing-xxxxs) / 2) var(--spacing-xxxs);
-    font-size: var(--font-size-25);
-    letter-spacing: 0.1px;
   }
 
   &--size-small {
