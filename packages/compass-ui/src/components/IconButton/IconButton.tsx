@@ -70,7 +70,8 @@ export interface IconButtonProps
   asChild?: false;
   /**
    * When true, shows a trailing down chevron to indicate the button opens a
-   * menu (defaults `aria-haspopup` to `'menu'`). Default: `false`.
+   * menu (defaults `aria-haspopup` to `'menu'`). Only applies to the native
+   * `<button>`; not available with `asChild`. Default: `false`.
    */
   menu?: boolean;
   /**
@@ -88,8 +89,8 @@ export interface IconButtonAsChildProps
   /**
    * Merges IconButton props onto the single child element instead of rendering a
    * `<button>`. The child's own props (`href`, `to`, `target`, …) stay on the
-   * child. Do not pass `type` or `toggled` — they are not available on links.
-   * Pass an empty child; IconButton supplies the icon anatomy.
+   * child. Do not pass `type`, `toggled`, or `menu` — they are not available on
+   * links. Pass an empty child; IconButton supplies the icon anatomy.
    */
   asChild: true;
   /** Single empty element to render as the IconButton (e.g. `<a href="…" />`). */

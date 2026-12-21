@@ -15,7 +15,7 @@ tooltip or `aria-label` that makes the action explicit.
 ## Anatomy
 
 A square (or pill) target wrapping a single Icon. Optional add-ons attach a
-count or an unread dot.
+count, an unread dot, or a trailing menu chevron.
 
 <AnatomyStage style={{ gap: '1rem' }}>
   <IconButton aria-label="Globe" icon={<Icon glyph={<GlobeIcon />} />} />
@@ -29,6 +29,12 @@ count or an unread dot.
     unreadBadge
     icon={<Icon glyph={<GlobeIcon />} />}
   />
+  <IconButton
+    aria-label="Menu"
+    aria-expanded={false}
+    menu
+    icon={<Icon glyph={<GlobeIcon />} />}
+  />
 </AnatomyStage>
 
 - <Num>1</Num> **Container** — square or pill (rounded) target. Sized to the
@@ -39,6 +45,9 @@ count or an unread dot.
   fixed-square layout with an auto-width row.
 - <Num>4</Num> **Unread badge** — optional small dot top-right. Use when a count
   would be noise but the user should know there's something to see.
+- <Num>5</Num> **Trailing chevron** — optional down chevron (`menu`) for
+  icon-only menu triggers with no separate primary action. Widens the button
+  while keeping the same height.
 
 <Divider />
 
@@ -80,12 +89,12 @@ rows, dense toolbars.
   />
 </div>
 
-| Size    | Container | Icon | Use when                                           |
-| ------- | --------- | ---- | -------------------------------------------------- |
-| X-Small | 24px      | 12px | Hover actions on messages, dense rows.             |
-| Small   | 32px      | 16px | Toolbar slots, tight headers.                      |
-| Medium  | 40px      | 20px | Default for channel headers and most app surfaces. |
-| Large   | 48px      | 24px | Mobile, prominent feature controls.                |
+| Size    | Container | Icon | Chevron (`menu`) | Use when                                           |
+| ------- | --------- | ---- | ---------------- | -------------------------------------------------- |
+| X-Small | 24px      | 12px | 12px             | Hover actions on messages, dense rows.             |
+| Small   | 32px      | 16px | 16px             | Toolbar slots, tight headers.                      |
+| Medium  | 40px      | 20px | 16px             | Default for channel headers and most app surfaces. |
+| Large   | 48px      | 24px | 16px             | Mobile, prominent feature controls.                |
 
 <Divider />
 
