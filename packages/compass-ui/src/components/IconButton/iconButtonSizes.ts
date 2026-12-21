@@ -13,3 +13,10 @@ export const ICON_BUTTON_ICON_SIZES: Record<
   medium: '20',
   large: '24',
 };
+
+export const ICON_BUTTON_CHEVRON_SIZES: Record<IconButtonSize, '12' | '16'> = {
+  'x-small': '12',
+  small: '16',
+  medium: '16',
+  large: '16',
+};

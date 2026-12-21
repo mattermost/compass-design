@@ -33,6 +33,11 @@ describe('asChild type narrowing', () => {
       <a href="/x" />
     </IconButton>;
 
+    // @ts-expect-error — menu is not valid with asChild
+    <IconButton asChild aria-label="X" icon={null} menu>
+      <a href="/x" />
+    </IconButton>;
+
     // @ts-expect-error — toggled is not valid with asChild
     <TileButton asChild icon={null} label="X" toggled>
       <a href="/x" />
