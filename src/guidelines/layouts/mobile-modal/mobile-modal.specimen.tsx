@@ -5,13 +5,13 @@ import InformationOutlineIcon from '@mattermost/compass-icons/components/informa
 import LayersOutlineIcon from '@mattermost/compass-icons/components/layers-outline';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import {
+  DeviceFrame,
   MobileMenuItem,
   MobileModal,
+  MobileModalStage,
   MobileNavigationBar,
 } from '@mattermost/compass-proto';
-import DeviceFrame from '@/components/layout/DeviceFrame';
 import { mobileChannel } from '@/fixtures/mobilePatternFixtures';
-import MobileModalStage from '@/components/layout/MobileModalStage';
 import styles from './mobile-modal.specimen.module.scss';
 
 /** The screen behind the modal: the workspace's busiest channel. */
