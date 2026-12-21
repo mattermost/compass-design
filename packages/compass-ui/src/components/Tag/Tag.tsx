@@ -13,7 +13,7 @@ export type TagType =
   | 'success'
   | 'warning';
 
-export type TagSize = 'small' | 'x-small';
+export type TagSize = 'small' | 'medium';
 export type TagCasing = 'title-case' | 'all-caps';
 
 export type TagProps = Omit<HTMLAttributes<HTMLSpanElement>, 'type'> & {
@@ -21,26 +21,24 @@ export type TagProps = Omit<HTMLAttributes<HTMLSpanElement>, 'type'> & {
   label: ReactNode;
   /** Semantic colour type. Default: Default. */
   type?: TagType;
-  /** Size variant. Default: X-Small. */
+  /** Size variant. Default: Small. */
   size?: TagSize;
-  /** Compact density — 18px height on x-small (10px text, 10px icon slot) to align with compact Chip. Default: false. */
-  compact?: boolean;
   /** Text casing. Default: Title Case. */
   casing?: TagCasing;
-  /** Leading icon — pass `<Icon glyph={<SomeIcon />} />`; Tag provides the correct size via context (`"10"` for x-small, `"12"` for small). */
+  /** Leading icon — pass `<Icon glyph={<SomeIcon />} />`; Tag provides the correct size via context (`"10"` for small, `"12"` for medium). */
   leadingIcon?: ReactNode;
   /** Merged onto the root after variant classes (e.g. layout overrides in a parent row). */
   className?: string;
 };
 
 const TAG_ICON_SIZE: Record<TagSize, IconSize> = {
-  'x-small': '10',
-  small: '12',
+  small: '10',
+  medium: '12',
 };
 
 const SIZE_CLASS: Record<TagSize, string> = {
-  'x-small': styles['tag--size-x-small'],
   small: styles['tag--size-small'],
+  medium: styles['tag--size-medium'],
 };
 
 const TYPE_CLASS: Record<TagType, string> = {
@@ -62,8 +60,7 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
   {
     label,
     type = 'default',
-    size = 'x-small',
-    compact = false,
+    size = 'small',
     casing = 'title-case',
     leadingIcon,
     className = '',
@@ -75,7 +72,6 @@ const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
     styles.tag,
     TYPE_CLASS[type],
     SIZE_CLASS[size],
-    compact && styles['tag--compact'],
     casing === 'all-caps' ? styles['tag--casing-all-caps'] : '',
     className,
   ]

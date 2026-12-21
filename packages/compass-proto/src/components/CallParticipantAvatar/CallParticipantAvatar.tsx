@@ -224,7 +224,7 @@ export default function CallParticipantAvatar({
       {host && (
         <Tag
           label="HOST"
-          size="x-small"
+          size="small"
           casing="all-caps"
           className={styles['call-participant-avatar__host-label']}
         />
@@ -232,7 +232,7 @@ export default function CallParticipantAvatar({
       {external && (
         <Tag
           label="EXTERNAL"
-          size="x-small"
+          size="small"
           casing="all-caps"
           className={styles['call-participant-avatar__host-label']}
         />

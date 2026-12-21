@@ -11,26 +11,24 @@ function IconSlotProbe() {
 }
 
 describe('Tag', () => {
-  it('applies the compact modifier on x-small and provides size 10 via IconSlotContext', () => {
+  it('applies the small size modifier by default and provides size 10 via IconSlotContext', () => {
     const { container } = render(
-      <Tag
-        label="Attribute"
-        size="x-small"
-        compact
-        leadingIcon={<IconSlotProbe />}
-      />,
+      <Tag label="Attribute" leadingIcon={<IconSlotProbe />} />,
     );
     const root = container.firstElementChild as HTMLElement;
-    expect(root.classList.contains(styles['tag--size-x-small'])).toBe(true);
-    expect(root.classList.contains(styles['tag--compact'])).toBe(true);
+    expect(root.classList.contains(styles['tag--size-small'])).toBe(true);
     const probe = container.querySelector('[data-slot-size]');
     expect(probe?.getAttribute('data-slot-size')).toBe('10');
   });
 
-  it('omits the compact modifier by default', () => {
-    const { container } = render(<Tag label="Beta" />);
+  it('applies the medium size modifier and provides size 12 via IconSlotContext', () => {
+    const { container } = render(
+      <Tag label="Beta" size="medium" leadingIcon={<IconSlotProbe />} />,
+    );
     const root = container.firstElementChild as HTMLElement;
-    expect(root.classList.contains(styles['tag--compact'])).toBe(false);
+    expect(root.classList.contains(styles['tag--size-medium'])).toBe(true);
+    const probe = container.querySelector('[data-slot-size]');
+    expect(probe?.getAttribute('data-slot-size')).toBe('12');
   });
 
   it('applies the danger-dim type modifier', () => {

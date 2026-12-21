@@ -24,20 +24,19 @@
   }
 
   // Size modifiers
-  &--size-x-small {
+  // Small — 18px total height (1px + 16px line-height + 1px), matching compact Chip small
+  &--size-small {
     gap: var(--spacing-xxxs);
-    padding: 0 var(--spacing-xxxs);
+    padding: calc(var(--spacing-xxxxs) / 2) var(--spacing-xxxs);
     font-size: var(--font-size-25);
     letter-spacing: 0.1px;
   }
 
-  &--size-x-small#{&}--compact {
-    padding: calc(var(--spacing-xxxxs) / 2) var(--spacing-xxxs);
-  }
-
-  &--size-small {
+  // Medium — 22px total height (3px + 16px line-height + 3px), matching compact Chip medium
+  &--size-medium {
     gap: var(--spacing-xxs);
-    padding: var(--spacing-xxxxs) var(--spacing-xxs);
+    padding: calc(var(--spacing-xxxxs) + var(--spacing-xxxxs) / 2)
+      var(--spacing-xxs);
     font-size: var(--font-size-75);
   }
 
