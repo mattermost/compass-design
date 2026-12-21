@@ -226,7 +226,9 @@ provided `button` element. Prefer Fragment-based tooltip wrappers so
     },
   ]}
   renderOption={(button, option) => (
-    <WithTooltip title={option['aria-label']}>{button}</WithTooltip>
+    <WithTooltip label={option['aria-label'] ?? option.key}>
+      {button}
+    </WithTooltip>
   )}
 />
 ```

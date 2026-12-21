@@ -6,6 +6,7 @@ import {
   useState,
   type FocusEvent,
   type HTMLAttributes,
+  type ComponentPropsWithRef,
   type KeyboardEvent,
   type ReactElement,
   type ReactNode,
@@ -130,7 +131,7 @@ export interface SegmentedControlProps extends Omit<
    * ownership stays intact.
    */
   renderOption?: (
-    button: ReactElement,
+    button: ReactElement<ComponentPropsWithRef<'button'>>,
     option: SegmentedControlOption,
     state: SegmentedControlOptionState,
   ) => ReactNode;
@@ -222,11 +223,6 @@ export default function SegmentedControl({
   const isRadio = role === 'radiogroup';
   const itemRole = isRadio ? 'radio' : 'tab';
 
-  // A string dependency: `options` is usually a fresh array each render, and
-  // only added or removed segments need new observers (the observers already
-  // cover label-driven size changes).
-  const optionKeys = options.map((option) => option.key).join('\u0000');
-
   useLayoutEffect(() => {
     const publish = () => {
       const next = readBox(segmentRefs.current.get(value), trackRef.current);
@@ -242,7 +238,7 @@ export default function SegmentedControl({
       observer.observe(node);
     }
     return () => observer.disconnect();
-  }, [value, optionKeys, size]);
+  });
 
   // Enable motion only after the first real placement has painted, so a first
   // measurement that is empty (hidden container) doesn't animate in later.
