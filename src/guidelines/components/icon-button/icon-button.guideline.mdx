@@ -15,7 +15,7 @@ tooltip or `aria-label` that makes the action explicit.
 ## Anatomy
 
 A square (or pill) target wrapping a single Icon. Optional add-ons attach a
-count or an unread dot.
+count, an unread dot, or a trailing menu chevron.
 
 <AnatomyStage style={{ gap: '1rem' }}>
   <IconButton aria-label="Globe" icon={<Icon glyph={<GlobeIcon />} />} />
@@ -29,6 +29,12 @@ count or an unread dot.
     unreadBadge
     icon={<Icon glyph={<GlobeIcon />} />}
   />
+  <IconButton
+    aria-label="Menu"
+    aria-expanded={false}
+    menu
+    icon={<Icon glyph={<GlobeIcon />} />}
+  />
 </AnatomyStage>
 
 - <Num>1</Num> **Container** — square or pill (rounded) target. Sized to the
@@ -39,6 +45,9 @@ count or an unread dot.
   fixed-square layout with an auto-width row.
 - <Num>4</Num> **Unread badge** — optional small dot top-right. Use when a count
   would be noise but the user should know there's something to see.
+- <Num>5</Num> **Trailing chevron** — optional down chevron (`menu`) for
+  icon-only menu triggers with no separate primary action. Widens the button
+  while keeping the same height.
 
 <Divider />
 
@@ -80,12 +89,12 @@ rows, dense toolbars.
   />
 </div>
 
-| Size    | Container | Icon | Use when                                           |
-| ------- | --------- | ---- | -------------------------------------------------- |
-| X-Small | 24px      | 12px | Hover actions on messages, dense rows.             |
-| Small   | 32px      | 16px | Toolbar slots, tight headers.                      |
-| Medium  | 40px      | 20px | Default for channel headers and most app surfaces. |
-| Large   | 48px      | 24px | Mobile, prominent feature controls.                |
+| Size    | Container | Icon | Chevron (`menu`) | Use when                                           |
+| ------- | --------- | ---- | ---------------- | -------------------------------------------------- |
+| X-Small | 24px      | 12px | 12px             | Hover actions on messages, dense rows.             |
+| Small   | 32px      | 16px | 16px             | Toolbar slots, tight headers.                      |
+| Medium  | 40px      | 20px | 16px             | Default for channel headers and most app surfaces. |
+| Large   | 48px      | 24px | 16px             | Mobile, prominent feature controls.                |
 
 <Divider />
 
@@ -135,7 +144,9 @@ that ring rather than inventing a separate overlay.
 message, favourite a channel, expand a panel. Pair the toggled state with
 an `aria-pressed` attribute (the component sets this for you).
 
-**Loading** replaces the icon with a Spinner and disables the button.
+**Loading** replaces the icon with a Spinner and soft-disables the button: it
+stays focusable with `aria-busy` and `aria-disabled`, and clicks are ignored, so
+keyboard focus is not lost while the action runs.
 Use it when the action triggers async work and the result isn't immediate.
 
 <Divider />
@@ -240,6 +251,39 @@ to an auto-width row. Numbers above 99 follow the Mention Badge convention
   <IconButton
     aria-label="48 mentions"
     count={48}
+    icon={<Icon glyph={<GlobeIcon />} />}
+  />
+</div>
+
+### Menu
+
+Pass `menu` when an icon-only button opens a menu and has no separate
+primary action. A trailing down chevron widens the button while keeping
+the same height and matching [Split Icon Button](/components/split-icon-button)
+chevron sizing and spacing. `aria-haspopup` defaults to `"menu"`; pair
+with `aria-expanded` and `active` while the menu is open.
+
+<div
+  style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.75rem',
+    padding: '1.5rem',
+    background: 'rgba(0,0,0,0.04)',
+    borderRadius: '8px',
+  }}
+>
+  <IconButton
+    aria-label="Menu options"
+    aria-expanded={false}
+    menu
+    icon={<Icon glyph={<GlobeIcon />} />}
+  />
+  <IconButton
+    aria-label="Menu options (open)"
+    aria-expanded
+    menu
+    active
     icon={<Icon glyph={<GlobeIcon />} />}
   />
 </div>

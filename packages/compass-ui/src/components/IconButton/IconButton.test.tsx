@@ -170,3 +170,98 @@ describe('IconButton asChild', () => {
     );
   });
 });
+
+describe('IconButton menu variant', () => {
+  it('omits the chevron and aria-haspopup by default', () => {
+    const { container } = render(
+      <IconButton aria-label="Start call" icon={null} />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.className).not.toMatch(/icon-button--menu/);
+    expect(button.querySelector('[class*="icon-button__chevron"]')).toBeNull();
+    expect(button.hasAttribute('aria-haspopup')).toBe(false);
+  });
+
+  it('renders a trailing chevron and defaults aria-haspopup="menu" when menu is true', () => {
+    const { container } = render(
+      <IconButton
+        menu
+        aria-label="Start call options"
+        aria-expanded={false}
+        icon={null}
+      />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.className).toMatch(/icon-button--menu/);
+    expect(button.getAttribute('aria-label')).toBe('Start call options');
+    expect(button.getAttribute('aria-haspopup')).toBe('menu');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    const chevron = button.querySelector('[class*="icon-button__chevron"]');
+    expect(chevron).not.toBeNull();
+    expect(chevron?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('allows overriding aria-haspopup and supports active open state', () => {
+    const { container } = render(
+      <IconButton
+        menu
+        active
+        aria-label="Start call options"
+        aria-haspopup="listbox"
+        aria-expanded
+        icon={null}
+      />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.getAttribute('aria-haspopup')).toBe('listbox');
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(button.getAttribute('data-active')).toBe('true');
+    expect(button.className).toMatch(/icon-button--active/);
+  });
+
+  it('allows disabling aria-haspopup with false when menu is true', () => {
+    const { container } = render(
+      <IconButton
+        menu
+        aria-label="Start call options"
+        aria-haspopup={false}
+        icon={null}
+      />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.getAttribute('aria-haspopup')).toBe('false');
+  });
+
+  it('keeps the trailing chevron and soft-disables the button when menu is combined with loading', () => {
+    const { container } = render(
+      <IconButton menu loading aria-label="Loading options" icon={null} />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.disabled).toBe(false);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.className).toMatch(/icon-button--menu/);
+    expect(
+      button.querySelector('[class*="icon-button__chevron"]'),
+    ).not.toBeNull();
+  });
+
+  it.each([
+    ['x-small', '12'],
+    ['small', '16'],
+    ['medium', '16'],
+    ['large', '16'],
+  ] as const)(
+    'sizes the trailing chevron for size="%s" to %spx',
+    (size, expectedSize) => {
+      const { container } = render(
+        <IconButton menu size={size} aria-label="Menu" icon={null} />,
+      );
+      const chevronIcon = container.querySelector(
+        '[class*="icon-button__chevron"] [class*="icon--size-"]',
+      );
+      expect(chevronIcon?.className).toMatch(
+        new RegExp(`icon--size-${expectedSize}`),
+      );
+    },
+  );
+});

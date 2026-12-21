@@ -10,7 +10,7 @@ import { BUTTON_ICON_SIZES } from '@/components/Button/buttonSizes';
 import Icon from '@/components/Icon/Icon';
 import { IconSlotContext } from '@/components/Icon/iconSlot';
 import IconButton from '@/components/IconButton/IconButton';
-import type { IconButtonSize } from '@/components/IconButton/IconButton';
+import { ICON_BUTTON_CHEVRON_SIZES } from '@/components/IconButton/iconButtonSizes';
 import { mergeClassNames } from '@/utils/props';
 import splitButtonStyles from './SplitButton.module.scss';
 import splitIconButtonStyles from './SplitIconButton.module.scss';
@@ -20,13 +20,6 @@ function blockAriaDisabledClick(event: MouseEvent<HTMLButtonElement>) {
   event.preventDefault();
   event.stopPropagation();
 }
-
-const ICON_BUTTON_CHEVRON_SIZES: Record<IconButtonSize, '12' | '16'> = {
-  'x-small': '12',
-  small: '16',
-  medium: '16',
-  large: '16',
-};
 
 export interface SplitButtonTriggerProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
