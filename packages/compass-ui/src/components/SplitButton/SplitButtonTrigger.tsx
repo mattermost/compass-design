@@ -2,6 +2,7 @@ import {
   forwardRef,
   type ButtonHTMLAttributes,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
 } from 'react';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
@@ -14,6 +15,11 @@ import { mergeClassNames } from '@/utils/props';
 import splitButtonStyles from './SplitButton.module.scss';
 import splitIconButtonStyles from './SplitIconButton.module.scss';
 import { useSplitButtonContext } from './splitButtonContext';
+
+function blockAriaDisabledClick(event: MouseEvent<HTMLButtonElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
 
 const ICON_BUTTON_CHEVRON_SIZES: Record<IconButtonSize, '12' | '16'> = {
   'x-small': '12',
@@ -61,6 +67,7 @@ const SplitButtonTrigger = forwardRef<
     type = 'button',
     'aria-label': ariaLabel = 'More options',
     'aria-haspopup': ariaHaspopup = 'menu',
+    onClick,
     onKeyDown,
     className,
     ...rest
@@ -100,6 +107,7 @@ const SplitButtonTrigger = forwardRef<
         aria-label={ariaLabel}
         aria-haspopup={ariaHaspopup}
         aria-expanded={open}
+        onClick={isAriaDisabled ? blockAriaDisabledClick : onClick}
         onKeyDown={handleKeyDown}
         icon={
           <IconSlotContext.Provider value={{ size: iconButtonChevronSize }}>
@@ -127,6 +135,7 @@ const SplitButtonTrigger = forwardRef<
       aria-haspopup={ariaHaspopup}
       aria-expanded={open}
       data-active={open ? 'true' : undefined}
+      onClick={isAriaDisabled ? blockAriaDisabledClick : onClick}
       onKeyDown={handleKeyDown}
       className={mergeClassNames(
         splitButtonStyles['split-button__trigger'],

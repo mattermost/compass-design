@@ -267,6 +267,31 @@ describe('SplitButtonTrigger', () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it('blocks onClick and ArrowDown when aria-disabled="true"', () => {
+    const onClick = vi.fn();
+    const { container } = render(
+      <SplitButton>
+        <Button>Send</Button>
+        <SplitButtonTrigger aria-disabled="true" onClick={onClick} />
+      </SplitButton>,
+    );
+    const trigger = container.querySelectorAll('button')[1];
+    trigger.click();
+    keyDown(trigger, 'ArrowDown');
+    expect(onClick).not.toHaveBeenCalled();
+
+    const { container: iconContainer } = render(
+      <SplitIconButton>
+        <IconButton icon={<Icon glyph={<PlusIcon />} />} aria-label="Add" />
+        <SplitButtonTrigger aria-disabled="true" onClick={onClick} />
+      </SplitIconButton>,
+    );
+    const iconTrigger = iconContainer.querySelectorAll('button')[1];
+    iconTrigger.click();
+    keyDown(iconTrigger, 'ArrowDown');
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it('supports a custom icon prop', () => {
     const { container } = render(
       <SplitButton>
