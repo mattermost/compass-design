@@ -21,6 +21,27 @@ export default function TypingIndicatorLibrary() {
         <span className={styles['components__instance-label']}>Small</span>
         <TypingIndicator label="Alice is typing" size="small" />
       </div>
+      <div
+        className={styles['components__button-row']}
+        style={{
+          background: 'var(--sidebar-header-bg)',
+          padding: 'var(--spacing-s) var(--spacing-m)',
+          borderRadius: 'var(--radius-s)',
+        }}
+      >
+        <span
+          className={styles['components__instance-label']}
+          style={{ color: 'var(--sidebar-text)' }}
+        >
+          Inverted
+        </span>
+        <TypingIndicator
+          label="Agent is working"
+          size="small"
+          appearance="inverted"
+        />
+        <TypingIndicator size="small" appearance="inverted" />
+      </div>
     </div>
   );
 }

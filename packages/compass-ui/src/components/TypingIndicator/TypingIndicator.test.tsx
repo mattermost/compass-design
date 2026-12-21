@@ -32,6 +32,13 @@ describe('TypingIndicator', () => {
     expect(container.firstElementChild!.className).toContain('--small');
   });
 
+  it('applies the inverted appearance modifier only when requested', () => {
+    const { container, rerender } = render(<TypingIndicator />);
+    expect(container.firstElementChild!.className).not.toContain('--inverted');
+    rerender(<TypingIndicator appearance="inverted" />);
+    expect(container.firstElementChild!.className).toContain('--inverted');
+  });
+
   it('merges className and keeps the host role override out of the way', () => {
     const { container } = render(<TypingIndicator className="host" />);
     expect(container.firstElementChild!.classList).toContain('host');

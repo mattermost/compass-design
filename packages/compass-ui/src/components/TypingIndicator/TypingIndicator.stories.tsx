@@ -25,3 +25,21 @@ export const MultipleTypers: Story = {
 export const Small: Story = {
   args: { label: 'Alice is typing', size: 'small' },
 };
+
+export const Inverted: Story = {
+  args: { label: 'Agent is working', size: 'small', appearance: 'inverted' },
+  decorators: [
+    (Story) => (
+      <div
+        style={{
+          background: 'var(--sidebar-header-bg)',
+          padding: 'var(--spacing-m)',
+          borderRadius: 'var(--radius-s)',
+          display: 'inline-flex',
+        }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
+};

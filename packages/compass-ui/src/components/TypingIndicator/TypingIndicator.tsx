@@ -2,6 +2,9 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { mergeClassNames } from '@/utils/props';
 import styles from './TypingIndicator.module.scss';
 
+export type TypingIndicatorSize = 'small' | 'medium';
+export type TypingIndicatorAppearance = 'default' | 'inverted';
+
 export interface TypingIndicatorProps extends Omit<
   HTMLAttributes<HTMLSpanElement>,
   'children'
@@ -19,7 +22,11 @@ export interface TypingIndicatorProps extends Omit<
   /**
    * `small` halves the dots, gaps and wave height for tight spaces. Default: `medium`.
    */
-  size?: 'small' | 'medium';
+  size?: TypingIndicatorSize;
+  /**
+   * `'default'` | `'inverted'` (for use on sidebar / dark chrome surfaces). Default: `'default'`.
+   */
+  appearance?: TypingIndicatorAppearance;
 }
 
 /**
@@ -31,6 +38,7 @@ export default function TypingIndicator({
   label,
   typingLabel = 'Typing',
   size = 'medium',
+  appearance = 'default',
   className,
   ...rest
 }: TypingIndicatorProps) {
@@ -41,6 +49,7 @@ export default function TypingIndicator({
       className={mergeClassNames(
         styles['typing-indicator'],
         styles[`typing-indicator--${size}`],
+        appearance === 'inverted' && styles['typing-indicator--inverted'],
         className,
       )}
     >
