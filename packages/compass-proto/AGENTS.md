@@ -6,7 +6,7 @@ Follow this when working under `packages/compass-proto/` or composing proto UI i
 
 Unpublished prototyping surface (root barrel only — no component subpaths):
 
-- Mobile\* shells and patterns
+- Mobile\* shells and patterns, plus device chrome (`DeviceFrame`, `MobileModalStage`)
 - `ChannelShell`
 - Call\* composites (`CallWidget`, `CallPopout`, `CallParticipantAvatar`, `CallNotice`, `RecordingIndicator`, panels)
 - Desktop composites not ready for publish: `Message`, `MessageInput`, `SuggestionList` (with `useSuggestionList`), `ChannelHeader`, `ChannelsSidebar`, `AdminConsoleSidebar`, `GlobalHeader`, `TeamSidebar`, `RightSidebar` (shell), `AppBarItem`, `ProductRail`, `ProductShell`

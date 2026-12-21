@@ -129,7 +129,7 @@ const DEFAULT_SUBTITLE =
 /**
  * Quick switcher: a search field over a keyboard-navigable list of channels, DMs
  * and group messages (the "Ctrl/Cmd+K" dialog). Composes `ModalOverlay`,
- * `Modal`, `SearchInput` and `ChannelSidebarItem`. Focus stays in the input;
+ * `Modal` (with `ModalHeader`), `SearchInput`, `MenuItem`, and `MenuGroupHeading`. Focus stays in the input;
  * Arrow keys move the highlighted row (`aria-activedescendant`), Enter selects.
  * The host owns `open`, the shortcut, and what selecting does.
  */
@@ -155,6 +155,13 @@ export default function QuickSwitchModal({
   return (
     <ModalOverlay
       {...overlayProps}
+      // Top-anchors the dialog and sizes it to the overlay (see the module SCSS).
+      className={[
+        styles['quick-switch-modal__overlay'],
+        overlayProps?.className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       open={open}
       onClose={onClose}
       onExited={onExited}
