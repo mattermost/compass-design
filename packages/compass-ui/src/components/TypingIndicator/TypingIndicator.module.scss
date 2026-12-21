@@ -21,6 +21,11 @@ $wave-cycle: 1200ms;
     --typing-indicator-dot-size: calc(var(--spacing-xxs) / 2);
     --typing-indicator-gap: calc(var(--spacing-xxxs) / 2);
     --typing-indicator-rise: calc(var(--spacing-xxxs) / 2);
+
+    .typing-indicator__label {
+      font-size: var(--font-size-75);
+      line-height: var(--line-height-75);
+    }
   }
 
   &__dots {
@@ -52,7 +57,7 @@ $wave-cycle: 1200ms;
     }
   }
 
-  &__label {
+  &--small &__label {
     font-size: var(--font-size-75);
     line-height: var(--line-height-75);
   }
