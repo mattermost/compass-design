@@ -10,11 +10,16 @@ import AtIcon from '@mattermost/compass-icons/components/at';
 import BookmarkOutlineIcon from '@mattermost/compass-icons/components/bookmark-outline';
 import CheckboxMultipleMarkedOutlineIcon from '@mattermost/compass-icons/components/checkbox-multiple-marked-outline';
 import { Button } from '@mattermost/compass-ui/components/button';
+import type { ButtonProps } from '@mattermost/compass-ui/components/button';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
 import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
+import type { UserAvatarProps } from '@mattermost/compass-ui/components/user-avatar';
 import type {
+  ButtonHTMLAttributes,
+  ComponentPropsWithoutRef,
   ComponentType,
+  InputHTMLAttributes,
   MouseEvent,
   ReactNode,
   SyntheticEvent,
@@ -62,7 +67,10 @@ export interface GlobalHeaderCustomStatus {
   text?: string;
 }
 
-export interface GlobalHeaderProps {
+export interface GlobalHeaderProps extends Omit<
+  ComponentPropsWithoutRef<'header'>,
+  'className' | 'children'
+> {
   /** Optional CSS class name. */
   className?: string;
   /** Product context. Controls branding + right-side controls. Default: Channels. */
@@ -114,6 +122,25 @@ export interface GlobalHeaderProps {
   onAccountClick?: GlobalHeaderClickHandler;
   /** When true, the Account menu button shows as active (selected styling). Sets `aria-expanded` whenever `onAccountClick` is passed. */
   accountActive?: boolean;
+  /** Extra props for the signed-in user avatar. `src`, `alt`, `size`, and `status` come from the header. */
+  userAvatarProps?: Omit<UserAvatarProps, 'src' | 'alt' | 'size' | 'status'>;
+  /** Extra props for the search input. Its type, class, and handlers are owned by the header. */
+  searchInputProps?: Omit<
+    InputHTMLAttributes<HTMLInputElement>,
+    'type' | 'className' | 'onClick' | 'onKeyDown'
+  >;
+  /** Extra props for the Upgrade button. Its emphasis, size, and label are owned by the header. */
+  upgradeButtonProps?: Omit<ButtonProps, 'emphasis' | 'size' | 'children'>;
+  /** Extra props for the Account menu button. Its class, label, and click handler are owned by the header. */
+  accountButtonProps?: Omit<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    | 'type'
+    | 'className'
+    | 'aria-label'
+    | 'aria-expanded'
+    | 'onClick'
+    | 'children'
+  >;
 }
 
 const PRODUCT_ICON: Record<
@@ -240,6 +267,11 @@ export default function GlobalHeader({
   settingsActive = false,
   onAccountClick,
   accountActive = false,
+  userAvatarProps,
+  searchInputProps,
+  upgradeButtonProps,
+  accountButtonProps,
+  ...rest
 }: GlobalHeaderProps) {
   const isChannels = product === 'channels';
   const showBrand =
@@ -256,7 +288,7 @@ export default function GlobalHeader({
     .join(' ');
 
   return (
-    <header className={rootClass}>
+    <header {...rest} className={rootClass}>
       <div className={styles['global-header__left']}>
         <InvertedIconButton
           ariaLabel="Product switcher"
@@ -277,9 +309,10 @@ export default function GlobalHeader({
             </span>
             <input
               type="search"
-              className={styles['global-header__search-input']}
               placeholder="Search"
               aria-label="Search"
+              {...searchInputProps}
+              className={styles['global-header__search-input']}
               onClick={onSearchClick}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
@@ -300,7 +333,7 @@ export default function GlobalHeader({
 
       <div className={styles['global-header__right']}>
         {showUpgradeButton && (
-          <Button emphasis="primary" size="x-small">
+          <Button {...upgradeButtonProps} emphasis="primary" size="x-small">
             Upgrade
           </Button>
         )}
@@ -343,6 +376,7 @@ export default function GlobalHeader({
         />
         <button
           type="button"
+          {...accountButtonProps}
           className={[
             styles['global-header__account'],
             customStatus ? styles['global-header__account--custom-status'] : '',
@@ -381,6 +415,7 @@ export default function GlobalHeader({
           )}
           <span className={styles['global-header__avatar']}>
             <UserAvatar
+              {...userAvatarProps}
               src={userAvatarSrc}
               alt={userAvatarAlt}
               size="24"
