@@ -71,7 +71,9 @@ export default function TypingIndicator({
         <span className={styles['typing-indicator__label']}>{label}</span>
       ) : (
         !isDecorative && (
-          <span className={styles['typing-indicator__hint']}>{typingLabel}</span>
+          <span className={styles['typing-indicator__hint']}>
+            {typingLabel}
+          </span>
         )
       )}
     </span>
