@@ -1,0 +1,72 @@
+import { TypingIndicator } from '@mattermost/compass-ui/components/typing-indicator';
+
+A Typing Indicator tells people in a conversation that someone is composing a
+message. It is quiet, lightweight, and disappears as soon as the message sends
+or the person stops typing.
+
+The same indicator also shows that an agent is working before its reply
+streams. Use it for both, and let the label say which.
+
+The component only draws the indicator. Your product decides who is typing,
+when to show it, and when to hide it.
+
+<Divider />
+
+## Anatomy
+
+Three dots that rise in a wave, followed by an optional text label. The wave
+matches the agent thinking indicator.
+
+<AnatomyStage style={{ gap: '1.5rem', flexWrap: 'wrap' }}>
+  <TypingIndicator size="small" label="Alice is typing" />
+  <TypingIndicator />
+</AnatomyStage>
+
+Pass a `label` to name who is typing. Without one, only the dots appear and a
+visually hidden "Typing" is announced to screen readers; override it with
+`typingLabel`.
+
+## Sizes
+
+- **`small`** — used above the message input (typically with a label) and in
+  tight spaces such as a sidebar row or compact header.
+- **`medium`** (default) — used inline in message lists, such as in agent chat
+  before an agent starts streaming (typically dots-only, without a label).
+
+## Appearance
+
+Use `appearance="default"` on center-channel surfaces and
+`appearance="inverted"` on sidebar or dark chrome surfaces (such as an active
+agent row in the left sidebar).
+
+<Divider />
+
+## Usage
+
+- Place it just above the message input, outside the message list, so the
+  list doesn't shift when it appears.
+- Write the label as a full sentence you can translate ("Alice and Bob are
+  typing"). The component does not build names or plurals for you.
+- Show it for as long as typing events keep arriving, and remove it when the
+  message sends.
+
+<Divider />
+
+## Accessibility
+
+- It renders `role="status"` (a polite live region). Because assistive technology
+  may not announce a live region that mounts already populated, hosts that need
+  an immediate announcement should keep a live region mounted and update its
+  text rather than conditionally mounting the indicator with text already inside.
+- The dots are decorative and hidden from assistive technology.
+- When the surrounding element already announces the state, pass
+  `aria-hidden` to the indicator. It then drops `role="status"` and the hidden
+  "Typing" text, so the state isn't announced twice.
+- Under `prefers-reduced-motion`, the dots stop moving and stay visible.
+
+<Divider />
+
+## Implementation
+
+See the [Typing Indicator specimen](/components/typing-indicator/specimen) for
+interactive examples with and without a visible label.
