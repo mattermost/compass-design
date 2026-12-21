@@ -244,6 +244,39 @@ to an auto-width row. Numbers above 99 follow the Mention Badge convention
   />
 </div>
 
+### Menu
+
+Pass `menu` when an icon-only button opens a menu and has no separate
+primary action. A trailing down chevron widens the button while keeping
+the same height and matching [Split Icon Button](/components/split-icon-button)
+chevron sizing and spacing. `aria-haspopup` defaults to `"menu"`; pair
+with `aria-expanded` and `active` while the menu is open.
+
+<div
+  style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.75rem',
+    padding: '1.5rem',
+    background: 'rgba(0,0,0,0.04)',
+    borderRadius: '8px',
+  }}
+>
+  <IconButton
+    aria-label="Menu options"
+    aria-expanded={false}
+    menu
+    icon={<Icon glyph={<GlobeIcon />} />}
+  />
+  <IconButton
+    aria-label="Menu options (open)"
+    aria-expanded
+    menu
+    active
+    icon={<Icon glyph={<GlobeIcon />} />}
+  />
+</div>
+
 <Divider />
 
 ## Tooltips & accessibility

@@ -8,13 +8,18 @@ import {
   type Ref,
   type RefAttributes,
 } from 'react';
+import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
+import Icon from '@/components/Icon/Icon';
 import { IconSlotContext } from '@/components/Icon/iconSlot';
 import Spinner from '@/components/Spinner/Spinner';
 import { useSplitButtonContext } from '@/components/SplitButton/splitButtonContext';
 import { renderAsChild } from '@/utils/slot';
 import { toKebab } from '@/utils/string';
 import styles from './IconButton.module.scss';
-import { ICON_BUTTON_ICON_SIZES } from './iconButtonSizes';
+import {
+  ICON_BUTTON_CHEVRON_SIZES,
+  ICON_BUTTON_ICON_SIZES,
+} from './iconButtonSizes';
 
 export type IconButtonSize = 'x-small' | 'small' | 'medium' | 'large';
 
@@ -64,6 +69,11 @@ export interface IconButtonProps
    */
   asChild?: false;
   /**
+   * When true, shows a trailing down chevron to indicate the button opens a
+   * menu (defaults `aria-haspopup` to `'menu'`). Default: `false`.
+   */
+  menu?: boolean;
+  /**
    * When true, shows toggled/selected state. Figma: Toggled = On. When omitted,
    * the control is not a toggle. Only applies to the native `<button>` (maps to
    * `aria-pressed`); not available with `asChild`.
@@ -105,6 +115,7 @@ function buildRootClass({
   className = '',
   count,
   destructive = false,
+  menu = false,
   padding = 'default',
   rounded = false,
   size = 'medium',
@@ -115,6 +126,7 @@ function buildRootClass({
   className?: string;
   count?: number;
   destructive?: boolean;
+  menu?: boolean;
   padding?: IconButtonPadding;
   rounded?: boolean;
   size?: IconButtonSize;
@@ -132,6 +144,7 @@ function buildRootClass({
     toggled ? styles['icon-button--toggled'] : '',
     active ? styles['icon-button--active'] : '',
     count !== undefined ? styles['icon-button--has-count'] : '',
+    menu ? styles['icon-button--menu'] : '',
     className,
   ]
     .filter(Boolean)
@@ -242,6 +255,7 @@ const IconButton = forwardRef(function IconButton(
     destructive = iconSplit?.destructive ?? false,
     icon,
     loading = iconSplit?.loading ?? false,
+    menu = false,
     padding = iconSplit?.padding ?? 'default',
     rounded = false,
     size = iconSplit?.size ?? 'medium',
@@ -251,6 +265,7 @@ const IconButton = forwardRef(function IconButton(
     disabled,
     type = 'button',
     'aria-label': ariaLabel,
+    'aria-haspopup': ariaHaspopup,
     asChild,
     ...rest
   } = props;
@@ -260,6 +275,7 @@ const IconButton = forwardRef(function IconButton(
     className,
     count,
     destructive,
+    menu,
     padding,
     rounded,
     size,
@@ -268,6 +284,7 @@ const IconButton = forwardRef(function IconButton(
     toggled,
   });
   const spinnerSize = ICON_BUTTON_ICON_SIZES[size];
+  const chevronSize = ICON_BUTTON_CHEVRON_SIZES[size];
   const isDisabled = Boolean(
     disabled || iconSplit?.disabled || iconSplit?.loading || loading,
   );
@@ -280,6 +297,7 @@ const IconButton = forwardRef(function IconButton(
       type={type}
       disabled={isDisabled}
       aria-label={ariaLabel}
+      aria-haspopup={ariaHaspopup ?? (menu ? 'menu' : undefined)}
       aria-pressed={toggled === undefined ? undefined : toggled}
       data-active={active ? 'true' : undefined}
       {...rest}
@@ -298,6 +316,13 @@ const IconButton = forwardRef(function IconButton(
       </span>
       {hasCount && (
         <span className={styles['icon-button__count']}>{count}</span>
+      )}
+      {menu && (
+        <span className={styles['icon-button__chevron']} aria-hidden>
+          <IconSlotContext.Provider value={{ size: chevronSize }}>
+            <Icon glyph={<ChevronDownIcon />} />
+          </IconSlotContext.Provider>
+        </span>
       )}
     </button>
   );
