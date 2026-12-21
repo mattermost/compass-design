@@ -7,12 +7,12 @@ import InformationOutlineIcon from '@mattermost/compass-icons/components/informa
 import LayersOutlineIcon from '@mattermost/compass-icons/components/layers-outline';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import {
+  DeviceFrame,
   MobileMenuItem,
   MobileModal,
+  MobileModalStage,
   MobileNavigationBar,
 } from '@mattermost/compass-proto';
-import DeviceFrame from '@/components/layout/DeviceFrame';
-import MobileModalStage from '@/components/layout/MobileModalStage';
 import styles from './mobile-modal.specimen.module.scss';
 
 function Stage({ label, children }: { label: string; children: ReactNode }) {
