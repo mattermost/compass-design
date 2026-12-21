@@ -16,6 +16,7 @@ import {
 
 const LOCATIONS: MentionBadgeLocation[] = [
   'sidebar',
+  'sidebar-plain',
   'menu-item',
   'icon-button',
   'channel',
@@ -94,7 +95,7 @@ export const Default: Story = {
   args: {
     count: 22,
     location: 'sidebar',
-    size: 'small',
+    size: 'medium',
   },
   decorators: [
     (Story) => (
@@ -112,12 +113,54 @@ export const Default: Story = {
   ],
 };
 
+export const Sizes: Story = {
+  render: () => (
+    <div
+      style={{
+        display: 'inline-flex',
+        flexWrap: 'wrap',
+        gap: 12,
+        alignItems: 'center',
+        padding: 12,
+        borderRadius: 8,
+        background: 'var(--sidebar-header-bg)',
+      }}
+    >
+      {SIZES.map((size) => (
+        <MentionBadge key={size} count={22} location="sidebar" size={size} />
+      ))}
+    </div>
+  ),
+};
+
 export const Overflow: Story = {
   args: {
     count: 100,
     location: 'channel',
     size: 'medium',
   },
+};
+
+export const SidebarPlain: Story = {
+  args: {
+    count: 4,
+    location: 'sidebar-plain',
+    size: 'medium',
+  },
+  decorators: [
+    (Story) => (
+      <div
+        style={{
+          display: 'inline-flex',
+          padding: 12,
+          borderRadius: 8,
+          background: 'var(--sidebar-header-bg)',
+        }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 export const Urgent: Story = {
@@ -128,7 +171,7 @@ export const Urgent: Story = {
   args: {
     count: 3,
     location: 'sidebar',
-    size: 'small',
+    size: 'medium',
     urgent: true,
   },
 };
@@ -136,8 +179,8 @@ export const Urgent: Story = {
 export const WithLeadingIcon: Story = {
   args: {
     count: 2,
-    location: 'sidebar',
-    size: 'small',
+    location: 'sidebar-plain',
+    size: 'medium',
     leadingIcon: 'pencil-outline',
   },
   decorators: [
@@ -176,6 +219,16 @@ export const AllVariants: Story = {
           ))}
         </Row>
       ))}
+      <Row label="Sidebar plain" inverted>
+        {SIZES.map((size) => (
+          <MentionBadge
+            key={size}
+            count={size === 'small' ? 1 : size === 'medium' ? 22 : 100}
+            location="sidebar-plain"
+            size={size}
+          />
+        ))}
+      </Row>
       <Row label="Urgent" inverted>
         {SIZES.map((size) => (
           <MentionBadge
@@ -192,26 +245,25 @@ export const AllVariants: Story = {
           <MentionBadge
             key={size}
             count={2}
-            location="sidebar"
             size={size}
             leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
           />
         ))}
       </Row>
-      {LOCATIONS.filter((location) => location !== 'sidebar').map(
-        (location) => (
-          <Row key={location} label={location}>
-            {SIZES.map((size) => (
-              <MentionBadge
-                key={size}
-                count={size === 'small' ? 1 : size === 'medium' ? 22 : 100}
-                location={location}
-                size={size}
-              />
-            ))}
-          </Row>
-        ),
-      )}
+      {LOCATIONS.filter(
+        (location) => location !== 'sidebar' && location !== 'sidebar-plain',
+      ).map((location) => (
+        <Row key={location} label={location}>
+          {SIZES.map((size) => (
+            <MentionBadge
+              key={size}
+              count={size === 'small' ? 1 : size === 'medium' ? 22 : 100}
+              location={location}
+              size={size}
+            />
+          ))}
+        </Row>
+      ))}
     </div>
   ),
 };

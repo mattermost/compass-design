@@ -94,6 +94,16 @@ export default function MentionBadgeLibrary() {
         <div
           className={`${styles['components__button-row']} ${styles['components__button-row--inverted-bg']}`}
         >
+          <span className={styles['components__instance-label']}>
+            Sidebar Plain
+          </span>
+          <MentionBadge count={1} location="sidebar-plain" size="small" />
+          <MentionBadge count={22} location="sidebar-plain" size="medium" />
+          <MentionBadge count={100} location="sidebar-plain" size="large" />
+        </div>
+        <div
+          className={`${styles['components__button-row']} ${styles['components__button-row--inverted-bg']}`}
+        >
           <span className={styles['components__instance-label']}>Urgent</span>
           <MentionBadge count={1} location="sidebar" size="small" urgent />
           <MentionBadge count={22} location="sidebar" size="medium" urgent />
@@ -107,19 +117,16 @@ export default function MentionBadgeLibrary() {
           </span>
           <MentionBadge
             count={1}
-            location="sidebar"
             size="small"
             leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
           />
           <MentionBadge
             count={22}
-            location="sidebar"
             size="medium"
             leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
           />
           <MentionBadge
             count={100}
-            location="sidebar"
             size="large"
             leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
           />

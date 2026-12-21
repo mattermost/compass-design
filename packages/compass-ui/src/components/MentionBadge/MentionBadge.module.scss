@@ -5,10 +5,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   gap: var(--spacing-xxxxs);
   border-radius: var(--radius-m);
   font-family: var(--font-family-body);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
   white-space: nowrap;
 
   // Default location: Sidebar
@@ -25,27 +30,26 @@
   // Size modifiers (Figma: Small, Medium, Large)
   // ---------------------------------------------------------------------------
   &--size-small {
+    height: var(--spacing-m); // 12px
     font-size: var(--font-size-25); // 10px
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 11px line-height is off the --line-height-* scale; no token matches
-    line-height: 11px;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel offset pairs with the off-scale line-height
-    padding: 0.5px 4.5px; // same for all digit counts
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel horizontal padding matches Figma small pill width
+    padding: 0 4.5px; // same for all digit counts
   }
 
   &--size-medium {
+    height: var(--spacing-l); // 16px
     font-size: var(--font-size-50); // 11px
-    line-height: var(--line-height-50); // 16px
     letter-spacing: 0.22px;
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel offset, no spacing token
-    padding: 0 var(--_mb-px-m, 5.5px); // no vertical padding; fallback = digits-2
+    padding: 0 var(--_mb-px-m, 5.5px); // fallback = digits-2
   }
 
   &--size-large {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 18px pill height is off the --spacing-* scale
+    height: 18px;
     font-size: var(--font-size-75); // 12px
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 15px line-height is off the --line-height-* scale; no token matches
-    line-height: 15px;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel offset pairs with the off-scale line-height
-    padding: 1.5px var(--_mb-px-l, 5.5px); // fallback = digits-2
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel offset, no spacing token
+    padding: 0 var(--_mb-px-l, 5.5px); // fallback = digits-2
     border-radius: var(--radius-pill);
   }
 
@@ -80,5 +84,10 @@
   &--urgent {
     background-color: var(--dnd-indicator, var(--color-danger));
     color: var(--button-color);
+  }
+
+  &--location-sidebar-plain {
+    background-color: transparent;
+    color: var(--sidebar-text);
   }
 }

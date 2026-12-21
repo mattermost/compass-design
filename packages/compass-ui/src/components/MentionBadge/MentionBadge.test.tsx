@@ -6,6 +6,14 @@ import MentionBadge from './MentionBadge';
 import styles from './MentionBadge.module.scss';
 
 describe('MentionBadge', () => {
+  it('defaults to medium size', () => {
+    const { container } = render(<MentionBadge count={3} />);
+    const badge = container.querySelector('span');
+    expect(
+      badge?.classList.contains(styles['mention-badge--size-medium']),
+    ).toBe(true);
+  });
+
   it('renders count up to 99 and caps above 99 as 99+', () => {
     const { container, rerender } = render(<MentionBadge count={1} />);
     const badge = container.querySelector('span');
@@ -31,6 +39,41 @@ describe('MentionBadge', () => {
     rerender(<MentionBadge count={3} urgent />);
     expect(badge?.classList.contains(styles['mention-badge--urgent'])).toBe(
       true,
+    );
+  });
+
+  it('supports sidebar-plain location with no background and sidebar text color', () => {
+    const { container } = render(
+      <MentionBadge count={3} location="sidebar-plain" />,
+    );
+    const badge = container.querySelector('span');
+    expect(
+      badge?.classList.contains(
+        styles['mention-badge--location-sidebar-plain'],
+      ),
+    ).toBe(true);
+  });
+
+  it('enforces no background (sidebar-plain) whenever leadingIcon is provided', () => {
+    const { container } = render(
+      <MentionBadge
+        count={2}
+        location="channel"
+        urgent
+        leadingIcon={<Icon glyph={<svg data-testid="glyph" />} />}
+      />,
+    );
+    const badge = container.querySelector('span');
+    expect(
+      badge?.classList.contains(
+        styles['mention-badge--location-sidebar-plain'],
+      ),
+    ).toBe(true);
+    expect(
+      badge?.classList.contains(styles['mention-badge--location-channel']),
+    ).toBe(false);
+    expect(badge?.classList.contains(styles['mention-badge--urgent'])).toBe(
+      false,
     );
   });
 

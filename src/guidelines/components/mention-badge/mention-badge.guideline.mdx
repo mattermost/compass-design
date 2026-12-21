@@ -75,12 +75,20 @@ Same count across each location:
   <MentionBadge count={3} location="icon-button" />
 </div>
 
-| Location    | Use when                                                                  |
-| ----------- | ------------------------------------------------------------------------- |
-| Sidebar     | Default. Pinned next to a channel name in the channel sidebar.            |
-| Menu Item   | Inline at the end of a [Menu Item](/components/menu-item).                |
-| Channel     | Center-channel lists such as thread rows on neutral list backgrounds.     |
-| Icon Button | Anchored to an app-bar or toolbar [Icon Button](/components/icon-button). |
+| Location      | Use when                                                                  |
+| ------------- | ------------------------------------------------------------------------- |
+| Sidebar       | Default. Pinned next to a channel name in the channel sidebar.            |
+| Sidebar Plain | Secondary sidebar item counts (such as Drafts) with no pill background.   |
+| Menu Item     | Inline at the end of a [Menu Item](/components/menu-item).                |
+| Channel       | Center-channel lists such as thread rows on neutral list backgrounds.     |
+| Icon Button   | Anchored to an app-bar or toolbar [Icon Button](/components/icon-button). |
+
+Use `urgent` to highlight urgent mentions with a high-priority fill.
+
+When a count pairs with a `leadingIcon` (such as a Drafts or scheduled post
+indicator), the badge always renders without a background fill using the
+`sidebar-plain` appearance — never combine `leadingIcon` with a filled badge
+background.
 
 Don't pair more than one mention badge with the same row — the count is the
 summary.

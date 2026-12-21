@@ -8,6 +8,7 @@ import styles from './MentionBadge.module.scss';
 /** Figma Mention Badge location context — controls color scheme. */
 export type MentionBadgeLocation =
   | 'sidebar'
+  | 'sidebar-plain'
   | 'menu-item'
   | 'icon-button'
   | 'channel';
@@ -26,13 +27,13 @@ export interface MentionBadgeProps extends HTMLAttributes<HTMLSpanElement> {
   className?: string;
   /** Mention count. Displays as-is up to 99; shows "99+" above that. */
   count: number;
-  /** Color context. Figma: Location. Default: Sidebar. */
+  /** Color context. Figma: Location. Default: Sidebar. Use `'sidebar-plain'` for counts with no background and sidebar text color. */
   location?: MentionBadgeLocation;
-  /** Size variant. Figma: Size. Default: Small. */
+  /** Size variant. Figma: Size. Default: Medium. */
   size?: MentionBadgeSize;
-  /** Highlights the badge with urgent styling. Default: false. */
+  /** Highlights the badge with urgent styling. Ignored when `leadingIcon` is provided. Default: false. */
   urgent?: boolean;
-  /** Optional leading icon — pass `<Icon glyph={<SomeIcon />} />`; MentionBadge provides the correct size via context (`"10"` for small, `"12"` for medium and large). */
+  /** Optional leading icon — pass `<Icon glyph={<SomeIcon />} />`; MentionBadge provides the correct size via context (`"10"` for small, `"12"` for medium and large). Badges with a `leadingIcon` always render without a background color (`sidebar-plain`). */
   leadingIcon?: ReactNode;
   /** Accessible name. Default: `{count} mention(s)`. */
   formatLabel?: (count: number) => string;
@@ -53,7 +54,7 @@ const MentionBadge = forwardRef<HTMLSpanElement, MentionBadgeProps>(
       className = '',
       count,
       location = 'sidebar',
-      size = 'small',
+      size = 'medium',
       urgent = false,
       leadingIcon,
       formatLabel = defaultFormatMentionLabel,
@@ -64,15 +65,20 @@ const MentionBadge = forwardRef<HTMLSpanElement, MentionBadgeProps>(
   ) {
     const displayText = count > 99 ? '99+' : String(count);
     const digitCount = displayText.length; // 1, 2, or 3 (for "99+")
+    const hasLeadingIcon = Boolean(leadingIcon);
+    const effectiveLocation: MentionBadgeLocation = hasLeadingIcon
+      ? 'sidebar-plain'
+      : location;
+    const isUrgent = urgent && !hasLeadingIcon;
 
     const rootClass = [
       styles['mention-badge'],
       styles[`mention-badge--size-${toKebab(size)}`],
       styles[`mention-badge--digits-${digitCount}`],
-      location !== 'sidebar'
-        ? styles[`mention-badge--location-${toKebab(location)}`]
+      effectiveLocation !== 'sidebar'
+        ? styles[`mention-badge--location-${toKebab(effectiveLocation)}`]
         : '',
-      urgent ? styles['mention-badge--urgent'] : '',
+      isUrgent ? styles['mention-badge--urgent'] : '',
       className,
     ]
       .filter(Boolean)
