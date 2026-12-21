@@ -46,6 +46,18 @@ export default function ChipGroup({
       });
       const chips = all.filter((chip) => !isChipDisabled(chip));
       if (chips.length === 0) return;
+      // A focused chip that just became disabled (aria-disabled keeps focus)
+      // would strand keyboard users: hand focus to an enabled chip.
+      const active = document.activeElement;
+      if (
+        !disabled &&
+        active instanceof HTMLElement &&
+        all.includes(active) &&
+        isChipDisabled(active)
+      ) {
+        activateChip(chips[0]);
+        return;
+      }
       if (disabled) {
         chips.forEach((chip) => {
           chip.tabIndex = -1;

@@ -188,6 +188,9 @@ const Chip = forwardRef<HTMLElement, Omit<ChipProps, 'ref'>>(function Chip(
     window.setTimeout(() => {
       if (removeButton.isConnected || nextFocus == null) return;
       if (!nextFocus.isConnected) return;
+      // onRemove may have disabled the target; keep the group's tab stop where
+      // ChipGroup already put it (on an enabled chip).
+      if (isChipDisabled(nextFocus)) return;
       if (nextFocus.dataset.chip != null) {
         activateChip(nextFocus);
       } else {

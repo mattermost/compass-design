@@ -165,4 +165,26 @@ describe('Chip pressable mode', () => {
     expect(a.getAttribute('aria-disabled')).toBe('true');
     expect([a.tabIndex, b.tabIndex]).toEqual([-1, 0]);
   });
+
+  it('ChipGroup moves focus to an enabled chip when the focused chip becomes aria-disabled', async () => {
+    const { container } = render(
+      <ChipGroup aria-label="Suggestions">
+        <Chip as="button" onRemove={() => {}}>
+          A
+        </Chip>
+        <Chip as="button" onRemove={() => {}}>
+          B
+        </Chip>
+      </ChipGroup>,
+    );
+    const [a, b] = [...container.querySelectorAll<HTMLElement>('[data-chip]')];
+    act(() => a.focus());
+    expect(document.activeElement).toBe(a);
+    await act(async () => {
+      a.setAttribute('aria-disabled', 'true');
+      await new Promise((r) => setTimeout(r, 0));
+    });
+    expect(document.activeElement).toBe(b);
+    expect([a.tabIndex, b.tabIndex]).toEqual([-1, 0]);
+  });
 });
