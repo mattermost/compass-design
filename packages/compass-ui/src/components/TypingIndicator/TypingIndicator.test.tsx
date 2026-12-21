@@ -25,6 +25,13 @@ describe('TypingIndicator', () => {
     expect(container.querySelector('strong')!.textContent).toBe('Alice');
   });
 
+  it('applies the small size modifier only when requested', () => {
+    const { container, rerender } = render(<TypingIndicator />);
+    expect(container.firstElementChild!.className).not.toContain('--small');
+    rerender(<TypingIndicator size="small" />);
+    expect(container.firstElementChild!.className).toContain('--small');
+  });
+
   it('merges className and keeps the host role override out of the way', () => {
     const { container } = render(<TypingIndicator className="host" />);
     expect(container.firstElementChild!.classList).toContain('host');

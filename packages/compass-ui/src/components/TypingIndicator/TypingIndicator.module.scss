@@ -3,20 +3,30 @@
 $wave-cycle: 1200ms;
 
 .typing-indicator {
+  --typing-indicator-dot-size: var(--spacing-xxs);
+  --typing-indicator-gap: var(--spacing-xxxs);
+  --typing-indicator-rise: var(--spacing-xxxs);
+
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
   color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
 
+  &--small {
+    --typing-indicator-dot-size: calc(var(--spacing-xxs) / 2);
+    --typing-indicator-gap: calc(var(--spacing-xxxs) / 2);
+    --typing-indicator-rise: calc(var(--spacing-xxxs) / 2);
+  }
+
   &__dots {
     display: inline-flex;
     align-items: center;
-    gap: var(--spacing-xxxs);
+    gap: var(--typing-indicator-gap);
   }
 
   &__dot {
-    width: var(--spacing-xxs);
-    height: var(--spacing-xxs);
+    width: var(--typing-indicator-dot-size);
+    height: var(--typing-indicator-dot-size);
     border-radius: var(--radius-pill);
     background-color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
     animation: typing-indicator-wave $wave-cycle var(--ease-transition) infinite;
@@ -52,6 +62,6 @@ $wave-cycle: 1200ms;
   }
 
   30% {
-    transform: translateY(calc(var(--spacing-xxxs) * -1));
+    transform: translateY(calc(var(--typing-indicator-rise) * -1));
   }
 }

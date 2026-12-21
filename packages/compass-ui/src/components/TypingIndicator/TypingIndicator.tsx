@@ -16,6 +16,10 @@ export interface TypingIndicatorProps extends Omit<
    * Screen-reader text used when no `label` is passed. Default: "Typing".
    */
   typingLabel?: ReactNode;
+  /**
+   * `small` halves the dots, gaps and wave height for tight spaces. Default: `medium`.
+   */
+  size?: 'small' | 'medium';
 }
 
 /**
@@ -26,6 +30,7 @@ export interface TypingIndicatorProps extends Omit<
 export default function TypingIndicator({
   label,
   typingLabel = 'Typing',
+  size = 'medium',
   className,
   ...rest
 }: TypingIndicatorProps) {
@@ -33,7 +38,11 @@ export default function TypingIndicator({
     <span
       {...rest}
       role="status"
-      className={mergeClassNames(styles['typing-indicator'], className)}
+      className={mergeClassNames(
+        styles['typing-indicator'],
+        styles[`typing-indicator--${size}`],
+        className,
+      )}
     >
       <span className={styles['typing-indicator__dots']} aria-hidden="true">
         <span className={styles['typing-indicator__dot']} />

@@ -21,3 +21,7 @@ export const DotsOnly: Story = {
 export const MultipleTypers: Story = {
   args: { label: 'Alice and Bob are typing' },
 };
+
+export const Small: Story = {
+  args: { label: 'Alice is typing', size: 'small' },
+};
