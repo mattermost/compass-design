@@ -20,12 +20,17 @@ surface and is not yet published to `@mattermost/compass-ui`.
   <QuickSwitchModalCanvas />
 </AnatomyStage>
 
-- <Num>1</Num> **Header** — the "Find channels" title, a one-line keyboard hint
-  ("Type to find a channel. Use UP/DOWN to browse, ENTER to select, ESC to
-  dismiss."), and a close button.
-- <Num>2</Num> **Search field** — a medium search input under the title. It
-  keeps focus the whole time; the arrow keys move the highlight without leaving
-  it.
+Built on [`Modal`](/patterns/modal) (`size="small"`), it inherits the modal
+surface, border, elevation, and 600px width, and uses `ModalHeader` for the top
+bar.
+
+- <Num>1</Num> **Header** — rendered by [`Modal`](/patterns/modal)'s
+  `ModalHeader`: the "Find channels" title, a one-line keyboard hint ("Type to
+  find a channel. Use UP/DOWN to browse, ENTER to select, ESC to dismiss."), and
+  a close button.
+- <Num>2</Num> **Search field** — a medium search input in `ModalHeader`'s
+  `headerSlot` under the title. It keeps focus the whole time; the arrow keys
+  move the highlight without leaving it.
 - <Num>3</Num> **Results** — menu items with a channel glyph, the name, and a
   muted handle after it. The highlighted row has a soft fill.
 - <Num>4</Num> **Group headings and dividers** — a divider separates groups, and
@@ -60,6 +65,10 @@ surface and is not yet published to `@mattermost/compass-ui`.
 <Divider />
 
 ## Size and position
+
+Quick Switch Modal inherits [`Modal`](/patterns/modal)'s small width (600px) and
+overrides `ModalOverlay` alignment and `Modal`'s height rules so the search
+field stays put while filtering:
 
 - **Anchored at the top** — the dialog sits a fixed distance from the top of
   the window (15% of its height) instead of in the middle. As results filter,
