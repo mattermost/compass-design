@@ -84,6 +84,24 @@ export const Default: Story = {
   },
 };
 
+export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 8,
+        alignItems: 'center',
+      }}
+    >
+      {SIZES.map((size) => (
+        <Tag key={size} label={size} size={size} />
+      ))}
+    </div>
+  ),
+};
+
 export const WithIcon: Story = {
   args: {
     label: 'Professional',
