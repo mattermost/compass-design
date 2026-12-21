@@ -69,7 +69,7 @@ export default function Dropdown({
       type={type}
       disabled={disabled}
       aria-expanded={isOpen}
-      aria-haspopup="listbox"
+      aria-haspopup="menu"
       {...rest}
     >
       <span className={styles.dropdown__trigger}>
