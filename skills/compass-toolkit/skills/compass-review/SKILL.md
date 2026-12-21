@@ -25,6 +25,11 @@ A file, folder, component, diff or PR. If the target is unclear, ask which one. 
    - Inline `style={{ ... }}` with tokenizable values, `!important`, deep selectors into Compass components.
    - Root-barrel imports from `@mattermost/compass-ui`, or the standalone stylesheet loaded in a host.
    - More than one primary Button in a view (count a `Button` with no `emphasis` prop, or `emphasis={undefined}`, as primary, since that is its default); `secondary` where `tertiary` is the norm.
+   - A new primary `Button` (or in-tab Cancel/Save row) inside a surface that already has a footer / sticky primary Save — search parents for `emphasis='primary'`, SaveBar, `ViewFooter`, or similar shell save chrome.
+   - `e.message`, `err.message`, or `String(e)` rendered into `SectionNotice`, toasts, or other user-visible copy (Should fix / Blocker for invented error UX). Prefer stable i18n titles.
+   - HTML `required` on Compass `TextInput` / `TextArea` / similar with no `message` / `messageTone` (or host `error=`) path for field failures (whether or not submit is custom).
+   - Full-view `EmptyState` coexisting with a header primary that does the same create/add job: prefer create on `EmptyState` `action` / `actionSlot` (only when creation is allowed), and hide the header primary only while empty. If the nearest sibling is header-only create, match the sibling and flag only when both compete. Do not remove the only create path.
+   - Inline empty inside a panel that already has other content: flag an `EmptyState` there (writing.md wants a muted line). Do not move create onto that EmptyState; keep create in the header/toolbar.
    - Icons in Compass buttons: `IconButton` without `aria-label`, or with a raw glyph (a Blocker or Should fix). On `Button`, `IconButton`, menu items and menu triggers, every icon goes through `<Icon glyph={<X />} />` in `icon`, `leadingIcon`, `trailingIcon` or `leadingVisual`; a bare icon component, or an icon passed as a child of `Button`, is a Should fix. An explicit icon `size` is allowed as a deliberate override: report it as a Suggestion, not a violation. An explicit `small` or `compact` size on the button itself is correct; do not flag it.
    - A `Switch` inside a form with a submit button; Radio groups of more than four options.
    - Modals: a `ModalOverlay` with no `onClose`, a `Modal` with no `open`, or an overlay rendered only while visible (no motion, no Escape or backdrop close); `size` left at the default without a reason; a subtitle that could be `subtitlePlacement="beside"` or removed; a create or edit title that isn't the plain `New <thing>` / `Edit <thing>`; confirm dialogs, and any modal whose body stays short in every state (a rename, a one or two field form), with dividers left on or at the default. A body that can grow (lazy or conditional fields) or scroll keeps them, so don't flag those. A tabbed modal (tabs in `headerSlot`) is the exception: its header divider is off whatever the body height. Check every `Modal` and wrapper call site, because a wrapper that sets dividers off for one modal does not do it for the rest.
@@ -41,9 +46,10 @@ A file, folder, component, diff or PR. If the target is unclear, ask which one. 
    - `TextInput` without a fitting `type` (email, tel, url, number).
    - Text alpha below 0.75 (use `--center-channel-color-muted`), icon alpha below 0.64.
    - Hardcoded English in `aria-label`, `title` or `placeholder` inside components.
-3. **Read the code for judgment issues** against the references: spacing and grouping, heading font and gaps, hierarchy, control choice, labels and required marking, disclosure, states and focus, motion, writing, accessibility.
-4. **Run the project's checks, safely.** Read the lint, type-check and test scripts and any lifecycle hooks (`pre*`/`post*`, test setup) first. Skip anything that can write files (for example a script with `--fix`, a formatter in write mode, or a test hook that updates snapshots) or whose behavior is unclear, and say you skipped it. If working in the webapp, a plugin or the playground, use that project's own scripts. If working in the compass-design repo itself: `npm run lint` and `npm run lint:styles` from the repo root, `npm test` in `packages/compass-ui`. Include failures; do not fix them, and report which checks were unavailable.
-5. **Write the report.**
+3. **Compare to the nearest sibling** in the same product surface (another tab, list or panel in the same shell). Name those sibling files in the report. Flag invented save / empty / error / width patterns that the sibling already solves.
+4. **Read the code for judgment issues** against the references: spacing and grouping, heading font and gaps, hierarchy, control choice, labels and required marking, disclosure, states and focus, motion, writing, accessibility.
+5. **Run the project's checks, safely.** Read the lint, type-check and test scripts and any lifecycle hooks (`pre*`/`post*`, test setup) first. Skip anything that can write files (for example a script with `--fix`, a formatter in write mode, or a test hook that updates snapshots) or whose behavior is unclear, and say you skipped it. If working in the webapp, a plugin or the playground, use that project's own scripts. If working in the compass-design repo itself: `npm run lint` and `npm run lint:styles` from the repo root, `npm test` in `packages/compass-ui`. Include failures; do not fix them, and report which checks were unavailable.
+6. **Write the report.**
 
 ## Report format
 
@@ -64,6 +70,7 @@ Fix: what it should do (token, component or value)
 
 End with:
 
+- **Sibling comparison:** which nearest sibling files you compared (or why none applied).
 - **Summary:** counts by severity and the two or three issues that matter most.
 - **Could not verify:** anything that needs a browser (theme, keyboard, screen reader, contrast, visual spacing) or a tool that did not run.
 

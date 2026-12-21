@@ -18,6 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Fixed
 
+- **`Dropdown` `aria-haspopup`:** the trigger now defaults to `aria-haspopup="menu"` instead of `"listbox"`, matching its guideline (a Dropdown opens a Popover Menu) and the WAI-ARIA menu button pattern, where `aria-haspopup` must match the popup's role. Default markup changes only in this attribute; a host can still override it by passing `aria-haspopup`. Put `role="menu"` on the `PopoverMenu` and give each row `menuitem`, `menuitemradio` or `menuitemcheckbox` (with `aria-checked`) as fits. To fill a form field with a value, use `Select` (a combobox with a listbox popup), not `Dropdown`.
 - **`Button`, `IconButton`, `SplitButton`, `SplitIconButton`, and `SplitButtonTrigger` loading focus and `aria-disabled` styling ([#454](https://github.com/mattermost/compass-design/issues/454)):** `loading` on `Button` and `IconButton` now uses `aria-disabled="true"`, `aria-busy="true"`, and click suppression instead of native `disabled` so keyboard focus stays on the button; only an explicit `disabled` prop sets native `disabled`. A loading primary inside `SplitButton` or `SplitIconButton` no longer disables `SplitButtonTrigger` by default (opt in via `disableTriggerWhileLoading`). `Button`, `IconButton`, and `SplitButtonTrigger` now style `[aria-disabled='true']` like `:disabled`, including hover/active guards. Default (non-loading) markup is unchanged.
 
 ## [0.1.0-alpha.38] - 2026-12-14
