@@ -7,12 +7,12 @@ import ExitToAppIcon from '@mattermost/compass-icons/components/exit-to-app';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
 import {
+  DeviceFrame,
   type MobileTabBarTab,
   MobileMenuItem,
   MobileProfile,
   MobileTabBar,
 } from '@mattermost/compass-proto';
-import DeviceFrame from '@/components/layout/DeviceFrame';
 import { mobileProfile } from '@/fixtures/mobileLayoutFixtures';
 import styles from './mobile-profile.specimen.module.scss';
 

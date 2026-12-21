@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState, type ReactNode } from 'react';
-import { useExitAnimation } from '@/hooks/useExitAnimation';
+import { useExitAnimation } from '@mattermost/compass-ui/hooks/use-exit-animation';
 import styles from './MobileModalStage.module.scss';
 
 /** Matches `--duration-moderate` (300ms). */
