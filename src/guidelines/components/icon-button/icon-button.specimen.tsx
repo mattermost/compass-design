@@ -265,6 +265,36 @@ export default function IconButtonLibrary() {
       </div>
 
       <div className={styles['components__section']}>
+        <h3 className={styles['components__section-title']}>Menu</h3>
+        <div className={styles['components__button-row']}>
+          {SIZES.map((size) => (
+            <IconButton
+              key={size}
+              aria-label={`Menu, ${size}`}
+              aria-expanded={false}
+              size={size}
+              menu
+              icon={<Icon glyph={<GlobeIcon />} />}
+            />
+          ))}
+          <IconButton
+            aria-label="Menu open, Medium"
+            aria-expanded
+            menu
+            active
+            icon={<Icon glyph={<GlobeIcon />} />}
+          />
+          <IconButton
+            aria-label="Menu compact, Medium"
+            aria-expanded={false}
+            menu
+            padding="compact"
+            icon={<Icon glyph={<GlobeIcon />} />}
+          />
+        </div>
+      </div>
+
+      <div className={styles['components__section']}>
         <h3 className={styles['components__section-title']}>As links</h3>
         <div className={styles['components__button-row']}>
           <IconButton
