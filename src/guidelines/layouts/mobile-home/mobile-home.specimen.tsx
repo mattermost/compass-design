@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import {
+  DeviceFrame,
   MobileChannelsSidebar,
   type MobileTabBarTab,
   MobileHome,
   MobileTabBar,
   MobileTeamSidebar,
 } from '@mattermost/compass-proto';
-import DeviceFrame from '@/components/layout/DeviceFrame';
 import {
   mobileHomeFirstTeamId,
   mobileHomeModel,
