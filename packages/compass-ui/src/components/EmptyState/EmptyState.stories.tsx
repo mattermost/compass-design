@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import { useOutsideClose } from '@/hooks/useOutsideClose';
 import SearchIllustration from '@/illustrations/search';

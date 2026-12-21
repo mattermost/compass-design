@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import ChevronLeftIcon from '@mattermost/compass-icons/components/chevron-left';
 import ChevronRightIcon from '@mattermost/compass-icons/components/chevron-right';
 import AdminPanel from '@/components/AdminPanel/AdminPanel';
@@ -35,12 +35,12 @@ const statusStyle = {
   fontSize: 'var(--font-size-75)',
   fontWeight: 'var(--font-weight-regular)',
   lineHeight: 'var(--line-height-75)',
-  color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+  color: 'var(--center-channel-color-muted)',
 } as const;
 
 const bodyStyle = {
   margin: 0,
-  color: 'rgba(var(--center-channel-color-rgb), 0.75)',
+  color: 'var(--center-channel-color-muted)',
   fontSize: 'var(--font-size-100)',
 } as const;
 

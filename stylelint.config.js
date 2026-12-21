@@ -18,8 +18,8 @@ const definitionFiles = [
 // art or display sizes.
 // Raw values are intentional here.
 const mockFiles = [
-  'src/components/layout/DeviceFrame/*.scss',
-  'src/components/layout/MobileModalStage/*.scss',
+  'packages/compass-proto/src/components/DeviceFrame/*.scss',
+  'packages/compass-proto/src/components/MobileModalStage/*.scss',
   'src/guidelines/layouts/mobile-channel/*.scss',
   'src/guidelines/_components/PopoverMenuMotion.module.scss',
   'src/pages/home/Home.module.scss',

@@ -90,10 +90,18 @@ messages and pinned messages. The body opens with a count ("3 results"), then
 one row per result. Each row has a **context line** — the channel (or direct
 message) in bold and the team in a muted tone — above the usual
 [Message](/patterns/message) layout. A Pinned and Saved row appears above the
-message when it is pinned or saved. On hover or keyboard focus, the message's
+message when it is pinned or saved; a result that is only pinned shows only
+"Pinned", and one that is only saved shows only "Saved". On hover or keyboard focus, the message's
 [Message Actions](/components/message-actions) toolbar appears in its
-search-results form, with a **Jump** button at the end that opens the message in
-its channel.
+search-results form: **More**, **Save** and **Reply** icon buttons, then a
+**Jump** button at the end that opens the message in its channel. The host
+decides what each does; **More** hands the host its button so it can portal a
+menu against it.
+
+A result also shows where it sits in a thread. A reply gets a muted line under
+the context line ("Commented on Leonard’s thread"); a root post with replies
+gets the [Thread Footer](/components/thread-footer) with its reply count under
+the message.
 
 In search, every match of a search term in the body gets a yellow highlight.
 Mentions, saved and pinned lists pass no terms, so nothing is highlighted. When
@@ -101,9 +109,21 @@ a list is empty, a centered illustration, title and one-line hint replace it,
 with copy that fits the list (no results, no mentions, nothing saved, nothing
 pinned). The Specimen tab lets you switch between the lists and the empty state.
 
-The components live in `@mattermost/compass-proto` (`RightSidebarSearchResults`,
-`SearchResultMessage`, `SearchHighlight`). The host owns fetching, ordering and
-what Jump does.
+### Search with Messages and Files tabs
+
+Search can also return files. The header keeps its title and close controls, and
+an underlined **Messages / Files** [Tabs](/components/tabs) row sits under it,
+each tab showing its count. The Files tab lists one
+[Attachment Card](/components/attachment-card) per file, with the channel it
+was shared in and the date, under a count ("4 files"). Each tab has its own
+empty state, centered in the body (no results found, no files found, or for a
+channel, no files shared yet).
+
+The components live in `@mattermost/compass-proto` (`RightSidebarSearchPanel`,
+`RightSidebarSearchResults`, `RightSidebarFileResults`, `SearchResultMessage`,
+`SearchHighlight`). The host owns fetching, ordering, the search field and what
+Jump, Save, Reply, More and opening a file do. A search box in the header is not
+part of this recipe yet; it will reuse the search popover once that ships.
 
 ```tsx
 import {
@@ -120,8 +140,22 @@ import { RightSidebarHeader } from '@mattermost/compass-ui/components/right-side
     results={results}
     terms={['sidebar']}
     onJump={(result) => navigateToPost(result.id)}
+    onSave={(result) => savePost(result.id)}
+    onReply={(result) => openThread(result.id)}
+    onMore={(result, trigger) => openMenu(result, trigger)}
   />
 </RightSidebar>;
+```
+
+With tabs, `RightSidebarSearchPanel` composes the shell, header, tabs and both
+bodies:
+
+```tsx
+<RightSidebarSearchPanel
+  onClose={close}
+  messages={{ results, terms: ['sidebar'], onJump }}
+  files={{ files, onOpen: openFile }}
+/>
 ```
 
 ### Other secondary views

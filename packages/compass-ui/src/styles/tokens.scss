@@ -269,7 +269,8 @@
     --font-weight-light: 300;
     --font-weight-regular: 400;
     --font-weight-semibold: 600;
-    --font-weight-bold: 700;
+    --font-weight-bold: 640;
+    --font-weight-extra-bold: 700;
 
     // Line height (scale 25–1000)
     --line-height-25: 16px;
@@ -386,6 +387,24 @@
     --attachment-orange: var(--color-orange-500); // powerpoint
 
     // ============================================================
+    // User Avatar fallback colors (theme-aware palette tokens)
+    // Light-theme defaults; dark themes override in themes.scss.
+    // ============================================================
+    --avatar-fallback-teal: #2d9297;
+    --avatar-fallback-lagoon: #28a8f1;
+    --avatar-fallback-jade: #617d64;
+    --avatar-fallback-cornflower: #00618b;
+    --avatar-fallback-violet: #8e37dc;
+    --avatar-fallback-fuchsia: #bd0cae;
+    --avatar-fallback-berry: #a5096a;
+    --avatar-fallback-pink: #f13075;
+    --avatar-fallback-caramel: #b77b1e;
+    --avatar-fallback-ochre: #5f5b28;
+    --avatar-fallback-bark: #492a0f;
+    --avatar-fallback-neutral: #9aa1ad;
+    --avatar-fallback-color: var(--color-neutral-0);
+
+    // ============================================================
     // Z-index
     // ============================================================
     // Overlay layers match the Mattermost webapp scale (--z-index-* in its
@@ -416,9 +435,23 @@
     --opacity-56: 0.56;
     --opacity-64: 0.64;
     --opacity-72: 0.72;
+    --opacity-75: 0.75;
     --opacity-80: 0.8;
     --opacity-88: 0.88;
     --opacity-96: 0.96;
     --opacity-100: 1;
+
+    // Muted (secondary) text — the floor for resting text that isn't full-strength.
+    // 0.75 of --center-channel-color measures 4.8:1 on white and 4.56:1 on neutral-50,
+    // 4.5:1+ on the dark themes. Use instead of hand-written rgba(..., 0.64 / 0.72).
+    // A custom property resolves var() where it is declared, so this reads the
+    // --center-channel-color-rgb set on :root (as the webapp does). Compass components
+    // compose rgba(var(--center-channel-color-rgb), var(--opacity-75)) themselves so they
+    // follow a subtree's theme; a host that uses this token inside a subtree that sets the
+    // rgb on a descendant element must redeclare it in that scope.
+    --center-channel-color-muted: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-75)
+    );
   }
 }

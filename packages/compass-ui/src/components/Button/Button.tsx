@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useEffect,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type ReactElement,
@@ -7,13 +8,14 @@ import {
   type Ref,
   type RefAttributes,
 } from 'react';
-import type { IconSize } from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import Spinner from '@/components/Spinner/Spinner';
 import type { SpinnerSize } from '@/components/Spinner/Spinner';
+import { useSplitButtonContext } from '@/components/SplitButton/splitButtonContext';
 import { renderAsChild } from '@/utils/slot';
 import { toKebab } from '@/utils/string';
 import styles from './Button.module.scss';
+import { BUTTON_ICON_SIZES } from './buttonSizes';
 
 export type ButtonEmphasis =
   | 'primary'
@@ -102,13 +104,6 @@ export interface ButtonAsChildProps
   children: ReactElement;
 }
 
-const SIZE_ICON_MAP: Record<ButtonSize, IconSize> = {
-  'x-small': '12',
-  small: '12',
-  medium: '16',
-  large: '20',
-};
-
 type ButtonComponent = {
   (props: ButtonAsChildProps & RefAttributes<HTMLElement>): ReactElement | null;
   (props: ButtonProps & RefAttributes<HTMLButtonElement>): ReactElement | null;
@@ -155,17 +150,27 @@ const Button = forwardRef(function Button(
   props: ButtonProps | ButtonAsChildProps,
   ref: Ref<HTMLButtonElement | HTMLElement>,
 ) {
+  const splitCtx = useSplitButtonContext();
+  const buttonSplit = splitCtx?.kind === 'button' ? splitCtx : null;
+  const ownLoading = Boolean(props.loading);
+
+  useEffect(() => {
+    if (!buttonSplit || !ownLoading) return;
+    buttonSplit.onLoadingChange(true);
+    return () => buttonSplit.onLoadingChange(false);
+  }, [buttonSplit, ownLoading]);
+
   if (props.asChild) {
     const {
-      appearance = 'default',
+      appearance = buttonSplit?.appearance ?? 'default',
       className = '',
-      compact = false,
-      destructive = false,
-      emphasis = 'primary',
+      compact = buttonSplit?.compact ?? false,
+      destructive = buttonSplit?.destructive ?? false,
+      emphasis = buttonSplit?.emphasis ?? 'primary',
       children,
       leadingIcon,
-      loading = false,
-      size = 'medium',
+      loading = buttonSplit?.loading ?? false,
+      size = buttonSplit?.size ?? 'medium',
       trailingIcon,
       disabled,
       asChild,
@@ -181,9 +186,11 @@ const Button = forwardRef(function Button(
       emphasis,
       size,
     });
-    const iconSize = SIZE_ICON_MAP[size];
+    const iconSize = BUTTON_ICON_SIZES[size];
     const showLeadingSlot = loading || hasSlotContent(leadingIcon);
-    const isDisabled = Boolean(disabled || loading);
+    const isDisabled = Boolean(
+      disabled || buttonSplit?.disabled || buttonSplit?.loading || loading,
+    );
     const child = children as ReactElement<{ children?: ReactNode }>;
 
     const leading = showLeadingSlot ? (
@@ -205,7 +212,7 @@ const Button = forwardRef(function Button(
     ) : null;
 
     const trailing =
-      !loading && hasSlotContent(trailingIcon) ? (
+      !buttonSplit && !loading && hasSlotContent(trailingIcon) ? (
         <span className={styles['button__icon-slot']}>
           <IconSlotContext.Provider value={{ size: iconSize }}>
             {trailingIcon}
@@ -236,15 +243,15 @@ const Button = forwardRef(function Button(
   }
 
   const {
-    appearance = 'default',
+    appearance = buttonSplit?.appearance ?? 'default',
     className = '',
-    compact = false,
-    destructive = false,
-    emphasis = 'primary',
+    compact = buttonSplit?.compact ?? false,
+    destructive = buttonSplit?.destructive ?? false,
+    emphasis = buttonSplit?.emphasis ?? 'primary',
     children,
     leadingIcon,
-    loading = false,
-    size = 'medium',
+    loading = buttonSplit?.loading ?? false,
+    size = buttonSplit?.size ?? 'medium',
     trailingIcon,
     disabled,
     type = 'button',
@@ -261,9 +268,11 @@ const Button = forwardRef(function Button(
     emphasis,
     size,
   });
-  const iconSize = SIZE_ICON_MAP[size];
+  const iconSize = BUTTON_ICON_SIZES[size];
   const showLeadingSlot = loading || hasSlotContent(leadingIcon);
-  const isDisabled = Boolean(disabled || loading);
+  const isDisabled = Boolean(
+    disabled || buttonSplit?.disabled || buttonSplit?.loading || loading,
+  );
 
   return (
     <button
@@ -291,7 +300,7 @@ const Button = forwardRef(function Button(
         </span>
       ) : null}
       <span className={styles['button__label']}>{children}</span>
-      {!loading && hasSlotContent(trailingIcon) ? (
+      {!buttonSplit && !loading && hasSlotContent(trailingIcon) ? (
         <span className={styles['button__icon-slot']}>
           <IconSlotContext.Provider value={{ size: iconSize }}>
             {trailingIcon}

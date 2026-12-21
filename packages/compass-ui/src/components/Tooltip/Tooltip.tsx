@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Emoji from '@/components/Emoji/Emoji';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import { ShortcutTagGroup } from '@/components/ShortcutTag/ShortcutTag';
 import styles from './Tooltip.module.scss';
 

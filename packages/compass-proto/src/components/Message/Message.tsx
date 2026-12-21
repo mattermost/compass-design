@@ -9,6 +9,7 @@ import {
   type MessageActionsType,
 } from '@mattermost/compass-ui/components/message-actions';
 import { PinnedSavedIndicators } from '@mattermost/compass-ui/components/pinned-saved-indicators';
+import type { PinnedSavedIndicatorsProps } from '@mattermost/compass-ui/components/pinned-saved-indicators';
 import { Tag } from '@mattermost/compass-ui/components/tag';
 import styles from './Message.module.scss';
 
@@ -57,6 +58,8 @@ export interface MessageProps extends HTMLAttributes<HTMLDivElement> {
   showMessageActions?: boolean;
   /** When true, Pinned + Saved row appears at the top of the message container. */
   showPinnedSavedIndicators?: boolean;
+  /** Passed to the Pinned/Saved row, e.g. `{ saved: false }` to show only "Pinned". */
+  pinnedSavedIndicatorsProps?: PinnedSavedIndicatorsProps;
   /** Merged onto the root element (e.g. documentation modifiers). */
   className?: string;
   /**
@@ -102,6 +105,7 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(function Message(
     messageActionsProps,
     showMessageActions = true,
     showPinnedSavedIndicators = false,
+    pinnedSavedIndicatorsProps,
     className = '',
     children,
     linkPreview,
@@ -118,7 +122,7 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(function Message(
     <div {...rest} ref={ref} className={rootClass}>
       {showPinnedSavedIndicators && (
         <div className={styles['message__pinned']}>
-          <PinnedSavedIndicators />
+          <PinnedSavedIndicators {...pinnedSavedIndicatorsProps} />
         </div>
       )}
       <div className={styles['message__layout']}>

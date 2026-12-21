@@ -10,6 +10,9 @@ import Combobox from './Combobox/Combobox';
 import IconButton from './IconButton/IconButton';
 import MenuItem from './MenuItem/MenuItem';
 import Radio from './Radio/Radio';
+import SplitButton from './SplitButton/SplitButton';
+import SplitButtonTrigger from './SplitButton/SplitButtonTrigger';
+import SplitIconButton from './SplitButton/SplitIconButton';
 import Switch from './Switch/Switch';
 
 describe('button primitives forward refs to the <button>', () => {
@@ -40,6 +43,24 @@ describe('button primitives forward refs to the <button>', () => {
       'MenuItem',
       (ref: React.Ref<HTMLButtonElement>) => (
         <MenuItem ref={ref} label="Edit" />
+      ),
+    ],
+    [
+      'SplitButtonTrigger (in SplitButton)',
+      (ref: React.Ref<HTMLButtonElement>) => (
+        <SplitButton>
+          <Button>Send</Button>
+          <SplitButtonTrigger ref={ref} />
+        </SplitButton>
+      ),
+    ],
+    [
+      'SplitButtonTrigger (in SplitIconButton)',
+      (ref: React.Ref<HTMLButtonElement>) => (
+        <SplitIconButton>
+          <IconButton icon={null} aria-label="Start call" />
+          <SplitButtonTrigger ref={ref} />
+        </SplitIconButton>
       ),
     ],
   ])('%s', (_name, renderWithRef) => {
@@ -166,6 +187,7 @@ describe('displayName', () => {
     [TileButton, 'TileButton'],
     [CardButton, 'CardButton'],
     [MenuItem, 'MenuItem'],
+    [SplitButtonTrigger, 'SplitButtonTrigger'],
     [Checkbox, 'Checkbox'],
     [Radio, 'Radio'],
     [Switch, 'Switch'],

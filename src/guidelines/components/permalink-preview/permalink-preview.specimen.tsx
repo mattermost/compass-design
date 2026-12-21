@@ -27,7 +27,7 @@ const richContent = (
         margin: 0,
         fontSize: 'var(--font-size-100)',
         lineHeight: 'var(--line-height-100)',
-        color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+        color: 'var(--center-channel-color-muted)',
       }}
     >
       Highlights include improved search performance, a refreshed sidebar, and
@@ -50,7 +50,7 @@ const richContent = (
         margin: 0,
         fontSize: 'var(--font-size-100)',
         lineHeight: 'var(--line-height-100)',
-        color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+        color: 'var(--center-channel-color-muted)',
       }}
     >
       The release ships a new onboarding checklist for first-time users,

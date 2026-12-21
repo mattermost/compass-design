@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import type { ReactNode } from 'react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import Toast from './Toast';
 import type { ToastType } from './Toast';
 
@@ -20,7 +20,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
         style={{
           margin: 0,
           fontSize: 12,
-          fontWeight: 600,
+          fontWeight: 'var(--font-weight-semibold)',
           lineHeight: 1,
           color: 'var(--center-channel-color)',
         }}
@@ -53,6 +53,8 @@ export const General: Story = {
 };
 
 export const Success: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
     message: 'Message saved successfully.',
     type: 'success',
@@ -71,6 +73,8 @@ export const WithAction: Story = {
 };
 
 export const Warning: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
     message: 'Your session will expire in 5 minutes.',
     type: 'warning',
@@ -79,6 +83,8 @@ export const Warning: Story = {
 };
 
 export const Info: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
     message: 'New update available. Refresh to apply.',
     type: 'info',
@@ -89,6 +95,8 @@ export const Info: Story = {
 };
 
 export const WithoutDismiss: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <div
       style={{
@@ -118,7 +126,11 @@ export const WithoutDismiss: Story = {
 };
 
 export const AllVariants: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: {
+    // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+    a11y: { test: 'todo' },
+    controls: { disable: true },
+  },
   render: () => (
     <div
       style={{

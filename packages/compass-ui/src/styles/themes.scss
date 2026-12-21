@@ -38,6 +38,10 @@
     --center-channel-bg-rgb: var(--color-neutral-0-rgb);
     --center-channel-color: var(--color-neutral-900);
     --center-channel-color-rgb: var(--color-neutral-900-rgb);
+    --center-channel-color-muted: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-75)
+    );
 
     // Buttons
     --button-bg: var(--color-blue-500);
@@ -68,6 +72,21 @@
     // Misc
     --calls-bg: var(--color-indigo-600);
     --calls-bg-rgb: var(--color-indigo-600-rgb);
+
+    // Avatar fallbacks (light theme)
+    --avatar-fallback-teal: #2d9297;
+    --avatar-fallback-lagoon: #28a8f1;
+    --avatar-fallback-jade: #617d64;
+    --avatar-fallback-cornflower: #00618b;
+    --avatar-fallback-violet: #8e37dc;
+    --avatar-fallback-fuchsia: #bd0cae;
+    --avatar-fallback-berry: #a5096a;
+    --avatar-fallback-pink: #f13075;
+    --avatar-fallback-caramel: #b77b1e;
+    --avatar-fallback-ochre: #5f5b28;
+    --avatar-fallback-bark: #492a0f;
+    --avatar-fallback-neutral: #9aa1ad;
+    --avatar-fallback-color: var(--color-neutral-0);
   }
 
   // ============================================================
@@ -96,6 +115,10 @@
     --center-channel-bg-rgb: var(--color-neutral-0-rgb);
     --center-channel-color: var(--color-neutral-900);
     --center-channel-color-rgb: var(--color-neutral-900-rgb);
+    --center-channel-color-muted: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-75)
+    );
 
     // Buttons
     --button-bg: var(--color-blue-500);
@@ -125,6 +148,21 @@
     // Misc
     --calls-bg: #091d48;
     --calls-bg-rgb: 9, 29, 72;
+
+    // Avatar fallbacks (light theme)
+    --avatar-fallback-teal: #2d9297;
+    --avatar-fallback-lagoon: #28a8f1;
+    --avatar-fallback-jade: #617d64;
+    --avatar-fallback-cornflower: #00618b;
+    --avatar-fallback-violet: #8e37dc;
+    --avatar-fallback-fuchsia: #bd0cae;
+    --avatar-fallback-berry: #a5096a;
+    --avatar-fallback-pink: #f13075;
+    --avatar-fallback-caramel: #b77b1e;
+    --avatar-fallback-ochre: #5f5b28;
+    --avatar-fallback-bark: #492a0f;
+    --avatar-fallback-neutral: #9aa1ad;
+    --avatar-fallback-color: var(--color-neutral-0);
   }
 
   // ============================================================
@@ -153,6 +191,10 @@
     --center-channel-bg-rgb: var(--color-neutral-0-rgb);
     --center-channel-color: var(--color-neutral-900);
     --center-channel-color-rgb: var(--color-neutral-900-rgb);
+    --center-channel-color-muted: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-75)
+    );
 
     // Buttons
     --button-bg: var(--color-blue-500);
@@ -182,6 +224,21 @@
     // Misc
     --calls-bg: var(--color-neutral-1050);
     --calls-bg-rgb: var(--color-neutral-1050-rgb);
+
+    // Avatar fallbacks (light theme)
+    --avatar-fallback-teal: #2d9297;
+    --avatar-fallback-lagoon: #28a8f1;
+    --avatar-fallback-jade: #617d64;
+    --avatar-fallback-cornflower: #00618b;
+    --avatar-fallback-violet: #8e37dc;
+    --avatar-fallback-fuchsia: #bd0cae;
+    --avatar-fallback-berry: #a5096a;
+    --avatar-fallback-pink: #f13075;
+    --avatar-fallback-caramel: #b77b1e;
+    --avatar-fallback-ochre: #5f5b28;
+    --avatar-fallback-bark: #492a0f;
+    --avatar-fallback-neutral: #9aa1ad;
+    --avatar-fallback-color: var(--color-neutral-0);
   }
 
   // ============================================================
@@ -210,6 +267,10 @@
     --center-channel-bg-rgb: 17, 24, 39;
     --center-channel-color: var(--color-neutral-150);
     --center-channel-color-rgb: var(--color-neutral-150-rgb);
+    --center-channel-color-muted: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-75)
+    );
 
     // Buttons
     --button-bg: #4a7ce8;
@@ -239,6 +300,21 @@
     // Misc
     --calls-bg: #222c3f;
     --calls-bg-rgb: 34, 44, 63;
+
+    // Avatar fallbacks (dark theme)
+    --avatar-fallback-teal: #21f4f9;
+    --avatar-fallback-lagoon: #70c9f7;
+    --avatar-fallback-jade: #76ba81;
+    --avatar-fallback-cornflower: #5e99d4;
+    --avatar-fallback-violet: #ab4de2;
+    --avatar-fallback-fuchsia: #ba40ab;
+    --avatar-fallback-berry: #fd4ac0;
+    --avatar-fallback-pink: #f5a0bf;
+    --avatar-fallback-caramel: #bd8933;
+    --avatar-fallback-ochre: #6f774e;
+    --avatar-fallback-bark: #fccbbd;
+    --avatar-fallback-neutral: #888993;
+    --avatar-fallback-color: var(--color-neutral-1200);
   }
 
   // ============================================================
@@ -267,6 +343,10 @@
     --center-channel-bg-rgb: 25, 27, 31;
     --center-channel-color: var(--color-neutral-150);
     --center-channel-color-rgb: var(--color-neutral-150-rgb);
+    --center-channel-color-muted: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-75)
+    );
 
     // Buttons
     --button-bg: #4a7ce8;
@@ -296,5 +376,20 @@
     // Misc
     --calls-bg: #24262d;
     --calls-bg-rgb: 36, 38, 45;
+
+    // Avatar fallbacks (dark theme)
+    --avatar-fallback-teal: #21f4f9;
+    --avatar-fallback-lagoon: #70c9f7;
+    --avatar-fallback-jade: #76ba81;
+    --avatar-fallback-cornflower: #5e99d4;
+    --avatar-fallback-violet: #ab4de2;
+    --avatar-fallback-fuchsia: #ba40ab;
+    --avatar-fallback-berry: #fd4ac0;
+    --avatar-fallback-pink: #f5a0bf;
+    --avatar-fallback-caramel: #bd8933;
+    --avatar-fallback-ochre: #6f774e;
+    --avatar-fallback-bark: #fccbbd;
+    --avatar-fallback-neutral: #888993;
+    --avatar-fallback-color: var(--color-neutral-1200);
   }
 }

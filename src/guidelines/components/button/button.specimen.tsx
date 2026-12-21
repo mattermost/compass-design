@@ -194,7 +194,7 @@ export default function ButtonLibrary() {
                   background: 'rgba(var(--button-bg-rgb), 0.16)',
                   color: 'var(--button-bg)',
                   fontSize: 11,
-                  fontWeight: 600,
+                  fontWeight: 'var(--font-weight-semibold)',
                   lineHeight: '18px',
                 }}
               >

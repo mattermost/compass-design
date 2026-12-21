@@ -37,6 +37,10 @@
   --center-channel-bg-rgb: var(--color-neutral-0-rgb);
   --center-channel-color: var(--color-neutral-900);
   --center-channel-color-rgb: var(--color-neutral-900-rgb);
+  --center-channel-color-muted: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-75)
+  );
 
   // Buttons
   --button-bg: var(--color-blue-500);
@@ -95,6 +99,10 @@
   --center-channel-bg-rgb: var(--color-neutral-0-rgb);
   --center-channel-color: var(--color-neutral-900);
   --center-channel-color-rgb: var(--color-neutral-900-rgb);
+  --center-channel-color-muted: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-75)
+  );
 
   // Buttons
   --button-bg: var(--color-blue-500);
@@ -152,6 +160,10 @@
   --center-channel-bg-rgb: var(--color-neutral-0-rgb);
   --center-channel-color: var(--color-neutral-900);
   --center-channel-color-rgb: var(--color-neutral-900-rgb);
+  --center-channel-color-muted: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-75)
+  );
 
   // Buttons
   --button-bg: var(--color-blue-500);
@@ -209,6 +221,10 @@
   --center-channel-bg-rgb: 17, 24, 39;
   --center-channel-color: var(--color-neutral-150);
   --center-channel-color-rgb: var(--color-neutral-150-rgb);
+  --center-channel-color-muted: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-75)
+  );
 
   // Buttons
   --button-bg: #4a7ce8;
@@ -266,6 +282,10 @@
   --center-channel-bg-rgb: 25, 27, 31;
   --center-channel-color: var(--color-neutral-150);
   --center-channel-color-rgb: var(--color-neutral-150-rgb);
+  --center-channel-color-muted: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-75)
+  );
 
   // Buttons
   --button-bg: #4a7ce8;

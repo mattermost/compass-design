@@ -6,11 +6,14 @@ import { click, render } from '@/test-utils/render';
 import type { BuiltInButtonProps } from '@/utils/props';
 import AdminPanel from './AdminPanel/AdminPanel';
 import AdminPanelFooter from './AdminPanelFooter/AdminPanelFooter';
+import Button from './Button/Button';
+import DateRangePicker from './DateRangePicker/DateRangePicker';
 import Combobox from './Combobox/Combobox';
 import EmptyState from './EmptyState/EmptyState';
 import ErrorMessage from './ErrorMessage/ErrorMessage';
 import FieldMessage from './FieldMessage/FieldMessage';
 import GlobalBanner from './GlobalBanner/GlobalBanner';
+import IconButton from './IconButton/IconButton';
 import MessageActions from './MessageActions/MessageActions';
 import Modal from './Modal/Modal';
 import ModalOverlay from './Modal/ModalOverlay';
@@ -22,6 +25,9 @@ import RightSidebarHeader from './RightSidebarHeader/RightSidebarHeader';
 import SearchInput from './SearchInput/SearchInput';
 import SectionNotice from './SectionNotice/SectionNotice';
 import SegmentedControl from './SegmentedControl/SegmentedControl';
+import SplitButton from './SplitButton/SplitButton';
+import SplitButtonTrigger from './SplitButton/SplitButtonTrigger';
+import SplitIconButton from './SplitButton/SplitIconButton';
 import Tabs from './Tabs/Tabs';
 import ChannelSidebarItem from './ChannelSidebarItem/ChannelSidebarItem';
 import Tag from './Tag/Tag';
@@ -82,6 +88,18 @@ const ROOT_CASES: Record<string, (attrs: RootAttrs) => ReactElement> = {
     <PopoverNotice title="New" {...a}>
       Body
     </PopoverNotice>
+  ),
+  SplitButton: (a) => (
+    <SplitButton aria-label="Send actions" {...a}>
+      <Button>Send</Button>
+      <SplitButtonTrigger />
+    </SplitButton>
+  ),
+  SplitIconButton: (a) => (
+    <SplitIconButton aria-label="Call actions" {...a}>
+      <IconButton icon={null} aria-label="Start call" />
+      <SplitButtonTrigger />
+    </SplitIconButton>
   ),
 };
 
@@ -229,6 +247,48 @@ const BUTTON_CASES: Record<
       />
     ),
   },
+  'MessageActions moreButtonProps (search-results)': {
+    label: 'More actions',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        moreButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions saveButtonProps (search-results)': {
+    label: 'Save message',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        saveButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions replyButtonProps (search-results)': {
+    label: 'Reply in thread',
+    render: (p, on) => (
+      <MessageActions
+        type="search-results"
+        replyButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions moreButtonProps (center-channel)': {
+    label: 'More actions',
+    render: (p, on) => (
+      <MessageActions
+        type="center-channel"
+        moreButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
+  'MessageActions moreButtonProps (rhs)': {
+    label: 'More actions',
+    render: (p, on) => (
+      <MessageActions type="rhs" moreButtonProps={{ ...p, onClick: on }} />
+    ),
+  },
   'RightSidebarHeader secondaryTitleButtonProps': {
     label: 'UX Design',
     render: (p, on) => (
@@ -309,6 +369,17 @@ const BUTTON_CASES: Record<
         clearable
         options={[{ value: 'a', label: 'A' }]}
         value="a"
+        onChange={on}
+        clearButtonProps={p}
+      />
+    ),
+  },
+  'DateRangePicker clearButtonProps': {
+    label: 'Clear',
+    render: (p, on) => (
+      <DateRangePicker
+        clearable
+        value="2031-03-15"
         onChange={on}
         clearButtonProps={p}
       />

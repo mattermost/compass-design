@@ -1,6 +1,5 @@
-import ChannelBookmarksDemo, {
-  SAMPLE_BOOKMARKS,
-} from '@/guidelines/_components/ChannelBookmarksDemo';
+import ChannelBookmarksDemo from '@/guidelines/_components/ChannelBookmarksDemo';
+import { SAMPLE_BOOKMARKS } from '@/guidelines/_components/channelBookmarkSamples';
 import styles from '@/styles/library-demo/patterns.module.scss';
 
 // Each example sits in its own block with generous space below it.

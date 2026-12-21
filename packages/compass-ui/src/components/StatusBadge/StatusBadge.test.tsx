@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { render } from '@/test-utils/render';
-import { SVG_SIZE_MAP } from '../Icon/Icon';
+import { SVG_SIZE_MAP } from '../Icon/iconSlot';
 import StatusBadge from './StatusBadge';
 import type { StatusBadgeSize, StatusBadgeStatus } from './StatusBadge';
 

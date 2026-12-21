@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite';
+import fs from 'node:fs';
+import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import dts from 'vite-plugin-dts';
 import { libInjectCss } from 'vite-plugin-lib-inject-css';
@@ -7,11 +8,40 @@ import { compassIconsJsExtensions } from './vite-plugin-compass-icons-ext';
 
 const isWatchBuild = process.argv.includes('--watch');
 
+/** Watch mode only: signals the docs app to reload once after both outputs are written. */
+function watchDoneMarker(): Plugin {
+  // Formats written so far; a Set so a stale entry from a failed rebuild can't
+  // be double-counted by the next one.
+  const written = new Set<string>();
+  return {
+    name: 'compass-proto-watch-done-marker',
+    apply: 'build',
+    // No reset in buildStart: watch rebuilds run ES and CJS as separate builds,
+    // so progress must survive across them and is cleared after the marker.
+    writeBundle(options) {
+      written.add(String(options.format));
+      if (!isWatchBuild || !written.has('es') || !written.has('cjs')) return;
+      try {
+        const dist = path.resolve(__dirname, 'dist');
+        if (fs.existsSync(dist)) {
+          fs.writeFileSync(
+            path.join(dist, '.watch-build-done'),
+            `${Date.now()}\n`,
+          );
+        }
+      } finally {
+        written.clear();
+      }
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     react(),
     libInjectCss(),
     compassIconsJsExtensions(),
+    watchDoneMarker(),
     dts({
       tsconfigPath: path.resolve(__dirname, 'tsconfig.build.json'),
       include: ['src'],

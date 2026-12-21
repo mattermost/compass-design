@@ -19,9 +19,8 @@ distinguishes them from rounded-square Team Avatars at a glance.
 </AnatomyStage>
 
 - <Num>1</Num> **Container** — circular crop of the avatar content.
-- <Num>2</Num> **Image or initials** — the user's uploaded image, or the first
-  one or two letters of their name on one of eight randomly-assigned background
-  colours.
+- <Num>2</Num> **Image or initials** — the user's uploaded image, or the
+  initials of their name on one of twelve assigned background colours.
 - <Num>3</Num> **Status badge** — optional online indicator overlaid on the
   bottom-right of the avatar.
 
@@ -29,10 +28,10 @@ distinguishes them from rounded-square Team Avatars at a glance.
 
 ## Variants
 
-| Variant  | Use when                                                                          |
-| -------- | --------------------------------------------------------------------------------- |
-| Image    | The user has uploaded a photo. Always preferred when an image is available.       |
-| Fallback | The user has no image. Show initials on one of eight assigned colour backgrounds. |
+| Variant  | Use when                                                                           |
+| -------- | ---------------------------------------------------------------------------------- |
+| Image    | The user has uploaded a photo. Always preferred when an image is available.        |
+| Fallback | The user has no image. Show initials on one of twelve assigned colour backgrounds. |
 
 <div
   style={{
@@ -53,7 +52,7 @@ distinguishes them from rounded-square Team Avatars at a glance.
 </div>
 
 The first four show the Image variant; the last four show the Fallback —
-initials on one of eight automatically-assigned colour backgrounds, hashed
+initials on one of twelve automatically-assigned colour backgrounds, hashed
 deterministically from the name.
 
 <Divider />
@@ -151,9 +150,11 @@ illegible — and don't show it in places where presence isn't actionable
 
 - Always provide meaningful `alt` text — the user's display name. The image
   is a substitute for that name, not a separate piece of information.
-- Fallback initials use the first one or two letters of the display name. The
-  background colour is deterministic per user, so the same person reads the
-  same way across the product.
+- Fallback initials use the first letter of the first and last words of the
+  display name, such as `JD` for Jane Doe. A single word uses its first two
+  letters. The background colour is deterministic from the display name
+  (unless overridden with `fallbackColor`), so the same name reads the same
+  way across the product.
 
 <Divider />
 

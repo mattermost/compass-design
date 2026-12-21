@@ -30,4 +30,16 @@
     white-space: nowrap;
     color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
   }
+
+  &__thread-context {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxs);
+    margin: 0;
+    padding: var(--spacing-xxxs) var(--spacing-xxl) 0;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-75);
+    line-height: var(--line-height-75);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+  }
 }

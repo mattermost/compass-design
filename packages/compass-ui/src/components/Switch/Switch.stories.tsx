@@ -24,7 +24,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
         style={{
           margin: 0,
           fontSize: 12,
-          fontWeight: 600,
+          fontWeight: 'var(--font-weight-semibold)',
           lineHeight: 1,
           color: 'var(--center-channel-color)',
         }}

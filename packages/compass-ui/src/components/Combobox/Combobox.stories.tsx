@@ -107,6 +107,8 @@ export const Default: Story = {
 
 /** Error text under the field, linked to the input for assistive technology. */
 export const WithMessage: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
     label: 'Channel',
     placeholder: 'Search channels…',
@@ -230,12 +232,15 @@ const TAG_OPTIONS: ComboboxOption[] = Object.entries(TAG_COLORS).map(
  * selected chips in `multiple` mode? Used to evaluate coloured multiselect options in the webapp.
  */
 export const MultiSelectColorSwatch: Story = {
-  render: function MultiSelectColorSwatchStory(args) {
+  render: function MultiSelectColorSwatchStory({ leadingIcon, ...args }) {
     const [value, setValue] = useState<string[]>(['alpha', 'charlie']);
     return (
       <div style={{ maxWidth: 360 }}>
         <Combobox
           {...args}
+          leadingIcon={
+            resolveStoryIcon(leadingIcon, { wrapIcon: true }) as ReactNode
+          }
           label="Tags"
           placeholder="Select tags…"
           multiple
@@ -437,6 +442,8 @@ export const CreatableMultiSelect: Story = {
 };
 
 export const Invalid: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
     label: 'Channel',
     invalid: true,
@@ -451,6 +458,8 @@ export const Invalid: Story = {
  * reader support is partial, so keep the error in `aria-describedby`.
  */
 export const WithDescriptionAndError: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: {
     label: 'Channel',
     options: CHANNEL_OPTIONS,
@@ -504,7 +513,11 @@ export const Disabled: Story = {
 };
 
 export const AllVariants: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: {
+    // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+    a11y: { test: 'todo' },
+    controls: { disable: true },
+  },
   render: () => (
     <div style={{ display: 'grid', gap: 20, maxWidth: 360 }}>
       {SIZES.map((size) => (

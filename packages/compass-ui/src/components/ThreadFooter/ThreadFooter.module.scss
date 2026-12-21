@@ -60,7 +60,8 @@
     &__follow-btn:not(
       #{&}__follow-btn--following
     )[class*='button--emphasis-quaternary'] {
-    --button-fg: rgba(var(--center-channel-color-rgb), 0.75);
+    // Hover fill is an 8% tint, where 0.75 dips to ~4.4:1; 0.8 holds 5.0:1.
+    --button-fg: rgba(var(--center-channel-color-rgb), var(--opacity-80));
 
     &:hover:not(:disabled) {
       background-color: rgba(var(--center-channel-color-rgb), 0.08);
@@ -135,7 +136,7 @@
 
   &__last-reply {
     padding: var(--spacing-xxxs) var(--spacing-xs);
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
     font-family: var(--font-family-body);
     font-size: var(--font-size-75);
     font-weight: var(--font-weight-regular);

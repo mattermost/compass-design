@@ -6,6 +6,8 @@ Walk every item. Fix failures, then report which items you checked. Items tagged
 
 - [ ] The screen has one job and one clear focal point.
 - [ ] At most one primary Button in the view (none is fine for a read-only view); the rest are lower emphasis. `Button` defaults to `emphasis="primary"`, so a Button with no `emphasis` prop, or with `emphasis={undefined}`, counts as primary.
+- [ ] If this UI sits in a host shell with a sticky/footer primary Save, there is no second in-tab Cancel/Save primary. `[manual]`
+- [ ] Compared to the nearest sibling in the same product surface (named in the report); save / empty / error / width patterns match unless intentionally different. If none applies (first view, or no comparable sibling), say why in the report instead of inventing one. `[manual]`
 - [ ] Groups use smaller gaps than the gaps between groups; sections use larger still.
 - [ ] No box, border, shadow or fill where spacing alone separates content.
 - [ ] Every element survived the "can I delete this?" pass (`simplicity-and-disclosure.md`).
@@ -33,7 +35,7 @@ Walk every item. Fix failures, then report which items you checked. Items tagged
 ## Color, type, shape
 
 - [ ] Theme role tokens only; checked on one light and one dark theme.
-- [ ] Text alpha at least 0.72 (placeholder 0.64, disabled 0.4); icon alpha at least 0.56. `[manual]`
+- [ ] Text alpha at least 0.75 (`--center-channel-color-muted` with an `rgba(var(--center-channel-color-rgb), 0.75)` fallback; placeholder 0.64, disabled 0.4); icon alpha at least 0.64. `[manual]`
 - [ ] Semantic colors use `--color-*` / `--error-text`; presence uses indicator tokens.
 - [ ] Weights are regular or semibold; headings follow hierarchy, not size preference.
 - [ ] Radius is `--radius-s` by default, larger only on larger surfaces; pill only for counts/status.
@@ -50,6 +52,8 @@ Walk every item. Fix failures, then report which items you checked. Items tagged
 
 - [ ] Sentence case; buttons verb-first and 4 words or fewer; no trailing periods on buttons/labels; no colons on input labels.
 - [ ] Errors say what happened and what to do; no user blame.
+- [ ] No raw exception strings (`e.message` / `err.message`) in notices or toasts — stable i18n copy only. `[manual]`
+- [ ] Field errors use the control’s `message` / `messageTone` (or host `error=`), not HTML `required` alone as the validation UX. `[manual]`
 - [ ] No filler ("please", "oops", "successfully", exclamation marks). **[proposed]**
 - [ ] Visible and accessible text is translatable (`ReactNode`, label props), not hardcoded in components. `[lint]`
 

@@ -402,12 +402,11 @@
     display: flex;
   }
 
-  // Split Send: a 32px send segment and a 21px schedule chevron, 53px wide.
+  // Agent chat: a 32 × 32 send with no schedule chevron, and no fill when disabled.
   &__send {
     display: flex;
     align-items: stretch;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 32px send segment plus the 21px chevron
-    width: 53px;
+    width: var(--spacing-xxxl);
     height: var(--spacing-xxxl);
     border-radius: var(--radius-s);
     overflow: hidden;
@@ -417,21 +416,13 @@
     &--disabled {
       background-color: rgba(var(--center-channel-color-rgb), 0.08);
 
-      .message-input__send-main,
-      .message-input__send-dropdown {
+      .message-input__send-main {
         color: rgba(var(--center-channel-color-rgb), 0.36);
         cursor: not-allowed;
       }
-
-      .message-input__send-dropdown::before {
-        background-color: rgba(var(--center-channel-color-rgb), 0.16);
-      }
     }
 
-    // Agent chat: a 32 × 32 send with no schedule chevron, and no fill when disabled.
     &--agent {
-      width: var(--spacing-xxxl);
-
       &.message-input__send--disabled {
         background: none;
       }
@@ -450,36 +441,6 @@
     color: var(--button-color, var(--color-neutral-0));
 
     &:not(:disabled):hover {
-      background-color: color-mix(in srgb, black 10%, var(--button-bg));
-    }
-  }
-
-  &__send-dropdown {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 21px chevron segment, as in the webapp send button
-    width: 21px;
-    padding: 0 2px;
-    border: none;
-    background: none;
-    cursor: pointer;
-    color: var(--button-color, var(--color-neutral-0));
-
-    // Divider inset 8px from the top and bottom of the 32px button.
-    &::before {
-      content: '';
-      position: absolute;
-      top: var(--spacing-xs);
-      bottom: var(--spacing-xs);
-      left: 0;
-      width: 1px;
-      background-color: color-mix(in srgb, currentcolor 20%, transparent);
-    }
-
-    &:not(:disabled):hover,
-    &--open {
       background-color: color-mix(in srgb, black 10%, var(--button-bg));
     }
   }

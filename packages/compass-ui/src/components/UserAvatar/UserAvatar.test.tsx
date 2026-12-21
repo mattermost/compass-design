@@ -1,7 +1,7 @@
 import { act } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@/test-utils/render';
-import UserAvatar from './UserAvatar';
+import UserAvatar, { USER_AVATAR_FALLBACK_COLORS } from './UserAvatar';
 import type { UserAvatarSize } from './UserAvatar';
 
 function fireError(img: Element) {
@@ -24,7 +24,7 @@ describe('UserAvatar image failure', () => {
     expect(onError).toHaveBeenCalledTimes(1);
     expect(container.querySelector('img')).toBeNull();
     expect(root.getAttribute('data-image-failed')).toBe('true');
-    expect(root.textContent).toBe('So');
+    expect(root.textContent).toBe('SB');
   });
 
   it('tries a new src after one failed', () => {
@@ -85,5 +85,79 @@ describe('UserAvatar ref', () => {
     expect(ref.current).toBe(container.firstElementChild);
     rerender(<UserAvatar alt="Sofia Bauer" ref={ref} />);
     expect(ref.current).toBe(container.firstElementChild);
+  });
+});
+
+describe('UserAvatar fallback palette', () => {
+  it('hashes names deterministically across the 12 fallback palette colours', () => {
+    const seen = new Set<string>();
+    const names = [
+      'Aiko Tan',
+      'Arjun Patel',
+      'Darius Cole',
+      'David Liang',
+      'Emma Novak',
+      'Ethan Brooks',
+      'Isabella Cruz',
+      'Leila Haddad',
+      'Leonard Riley',
+      'Lukas Meyer',
+      'Marco Rinaldi',
+      'Sofia Bauer',
+      'Danielle Okoro',
+      'Nadia Hassan',
+      'Owen Park',
+      'Priya Nair',
+    ];
+
+    for (const name of names) {
+      const first = render(<UserAvatar alt={name} name={name} />);
+      const second = render(<UserAvatar alt={name} name={name} />);
+      const firstClass =
+        first.container.querySelector('[role="img"]')!.className;
+      const secondClass =
+        second.container.querySelector('[role="img"]')!.className;
+      expect(firstClass).toBe(secondClass);
+
+      const match = firstClass.match(/user-avatar__fallback--([a-z]+)/);
+      expect(match).not.toBeNull();
+      expect(USER_AVATAR_FALLBACK_COLORS).toContain(match![1]);
+      seen.add(match![1]!);
+    }
+
+    expect(seen.size).toBeGreaterThanOrEqual(6);
+  });
+
+  it('keeps the legacy purple fallbackColor mapped to a fill', () => {
+    const { container } = render(
+      <UserAvatar alt="Sofia Bauer" fallbackColor="purple" />,
+    );
+    const fallback = container.querySelector('[role="img"]')!;
+    expect(fallback.className).toContain('user-avatar__fallback--purple');
+  });
+
+  it('applies each explicit fallbackColor modifier', () => {
+    for (const color of USER_AVATAR_FALLBACK_COLORS) {
+      const { container } = render(
+        <UserAvatar alt="Sofia Bauer" fallbackColor={color} />,
+      );
+      const fallback = container.querySelector('[role="img"]')!;
+      expect(fallback.className).toContain(`user-avatar__fallback--${color}`);
+    }
+  });
+
+  it('derives two-letter uppercase initials from first/last name or single token', () => {
+    const cases: [string, string][] = [
+      ['Jordan Lee', 'JL'],
+      ['Jordan', 'JO'],
+      ['jlee', 'JL'],
+      ['J', 'J'],
+    ];
+    for (const [name, expected] of cases) {
+      const { container } = render(<UserAvatar alt={name} name={name} />);
+      expect(container.querySelector('[role="img"]')!.textContent).toBe(
+        expected,
+      );
+    }
   });
 });

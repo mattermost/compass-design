@@ -1,0 +1,121 @@
+import PhoneIcon from '@mattermost/compass-icons/components/phone';
+import { Button } from '@mattermost/compass-ui/components/button';
+import { Icon } from '@mattermost/compass-ui/components/icon';
+import {
+  SplitButton,
+  SplitButtonTrigger,
+} from '@mattermost/compass-ui/components/split-button';
+
+Split Buttons pair a default primary [Button](/components/button) action with a
+menu trigger for closely related secondary actions — such as starting an audio
+call now versus choosing video or audio device options. They keep the common
+path one click away while tucking rarer alternatives behind a chevron.
+
+For icon-only split controls on compact toolbars or composers, see
+[Split Icon Button](/components/split-icon-button).
+
+<Divider />
+
+## Anatomy
+
+A Split Button is a single visual surface divided into two focusable segments.
+
+- <Num>1</Num> **Container** — owns the rounded shape (`--radius-s`), single
+  outer border (on Secondary), and clipping. Announces the pair as a group.
+- <Num>2</Num> **Primary segment** — a real `Button` that executes the default
+  action directly and inherits shared variants from the container.
+- <Num>3</Num> **Divider** — a subtle hairline separating the primary action
+  from the menu trigger.
+- <Num>4</Num> **Menu trigger** — an icon-only `SplitButtonTrigger` showing a
+  chevron sized to match the paired `Button`. Opens a host-owned menu of
+  secondary actions.
+
+<AnatomyStage>
+  <SplitButton aria-label="Start call actions" emphasis="primary">
+    <Button leadingIcon={<Icon glyph={<PhoneIcon />} />}>Start call</Button>
+    <SplitButtonTrigger aria-label="Call options" />
+  </SplitButton>
+</AnatomyStage>
+
+<Divider />
+
+## States
+
+Each segment responds independently to hover, press, and keyboard focus. Both
+segments sit in normal Tab order, and each draws an inset focus ring so
+keyboard users can see which half is focused.
+
+- **Open** — pass `open` to `SplitButtonTrigger` while its menu is open to keep
+  the chevron segment visually pressed and set `aria-expanded`.
+- **Loading** — pass `loading` to `SplitButton` (or to the primary `Button`)
+  during async work; both the primary action and the chevron trigger are
+  disabled until loading completes.
+- **Disabled** — set `disabled` on `SplitButton` to disable both segments
+  together, or on an individual segment when only one half is unavailable.
+
+<SampleRow>
+  <SplitButton aria-label="Default call actions" emphasis="primary">
+    <Button>Start call</Button>
+    <SplitButtonTrigger aria-label="Call options" />
+  </SplitButton>
+  <SplitButton aria-label="Open menu call actions" emphasis="primary">
+    <Button>Start call</Button>
+    <SplitButtonTrigger open aria-label="Call options" />
+  </SplitButton>
+  <SplitButton aria-label="Loading call actions" emphasis="primary" loading>
+    <Button>Starting</Button>
+    <SplitButtonTrigger aria-label="Call options" />
+  </SplitButton>
+  <SplitButton aria-label="Disabled call actions" emphasis="primary" disabled>
+    <Button>Start call</Button>
+    <SplitButtonTrigger aria-label="Call options" />
+  </SplitButton>
+</SampleRow>
+
+<Divider />
+
+## When to use
+
+- **Split Button** — when one action is clearly the default (used most of the
+  time) and 2–5 closely related variations belong beside it (e.g. _Start call_ +
+  _Start video call_, _Audio settings_).
+- **Split Icon Button** — the same default-plus-options pattern when an icon
+  alone communicates the primary action; see
+  [Split Icon Button](/components/split-icon-button).
+- **Plain Button or Dropdown** — when all options have equal weight and there
+  is no obvious one-click default, use a single menu button or
+  [Dropdown](/components/dropdown) instead.
+
+Keep `SplitButton` to `primary`, `secondary`, `tertiary`, `quaternary`, or
+`dim` emphasis — `link` emphasis is intentionally excluded because link-styled
+actions have no surface to split. Follow the same screen hierarchy as
+[Button](/components/button): at most one `primary` per view.
+
+<Divider />
+
+## Implementation
+
+`SplitButton` provides visual chrome and trigger semantics only. The host owns
+open/close state, portals a [Popover Menu](/patterns/popover-menu) anchored to
+the trigger, handles `Escape` (calling `preventDefault()` inside modals), and
+restores focus to the trigger on close.
+
+```tsx
+import { Button } from '@mattermost/compass-ui/components/button';
+import {
+  SplitButton,
+  SplitButtonTrigger,
+} from '@mattermost/compass-ui/components/split-button';
+
+<SplitButton aria-label="Start call actions" emphasis="primary" size="medium">
+  <Button onClick={handleStartCall}>Start call</Button>
+  <SplitButtonTrigger
+    open={open}
+    aria-label="Call options"
+    onClick={() => setOpen((v) => !v)}
+  />
+</SplitButton>;
+```
+
+For full variant matrices, inverted surfaces, and an interactive portaled menu
+demo, see the [Split Button specimen page](/components/split-button/specimen).

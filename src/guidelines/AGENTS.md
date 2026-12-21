@@ -2,7 +2,7 @@
 
 Follow this when working under `src/guidelines/`, docs manifests, or the docs shell.
 
-Mobile*, Call*, `ChannelShell`, `Message`, `MessageInput`, `ChannelHeader`, `ChannelsSidebar`, `AdminConsoleSidebar`, `GlobalHeader`, `TeamSidebar`, `RightSidebar` (shell), `AppBarItem`, `ProductRail`, `ProductShell`, and hardcoded `*Menu` recipes live in **`@mattermost/compass-proto`** (unpublished). Prefer importing those from `compass-proto` (root barrel — proto has no component subpaths), not `compass-ui`. Soft-label them as non-core / prototyping when writing docs voice. Published chrome such as `RightSidebarHeader`, Message leaves (`MessageHeader`, `MessageActions`, …), `Modal`, `ChannelSidebarItem`, `TourPoint`, and `PopoverMenu` / `MenuItem` stay on `@mattermost/compass-ui` subpaths.
+Mobile*, Call*, `ChannelShell`, `Message`, `MessageInput`, `SuggestionList`, `ChannelHeader`, `ChannelsSidebar`, `AdminConsoleSidebar`, `GlobalHeader`, `TeamSidebar`, `RightSidebar` (shell), `AppBarItem`, `ProductRail`, `ProductShell`, and hardcoded `*Menu` recipes live in **`@mattermost/compass-proto`** (unpublished). Prefer importing those from `compass-proto` (root barrel — proto has no component subpaths), not `compass-ui`. Soft-label them as non-core / prototyping when writing docs voice. Published chrome such as `RightSidebarHeader`, Message leaves (`MessageHeader`, `MessageActions`, …), `Modal`, `ChannelSidebarItem`, `TourPoint`, and `PopoverMenu` / `MenuItem` stay on `@mattermost/compass-ui` subpaths.
 
 `IconButton` always takes `icon={<Icon glyph={<SomeIcon />} />}` (no raw glyph; omit `size` — context sizes it). Desktop `IconButton`s in layout, pattern, and proto specimens also wrap with `WithTooltip` from `@mattermost/compass-proto` for now (see [packages/compass-proto/AGENTS.md](../../packages/compass-proto/AGENTS.md)). Icon Button anatomy/specimens that document the primitive itself may stay unwrapped. Skip `WithTooltip` on `Mobile*` surfaces.
 
@@ -24,7 +24,7 @@ Shared chrome: `.foundations` in `src/styles/library-demo/foundations.module.scs
 
 - No duplicate short-name column next to the token string.
 - Token/value text: readable size, mono where appropriate, full `var(--center-channel-color)` — not tiny or low-opacity.
-- Descriptions: `rgba(var(--center-channel-color-rgb), 0.72)` minimum for text.
+- Descriptions: `var(--center-channel-color-muted)` (0.75 alpha) minimum for text.
 - Elevation / shape rows: use `foundations__elevation-*` / `foundations__shape-*` patterns.
 
 ## Doc shell: prose vs. non-prose

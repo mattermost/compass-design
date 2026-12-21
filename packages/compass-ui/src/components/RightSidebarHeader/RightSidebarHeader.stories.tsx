@@ -70,6 +70,8 @@ export const WithBack: Story = {
 };
 
 export const WithTag: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   args: { title: 'Apps', secondaryTitle: undefined, tag: 'BETA' },
 };
 

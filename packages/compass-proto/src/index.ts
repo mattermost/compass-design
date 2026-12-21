@@ -13,6 +13,7 @@ export * from './components/ChannelShell/index';
 export * from './components/ChannelsSidebar/index';
 export * from './components/ChecklistItem/index';
 export * from './components/CollapsibleChecklist/index';
+export * from './components/DeviceFrame/index';
 export * from './components/EmojiPopover/index';
 export * from './components/GlobalHeader/index';
 export * from './components/SearchModal/index';
@@ -20,6 +21,7 @@ export * from './components/SuggestionList/index';
 export * from './components/HelpMenu/index';
 export * from './components/Message/index';
 export * from './components/MessageInput/index';
+export * from './components/MessageInputWithSuggestions/index';
 export * from './components/MessageMoreOptionsMenu/index';
 export * from './components/MobileBottomSheet/index';
 export * from './components/MobileChannelSidebarItem/index';
@@ -31,6 +33,7 @@ export * from './components/MobileMessage/index';
 export * from './components/MobileMessageInput/index';
 export * from './components/MobileModal/index';
 export * from './components/MobileModalNavigationBar/index';
+export * from './components/MobileModalStage/index';
 export * from './components/MobileNavigationBar/index';
 export * from './components/MobileProfile/index';
 export * from './components/MobileSavedMessages/index';
@@ -57,6 +60,7 @@ export * from './components/RightSidebarChannelInfo/index';
 export * from './components/RightSidebarChannelMembers/index';
 export * from './components/RightSidebarSearchResults/index';
 export * from './components/RightSidebarThread/index';
+export * from './components/SuggestionList/index';
 export * from './components/TeamMenu/index';
 export * from './components/TeamSidebar/index';
 export * from './components/ThreadActionsMenu/index';
@@ -77,3 +81,13 @@ export { default as MessageProcessingOutlineIcon } from './icons/MessageProcessi
 export { default as BookOpenVariantOutlineIcon } from './icons/BookOpenVariantOutlineIcon';
 export { getTextareaCharRect } from './utils/textareaCharRect';
 export type { CharRect } from './utils/textareaCharRect';
+export {
+  COMPOSER_TRIGGERS,
+  applyComposerSuggestion,
+  findComposerTrigger,
+} from './utils/composerTrigger';
+export type {
+  ComposerTrigger,
+  ComposerTriggerMatch,
+  FindComposerTriggerOptions,
+} from './utils/composerTrigger';

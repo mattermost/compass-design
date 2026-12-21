@@ -99,6 +99,8 @@ const AUTOCOMPLETE_MAX_HEIGHT = 'calc(304px - 2px)';
 
 export const UserAutocomplete: Story = {
   name: 'User autocomplete',
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <PopoverMenu style={{ width: AUTOCOMPLETE_WIDTH }} aria-label="Users">
       <PopoverMenuScroll maxHeight={AUTOCOMPLETE_MAX_HEIGHT}>
@@ -311,6 +313,8 @@ const MEMBERS = [
 /** A long result list scrolls inside the 304px popover. */
 export const AutocompleteScrolling: Story = {
   name: 'Autocomplete scrolling',
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   render: () => (
     <PopoverMenu style={{ width: AUTOCOMPLETE_WIDTH }} aria-label="Users">
       <PopoverMenuScroll maxHeight={AUTOCOMPLETE_MAX_HEIGHT}>

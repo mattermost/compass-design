@@ -34,6 +34,11 @@
 
     &:is(:hover, :focus-visible):not(&--active):not(&--disabled) {
       background-color: rgba(var(--center-channel-color-rgb), 0.08);
+
+      // Label steps up on the 8% tint to keep 4.5:1.
+      .tabs__tab-label {
+        color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
+      }
     }
 
     &--active {
@@ -65,7 +70,7 @@
     font-size: var(--font-size-100);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-100);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
     white-space: nowrap;
   }
 
@@ -81,7 +86,8 @@
     font-weight: var(--font-weight-semibold);
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- 11px line-height is off the --line-height-* scale; no token matches
     line-height: 11px;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    // Text on an 8% tinted fill: 0.75 dips to ~4.4:1 there, so step up to 0.8 (5.0:1).
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
     flex-shrink: 0;
 
     &--active {

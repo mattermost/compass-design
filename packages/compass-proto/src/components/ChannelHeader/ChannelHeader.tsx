@@ -11,8 +11,13 @@ import InformationOutlineIcon from '@mattermost/compass-icons/components/informa
 import { Button } from '@mattermost/compass-ui/components/button';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
+import {
+  SplitButton,
+  SplitButtonTrigger,
+} from '@mattermost/compass-ui/components/split-button';
 import { Tag } from '@mattermost/compass-ui/components/tag';
 import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
+import { WithTooltip } from '../WithTooltip';
 import styles from './ChannelHeader.module.scss';
 
 export type ChannelHeaderType =
@@ -241,15 +246,22 @@ export default function ChannelHeader({
       <div className={styles['channel-header__right']}>
         {showCallButton &&
           (callButton ?? (
-            <Button
-              className={styles['channel-header__call-btn']}
-              emphasis="quaternary"
+            <SplitButton
+              aria-label="Start call actions"
               size="small"
-              leadingIcon={<Icon size="16" glyph={<PhoneIcon />} />}
-              onClick={onCallClick}
+              emphasis="quaternary"
+              compact
             >
-              Start a Call
-            </Button>
+              <Button
+                leadingIcon={<Icon glyph={<PhoneIcon />} />}
+                onClick={onCallClick}
+              >
+                Start call
+              </Button>
+              <WithTooltip label="More call options">
+                <SplitButtonTrigger aria-label="More call options" />
+              </WithTooltip>
+            </SplitButton>
           ))}
         <IconButton
           size="small"

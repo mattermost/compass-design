@@ -1,7 +1,7 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import CheckCircleIcon from '@mattermost/compass-icons/components/check-circle';
 import Icon from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import styles from './CardButton.module.scss';
 
 export interface CardButtonProps extends Omit<

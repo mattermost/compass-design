@@ -22,12 +22,6 @@ export interface MessagePriorityValue {
   persistentNotifications: boolean;
 }
 
-export const STANDARD_PRIORITY: MessagePriorityValue = {
-  priority: 'standard',
-  requestedAck: false,
-  persistentNotifications: false,
-};
-
 const PRIORITIES: Array<{
   id: MessagePriority;
   label: string;

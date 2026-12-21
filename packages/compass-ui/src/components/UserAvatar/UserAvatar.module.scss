@@ -18,8 +18,8 @@
     border-radius: var(--radius-pill);
   }
 
-  // Fallback — initials on a deterministic colour background.
-  // Text is white at 92% opacity per Figma spec.
+  // Fallback — initials on a deterministic theme-aware colour background.
+  // Opaque white on light-theme fills, near-black on dark-theme fills.
   &__fallback {
     display: flex;
     align-items: center;
@@ -27,47 +27,81 @@
     width: 100%;
     height: 100%;
     border-radius: var(--radius-pill);
-    color: rgba(255, 255, 255, 0.92);
+    color: var(--avatar-fallback-color);
+    box-sizing: border-box;
+    // Offset Metropolis cap-height (687/1000 UPM, ascent 795, descent -205) to optically centre uppercase initials.
+    padding-top: 0.097em;
     font-family: var(--font-family-heading);
     font-weight: var(--font-weight-semibold);
     line-height: 1;
     user-select: none;
   }
 
-  // Eight Fallback colour modifiers — match Figma's Color enum on User Avatar.
-  &__fallback--red {
-    background-color: var(--color-red-500);
+  // Twelve fallback palette colour modifiers.
+  &__fallback--teal {
+    background-color: var(--avatar-fallback-teal);
   }
-  &__fallback--purple {
-    background-color: var(--color-purple-500);
+  &__fallback--lagoon {
+    background-color: var(--avatar-fallback-lagoon);
+  }
+  &__fallback--jade {
+    background-color: var(--avatar-fallback-jade);
+  }
+  &__fallback--cornflower {
+    background-color: var(--avatar-fallback-cornflower);
+  }
+  &__fallback--violet {
+    background-color: var(--avatar-fallback-violet);
+  }
+  &__fallback--fuchsia {
+    background-color: var(--avatar-fallback-fuchsia);
+  }
+  &__fallback--berry {
+    background-color: var(--avatar-fallback-berry);
+  }
+  &__fallback--pink {
+    background-color: var(--avatar-fallback-pink);
+  }
+  &__fallback--caramel {
+    background-color: var(--avatar-fallback-caramel);
+  }
+  &__fallback--ochre {
+    background-color: var(--avatar-fallback-ochre);
+  }
+  &__fallback--bark {
+    background-color: var(--avatar-fallback-bark);
   }
   &__fallback--neutral {
-    background-color: var(--color-neutral-500);
+    background-color: var(--avatar-fallback-neutral);
+  }
+
+  // Legacy fallback colour modifiers mapped to the nearest safe palette token.
+  &__fallback--red {
+    background-color: var(--avatar-fallback-berry);
+  }
+  &__fallback--purple {
+    background-color: var(--avatar-fallback-violet);
   }
   &__fallback--charcoal {
-    background-color: var(--color-neutral-900);
+    background-color: var(--avatar-fallback-neutral);
   }
   &__fallback--indigo {
-    background-color: var(--color-indigo-500);
-  }
-  // Teal-500 is too light for white initials; -700 keeps them readable.
-  &__fallback--teal {
-    background-color: var(--color-teal-700);
+    background-color: var(--avatar-fallback-violet);
   }
   &__fallback--blue {
-    background-color: var(--color-blue-500);
+    background-color: var(--avatar-fallback-cornflower);
   }
   &__fallback--cyan {
-    background-color: var(--color-cyan-500);
+    background-color: var(--avatar-fallback-teal);
   }
   &__fallback--yellow {
-    background-color: var(--color-yellow-500);
+    background-color: var(--avatar-fallback-ochre);
   }
   &__fallback--green {
-    background-color: var(--color-green-500);
+    background-color: var(--avatar-fallback-jade);
   }
   &__fallback--orange {
-    background-color: var(--color-orange-500);
+    background-color: var(--avatar-fallback-caramel);
   }
 
   // Ring that separates the badge from the avatar. StatusBadge's glyph fills its box (it renders

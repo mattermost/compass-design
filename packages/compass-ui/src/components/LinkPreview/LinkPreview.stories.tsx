@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import sampleImage from '@/assets/images/sample-image.jpg';
 import LinkPreview from './LinkPreview';
 import type { LinkPreviewProps } from './LinkPreview';

@@ -18,7 +18,6 @@ import SpellcheckIcon from '@mattermost/compass-icons/components/spellcheck';
 import TextLongIcon from '@mattermost/compass-icons/components/text-long';
 import TextShortIcon from '@mattermost/compass-icons/components/text-short';
 import AlertCircleOutlineIcon from '@mattermost/compass-icons/components/alert-circle-outline';
-import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
 import CodeTagsIcon from '@mattermost/compass-icons/components/code-tags';
 import CreationOutlineIcon from '@mattermost/compass-icons/components/creation-outline';
@@ -44,6 +43,10 @@ import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
 import { MenuItem } from '@mattermost/compass-ui/components/menu-item';
 import {
+  SplitButtonTrigger,
+  SplitIconButton,
+} from '@mattermost/compass-ui/components/split-button';
+import {
   PopoverMenu,
   PopoverMenuDivider,
   PopoverMenuGroup,
@@ -53,9 +56,9 @@ import { AttachmentCard } from '@mattermost/compass-ui/components/attachment-car
 import EmojiPopover from '../EmojiPopover/EmojiPopover';
 import { WithTooltip } from '../WithTooltip';
 import MessagePriorityPopover, {
-  STANDARD_PRIORITY,
   type MessagePriorityValue,
 } from './MessagePriorityPopover';
+import { STANDARD_PRIORITY } from './messagePriority';
 import styles from './MessageInput.module.scss';
 
 export type MessageInputWidth = 'wide' | 'narrow';
@@ -853,12 +856,12 @@ export default function MessageInput({
     >
       <Icon glyph={<SquareIcon />} size="16" />
     </button>
-  ) : (
+  ) : agentMode ? (
     <div
       className={cls(
         'message-input__send',
         !hasSendValue && 'message-input__send--disabled',
-        agentMode && 'message-input__send--agent',
+        'message-input__send--agent',
       )}
     >
       <button
@@ -870,26 +873,32 @@ export default function MessageInput({
       >
         <Icon glyph={<SendIcon />} size="16" />
       </button>
-      {!agentMode && (
-        <button
+    </div>
+  ) : (
+    <SplitIconButton
+      emphasis="primary"
+      size="small"
+      disabled={!hasSendValue}
+      aria-label="Send actions"
+    >
+      <WithTooltip label="Send message">
+        <IconButton
+          aria-label="Send message"
+          icon={<Icon glyph={<SendIcon />} />}
+          onClick={send}
+        />
+      </WithTooltip>
+      <WithTooltip label="Send options">
+        <SplitButtonTrigger
           ref={scheduleRef}
-          type="button"
-          className={cls(
-            'message-input__send-dropdown',
-            openMenu === 'schedule' && 'message-input__send-dropdown--open',
-          )}
+          open={openMenu === 'schedule'}
           aria-label="Send options"
-          aria-haspopup="menu"
-          aria-expanded={openMenu === 'schedule'}
-          disabled={!hasSendValue}
           onClick={() =>
             setOpenMenu(openMenu === 'schedule' ? null : 'schedule')
           }
-        >
-          <Icon glyph={<ChevronDownIcon />} size="16" />
-        </button>
-      )}
-    </div>
+        />
+      </WithTooltip>
+    </SplitIconButton>
   );
 
   const rootClass = [

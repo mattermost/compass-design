@@ -31,6 +31,12 @@
   &:disabled {
     cursor: not-allowed;
     opacity: 0.48;
+
+    // The card dims as a whole, so the description steps up to full strength to
+    // stay at or above the 0.4 disabled floor (0.75 x 0.48 would be 0.36).
+    .card-button__description {
+      color: var(--center-channel-color);
+    }
   }
 
   &--selected {
@@ -54,7 +60,7 @@
     padding: var(--spacing-xs);
     border-radius: var(--radius-pill);
     background-color: rgba(var(--center-channel-color-rgb), 0.08);
-    color: rgba(var(--center-channel-color-rgb), 0.56);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
   }
 
   &__text {
@@ -79,7 +85,7 @@
     font-size: var(--font-size-75);
     font-weight: var(--font-weight-regular);
     line-height: var(--line-height-75);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
   }
 
   &__check {
