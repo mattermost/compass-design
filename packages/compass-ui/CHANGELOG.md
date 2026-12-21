@@ -15,6 +15,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 - **`UserAvatar` fallback colours and initials:** deterministic name hashing now selects from the twelve fallback palette tokens (`teal`, `lagoon`, `jade`, `cornflower`, `violet`, `fuchsia`, `berry`, `pink`, `caramel`, `ochre`, `bark`, `neutral`) with opaque `--avatar-fallback-color` initials (`#ffffff` on light fills, `#090a0b` on dark fills) instead of `rgba(255, 255, 255, 0.92)`. Legacy `fallbackColor` values (`red`, `purple`, `charcoal`, `indigo`, `blue`, `cyan`, `yellow`, `green`, `orange`) remain accepted for backwards compatibility and map to the nearest safe palette token in CSS. Default markup changes only in the fallback colour modifier class.
 
+### Fixed
+
+- **`Dropdown` `aria-haspopup`:** the trigger now defaults to `aria-haspopup="menu"` instead of `"listbox"`, matching its guideline (a Dropdown opens a Popover Menu) and the WAI-ARIA menu button pattern, where `aria-haspopup` must match the popup's role. Default markup changes only in this attribute; a host can still override it by passing `aria-haspopup`. Put `role="menu"` on the `PopoverMenu` and give each row `menuitem`, `menuitemradio` or `menuitemcheckbox` (with `aria-checked`) as fits. To fill a form field with a value, use `Select` (a combobox with a listbox popup), not `Dropdown`.
+
 ## [0.1.0-alpha.38] - 2026-12-14
 
 ### Added
