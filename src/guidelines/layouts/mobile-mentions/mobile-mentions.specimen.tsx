@@ -2,13 +2,13 @@ import { Fragment, useState } from 'react';
 import { MessageSeparator } from '@mattermost/compass-ui/components/message-separator';
 import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
 import {
+  DeviceFrame,
   type MobileTabBarTab,
   MobileMentions,
   MobileMessage,
   MobileTabBar,
   mobileMessageStyles,
 } from '@mattermost/compass-proto';
-import DeviceFrame from '@/components/layout/DeviceFrame';
 import { mobileMentionCount } from '@/fixtures/mobilePatternFixtures';
 import {
   mobileMentionPosts,
