@@ -39,6 +39,14 @@ describe('TypingIndicator', () => {
     expect(container.firstElementChild!.className).toContain('--inverted');
   });
 
+  it('drops the live region and hint when aria-hidden marks it decorative', () => {
+    const { container } = render(<TypingIndicator aria-hidden />);
+    const root = container.firstElementChild!;
+    expect(root.getAttribute('role')).toBeNull();
+    expect(root.getAttribute('aria-hidden')).toBe('true');
+    expect(root.textContent).toBe('');
+  });
+
   it('merges className and keeps the host role override out of the way', () => {
     const { container } = render(<TypingIndicator className="host" />);
     expect(container.firstElementChild!.classList).toContain('host');

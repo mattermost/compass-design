@@ -59,6 +59,9 @@ agent row in the left sidebar).
   an immediate announcement should keep a live region mounted and update its
   text rather than conditionally mounting the indicator with text already inside.
 - The dots are decorative and hidden from assistive technology.
+- When the surrounding element already announces the state, pass
+  `aria-hidden` to the indicator. It then drops `role="status"` and the hidden
+  "Typing" text, so the state isn't announced twice.
 - Under `prefers-reduced-motion`, the dots stop moving and stay visible.
 
 <Divider />

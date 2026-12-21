@@ -27,6 +27,11 @@ export interface TypingIndicatorProps extends Omit<
    * `'default'` | `'inverted'` (for use on sidebar / dark chrome surfaces). Default: `'default'`.
    */
   appearance?: TypingIndicatorAppearance;
+  /**
+   * When `true`, the parent already announces the state. Drops `role="status"` and the
+   * `typingLabel` text; a passed `label` stays visible but is hidden from assistive tech.
+   */
+  'aria-hidden'?: boolean | 'true' | 'false';
 }
 
 /**
@@ -40,12 +45,16 @@ export default function TypingIndicator({
   size = 'medium',
   appearance = 'default',
   className,
+  'aria-hidden': ariaHidden,
   ...rest
 }: TypingIndicatorProps) {
+  const isDecorative = ariaHidden === true || ariaHidden === 'true';
+
   return (
     <span
       {...rest}
-      role="status"
+      aria-hidden={ariaHidden}
+      role={isDecorative ? undefined : 'status'}
       className={mergeClassNames(
         styles['typing-indicator'],
         styles[`typing-indicator--${size}`],
@@ -61,7 +70,9 @@ export default function TypingIndicator({
       {label != null ? (
         <span className={styles['typing-indicator__label']}>{label}</span>
       ) : (
-        <span className={styles['typing-indicator__hint']}>{typingLabel}</span>
+        !isDecorative && (
+          <span className={styles['typing-indicator__hint']}>{typingLabel}</span>
+        )
       )}
     </span>
   );
