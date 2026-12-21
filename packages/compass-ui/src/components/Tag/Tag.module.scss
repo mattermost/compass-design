@@ -62,8 +62,11 @@
   }
 
   &--type-danger-dim {
-    background-color: rgba(var(--color-danger-rgb), 0.08);
-    color: var(--color-danger);
+    background-color: rgba(
+      var(--error-text-color-rgb, var(--color-danger-rgb)),
+      0.08
+    );
+    color: var(--error-text, var(--color-danger));
   }
 
   &--type-success {
