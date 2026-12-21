@@ -2,8 +2,16 @@ import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@/test-utils/render';
 import Icon from '@/components/Icon/Icon';
+import iconStyles from '@/components/Icon/Icon.module.scss';
 import MentionBadge from './MentionBadge';
+import type { MentionBadgeSize } from './MentionBadge';
 import styles from './MentionBadge.module.scss';
+
+const ICON_SIZE_CLASS: Record<MentionBadgeSize, string> = {
+  small: iconStyles['icon--size-10'],
+  medium: iconStyles['icon--size-12'],
+  large: iconStyles['icon--size-12'],
+};
 
 describe('MentionBadge', () => {
   it('defaults to medium size', () => {
@@ -54,6 +62,16 @@ describe('MentionBadge', () => {
     ).toBe(true);
   });
 
+  it('keeps urgent styling on sidebar-plain badges without a leading icon', () => {
+    const { container } = render(
+      <MentionBadge count={3} location="sidebar-plain" urgent />,
+    );
+    const badge = container.querySelector('span');
+    expect(badge?.classList.contains(styles['mention-badge--urgent'])).toBe(
+      true,
+    );
+  });
+
   it('enforces no background (sidebar-plain) whenever leadingIcon is provided', () => {
     const { container } = render(
       <MentionBadge
@@ -77,34 +95,42 @@ describe('MentionBadge', () => {
     );
   });
 
-  it('renders leadingIcon with context-provided size and omits wrapper when unset', () => {
-    const { container, rerender } = render(<MentionBadge count={2} />);
+  it.each<MentionBadgeSize>(['small', 'medium', 'large'])(
+    'sizes the leading icon for %s badges via context',
+    (size) => {
+      const { container } = render(
+        <MentionBadge
+          count={2}
+          size={size}
+          leadingIcon={<Icon glyph={<svg data-testid="glyph" />} />}
+        />,
+      );
+      const iconWrapper = container.querySelector(
+        `.${styles['mention-badge__icon']}`,
+      );
+      expect(iconWrapper?.getAttribute('aria-hidden')).toBe('true');
+      const iconRoot = iconWrapper?.querySelector(`.${iconStyles['icon']}`);
+      expect(iconRoot?.classList.contains(ICON_SIZE_CLASS[size])).toBe(true);
+      expect(
+        iconWrapper?.querySelector('[data-testid="glyph"]'),
+      ).not.toBeNull();
+    },
+  );
+
+  it('omits the icon wrapper when leadingIcon is unset', () => {
+    const { container } = render(<MentionBadge count={2} />);
     expect(
       container.querySelector(`.${styles['mention-badge__icon']}`),
     ).toBeNull();
+  });
 
-    rerender(
-      <MentionBadge
-        count={2}
-        size="small"
-        leadingIcon={<Icon glyph={<svg data-testid="glyph" />} />}
-      />,
-    );
-    const iconWrapper = container.querySelector(
-      `.${styles['mention-badge__icon']}`,
-    );
-    expect(iconWrapper).not.toBeNull();
-    expect(iconWrapper?.getAttribute('aria-hidden')).toBe('true');
-    expect(iconWrapper?.querySelector('[data-testid="glyph"]')).not.toBeNull();
-
-    rerender(
-      <MentionBadge
-        count={2}
-        size="medium"
-        leadingIcon={<Icon glyph={<svg data-testid="glyph" />} />}
-      />,
-    );
-    expect(container.querySelector('[data-testid="glyph"]')).not.toBeNull();
+  it('does not render a falsy-but-valid leadingIcon as text', () => {
+    const { container } = render(<MentionBadge count={2} leadingIcon={0} />);
+    const badge = container.querySelector('span');
+    expect(badge?.textContent).toBe('2');
+    expect(
+      container.querySelector(`.${styles['mention-badge__icon']}`),
+    ).toBeNull();
   });
 
   it('forwards ref to the root <span> element', () => {

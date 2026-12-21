@@ -91,7 +91,7 @@ const MentionBadge = forwardRef<HTMLSpanElement, MentionBadgeProps>(
         className={rootClass}
         aria-label={ariaLabel ?? formatLabel(count)}
       >
-        {leadingIcon && (
+        {hasLeadingIcon && (
           <span className={styles['mention-badge__icon']} aria-hidden>
             <IconSlotContext.Provider
               value={{ size: MENTION_BADGE_ICON_SIZE[size] }}
