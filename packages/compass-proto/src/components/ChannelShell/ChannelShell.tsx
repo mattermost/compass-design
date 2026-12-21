@@ -2,7 +2,12 @@ import type { ReactNode } from 'react';
 import { ChannelsSidebar } from '../ChannelsSidebar';
 import type { ChannelsSidebarModel } from '../ChannelsSidebar';
 import { GlobalHeader } from '../GlobalHeader';
-import type { GlobalHeaderProduct, GlobalHeaderProps } from '../GlobalHeader';
+import type {
+  GlobalHeaderCustomStatus,
+  GlobalHeaderProduct,
+  GlobalHeaderProps,
+  GlobalHeaderUserStatus,
+} from '../GlobalHeader';
 import { TeamSidebar, type TeamSidebarItem } from '../TeamSidebar';
 import styles from './ChannelShell.module.scss';
 
@@ -27,6 +32,12 @@ export interface ChannelShellProps {
   product?: GlobalHeaderProduct;
   userAvatarSrc?: string;
   userAvatarAlt?: string;
+  /** Signed-in user's status badge on the header avatar. */
+  status?: GlobalHeaderUserStatus;
+  /** Custom status shown in the header account control. */
+  customStatus?: GlobalHeaderCustomStatus;
+  /** Rendered over the Global Header, e.g. an account menu anchored to its trigger. */
+  accountMenu?: ReactNode;
   teams?: TeamSidebarItem[];
   activeTeamId?: string;
   /** Called with the team id when a team is chosen in the Team Sidebar. */
@@ -35,6 +46,8 @@ export interface ChannelShellProps {
   showFilter?: boolean;
   /** When set, passed to `ChannelsSidebar` as `model`. */
   channelsSidebarModel?: ChannelsSidebarModel;
+  /** Highlighted channel or DM in the sidebar. Passed to `ChannelsSidebar`. */
+  activeChannelName?: string;
   /**
    * Full channels column. When set, `channelsSidebarModel` and default avatar props are ignored.
    */
@@ -78,12 +91,16 @@ export default function ChannelShell({
   product = 'channels',
   userAvatarSrc,
   userAvatarAlt = 'User',
+  status,
+  customStatus,
+  accountMenu,
   teams = DEFAULT_TEAMS,
   activeTeamId = 'contributors',
   onSelectTeam,
   teamName = 'Contributors',
   showFilter = true,
   channelsSidebarModel,
+  activeChannelName,
   channelsSidebar,
   floating,
   overlay,
@@ -104,12 +121,14 @@ export default function ChannelShell({
         teamName={teamName}
         showFilter={showFilter}
         model={channelsSidebarModel}
+        activeChannelName={activeChannelName}
       />
     ) : (
       <ChannelsSidebar
         teamName={teamName}
         showFilter={showFilter}
         model={{ topGroupItems: [], groups: [] }}
+        activeChannelName={activeChannelName}
       />
     ));
 
@@ -120,10 +139,13 @@ export default function ChannelShell({
           product={product}
           userAvatarSrc={userAvatarSrc}
           userAvatarAlt={userAvatarAlt}
+          status={status}
+          customStatus={customStatus}
           onRecentMentionsClick={onRecentMentionsClick}
           recentMentionsActive={recentMentionsActive}
           {...globalHeaderProps}
         />
+        {accountMenu}
       </div>
 
       <div className={styles['channel-shell__body']}>
