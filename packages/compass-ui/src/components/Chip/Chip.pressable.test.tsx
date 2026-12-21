@@ -1,4 +1,4 @@
-import { act, createRef } from 'react';
+import { act, createRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@/test-utils/render';
 import Chip from './Chip';
@@ -186,5 +186,48 @@ describe('Chip pressable mode', () => {
     });
     expect(document.activeElement).toBe(b);
     expect([a.tabIndex, b.tabIndex]).toEqual([-1, 0]);
+  });
+
+  it('moves focus to another enabled chip when onRemove disables the chosen target', async () => {
+    vi.useFakeTimers();
+    try {
+      const Harness = () => {
+        const [bOff, setBOff] = useState(false);
+        const [aGone, setAGone] = useState(false);
+        return (
+          <ChipGroup aria-label="Suggestions">
+            {!aGone && (
+              <Chip
+                as="button"
+                onRemove={() => {
+                  setAGone(true);
+                  setBOff(true);
+                }}
+              >
+                A
+              </Chip>
+            )}
+            <Chip as="button" disabled={bOff} onRemove={() => {}}>
+              B
+            </Chip>
+            <Chip as="button" onRemove={() => {}}>
+              C
+            </Chip>
+          </ChipGroup>
+        );
+      };
+      const { container } = render(<Harness />);
+      const remove = container.querySelector<HTMLElement>('[data-chip-remove]');
+      await act(async () => {
+        remove?.click();
+        await vi.advanceTimersByTimeAsync(10);
+      });
+      const chips = [...container.querySelectorAll<HTMLElement>('[data-chip]')];
+      expect(chips).toHaveLength(2);
+      expect(document.activeElement).toBe(chips[1]);
+      expect(chips.map((c) => c.tabIndex)).toEqual([-1, 0]);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

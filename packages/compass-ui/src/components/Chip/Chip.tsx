@@ -182,19 +182,27 @@ const Chip = forwardRef<HTMLElement, Omit<ChipProps, 'ref'>>(function Chip(
     const chipEl = e.currentTarget.closest('[data-chip]');
     const nextFocus =
       chipEl instanceof HTMLElement ? focusTargetAfterRemove(chipEl) : null;
+    const group = chipEl?.parentElement;
     const removeButton = e.currentTarget;
     if (pressable) e.stopPropagation();
     onRemove?.(e);
     window.setTimeout(() => {
       if (removeButton.isConnected || nextFocus == null) return;
       if (!nextFocus.isConnected) return;
-      // onRemove may have disabled the target; keep the group's tab stop where
-      // ChipGroup already put it (on an enabled chip).
-      if (isChipDisabled(nextFocus)) return;
-      if (nextFocus.dataset.chip != null) {
-        activateChip(nextFocus);
+      // onRemove may have disabled the target: never hand it focus or the tab
+      // stop. Fall back to another enabled chip in the same group.
+      let target: HTMLElement = nextFocus;
+      if (isChipDisabled(target)) {
+        const alt = Array.from(
+          group?.querySelectorAll<HTMLElement>('[data-chip]') ?? [],
+        ).find((c) => !isChipDisabled(c));
+        if (alt == null) return;
+        target = alt;
+      }
+      if (target.dataset.chip != null) {
+        activateChip(target);
       } else {
-        nextFocus.focus({ focusVisible: true } as FocusOptions);
+        target.focus({ focusVisible: true } as FocusOptions);
       }
     }, 0);
   };
