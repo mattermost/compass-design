@@ -209,6 +209,7 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'mobile-message',
         'mobile-message-input',
         'mobile-bottom-sheet',
+        'mobile-emoji-picker',
       ],
     },
     {
