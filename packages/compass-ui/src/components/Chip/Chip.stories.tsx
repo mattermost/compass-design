@@ -6,7 +6,7 @@ import EmoticonHappyOutlineIcon from '@mattermost/compass-icons/components/emoti
 import avatarLeonard from '@/assets/avatars/Leonard Riley.png';
 import Chip from './Chip';
 import ChipGroup from './ChipGroup';
-import type { ChipProps, ChipSize } from './Chip';
+import type { ChipProps, ChipRemoveKeys, ChipSize } from './Chip';
 import {
   ICON_NONE,
   iconSelectArgType,
@@ -14,6 +14,7 @@ import {
 } from '../../storybook/icons';
 
 const SIZES: ChipSize[] = ['small', 'medium', 'large'];
+const REMOVE_KEYS: ChipRemoveKeys[] = ['all', 'delete', 'none'];
 
 type ChipStoryArgs = Omit<ChipProps, 'leadingIcon'> & {
   leadingIcon?: string;
@@ -26,6 +27,7 @@ const meta = {
   argTypes: {
     size: { control: 'select', options: SIZES },
     compact: { control: 'boolean' },
+    removeKeys: { control: 'select', options: REMOVE_KEYS },
     leadingIcon: iconSelectArgType({
       optional: true,
       description:
