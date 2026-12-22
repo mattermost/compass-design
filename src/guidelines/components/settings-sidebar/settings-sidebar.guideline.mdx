@@ -1,0 +1,50 @@
+import { SettingsSidebar } from '@mattermost/compass-proto';
+
+The Settings Sidebar is the navigation rail of the Mattermost user settings
+modal: grouped `MenuItem` rows (icon + label) on a 232px tinted column, with
+the active row tinted in button-bg. Groups after the first get a divider,
+and an optional heading (for example `PLUGIN PREFERENCES`).
+
+Use it inside `UserSettingsModal`, or standalone for settings-like nav. For
+in-page tab lists without the rail chrome, prefer `MenuItem` directly.
+
+<Divider />
+
+## Anatomy
+
+- <Num>1</Num> **Nav item** — 16px icon and label; the active item carries
+  `aria-current="page"`.
+- <Num>2</Num> **NEW badge** — optional trailing tag, for sections users haven't
+  visited yet; clear it once the section is entered.
+- <Num>3</Num> **Group heading + divider** — separates core tabs from plugin
+  preferences.
+
+<AnatomyStage style={{ alignItems: 'stretch' }}>
+  <SettingsSidebar
+    activeId="availability"
+    groups={[
+      {
+        items: [
+          { id: 'notifications', label: 'Notifications' },
+          { id: 'availability', label: 'Availability', newBadge: true },
+          { id: 'display', label: 'Display' },
+        ],
+      },
+      {
+        heading: 'PLUGIN PREFERENCES',
+        items: [{ id: 'calls', label: 'Calls' }],
+      },
+    ]}
+  />
+</AnatomyStage>
+
+<Divider />
+
+## Implementation
+
+```tsx
+<SettingsSidebar groups={groups} activeId={activeTab} onSelect={setActiveTab} />
+```
+
+For the interactive demo, see the
+[Settings Sidebar specimen page](/components/settings-sidebar/specimen).
