@@ -6,10 +6,18 @@ Use it for adding reactions, picking a custom status emoji, or inserting emojis 
 
 ## Anatomy
 
-- **Bottom sheet chrome** — Reuses `MobileBottomSheet` (dimmed backdrop, drag handle, rounded top card, and safe-area inset).
-- **Sticky header** — Contains a `SearchInput` on the left and a skin-tone `EmojiButton` on the right. Tapping the skin-tone button swaps the header to the 6-tone selector.
-- **Scrollable emoji grid** — 7-column grid of touch-friendly `EmojiButton` items grouped under uppercase `MenuGroupHeading` labels. Switches to search results or `EmptyState` while filtering.
-- **Category navigation bar** — Pinned to the bottom of the sheet above the home-indicator safe area; tapping a category icon smooth-scrolls the list to that section.
+The picker is composed of the following parts.
+
+<MobileEmojiPickerAnatomyStage />
+
+- <Num>1</Num> **Sheet chrome** — `MobileBottomSheet` supplies the dimmed
+  backdrop, drag handle, rounded top card, and home-indicator safe area.
+- <Num>2</Num> **Sticky header** — Search field and a skin-tone button. Tapping
+  the skin-tone button swaps the header to the 6-tone selector.
+- <Num>3</Num> **Emoji grid** — Scrollable 7-column grid grouped under uppercase
+  headings. Switches to search results or an empty state while filtering.
+- <Num>4</Num> **Category bar** — Pinned to the bottom of the sheet; tapping a
+  category scrolls the grid to that section.
 
 <Divider />
 
