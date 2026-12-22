@@ -64,4 +64,11 @@ describe('ShortcutTag theming custom properties', () => {
     expect(slot).toContain('--shortcut-tag-bg: transparent');
     expect(slot).toContain('--shortcut-tag-color:');
   });
+
+  it('Tooltip themes its shortcut tags through the properties', () => {
+    const tooltip = compile('Tooltip/Tooltip.module.scss');
+    const shortcuts = rule(tooltip, '.tooltip__shortcuts');
+    expect(shortcuts).toContain('--shortcut-tag-bg:');
+    expect(shortcuts).toContain('--shortcut-tag-color:');
+  });
 });
