@@ -23,6 +23,7 @@ export interface MobileNavStackProps {
    */
   transitionMs?: number;
   className?: string;
+  /** Renders a screen. Screens paint their own background (e.g. `MobileModal`). */
   children: (screen: string) => ReactNode;
 }
 

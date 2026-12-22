@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Fixed
 
+- **2026-12-22 · `MobileNavStack` rounded corners:** layers no longer paint a square background, which showed behind the rounded top corners of a `MobileModal`. Screens supply their own background.
 - **2026-12-22 · `MobileModalStage` easing:** closing transitions use `--ease-exit` and the open/behind states use `--ease-entrance`, so the modal slide no longer mixes easings mid-animation.
 - **2026-12-22 · `MobileMenuItem` stacked secondary label:** 4px (`--spacing-xxxs`) bottom margin so the secondary text doesn't crowd the row's bottom edge.
 - **2026-12-17 · `MobileMessageInput` intrinsic height when collapsed:** scoped `height: 100%` to `.mobile-message-input--expanded` so the collapsed composer takes its intrinsic height when mounted as a normal flex child instead of stretching to fill its parent.

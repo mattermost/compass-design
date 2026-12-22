@@ -19,6 +19,7 @@ function ScreenPanel({ label }: { label: string }) {
         height: '100%',
         fontSize: 'var(--font-size-200)',
         color: 'var(--center-channel-color)',
+        background: 'var(--center-channel-bg)',
       }}
     >
       {label}
