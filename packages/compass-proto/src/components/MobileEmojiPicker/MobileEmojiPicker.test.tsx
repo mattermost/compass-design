@@ -48,6 +48,16 @@ describe('MobileEmojiPicker', () => {
       <MobileEmojiPicker open defaultQuery="zzzznotanemoji" />,
     );
     expect(emptyContainer.textContent).toContain('No emojis found');
+
+    const { container: medalContainer } = render(
+      <MobileEmojiPicker open defaultQuery="medal" />,
+    );
+    expect(
+      medalContainer.querySelector('button[aria-label=":first_place_medal:"]'),
+    ).not.toBeNull();
+    expect(
+      medalContainer.querySelector('button[aria-label=":sports_medal:"]'),
+    ).not.toBeNull();
   });
 
   it('applies selected skin tone to modifier-eligible emojis', () => {
@@ -95,10 +105,16 @@ describe('MobileEmojiPicker', () => {
     expect(new Set(icons).size).toBe(11);
   });
 
-  it('makes only the visible header row interactive', () => {
+  it('makes only the visible header row interactive and moves focus with it', () => {
     const { container } = render(<MobileEmojiPicker open />);
-    const isInert = (selector: string) =>
-      container.querySelector(selector)!.closest('[inert]') !== null;
+    const isInert = (selector: string) => {
+      let el: HTMLElement | null = container.querySelector(selector);
+      while (el) {
+        if (el.inert) return true;
+        el = el.parentElement;
+      }
+      return false;
+    };
     const search = 'input[placeholder="Search"]';
     const close = 'button[aria-label="Close skin tone picker"]';
 
@@ -109,8 +125,14 @@ describe('MobileEmojiPicker', () => {
       )!,
     );
     expect([isInert(search), isInert(close)]).toEqual([true, false]);
+    expect(document.activeElement?.getAttribute('aria-label')).toBe(
+      'Default skin tone',
+    );
     click(container.querySelector<HTMLButtonElement>(close)!);
     expect([isInert(search), isInert(close)]).toEqual([false, true]);
+    expect(document.activeElement?.getAttribute('aria-label')).toBe(
+      'Select skin tone',
+    );
   });
 
   it('renders an icon in the skin tone picker close button', () => {

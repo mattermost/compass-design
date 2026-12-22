@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import CloseIcon from '@mattermost/compass-icons/components/close';
 import type { EmojiCategory } from '@mattermost/compass-ui/components/emoji-popover';
@@ -155,6 +155,37 @@ export default function MobileEmojiPicker({
   const skinToneModifier = SKIN_TONE_MODIFIERS[skinToneIndex];
   const scrollRef = useRef<HTMLDivElement>(null);
   const groupRefs = useRef<Record<string, HTMLDivElement | null>>({});
+  const searchRowRef = useRef<HTMLDivElement>(null);
+  const toneRowRef = useRef<HTMLDivElement>(null);
+  const prevShowSkinTonePickerRef = useRef(showSkinTonePicker);
+
+  // React 18 (supported peer) drops boolean `inert`, so set the DOM property directly.
+  useEffect(() => {
+    if (searchRowRef.current) {
+      searchRowRef.current.inert = showSkinTonePicker;
+    }
+    if (toneRowRef.current) {
+      toneRowRef.current.inert = !showSkinTonePicker;
+    }
+  }, [showSkinTonePicker]);
+
+  // Keep focus inside the active row: inerting the focused row drops focus to <body>.
+  useEffect(() => {
+    const prev = prevShowSkinTonePickerRef.current;
+    prevShowSkinTonePickerRef.current = showSkinTonePicker;
+    if (prev === showSkinTonePicker) return;
+    if (showSkinTonePicker) {
+      toneRowRef.current
+        ?.querySelectorAll<HTMLButtonElement>('button')
+        [skinToneIndex]?.focus();
+    } else {
+      searchRowRef.current
+        ?.querySelector<HTMLButtonElement>(
+          `[aria-controls="${skinTonePickerId}"]`,
+        )
+        ?.focus();
+    }
+  }, [showSkinTonePicker, skinToneIndex, skinTonePickerId]);
 
   const handleQueryChange = (next: string) => {
     setQuery(next);
@@ -280,8 +311,8 @@ export default function MobileEmojiPicker({
             .join(' ')}
         >
           <div
+            ref={searchRowRef}
             className={styles['mobile-emoji-picker__search-row']}
-            inert={showSkinTonePicker}
           >
             <SearchInput
               placeholder={searchPlaceholder}
@@ -305,10 +336,10 @@ export default function MobileEmojiPicker({
             )}
           </div>
           <div
+            ref={toneRowRef}
             id={skinTonePickerId}
             className={styles['mobile-emoji-picker__skin-tone-row']}
             role="group"
-            inert={!showSkinTonePicker}
             aria-label={
               typeof skinToneLabel === 'string' ? skinToneLabel : 'Skin tone'
             }
