@@ -170,6 +170,7 @@ export default function MobileEmojiPicker({
   }, [showSkinTonePicker]);
 
   // Keep focus inside the active row: inerting the focused row drops focus to <body>.
+  // `preventScroll` stops the browser scrolling to the row mid-slide.
   useEffect(() => {
     const prev = prevShowSkinTonePickerRef.current;
     prevShowSkinTonePickerRef.current = showSkinTonePicker;
@@ -177,13 +178,13 @@ export default function MobileEmojiPicker({
     if (showSkinTonePicker) {
       toneRowRef.current
         ?.querySelectorAll<HTMLButtonElement>('button')
-        [skinToneIndex]?.focus();
+        [skinToneIndex]?.focus({ preventScroll: true });
     } else {
       searchRowRef.current
         ?.querySelector<HTMLButtonElement>(
           `[aria-controls="${skinTonePickerId}"]`,
         )
-        ?.focus();
+        ?.focus({ preventScroll: true });
     }
   }, [showSkinTonePicker, skinToneIndex, skinTonePickerId]);
 
