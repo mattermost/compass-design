@@ -180,7 +180,13 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
     },
     {
       label: 'Status Indicators',
-      slugs: ['tag', 'mention-badge', 'status-badge', 'unread-badge'],
+      slugs: [
+        'tag',
+        'shortcut-tag',
+        'mention-badge',
+        'status-badge',
+        'unread-badge',
+      ],
     },
   ],
   patterns: [

@@ -32,7 +32,9 @@ const LOCATION_CLASS: Record<ShortcutTagLocation, string> = {
 };
 
 /**
- * Keyboard shortcut key chip for menus, tooltips, and popovers.
+ * Shortcut tags are small keycaps that show a keyboard shortcut next to the action it
+ * triggers. They appear in menus, tooltips, popovers, and inline help copy, so people can
+ * learn a shortcut where they already look for the action.
  *
  * @see Figma Shortcut Tag (Source: xkm54Q9IQcyo3c0pGeNIMH)
  */

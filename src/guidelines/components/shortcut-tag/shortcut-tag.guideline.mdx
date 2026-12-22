@@ -1,0 +1,98 @@
+import {
+  ShortcutTag,
+  ShortcutTagGroup,
+} from '@mattermost/compass-ui/components/shortcut-tag';
+
+Shortcut tags are small keycaps that show a keyboard shortcut next to the
+action it triggers. They appear in menus, tooltips, popovers, and inline help
+copy, so people can learn a shortcut where they already look for the action.
+
+<Divider />
+
+## Anatomy
+
+A single keycap holds one key. A shortcut made of several keys is a row of
+keycaps, one per key.
+
+<AnatomyStage style={{ gap: '0.75rem', flexWrap: 'wrap' }}>
+  <ShortcutTag label="K" />
+  <ShortcutTagGroup labels={['Ctrl', 'K']} />
+</AnatomyStage>
+
+- <Num>1</Num> **Keycap** — a rounded rectangle with a muted fill. It renders as
+  a `kbd` element, so assistive technology reads it as keyboard input.
+- <Num>2</Num> **Label** — the key name: a symbol (`⌘`), a word (`Shift`), or a
+  letter (`K`). Pass translated content directly when the key name is localised.
+- <Num>3</Num> **Group** — a row that keeps the keycaps of one shortcut
+  together, with a small gap between them.
+
+<Divider />
+
+## Sizes
+
+Three sizes. Match the size to the text it sits beside.
+
+<div
+  style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.75rem',
+    padding: '1.5rem',
+    background: 'rgba(0,0,0,0.04)',
+    borderRadius: '8px',
+  }}
+>
+  <ShortcutTag label="K" size="small" />
+  <ShortcutTag label="K" size="medium" />
+  <ShortcutTag label="K" size="large" />
+</div>
+
+| Size   | Use when                                                        |
+| ------ | --------------------------------------------------------------- |
+| Small  | Trailing a menu item or tooltip. This is the default.           |
+| Medium | Inline in body copy, banners, and notices.                      |
+| Large  | Standalone, such as a keyboard shortcuts reference or a dialog. |
+
+<Divider />
+
+## Locations
+
+The location picks the keycap's colours for the surface it sits on.
+
+<div
+  style={{
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.75rem',
+    padding: '1.5rem',
+    background: 'rgba(0,0,0,0.04)',
+    borderRadius: '8px',
+  }}
+>
+  <ShortcutTag label="Default" location="default" size="medium" />
+  <span
+    style={{
+      background: 'var(--neutral-1200)',
+      padding: '0.5rem',
+      borderRadius: '8px',
+    }}
+  >
+    <ShortcutTag label="Tooltips" location="tooltips" size="medium" />
+  </span>
+  <ShortcutTag label="Inverted" location="inverted" size="medium" />
+</div>
+
+| Location | Use when                                                                 |
+| -------- | ------------------------------------------------------------------------ |
+| Default  | Menus, inline copy, and other light surfaces.                            |
+| Tooltips | Dark tooltip overlays, where the keycap needs a lighter fill.            |
+| Inverted | High-contrast keycaps that must stand out, such as in a shortcuts modal. |
+
+<Divider />
+
+## Implementation
+
+For every size and location side by side, see the
+[Shortcut Tag specimen page](/components/shortcut-tag/specimen). Use
+`ShortcutTag` for one key and `ShortcutTagGroup` for a whole shortcut. Both
+forward refs and pass standard HTML attributes through to the rendered element.
