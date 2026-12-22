@@ -351,7 +351,7 @@ export default function MobileEmojiPicker({
                   aria-selected={isActive}
                   aria-label={cat.label}
                   active={isActive}
-                  icon={<Icon glyph={<cat.icon />} size="20" />}
+                  icon={<Icon glyph={<cat.icon />} />}
                   onClick={() => scrollToCategory(cat.id)}
                 />
               );

@@ -79,7 +79,7 @@ describe('MobileEmojiPicker', () => {
     expect(onEmojiSelect).toHaveBeenCalledWith('🤝🏽');
   });
 
-  it('renders 11 uniquely labelled category tabs, each with its own 20px icon', () => {
+  it('renders 11 uniquely labelled category tabs, each with its own 16px icon', () => {
     const { container } = render(<MobileEmojiPicker open />);
     const tabs = [...container.querySelectorAll('[role="tab"]')];
     expect(tabs).toHaveLength(11);
@@ -89,7 +89,7 @@ describe('MobileEmojiPicker', () => {
 
     const icons = tabs.map(
       (tab) =>
-        tab.querySelector('[class*="icon--size-20"] svg')?.innerHTML ?? '',
+        tab.querySelector('[class*="icon--size-16"] svg')?.innerHTML ?? '',
     );
     expect(icons).not.toContain('');
     expect(new Set(icons).size).toBe(11);

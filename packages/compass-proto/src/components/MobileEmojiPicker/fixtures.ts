@@ -1,3 +1,4 @@
+import AirplaneVariantIcon from '@mattermost/compass-icons/components/airplane-variant';
 import BasketballIcon from '@mattermost/compass-icons/components/basketball';
 import EmoticonCustomOutlineIcon from '@mattermost/compass-icons/components/emoticon-custom-outline';
 import type { EmojiCategory } from '@mattermost/compass-ui/components/emoji-popover';
@@ -50,6 +51,8 @@ export const MOBILE_EMOJI_CATEGORIES: EmojiCategory[] =
           },
         ];
       }
+      case 'travel':
+        return [{ ...category, icon: AirplaneVariantIcon }];
       case 'activities':
         return [
           { ...category, id: 'objects', label: 'Objects', emojis: OBJECTS },
