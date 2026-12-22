@@ -27,6 +27,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- **2026-12-22 · `MobileEmojiPicker`:** mobile emoji picker presented inside `MobileBottomSheet`, with a sticky search + skin-tone header, 7-column scrollable emoji grid, and bottom category navigation bar.
 - **2026-12-22 · `ChannelShell` slots:** `ChannelShell` takes `status`, `customStatus`, `accountMenu` and `activeChannelName` props, and the new `ChannelShellMessages` export renders the scrollable message-list region above `ChannelShellComposer`, so hosts can slot their own status header, account menu and message-list content.
 - **2026-12-22 · `MobileTimePicker`, `MobileNavStack`, user settings shell:** `MobileTimePicker` is an iOS-style start/end time picker (time-pill rows with an animated scroll-wheel; `clock24`, `stepMinutes`, host-supplied `error`). `MobileNavStack` adds iOS push/pop slide transitions between screens inside a container such as a `MobileModalStage` modal. `SettingsSidebar`, `UserSettingsModal` and `SettingsSection` extract the Mattermost user-settings shell: grouped nav rail with optional NEW badges, the large settings modal layout with its own scrolling pane, and collapsible summary/editor sections with Save/Cancel.
 - **2026-12-22 · `MobileMenuItem` switch variant:** `checked` / `onCheckedChange` render a trailing switch and put switch semantics (`role="switch"`, `aria-checked`) on the row, so settings toggle rows no longer hand-roll the wiring.

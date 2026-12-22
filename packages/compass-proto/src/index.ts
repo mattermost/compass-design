@@ -26,6 +26,7 @@ export * from './components/MessageMoreOptionsMenu/index';
 export * from './components/MobileBottomSheet/index';
 export * from './components/MobileChannelSidebarItem/index';
 export * from './components/MobileChannelsSidebar/index';
+export * from './components/MobileEmojiPicker/index';
 export * from './components/MobileHome/index';
 export * from './components/MobileMentions/index';
 export * from './components/MobileMenuItem/index';

@@ -1333,6 +1333,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/mobile-bottom-sheet/mobile-bottom-sheet.specimen'),
   },
   {
+    slug: 'mobile-emoji-picker',
+    name: 'Mobile Emoji Picker',
+    category: 'patterns',
+    description:
+      'Mobile emoji picker presented in a bottom sheet with search, skin-tone selector, 7-column grid, and category bar.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/mobile-emoji-picker/mobile-emoji-picker.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/mobile-emoji-picker/mobile-emoji-picker.specimen'),
+  },
+  {
     slug: 'mobile-message',
     name: 'Mobile Message',
     category: 'patterns',

@@ -1,0 +1,28 @@
+The Mobile Emoji Picker is the iOS counterpart to [Emoji Popover](/patterns/emoji-popover), presented inside a [Mobile Bottom Sheet](/patterns/mobile-bottom-sheet).
+
+Use it for adding reactions, picking a custom status emoji, or inserting emojis on mobile screens.
+
+<Divider />
+
+## Anatomy
+
+The picker is composed of the following parts.
+
+<MobileEmojiPickerAnatomyStage />
+
+- <Num>1</Num> **Sheet chrome** — `MobileBottomSheet` supplies the dimmed
+  backdrop, drag handle, rounded top card, and home-indicator safe area.
+- <Num>2</Num> **Sticky header** — Search field and a skin-tone button. Tapping
+  the skin-tone button swaps the header to the 6-tone selector.
+- <Num>3</Num> **Emoji grid** — Scrollable 7-column grid grouped under uppercase
+  headings. Switches to search results or an empty state while filtering.
+- <Num>4</Num> **Category bar** — Pinned to the bottom of the sheet; tapping a
+  category scrolls the grid to that section.
+
+<Divider />
+
+## Behavior
+
+- Open with `open` and dismiss via `onClose` (backdrop tap or Escape).
+- Selecting an emoji emits `onEmojiSelect(emoji)` with the active skin-tone modifier applied to eligible hand/body emojis.
+- Typing in the search field filters across all categories by shortcode and hides the skin-tone trigger and category bar until cleared.

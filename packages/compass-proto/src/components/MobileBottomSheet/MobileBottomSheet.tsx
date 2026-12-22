@@ -26,6 +26,8 @@ export interface MobileBottomSheetProps {
   children?: ReactNode;
   /** Footer slot — when set, shows a top hairline + this content. */
   footer?: ReactNode;
+  /** Accessible name for the dialog when no `title` is supplied. Ignored when `title` is set (it names the dialog via `aria-labelledby`). */
+  ariaLabel?: string;
   /** Merged onto the overlay root. */
   className?: string;
 }
@@ -43,6 +45,7 @@ export default function MobileBottomSheet({
   leadingVisual,
   children,
   footer,
+  ariaLabel,
   className = '',
 }: MobileBottomSheetProps) {
   const titleId = useId();
@@ -104,6 +107,7 @@ export default function MobileBottomSheet({
           role="dialog"
           aria-modal="true"
           aria-labelledby={title != null ? titleId : undefined}
+          aria-label={title != null ? undefined : ariaLabel}
         >
           {hasHeader && (
             <div className={styles['mobile-bottom-sheet__header']}>
