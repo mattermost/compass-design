@@ -78,7 +78,9 @@ export default function UserSettingsModalLibrary() {
             >
               {activeId === 'availability' ? (
                 <div style={{ padding: '28px 32px 32px' }}>
-                  <h2 style={{ margin: '0 0 24px' }}>Availability</h2>
+                  <h2 className={styles['components__specimen-heading']}>
+                    Availability
+                  </h2>
                   <SettingsSection
                     title="Working hours"
                     newBadge
@@ -93,11 +95,11 @@ export default function UserSettingsModalLibrary() {
                 </div>
               ) : (
                 <div style={{ padding: '28px 32px 32px' }}>
-                  <h2 style={{ margin: '0 0 24px' }}>
+                  <h2 className={styles['components__specimen-heading']}>
                     {GROUPS[0].items.find((i) => i.id === activeId)?.label ??
                       activeId}
                   </h2>
-                  <p style={{ margin: 0 }}>
+                  <p className={styles['components__specimen-paragraph']}>
                     This section is not built in the specimen.
                   </p>
                 </div>

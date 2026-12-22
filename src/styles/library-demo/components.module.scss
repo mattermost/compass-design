@@ -107,6 +107,14 @@
   gap: var(--spacing-xl);
 }
 
+.components__specimen-heading {
+  margin: 0 0 var(--spacing-xxl);
+}
+
+.components__specimen-paragraph {
+  margin: 0;
+}
+
 .components__button-variant-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));

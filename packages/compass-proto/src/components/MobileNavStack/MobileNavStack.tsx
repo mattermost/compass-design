@@ -16,7 +16,11 @@ export interface MobileNavStackProps {
    * and a new screen slides in from the right (forward).
    */
   order?: string[];
-  /** Slide duration in ms. Default: 300 (matches `--duration-moderate`). */
+  /**
+   * Slide duration in ms. When omitted, the slide follows the
+   * `--duration-moderate` token; the cleanup timer then assumes 300ms,
+   * the token's current value (as in `MobileModalStage`).
+   */
   transitionMs?: number;
   className?: string;
   children: (screen: string) => ReactNode;
@@ -33,7 +37,7 @@ type Direction = 'forward' | 'back';
 export default function MobileNavStack({
   screen,
   order,
-  transitionMs = 300,
+  transitionMs,
   className = '',
   children,
 }: MobileNavStackProps) {
@@ -76,7 +80,10 @@ export default function MobileNavStack({
 
   useEffect(() => {
     if (!outgoing) return;
-    const timeoutId = window.setTimeout(() => setOutgoing(null), transitionMs);
+    const timeoutId = window.setTimeout(
+      () => setOutgoing(null),
+      transitionMs ?? 300,
+    );
     return () => window.clearTimeout(timeoutId);
   }, [outgoing, displayed, transitionMs]);
 
@@ -118,7 +125,11 @@ export default function MobileNavStack({
         .filter(Boolean)
         .join(' ')}
       style={
-        { '--mobile-nav-stack-duration': `${transitionMs}ms` } as CSSProperties
+        transitionMs != null
+          ? ({
+              '--mobile-nav-stack-duration': `${transitionMs}ms`,
+            } as CSSProperties)
+          : undefined
       }
     >
       {outgoing && (
