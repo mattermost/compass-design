@@ -78,4 +78,34 @@ describe('MobileEmojiPicker', () => {
     click(handshake!);
     expect(onEmojiSelect).toHaveBeenCalledWith('🤝🏽');
   });
+
+  it('renders 11 uniquely labelled category tabs, each with its own 20px icon', () => {
+    const { container } = render(<MobileEmojiPicker open />);
+    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    expect(tabs).toHaveLength(11);
+    expect(
+      new Set(tabs.map((tab) => tab.getAttribute('aria-label'))).size,
+    ).toBe(11);
+
+    const icons = tabs.map(
+      (tab) =>
+        tab.querySelector('[class*="icon--size-20"] svg')?.innerHTML ?? '',
+    );
+    expect(icons).not.toContain('');
+    expect(new Set(icons).size).toBe(11);
+  });
+
+  it('renders an icon in the skin tone picker close button', () => {
+    const { container } = render(<MobileEmojiPicker open />);
+    click(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="Select skin tone"]',
+      )!,
+    );
+    expect(
+      container.querySelector(
+        'button[aria-label="Close skin tone picker"] svg',
+      ),
+    ).not.toBeNull();
+  });
 });

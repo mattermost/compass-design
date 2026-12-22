@@ -9,8 +9,8 @@ import { IconButton } from '@mattermost/compass-ui/components/icon-button';
 import { MenuGroupHeading } from '@mattermost/compass-ui/components/menu-group-heading';
 import { SearchInput } from '@mattermost/compass-ui/components/search-input';
 import SearchIllustration from '@mattermost/compass-ui/illustrations/search';
-import { EMOJI_CATEGORIES, SHORTCODES } from '../EmojiPopover/fixtures';
 import { MobileBottomSheet } from '../MobileBottomSheet';
+import { MOBILE_EMOJI_CATEGORIES, MOBILE_SHORTCODES } from './fixtures';
 import styles from './MobileEmojiPicker.module.scss';
 
 export interface MobileEmojiPickerProps {
@@ -18,7 +18,7 @@ export interface MobileEmojiPickerProps {
   open: boolean;
   /** Called on backdrop click or Escape. */
   onClose?: () => void;
-  /** Emoji categories to display. Defaults to the shared EmojiPopover fixtures. */
+  /** Emoji categories to display. Defaults to the 11 categories in the mobile design. */
   categories?: EmojiCategory[];
   /** Map of base emoji → shortcode name used for search filtering. */
   shortcodes?: Record<string, string>;
@@ -120,12 +120,14 @@ function applyModifier(emoji: string, modifier: string): string {
  *
  * Composes `MobileBottomSheet` with a sticky search + skin-tone header,
  * a 7-column scrollable emoji grid, and a bottom category navigation bar.
+ *
+ * @see https://www.figma.com/design/chu9P5rBtYutfobO0ly1wE/MM-22847-Mobile-Emoji-Picker?node-id=1316-115795
  */
 export default function MobileEmojiPicker({
   open,
   onClose,
-  categories = EMOJI_CATEGORIES,
-  shortcodes = SHORTCODES,
+  categories = MOBILE_EMOJI_CATEGORIES,
+  shortcodes = MOBILE_SHORTCODES,
   defaultQuery = '',
   onEmojiSelect,
   onSearch,
@@ -200,7 +202,6 @@ export default function MobileEmojiPicker({
         key={emoji}
         emoji={displayed}
         size="large"
-        padding="compact"
         className={styles['mobile-emoji-picker__emoji-btn']}
         aria-label={shortcode ? `:${shortcode}:` : displayed}
         onClick={() => onEmojiSelect?.(displayed)}
@@ -225,7 +226,10 @@ export default function MobileEmojiPicker({
       return (
         <div className={styles['mobile-emoji-picker__list']}>
           <div className={styles['mobile-emoji-picker__group']}>
-            <MenuGroupHeading label={searchResultsLabel} />
+            <MenuGroupHeading
+              label={searchResultsLabel}
+              className={styles['mobile-emoji-picker__heading']}
+            />
             <div className={styles['mobile-emoji-picker__grid']}>
               {searchResults.map(renderEmoji)}
             </div>
@@ -244,7 +248,10 @@ export default function MobileEmojiPicker({
             }}
             className={styles['mobile-emoji-picker__group']}
           >
-            <MenuGroupHeading label={cat.label} />
+            <MenuGroupHeading
+              label={cat.label}
+              className={styles['mobile-emoji-picker__heading']}
+            />
             <div className={styles['mobile-emoji-picker__grid']}>
               {cat.emojis.map(renderEmoji)}
             </div>
@@ -294,7 +301,6 @@ export default function MobileEmojiPicker({
               <IconButton
                 icon={<Icon glyph={<CloseIcon />} />}
                 size="small"
-                emphasis="tertiary"
                 aria-label={closeSkinTonePickerLabel}
                 onClick={() => setShowSkinTonePicker(false)}
               />
@@ -303,7 +309,7 @@ export default function MobileEmojiPicker({
             <div className={styles['mobile-emoji-picker__search-row']}>
               <SearchInput
                 placeholder={searchPlaceholder}
-                size="medium"
+                size="large"
                 className={styles['mobile-emoji-picker__search-input']}
                 value={query}
                 onChange={(e) => handleQueryChange(e.target.value)}
@@ -314,7 +320,7 @@ export default function MobileEmojiPicker({
                 <EmojiButton
                   emoji={SKIN_TONES[skinToneIndex]}
                   size="large"
-                  padding="compact"
+                  className={styles['mobile-emoji-picker__emoji-btn']}
                   aria-label={skinToneButtonLabel}
                   aria-expanded={showSkinTonePicker}
                   aria-controls={skinTonePickerId}
@@ -354,7 +360,7 @@ export default function MobileEmojiPicker({
                     .join(' ')}
                   onClick={() => scrollToCategory(cat.id)}
                 >
-                  <Icon icon={cat.icon} size="medium" />
+                  <Icon glyph={<cat.icon />} size="20" />
                 </button>
               );
             })}
