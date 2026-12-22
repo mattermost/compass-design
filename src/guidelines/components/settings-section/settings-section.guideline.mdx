@@ -1,0 +1,54 @@
+import { SettingsSection } from '@mattermost/compass-proto';
+
+The Settings Section is a collapsible row in a settings pane: title and
+summary on the left, an Edit button on the right (shown on hover, always
+reachable by keyboard). Activating Edit expands the section in place into a
+panel with the editor content and optional Save/Cancel actions — the title
+doesn't move during the swap.
+
+Use it for settings groups with their own little editor (schedules, custom
+status, notification rules). For always-visible settings, use the form
+controls directly.
+
+<Divider />
+
+## Anatomy
+
+- <Num>1</Num> **Title** (optional NEW badge) — section name.
+- <Num>2</Num> **Description** — the collapsed summary line.
+- <Num>3</Num> **Edit** — expands the section; row click is a pointer shortcut
+  when `editable`.
+- <Num>4</Num> **Panel** — editor content plus Save/Cancel when `onSave` is set.
+  Focus moves into the panel on expand and back to Edit on collapse.
+
+<AnatomyStage style={{ alignItems: 'stretch', maxWidth: '640px' }}>
+  <SettingsSection
+    title="Working hours"
+    newBadge
+    description="Weekdays, 8:00 AM – 6:00 PM"
+    editable
+    onEdit={() => undefined}
+  />
+</AnatomyStage>
+
+<Divider />
+
+## Implementation
+
+```tsx
+<SettingsSection
+  title="Working hours"
+  description={scheduleSummary}
+  expanded={expanded}
+  editable
+  onEdit={openEditor}
+  onSave={save}
+  onCancel={cancel}
+  saveDisabled={invalid}
+>
+  {/* editor fields */}
+</SettingsSection>
+```
+
+For the interactive demo, see the
+[Settings Section specimen page](/components/settings-section/specimen).
