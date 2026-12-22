@@ -10,6 +10,11 @@
       // Matches the dark tooltip overlay the `tooltips` location is built for.
       background-color: var(--neutral-1200);
     }
+
+    // Inverted keycaps always sit on the sidebar background.
+    &--inverted {
+      background-color: var(--sidebar-bg);
+    }
   }
 
   &__row {
@@ -26,6 +31,10 @@
 
     .shortcut-tag-specimen__surface--tooltips & {
       color: var(--neutral-0);
+    }
+
+    .shortcut-tag-specimen__surface--inverted & {
+      color: var(--sidebar-text);
     }
   }
 }

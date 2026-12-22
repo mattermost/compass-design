@@ -79,14 +79,22 @@ The location picks the keycap's colours for the surface it sits on.
   >
     <ShortcutTag label="Tooltips" location="tooltips" size="medium" />
   </span>
-  <ShortcutTag label="Inverted" location="inverted" size="medium" />
+  <span
+    style={{
+      background: 'var(--sidebar-bg)',
+      padding: '0.5rem',
+      borderRadius: '8px',
+    }}
+  >
+    <ShortcutTag label="Inverted" location="inverted" size="medium" />
+  </span>
 </div>
 
-| Location | Use when                                                                 |
-| -------- | ------------------------------------------------------------------------ |
-| Default  | Menus, inline copy, and other light surfaces.                            |
-| Tooltips | Dark tooltip overlays, where the keycap needs a lighter fill.            |
-| Inverted | High-contrast keycaps that must stand out, such as in a shortcuts modal. |
+| Location | Use when                                                                           |
+| -------- | ---------------------------------------------------------------------------------- |
+| Default  | Menus, inline copy, and other light surfaces.                                      |
+| Tooltips | Dark tooltip overlays, where the keycap needs a lighter fill.                      |
+| Inverted | Dark chrome surfaces such as the sidebar, where a solid keycap needs to stand out. |
 
 <Divider />
 

@@ -23,6 +23,8 @@ export default function ShortcutTagLibrary() {
                 local['shortcut-tag-specimen__surface'],
                 location === 'tooltips' &&
                   local['shortcut-tag-specimen__surface--tooltips'],
+                location === 'inverted' &&
+                  local['shortcut-tag-specimen__surface--inverted'],
               ]
                 .filter(Boolean)
                 .join(' ')}
@@ -46,11 +48,18 @@ export default function ShortcutTagLibrary() {
         <div className={styles['components__row']}>
           <ShortcutTagGroup labels={['Ctrl', 'K']} />
           <ShortcutTagGroup labels={['⌘', 'Shift', 'L']} size="medium" />
-          <ShortcutTagGroup
-            labels={['Ctrl', 'Alt', 'Up']}
-            size="large"
-            location="inverted"
-          />
+          <span
+            className={[
+              local['shortcut-tag-specimen__surface'],
+              local['shortcut-tag-specimen__surface--inverted'],
+            ].join(' ')}
+          >
+            <ShortcutTagGroup
+              labels={['Ctrl', 'Alt', 'Up']}
+              size="large"
+              location="inverted"
+            />
+          </span>{' '}
         </div>
       </div>
     </>
