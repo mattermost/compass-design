@@ -15,6 +15,7 @@ import MenuItem from './MenuItem/MenuItem';
 import PopoverNotice from './PopoverNotice/PopoverNotice';
 import SectionNotice from './SectionNotice/SectionNotice';
 import SegmentedControl from './SegmentedControl/SegmentedControl';
+import ShortcutTag, { ShortcutTagGroup } from './ShortcutTag/ShortcutTag';
 import Tabs from './Tabs/Tabs';
 import Tag from './Tag/Tag';
 import Toast from './Toast/Toast';
@@ -39,6 +40,16 @@ describe('text props accept translated nodes', () => {
   it('Tag label', () => {
     const { container } = render(<Tag label={<Msg>Beta</Msg>} />);
     expect(messages(container)).toEqual(['Beta']);
+  });
+
+  it('ShortcutTag label and ShortcutTagGroup labels', () => {
+    const { container } = render(
+      <>
+        <ShortcutTag label={<Msg>Ctrl</Msg>} />
+        <ShortcutTagGroup labels={[<Msg>Shift</Msg>, <Msg>K</Msg>]} />
+      </>,
+    );
+    expect(messages(container)).toEqual(['Ctrl', 'Shift', 'K']);
   });
 
   it('MenuItem label', () => {
