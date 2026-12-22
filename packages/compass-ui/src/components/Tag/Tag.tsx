@@ -1,3 +1,4 @@
+import { forwardRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { IconSize } from '@/components/Icon/Icon';
 import { IconSlotContext } from '@/components/Icon/iconSlot';
@@ -8,10 +9,11 @@ export type TagType =
   | 'info'
   | 'info-dim'
   | 'danger'
+  | 'danger-dim'
   | 'success'
   | 'warning';
 
-export type TagSize = 'small' | 'x-small';
+export type TagSize = 'small' | 'medium';
 export type TagCasing = 'title-case' | 'all-caps';
 
 export type TagProps = Omit<HTMLAttributes<HTMLSpanElement>, 'type'> & {
@@ -19,19 +21,24 @@ export type TagProps = Omit<HTMLAttributes<HTMLSpanElement>, 'type'> & {
   label: ReactNode;
   /** Semantic colour type. Default: Default. */
   type?: TagType;
-  /** Size variant. Default: X-Small. */
+  /** Size variant. Default: Small. */
   size?: TagSize;
   /** Text casing. Default: Title Case. */
   casing?: TagCasing;
-  /** Leading icon — pass `<Icon glyph={<SomeIcon />} />`; Tag provides the correct size via context (`"10"` for x-small, `"12"` for small). */
+  /** Leading icon — pass `<Icon glyph={<SomeIcon />} />`; Tag provides the correct size via context (`"10"` for small, `"12"` for medium). */
   leadingIcon?: ReactNode;
   /** Merged onto the root after variant classes (e.g. layout overrides in a parent row). */
   className?: string;
 };
 
 const TAG_ICON_SIZE: Record<TagSize, IconSize> = {
-  'x-small': '10',
-  small: '12',
+  small: '10',
+  medium: '12',
+};
+
+const SIZE_CLASS: Record<TagSize, string> = {
+  small: styles['tag--size-small'],
+  medium: styles['tag--size-medium'],
 };
 
 const TYPE_CLASS: Record<TagType, string> = {
@@ -39,6 +46,7 @@ const TYPE_CLASS: Record<TagType, string> = {
   info: styles['tag--type-info'],
   'info-dim': styles['tag--type-info-dim'],
   danger: styles['tag--type-danger'],
+  'danger-dim': styles['tag--type-danger-dim'],
   success: styles['tag--type-success'],
   warning: styles['tag--type-warning'],
 };
@@ -48,19 +56,22 @@ const TYPE_CLASS: Record<TagType, string> = {
  * (_PROFESSIONAL_), a status (_NEW_, _BETA_), or a category. They're scannable signal: a way
  * to surface a small piece of metadata without spending a sentence on it.
  */
-export default function Tag({
-  label,
-  type = 'default',
-  size = 'x-small',
-  casing = 'title-case',
-  leadingIcon,
-  className = '',
-  ...rest
-}: TagProps) {
+const Tag = forwardRef<HTMLSpanElement, TagProps>(function Tag(
+  {
+    label,
+    type = 'default',
+    size = 'small',
+    casing = 'title-case',
+    leadingIcon,
+    className = '',
+    ...rest
+  },
+  ref,
+) {
   const classes = [
     styles.tag,
     TYPE_CLASS[type],
-    size === 'small' ? styles['tag--size-small'] : styles['tag--size-x-small'],
+    SIZE_CLASS[size],
     casing === 'all-caps' ? styles['tag--casing-all-caps'] : '',
     className,
   ]
@@ -68,7 +79,7 @@ export default function Tag({
     .join(' ');
 
   return (
-    <span {...rest} className={classes}>
+    <span {...rest} ref={ref} className={classes}>
       {leadingIcon && (
         <span className={styles['tag__icon']} aria-hidden>
           <IconSlotContext.Provider value={{ size: TAG_ICON_SIZE[size] }}>
@@ -79,4 +90,8 @@ export default function Tag({
       <span className={styles['tag__label']}>{label}</span>
     </span>
   );
-}
+});
+
+Tag.displayName = 'Tag';
+
+export default Tag;
