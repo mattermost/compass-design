@@ -76,20 +76,32 @@ export default function UserSettingsModalLibrary() {
               activeNavId={activeId}
               onNavSelect={setActiveId}
             >
-              <div style={{ padding: '28px 32px 32px' }}>
-                <h2 style={{ margin: '0 0 24px' }}>Availability</h2>
-                <SettingsSection
-                  title="Working hours"
-                  newBadge
-                  description="Weekdays, 8:00 AM – 6:00 PM"
-                  onEdit={() => undefined}
-                />
-                <SettingsSection
-                  title="Share last active time"
-                  description="On"
-                  onEdit={() => undefined}
-                />
-              </div>
+              {activeId === 'availability' ? (
+                <div style={{ padding: '28px 32px 32px' }}>
+                  <h2 style={{ margin: '0 0 24px' }}>Availability</h2>
+                  <SettingsSection
+                    title="Working hours"
+                    newBadge
+                    description="Weekdays, 8:00 AM – 6:00 PM"
+                    onEdit={() => undefined}
+                  />
+                  <SettingsSection
+                    title="Share last active time"
+                    description="On"
+                    onEdit={() => undefined}
+                  />
+                </div>
+              ) : (
+                <div style={{ padding: '28px 32px 32px' }}>
+                  <h2 style={{ margin: '0 0 24px' }}>
+                    {GROUPS[0].items.find((i) => i.id === activeId)?.label ??
+                      activeId}
+                  </h2>
+                  <p style={{ margin: 0 }}>
+                    This section is not built in the specimen.
+                  </p>
+                </div>
+              )}
             </UserSettingsModal>
           </div>
         </div>

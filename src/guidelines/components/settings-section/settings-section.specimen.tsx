@@ -6,6 +6,7 @@ import styles from '@/styles/library-demo/components.module.scss';
 export default function SettingsSectionLibrary() {
   const [expanded, setExpanded] = useState(false);
   const [name, setName] = useState('Leonard Riley');
+  const [draft, setDraft] = useState(name);
 
   return (
     <>
@@ -20,14 +21,20 @@ export default function SettingsSectionLibrary() {
               description={name}
               expanded={expanded}
               editable
-              onEdit={() => setExpanded(true)}
-              onSave={() => setExpanded(false)}
+              onEdit={() => {
+                setDraft(name);
+                setExpanded(true);
+              }}
+              onSave={() => {
+                setName(draft);
+                setExpanded(false);
+              }}
               onCancel={() => setExpanded(false)}
             >
               <TextInput
                 label="Display name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
               />
             </SettingsSection>
             <SettingsSection

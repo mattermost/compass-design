@@ -115,7 +115,7 @@
     margin: 0;
     font-size: var(--font-size-75);
     line-height: var(--line-height-75);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
     transition: opacity var(--duration-quick) var(--ease-transition);
   }
 

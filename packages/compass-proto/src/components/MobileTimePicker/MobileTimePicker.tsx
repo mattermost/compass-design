@@ -54,9 +54,9 @@ function formatTime(total: number, clock24: boolean): string {
   return `${h24 % 12 || 12}:${minutes} ${period}`;
 }
 
-function splitMinutes(total: number, clock24: boolean, step: number) {
+function splitMinutes(total: number, clock24: boolean) {
   const h24 = Math.floor(total / 60) % 24;
-  const minute = Math.round(((total % 60) / step) * step) % 60;
+  const minute = total % 60;
   if (clock24) return { hour: h24, minute, period: 0 };
   const period = h24 >= 12 ? 1 : 0;
   const hour = h24 % 12 || 12;
@@ -173,7 +173,15 @@ function TimeWheel({
   stepMinutes: number;
   onChange: (next: number) => void;
 }) {
-  const { hour, minute, period } = splitMinutes(minutes, clock24, stepMinutes);
+  const { hour, minute, period } = splitMinutes(minutes, clock24);
+  // Keep an off-step minute selectable so the wheel matches the pill value.
+  const stepOptions = minuteOptions(stepMinutes);
+  const minuteOpts = stepOptions.some((o) => o.value === minute)
+    ? stepOptions
+    : [
+        ...stepOptions,
+        { value: minute, label: String(minute).padStart(2, '0') },
+      ].sort((a, b) => a.value - b.value);
   return (
     <div className={styles['mobile-time-picker__wheel']}>
       <div
@@ -188,7 +196,7 @@ function TimeWheel({
       />
       <WheelColumn
         label="Minute"
-        options={minuteOptions(stepMinutes)}
+        options={minuteOpts}
         value={minute}
         onChange={(m) => onChange(toMinutes(hour, m, period, clock24))}
       />
@@ -220,6 +228,14 @@ export default function MobileTimePicker({
   className = '',
 }: MobileTimePickerProps) {
   const [active, setActive] = useState<'start' | 'end' | null>(null);
+  // A pending wheel scroll can fire after the other row changed the range;
+  // emit from the latest range so that edit is not reverted.
+  const rangeRef = useRef(range);
+  rangeRef.current = range;
+  const safeStep =
+    Number.isFinite(stepMinutes) && stepMinutes > 0
+      ? Math.round(stepMinutes)
+      : 30;
 
   const toggle = (which: 'start' | 'end') =>
     setActive((cur) => (cur === which ? null : which));
@@ -263,8 +279,10 @@ export default function MobileTimePicker({
             <TimeWheel
               minutes={value}
               clock24={clock24}
-              stepMinutes={stepMinutes}
-              onChange={(next) => onChange({ ...range, [which]: next })}
+              stepMinutes={safeStep}
+              onChange={(next) =>
+                onChange({ ...rangeRef.current, [which]: next })
+              }
             />
           </div>
         </div>

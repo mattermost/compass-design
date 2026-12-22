@@ -34,7 +34,9 @@
     &--to-left,
     &--to-right,
     &--entered {
-      transition: transform var(--duration-moderate) var(--ease-transition);
+      transition: transform
+        var(--mobile-nav-stack-duration, var(--duration-moderate))
+        var(--ease-transition);
     }
 
     &--to-left {

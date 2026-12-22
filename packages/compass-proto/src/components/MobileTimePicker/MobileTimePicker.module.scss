@@ -33,13 +33,10 @@
     font-variant-numeric: tabular-nums;
     color: var(--center-channel-color);
     cursor: pointer;
-    transition:
-      background-color var(--duration-quick) var(--ease-transition),
-      color var(--duration-quick) var(--ease-transition);
 
     &:focus-visible {
-      outline: 2px solid var(--button-bg);
-      outline-offset: 2px;
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: 3px;
     }
 
     &--active {
@@ -144,7 +141,7 @@
     font-size: var(--font-size-300);
     line-height: 36px;
     font-variant-numeric: tabular-nums;
-    color: rgba(var(--center-channel-color-rgb), 0.56);
+    color: var(--center-channel-color-muted);
     cursor: pointer;
 
     &--selected {

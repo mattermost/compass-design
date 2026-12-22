@@ -1,4 +1,10 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from 'react';
 import styles from './MobileNavStack.module.scss';
 
 export interface MobileNavStackProps {
@@ -111,13 +117,23 @@ export default function MobileNavStack({
       className={[styles['mobile-nav-stack'], className]
         .filter(Boolean)
         .join(' ')}
+      style={
+        { '--mobile-nav-stack-duration': `${transitionMs}ms` } as CSSProperties
+      }
     >
       {outgoing && (
-        <div className={layerClass('outgoing')} aria-hidden>
+        <div
+          key={`outgoing-${outgoing}`}
+          className={layerClass('outgoing')}
+          aria-hidden
+          inert
+        >
           {children(outgoing)}
         </div>
       )}
-      <div className={layerClass('incoming')}>{children(displayed)}</div>
+      <div key={`incoming-${displayed}`} className={layerClass('incoming')}>
+        {children(displayed)}
+      </div>
     </div>
   );
 }

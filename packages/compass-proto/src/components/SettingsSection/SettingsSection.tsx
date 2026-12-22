@@ -62,13 +62,11 @@ export default function SettingsSection({
   // Bring the editor into view when it opens, and keep keyboard focus: the
   // summary or the panel turns inert while it holds focus (Edit/Save/Cancel),
   // which would otherwise drop focus out of the section.
-  const mounted = useRef(false);
+  const prevExpanded = useRef(expanded);
   useEffect(() => {
     if (expanded) sectionRef.current?.scrollIntoView({ block: 'nearest' });
-    if (!mounted.current) {
-      mounted.current = true;
-      return;
-    }
+    if (prevExpanded.current === expanded) return;
+    prevExpanded.current = expanded;
     if (expanded) {
       const target =
         panelRef.current?.querySelector<HTMLElement>('[role="switch"]') ??
