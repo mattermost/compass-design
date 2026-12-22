@@ -344,24 +344,16 @@ export default function MobileEmojiPicker({
             {categories.map((cat) => {
               const isActive = activeCategoryId === cat.id;
               return (
-                <button
+                <IconButton
                   key={cat.id}
-                  type="button"
+                  size="small"
                   role="tab"
                   aria-selected={isActive}
                   aria-label={cat.label}
-                  className={[
-                    styles['mobile-emoji-picker__category-btn'],
-                    isActive
-                      ? styles['mobile-emoji-picker__category-btn--active']
-                      : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
+                  active={isActive}
+                  icon={<Icon glyph={<cat.icon />} size="20" />}
                   onClick={() => scrollToCategory(cat.id)}
-                >
-                  <Icon glyph={<cat.icon />} size="20" />
-                </button>
+                />
               );
             })}
           </div>
