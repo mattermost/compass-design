@@ -46,6 +46,8 @@ export interface MobileEmojiPickerProps {
   formatSkinToneLabel?: (index: number) => string;
   /** Accessible name for closing the skin tone picker. @default 'Close skin tone picker' */
   closeSkinTonePickerLabel?: string;
+  /** Accessible name for the picker dialog. @default 'Emoji picker' */
+  dialogLabel?: string;
   /** Merged onto the MobileBottomSheet overlay root. */
   className?: string;
 }
@@ -84,6 +86,7 @@ const MODIFIER_BASES = new Set([
   '👇',
   '☝️',
   '🫵',
+  '🤝',
   '👍',
   '👎',
   '✊',
@@ -135,6 +138,7 @@ export default function MobileEmojiPicker({
   skinToneLabel = 'Default Skin Tone',
   formatSkinToneLabel = defaultFormatSkinToneLabel,
   closeSkinTonePickerLabel = 'Close skin tone picker',
+  dialogLabel = 'Emoji picker',
   className = '',
 }: MobileEmojiPickerProps) {
   const [query, setQuery] = useState(defaultQuery);
@@ -251,7 +255,12 @@ export default function MobileEmojiPicker({
   };
 
   return (
-    <MobileBottomSheet open={open} onClose={onClose} className={className}>
+    <MobileBottomSheet
+      open={open}
+      onClose={onClose}
+      ariaLabel={dialogLabel}
+      className={className}
+    >
       <div className={styles['mobile-emoji-picker']}>
         <div className={styles['mobile-emoji-picker__header']}>
           {showSkinTonePicker ? (
@@ -283,7 +292,7 @@ export default function MobileEmojiPicker({
                 ))}
               </div>
               <IconButton
-                icon={CloseIcon}
+                icon={<Icon glyph={<CloseIcon />} />}
                 size="small"
                 emphasis="tertiary"
                 aria-label={closeSkinTonePickerLabel}

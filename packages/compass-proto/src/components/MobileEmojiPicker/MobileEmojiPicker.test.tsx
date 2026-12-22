@@ -19,6 +19,9 @@ describe('MobileEmojiPicker', () => {
     );
     expect(search).not.toBeNull();
     expect(
+      container.querySelector('[role="dialog"][aria-label="Emoji picker"]'),
+    ).not.toBeNull();
+    expect(
       container.querySelector(
         '[role="tablist"][aria-label="Emoji categories"]',
       ),
@@ -68,5 +71,11 @@ describe('MobileEmojiPicker', () => {
     );
     click(thumbsUp!);
     expect(onEmojiSelect).toHaveBeenCalledWith('👍🏽');
+
+    const handshake = container.querySelector<HTMLButtonElement>(
+      'button[aria-label=":handshake:"]',
+    );
+    click(handshake!);
+    expect(onEmojiSelect).toHaveBeenCalledWith('🤝🏽');
   });
 });
