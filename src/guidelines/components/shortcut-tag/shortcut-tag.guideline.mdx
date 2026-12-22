@@ -32,19 +32,10 @@ keycaps, one per key.
 
 Two sizes. Match the size to the text it sits beside.
 
-<div
-  style={{
-    display: 'flex',
-    alignItems: 'center',
-    gap: '0.75rem',
-    padding: '1.5rem',
-    background: 'rgba(0,0,0,0.04)',
-    borderRadius: '8px',
-  }}
->
+<AnatomyStage style={{ gap: '0.75rem' }}>
   <ShortcutTag label="K" size="small" />
   <ShortcutTag label="K" size="medium" />
-</div>
+</AnatomyStage>
 
 | Size   | Use when                                                                                     |
 | ------ | -------------------------------------------------------------------------------------------- |
@@ -57,16 +48,7 @@ Two sizes. Match the size to the text it sits beside.
 
 The location picks the keycap's colours for the surface it sits on.
 
-<div
-  style={{
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: '1.5rem',
-    padding: '1.5rem',
-    background: 'rgba(0,0,0,0.04)',
-    borderRadius: '8px',
-  }}
->
+<AnatomyStage style={{ gap: '1.5rem', alignItems: 'flex-start' }}>
   {[
     {
       name: 'Default',
@@ -104,7 +86,7 @@ The location picks the keycap's colours for the surface it sits on.
       <span style={{ color: 'var(--center-channel-color)' }}>{name}</span>
     </div>
   ))}
-</div>
+</AnatomyStage>
 
 | Location | Use when                                                                           |
 | -------- | ---------------------------------------------------------------------------------- |
