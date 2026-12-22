@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Changed
 
+- **Breaking: `ShortcutTag` and `ShortcutTagGroup` no longer accept `size="large"`:** the `'large'` size is removed from `ShortcutTagSize` (and its `--size-large` style). It had no consumers; use `'medium'` instead. Default markup (`size="small"`) is unchanged.
 - **`ShortcutTag` `label` and `ShortcutTagGroup` `labels`:** widened from `string` / `string[]` to `ReactNode` / `ReactNode[]` so translated nodes (such as `<FormattedMessage />`) can be passed directly. Default markup is unchanged.
 - **`UserAvatar` fallback colours and initials:** deterministic name hashing now selects from the twelve fallback palette tokens (`teal`, `lagoon`, `jade`, `cornflower`, `violet`, `fuchsia`, `berry`, `pink`, `caramel`, `ochre`, `bark`, `neutral`) with opaque `--avatar-fallback-color` initials (`#ffffff` on light fills, `#090a0b` on dark fills) instead of `rgba(255, 255, 255, 0.92)`. Legacy `fallbackColor` values (`red`, `purple`, `charcoal`, `indigo`, `blue`, `cyan`, `yellow`, `green`, `orange`) remain accepted for backwards compatibility and map to the nearest safe palette token in CSS. Default markup changes only in the fallback colour modifier class.
 

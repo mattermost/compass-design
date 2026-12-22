@@ -25,10 +25,10 @@ describe('ShortcutTag', () => {
 
   it('applies size and location modifiers including inverted', () => {
     const { container } = render(
-      <ShortcutTag label="Shift" size="large" location="inverted" />,
+      <ShortcutTag label="Shift" size="medium" location="inverted" />,
     );
     const kbd = container.querySelector('kbd');
-    expect(kbd?.className).toContain('shortcut-tag__key--size-large');
+    expect(kbd?.className).toContain('shortcut-tag__key--size-medium');
     expect(kbd?.className).toContain('shortcut-tag__key--location-inverted');
   });
 

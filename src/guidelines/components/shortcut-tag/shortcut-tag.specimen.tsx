@@ -5,7 +5,7 @@ import {
 import styles from '@/styles/library-demo/components.module.scss';
 import local from './shortcut-tag.specimen.module.scss';
 
-const SIZES = ['small', 'medium', 'large'] as const;
+const SIZES = ['small', 'medium'] as const;
 const LOCATIONS = ['default', 'tooltips', 'inverted'] as const;
 
 export default function ShortcutTagLibrary() {
@@ -56,10 +56,10 @@ export default function ShortcutTagLibrary() {
           >
             <ShortcutTagGroup
               labels={['Ctrl', 'Alt', 'Up']}
-              size="large"
+              size="medium"
               location="inverted"
             />
-          </span>{' '}
+          </span>
         </div>
       </div>
     </>

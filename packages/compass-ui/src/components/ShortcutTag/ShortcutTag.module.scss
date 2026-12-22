@@ -22,12 +22,6 @@
       line-height: var(--line-height-100);
     }
 
-    &--size-large {
-      padding: var(--spacing-xxxxs) var(--spacing-xs);
-      font-size: var(--font-size-200);
-      line-height: var(--line-height-200);
-    }
-
     &--location-default {
       background-color: rgba(var(--center-channel-color-rgb), 0.08);
       // Text on an 8% tinted fill: 0.75 dips to ~4.4:1 there, so step up to 0.8 (5.0:1).

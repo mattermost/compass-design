@@ -2,7 +2,7 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
 import { mergeClassNames } from '@/utils/props';
 import styles from './ShortcutTag.module.scss';
 
-export type ShortcutTagSize = 'small' | 'medium' | 'large';
+export type ShortcutTagSize = 'small' | 'medium';
 export type ShortcutTagLocation = 'default' | 'tooltips' | 'inverted';
 
 export type ShortcutTagProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
@@ -22,7 +22,6 @@ export type ShortcutTagProps = Omit<HTMLAttributes<HTMLElement>, 'children'> & {
 const SIZE_CLASS: Record<ShortcutTagSize, string> = {
   small: styles['shortcut-tag__key--size-small'],
   medium: styles['shortcut-tag__key--size-medium'],
-  large: styles['shortcut-tag__key--size-large'],
 };
 
 const LOCATION_CLASS: Record<ShortcutTagLocation, string> = {

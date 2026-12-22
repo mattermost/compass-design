@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import ShortcutTag, { ShortcutTagGroup } from './ShortcutTag';
 import type { ShortcutTagLocation, ShortcutTagSize } from './ShortcutTag';
 
-const SIZES: ShortcutTagSize[] = ['small', 'medium', 'large'];
+const SIZES: ShortcutTagSize[] = ['small', 'medium'];
 const LOCATIONS: ShortcutTagLocation[] = ['default', 'tooltips', 'inverted'];
 
 const meta = {
