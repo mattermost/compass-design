@@ -104,8 +104,9 @@ clipped container.
 - **Open** — pass `open` to `SplitButtonTrigger` while its menu is open to keep
   the chevron segment visually active and set `aria-expanded`.
 - **Loading** — pass `loading` to `SplitIconButton` (or to the primary
-  `IconButton`) during async work; both segments are disabled until loading
-  completes.
+  `IconButton`) during async work; the primary action is soft-disabled until
+  loading completes. The chevron trigger stays available unless
+  `disableTriggerWhileLoading` is set.
 - **Disabled** — set `disabled` on `SplitIconButton` to disable both segments
   together (for example, when the message input is empty), or on an individual
   segment when only one half is unavailable.
