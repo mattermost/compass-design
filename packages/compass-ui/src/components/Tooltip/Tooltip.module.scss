@@ -70,7 +70,7 @@
     // The tooltip surface is dark: theme the shortcut tags inside it (same look as
     // `ShortcutTag` `location="tooltips"`).
     --shortcut-tag-bg: color-mix(in srgb, var(--neutral-0) 8%, transparent);
-    --shortcut-tag-color: color-mix(in srgb, var(--neutral-0) 72%, transparent);
+    --shortcut-tag-color: color-mix(in srgb, var(--neutral-0) 75%, transparent);
   }
 
   &__hint {
