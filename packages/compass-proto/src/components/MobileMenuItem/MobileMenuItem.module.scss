@@ -128,6 +128,7 @@
   &__secondary-label-below {
     display: flex;
     align-items: center;
+    margin-bottom: var(--spacing-xxxs);
     font-size: var(--font-size-75);
     line-height: var(--line-height-75);
     font-weight: var(--font-weight-regular);

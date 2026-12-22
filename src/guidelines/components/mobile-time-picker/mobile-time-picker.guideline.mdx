@@ -1,0 +1,55 @@
+import { MobileTimePicker } from '@mattermost/compass-proto';
+
+The Mobile Time Picker is the iOS-style start/end time control for phone
+settings screens: a `Start time` and `End time` row with tappable time pills.
+Tapping a pill expands an animated scroll-wheel picker inline — no separate
+sheet or dropdown.
+
+Use it for schedule ranges (working hours, do-not-disturb windows, reminders)
+in mobile prototypes. For desktop forms, prefer the `Select` pair.
+
+<Divider />
+
+## Anatomy
+
+- <Num>1</Num> **Row label** — Start time / End time.
+- <Num>2</Num> **Time pill** — the current value; accent-tinted while its wheel
+  is open.
+- <Num>3</Num> **Scroll wheel** — Hour, Minute, and AM/PM columns (24-hour
+  clocks drop the AM/PM column), with the selection band centered and
+  neighboring values fading above and below.
+
+<AnatomyStage>
+  <div style={{ width: '100%', maxWidth: '360px', padding: '16px' }}>
+    <MobileTimePicker
+      range={{ start: 8 * 60, end: 18 * 60 }}
+      onChange={() => undefined}
+    />
+  </div>
+</AnatomyStage>
+
+<Divider />
+
+## Behavior
+
+- Values are minutes from midnight (`{ start, end }`); the host owns
+  validation and passes an `error` string to render under the rows.
+- `stepMinutes` sets the minute options (default 30: `00`, `30`).
+- `clock24` switches to a 24-hour wheel matching the user's clock display.
+- Only one wheel is open at a time; opening End closes Start.
+
+<Divider />
+
+## Implementation
+
+```tsx
+<MobileTimePicker
+  range={range}
+  onChange={setRange}
+  clock24={clock24}
+  error={rangeError(range)}
+/>
+```
+
+For the interactive demo, see the
+[Mobile Time Picker specimen page](/components/mobile-time-picker/specimen).

@@ -48,8 +48,9 @@ keyboard users can see which half is focused.
 - **Open** — pass `open` to `SplitButtonTrigger` while its menu is open to keep
   the chevron segment visually pressed and set `aria-expanded`.
 - **Loading** — pass `loading` to `SplitButton` (or to the primary `Button`)
-  during async work; both the primary action and the chevron trigger are
-  disabled until loading completes.
+  during async work; the primary action is soft-disabled until loading
+  completes. The chevron trigger stays available unless `disableTriggerWhileLoading`
+  is set.
 - **Disabled** — set `disabled` on `SplitButton` to disable both segments
   together, or on an individual segment when only one half is unavailable.
 

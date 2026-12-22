@@ -73,6 +73,7 @@ import { MobileModalAnatomyStage } from '@/guidelines/_components/MobileModalGui
 import { MobileMessageInputAnatomyStage } from '@/guidelines/_components/MobileMessageInputGuidelineAnatomy';
 import { MobileMessageAnatomyStage } from '@/guidelines/_components/MobileMessageGuidelineAnatomy';
 import { MobileBottomSheetAnatomyStage } from '@/guidelines/_components/MobileBottomSheetGuidelineAnatomy';
+import { MobileEmojiPickerAnatomyStage } from '@/guidelines/_components/MobileEmojiPickerGuidelineAnatomy';
 import Num from '@/guidelines/_components/Num';
 import MdxAnchor from '@/guidelines/_components/MdxAnchor';
 import AnatomyStage from '@/guidelines/_components/AnatomyStage';
@@ -145,6 +146,7 @@ const MDX_COMPONENTS = {
   MobileMessageInputAnatomyStage,
   MobileMessageAnatomyStage,
   MobileBottomSheetAnatomyStage,
+  MobileEmojiPickerAnatomyStage,
   Num,
   AnatomyStage,
   Divider,

@@ -144,7 +144,9 @@ that ring rather than inventing a separate overlay.
 message, favourite a channel, expand a panel. Pair the toggled state with
 an `aria-pressed` attribute (the component sets this for you).
 
-**Loading** replaces the icon with a Spinner and disables the button.
+**Loading** replaces the icon with a Spinner and soft-disables the button: it
+stays focusable with `aria-busy` and `aria-disabled`, and clicks are ignored, so
+keyboard focus is not lost while the action runs.
 Use it when the action triggers async work and the result isn't immediate.
 
 <Divider />

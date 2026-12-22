@@ -225,7 +225,7 @@ export default function ProfilePopover({
     <div className={rootClass} onAnimationEnd={onAnimationEnd}>
       {jobRole && (
         <div className={styles['profile-popover__role-tag']}>
-          <Tag label={jobRole} casing="all-caps" size="x-small" />
+          <Tag label={jobRole} casing="all-caps" size="small" />
         </div>
       )}
 

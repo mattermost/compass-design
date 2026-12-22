@@ -12,6 +12,7 @@ export default function TagLibrary() {
           <Tag label="Info" type="info" />
           <Tag label="Info Dim" type="info-dim" />
           <Tag label="Danger" type="danger" />
+          <Tag label="Danger Dim" type="danger-dim" />
           <Tag label="Success" type="success" />
           <Tag label="Warning" type="warning" />
         </div>
@@ -20,24 +21,24 @@ export default function TagLibrary() {
         <h3 className={styles['components__section-title']}>Sizes</h3>
         <div className={styles['components__button-block']}>
           <div className={styles['components__button-row']}>
-            <span className={styles['components__instance-label']}>
-              X-Small
-            </span>
-            <Tag label="default" type="default" size="x-small" />
-            <Tag label="Info" type="info" size="x-small" />
-            <Tag label="Info Dim" type="info-dim" size="x-small" />
-            <Tag label="Danger" type="danger" size="x-small" />
-            <Tag label="Success" type="success" size="x-small" />
-            <Tag label="Warning" type="warning" size="x-small" />
-          </div>
-          <div className={styles['components__button-row']}>
             <span className={styles['components__instance-label']}>Small</span>
             <Tag label="default" type="default" size="small" />
             <Tag label="Info" type="info" size="small" />
             <Tag label="Info Dim" type="info-dim" size="small" />
             <Tag label="Danger" type="danger" size="small" />
+            <Tag label="Danger Dim" type="danger-dim" size="small" />
             <Tag label="Success" type="success" size="small" />
             <Tag label="Warning" type="warning" size="small" />
+          </div>
+          <div className={styles['components__button-row']}>
+            <span className={styles['components__instance-label']}>Medium</span>
+            <Tag label="default" type="default" size="medium" />
+            <Tag label="Info" type="info" size="medium" />
+            <Tag label="Info Dim" type="info-dim" size="medium" />
+            <Tag label="Danger" type="danger" size="medium" />
+            <Tag label="Danger Dim" type="danger-dim" size="medium" />
+            <Tag label="Success" type="success" size="medium" />
+            <Tag label="Warning" type="warning" size="medium" />
           </div>
         </div>
       </div>
@@ -48,6 +49,7 @@ export default function TagLibrary() {
           <Tag label="Tag" type="info" casing="all-caps" />
           <Tag label="Tag" type="info-dim" casing="all-caps" />
           <Tag label="Tag" type="danger" casing="all-caps" />
+          <Tag label="Tag" type="danger-dim" casing="all-caps" />
           <Tag label="Tag" type="success" casing="all-caps" />
           <Tag label="Tag" type="warning" casing="all-caps" />
         </div>
@@ -65,7 +67,7 @@ export default function TagLibrary() {
           <Tag
             label="Success"
             leadingIcon={<GlobeIcon size={12} />}
-            size="small"
+            size="medium"
             type="success"
           />
         </div>

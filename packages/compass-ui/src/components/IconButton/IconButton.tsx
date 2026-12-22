@@ -3,6 +3,7 @@ import {
   useEffect,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
+  type MouseEvent,
   type ReactElement,
   type ReactNode,
   type Ref,
@@ -39,7 +40,11 @@ interface IconButtonOwnProps {
   destructive?: boolean;
   /** Icon to show. Pass `<Icon glyph={<YourIcon />} />` — IconButton provides the correct size via context; no `size` prop needed on the Icon. */
   icon: ReactNode;
-  /** When true, shows a Spinner in place of the icon and disables the button (or blocks navigation when `asChild`). */
+  /**
+   * When true, shows a Spinner in place of the icon, marks the button
+   * `aria-disabled` and `aria-busy`, and suppresses clicks while keeping keyboard
+   * focus (on both `<button>` and `asChild`).
+   */
   loading?: boolean;
   /** Padding variant. Figma: Padding = Default | Compact. */
   padding?: IconButtonPadding;
@@ -111,6 +116,11 @@ type IconButtonComponent = {
   ): ReactElement | null;
   displayName?: string;
 };
+
+function blockLoadingClick(event: MouseEvent<HTMLButtonElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
 
 function buildRootClass({
   className = '',
@@ -207,9 +217,7 @@ const IconButton = forwardRef(function IconButton(
       active,
     });
     const spinnerSize = ICON_BUTTON_ICON_SIZES[size];
-    const isDisabled = Boolean(
-      disabled || iconSplit?.disabled || iconSplit?.loading || loading,
-    );
+    const isDisabled = Boolean(disabled || iconSplit?.disabled || loading);
     const hasCount = count !== undefined;
 
     const anatomy = (
@@ -266,7 +274,10 @@ const IconButton = forwardRef(function IconButton(
     disabled,
     type = 'button',
     'aria-label': ariaLabel,
+    'aria-disabled': ariaDisabled,
+    'aria-busy': ariaBusy,
     'aria-haspopup': ariaHaspopup,
+    onClick,
     asChild,
     ...rest
   } = props;
@@ -286,9 +297,8 @@ const IconButton = forwardRef(function IconButton(
   });
   const spinnerSize = ICON_BUTTON_ICON_SIZES[size];
   const chevronSize = ICON_BUTTON_CHEVRON_SIZES[size];
-  const isDisabled = Boolean(
-    disabled || iconSplit?.disabled || iconSplit?.loading || loading,
-  );
+  const isNativelyDisabled = Boolean(disabled || iconSplit?.disabled);
+  const isLoading = Boolean(loading);
   const hasCount = count !== undefined;
 
   return (
@@ -296,11 +306,14 @@ const IconButton = forwardRef(function IconButton(
       ref={ref as Ref<HTMLButtonElement>}
       className={rootClass}
       type={type}
-      disabled={isDisabled}
+      disabled={isNativelyDisabled}
+      aria-disabled={isLoading && !isNativelyDisabled ? true : ariaDisabled}
+      aria-busy={isLoading ? true : ariaBusy}
       aria-label={ariaLabel}
       aria-haspopup={ariaHaspopup ?? (menu ? 'menu' : undefined)}
       aria-pressed={toggled === undefined ? undefined : toggled}
       data-active={active ? 'true' : undefined}
+      onClick={isLoading ? blockLoadingClick : onClick}
       {...rest}
     >
       <span className={styles['icon-button__icon-slot']} aria-hidden>

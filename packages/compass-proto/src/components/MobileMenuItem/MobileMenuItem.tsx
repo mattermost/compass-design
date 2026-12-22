@@ -2,6 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import EmoticonHappyOutlineIcon from '@mattermost/compass-icons/components/emoticon-happy-outline';
 import CheckIcon from '@mattermost/compass-icons/components/check';
 import { Icon } from '@mattermost/compass-ui/components/icon';
+import { Switch } from '@mattermost/compass-ui/components/switch';
 import { Tag } from '@mattermost/compass-ui/components/tag';
 import { MentionBadge } from '@mattermost/compass-ui/components/mention-badge';
 import styles from './MobileMenuItem.module.scss';
@@ -24,6 +25,13 @@ export interface MobileMenuItemProps extends ButtonHTMLAttributes<HTMLButtonElem
   trailingVisual?: ReactNode;
   /** Show the trailing visual slot. Default: false. */
   trailingElement?: boolean;
+  /**
+   * Controlled switch state. When set, the row shows a trailing switch,
+   * carries switch semantics (`role="switch"`), and toggles on row click.
+   */
+  checked?: boolean;
+  /** Called with the next checked value when the row is clicked in switch mode. */
+  onCheckedChange?: (checked: boolean) => void;
   /** Emoji character for custom status, shown inline after the label. */
   customStatusEmoji?: string;
   /** Show "NEW" label tag. */
@@ -51,6 +59,8 @@ export default function MobileMenuItem({
   leadingElement = true,
   trailingVisual,
   trailingElement = false,
+  checked,
+  onCheckedChange,
   customStatusEmoji,
   tag = false,
   mentionCount,
@@ -60,8 +70,14 @@ export default function MobileMenuItem({
   className = '',
   disabled,
   type = 'button',
+  onClick,
   ...rest
 }: MobileMenuItemProps) {
+  const isSwitch = checked !== undefined;
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    onClick?.(e);
+    if (isSwitch) onCheckedChange?.(!checked);
+  };
   const rootClass = [
     styles['mobile-menu-item'],
     destructive ? styles['mobile-menu-item--destructive'] : '',
@@ -73,7 +89,15 @@ export default function MobileMenuItem({
     .join(' ');
 
   return (
-    <button className={rootClass} type={type} disabled={disabled} {...rest}>
+    <button
+      className={rootClass}
+      type={type}
+      disabled={disabled}
+      role={isSwitch ? 'switch' : undefined}
+      aria-checked={isSwitch ? checked : undefined}
+      onClick={handleClick}
+      {...rest}
+    >
       <div className={styles['mobile-menu-item__content']}>
         {leadingElement && (
           <div className={styles['mobile-menu-item__left']}>
@@ -121,19 +145,31 @@ export default function MobileMenuItem({
             </div>
           )}
         </div>
-        {trailingElement && (
+        {(trailingElement || isSwitch) && (
           <div className={styles['mobile-menu-item__right']}>
             <span
               className={[
                 styles['mobile-menu-item__trailing-visual'],
-                !trailingVisual
+                !trailingVisual && !isSwitch
                   ? styles['mobile-menu-item__trailing-visual--check']
                   : '',
               ]
                 .filter(Boolean)
                 .join(' ')}
             >
-              {trailingVisual ?? <Icon glyph={<CheckIcon />} size="20" />}
+              {isSwitch ? (
+                <span aria-hidden>
+                  <Switch
+                    size="large"
+                    checked={checked}
+                    disabled={disabled}
+                    tabIndex={-1}
+                    onChange={() => undefined}
+                  />
+                </span>
+              ) : (
+                (trailingVisual ?? <Icon glyph={<CheckIcon />} size="20" />)
+              )}
             </span>
           </div>
         )}

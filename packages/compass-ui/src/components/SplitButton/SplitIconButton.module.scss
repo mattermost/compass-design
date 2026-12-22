@@ -73,7 +73,7 @@
       :has([data-active='true']),
       :has([aria-pressed='true']),
       :has([aria-expanded='true']),
-      :has(:is(button, a):active:not(:disabled))
+      :has(:is(button, a):active:not(:disabled, [aria-disabled='true']))
     ) {
     background-color: var(--split-icon-button-bg-hover);
   }
