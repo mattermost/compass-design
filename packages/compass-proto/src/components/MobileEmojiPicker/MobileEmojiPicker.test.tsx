@@ -95,6 +95,24 @@ describe('MobileEmojiPicker', () => {
     expect(new Set(icons).size).toBe(11);
   });
 
+  it('makes only the visible header row interactive', () => {
+    const { container } = render(<MobileEmojiPicker open />);
+    const isInert = (selector: string) =>
+      container.querySelector(selector)!.closest('[inert]') !== null;
+    const search = 'input[placeholder="Search"]';
+    const close = 'button[aria-label="Close skin tone picker"]';
+
+    expect([isInert(search), isInert(close)]).toEqual([false, true]);
+    click(
+      container.querySelector<HTMLButtonElement>(
+        'button[aria-label="Select skin tone"]',
+      )!,
+    );
+    expect([isInert(search), isInert(close)]).toEqual([true, false]);
+    click(container.querySelector<HTMLButtonElement>(close)!);
+    expect([isInert(search), isInert(close)]).toEqual([false, true]);
+  });
+
   it('renders an icon in the skin tone picker close button', () => {
     const { container } = render(<MobileEmojiPicker open />);
     click(

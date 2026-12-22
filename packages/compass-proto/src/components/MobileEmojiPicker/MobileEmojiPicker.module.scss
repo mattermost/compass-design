@@ -8,20 +8,41 @@
   overflow: hidden;
 
   &__header {
-    display: flex;
-    align-items: center;
+    position: relative;
     flex-shrink: 0;
     height: 68px;
-    padding: 0 var(--spacing-m) 0 calc(var(--spacing-xs) + var(--spacing-xxs));
+    overflow: hidden;
     border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
     box-sizing: border-box;
   }
 
-  &__search-row {
+  // Both rows stay mounted side by side and slide together.
+  &__search-row,
+  &__skin-tone-row {
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
     gap: var(--spacing-xs);
-    width: 100%;
+    padding: 0 var(--spacing-m) 0 calc(var(--spacing-xs) + var(--spacing-xxs));
+    box-sizing: border-box;
+    transition: transform var(--duration-moderate) var(--ease-transition);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__skin-tone-row {
+    transform: translateX(100%);
+  }
+
+  &__header--skin-tone &__search-row {
+    transform: translateX(-100%);
+  }
+
+  &__header--skin-tone &__skin-tone-row {
+    transform: none;
   }
 
   &__search-input {
@@ -46,15 +67,9 @@
     }
   }
 
-  &__skin-tone-row {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xxs);
-    width: 100%;
-  }
-
   &__skin-tone-label {
     flex-shrink: 0;
+    width: min-content;
     font-family: var(--font-family-body);
     font-size: var(--font-size-75);
     font-weight: var(--font-weight-semibold);
@@ -68,6 +83,13 @@
     justify-content: space-between;
     flex: 1 1 auto;
     min-width: 0;
+
+    // Six 48px cells don't fit beside the label, so they narrow to share the row.
+    .mobile-emoji-picker__emoji-btn {
+      flex: 0 1 48px;
+      min-width: 0;
+      padding-inline: 0;
+    }
   }
 
   &__scroll {

@@ -137,7 +137,7 @@ export default function MobileEmojiPicker({
   emptyTitle = 'No emojis found',
   emptyDescription = 'Try a different search term.',
   skinToneButtonLabel = 'Select skin tone',
-  skinToneLabel = 'Default Skin Tone',
+  skinToneLabel = 'Default Skin\u00a0Tone',
   formatSkinToneLabel = defaultFormatSkinToneLabel,
   closeSkinTonePickerLabel = 'Close skin tone picker',
   dialogLabel = 'Emoji picker',
@@ -269,66 +269,76 @@ export default function MobileEmojiPicker({
       className={className}
     >
       <div className={styles['mobile-emoji-picker']}>
-        <div className={styles['mobile-emoji-picker__header']}>
-          {showSkinTonePicker ? (
-            <div
-              id={skinTonePickerId}
-              className={styles['mobile-emoji-picker__skin-tone-row']}
-              role="group"
-              aria-label={
-                typeof skinToneLabel === 'string' ? skinToneLabel : 'Skin tone'
-              }
-            >
-              <span className={styles['mobile-emoji-picker__skin-tone-label']}>
-                {skinToneLabel}
-              </span>
-              <div className={styles['mobile-emoji-picker__skin-tone-options']}>
-                {SKIN_TONES.map((tone, index) => (
-                  <EmojiButton
-                    key={tone}
-                    emoji={tone}
-                    size="medium"
-                    padding="compact"
-                    toggled={skinToneIndex === index}
-                    aria-label={formatSkinToneLabel(index)}
-                    onClick={() => {
-                      setSkinToneIndex(index);
-                      setShowSkinTonePicker(false);
-                    }}
-                  />
-                ))}
-              </div>
-              <IconButton
-                icon={<Icon glyph={<CloseIcon />} />}
-                size="small"
-                aria-label={closeSkinTonePickerLabel}
-                onClick={() => setShowSkinTonePicker(false)}
-              />
-            </div>
-          ) : (
-            <div className={styles['mobile-emoji-picker__search-row']}>
-              <SearchInput
-                placeholder={searchPlaceholder}
+        <div
+          className={[
+            styles['mobile-emoji-picker__header'],
+            showSkinTonePicker
+              ? styles['mobile-emoji-picker__header--skin-tone']
+              : '',
+          ]
+            .filter(Boolean)
+            .join(' ')}
+        >
+          <div
+            className={styles['mobile-emoji-picker__search-row']}
+            inert={showSkinTonePicker}
+          >
+            <SearchInput
+              placeholder={searchPlaceholder}
+              size="large"
+              className={styles['mobile-emoji-picker__search-input']}
+              value={query}
+              onChange={(e) => handleQueryChange(e.target.value)}
+              onClear={() => handleQueryChange('')}
+              clearLabel={searchClearLabel}
+            />
+            {!query && (
+              <EmojiButton
+                emoji={SKIN_TONES[skinToneIndex]}
                 size="large"
-                className={styles['mobile-emoji-picker__search-input']}
-                value={query}
-                onChange={(e) => handleQueryChange(e.target.value)}
-                onClear={() => handleQueryChange('')}
-                clearLabel={searchClearLabel}
+                className={styles['mobile-emoji-picker__emoji-btn']}
+                aria-label={skinToneButtonLabel}
+                aria-expanded={showSkinTonePicker}
+                aria-controls={skinTonePickerId}
+                onClick={() => setShowSkinTonePicker(true)}
               />
-              {!query && (
+            )}
+          </div>
+          <div
+            id={skinTonePickerId}
+            className={styles['mobile-emoji-picker__skin-tone-row']}
+            role="group"
+            inert={!showSkinTonePicker}
+            aria-label={
+              typeof skinToneLabel === 'string' ? skinToneLabel : 'Skin tone'
+            }
+          >
+            <span className={styles['mobile-emoji-picker__skin-tone-label']}>
+              {skinToneLabel}
+            </span>
+            <div className={styles['mobile-emoji-picker__skin-tone-options']}>
+              {SKIN_TONES.map((tone, index) => (
                 <EmojiButton
-                  emoji={SKIN_TONES[skinToneIndex]}
+                  key={tone}
+                  emoji={tone}
                   size="large"
                   className={styles['mobile-emoji-picker__emoji-btn']}
-                  aria-label={skinToneButtonLabel}
-                  aria-expanded={showSkinTonePicker}
-                  aria-controls={skinTonePickerId}
-                  onClick={() => setShowSkinTonePicker(true)}
+                  toggled={skinToneIndex === index}
+                  aria-label={formatSkinToneLabel(index)}
+                  onClick={() => {
+                    setSkinToneIndex(index);
+                    setShowSkinTonePicker(false);
+                  }}
                 />
-              )}
+              ))}
             </div>
-          )}
+            <IconButton
+              icon={<Icon glyph={<CloseIcon />} />}
+              size="small"
+              aria-label={closeSkinTonePickerLabel}
+              onClick={() => setShowSkinTonePicker(false)}
+            />
+          </div>
         </div>
 
         <div ref={scrollRef} className={styles['mobile-emoji-picker__scroll']}>
