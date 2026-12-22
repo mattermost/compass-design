@@ -96,9 +96,33 @@ The location picks the keycap's colours for the surface it sits on.
 
 <Divider />
 
+## On colored surfaces
+
+A keycap usually sits on whatever surface its row or tooltip is on. Instead of
+passing a location to every tag, a surface can theme all the shortcut tags
+inside it. This is how Menu Item renders shortcuts as plain text in its
+trailing slot and steps the text up on hover.
+
+<Divider />
+
 ## Implementation
 
 For every size and location side by side, see the
 [Shortcut Tag specimen page](/components/shortcut-tag/specimen). Use
 `ShortcutTag` for one key and `ShortcutTagGroup` for a whole shortcut. Both
 forward refs and pass standard HTML attributes through to the rendered element.
+
+Two custom properties theme the tags inside a surface. Without them, the
+`location` defaults apply:
+
+| Property               | Default                       |
+| ---------------------- | ----------------------------- |
+| `--shortcut-tag-bg`    | Set by `location` (fill)      |
+| `--shortcut-tag-color` | Set by `location` (key label) |
+
+```css
+.menu-row {
+  --shortcut-tag-bg: transparent;
+  --shortcut-tag-color: rgba(var(--center-channel-color-rgb), 0.75);
+}
+```
