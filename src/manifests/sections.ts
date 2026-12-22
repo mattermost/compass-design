@@ -158,7 +158,9 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
       slugs: [
         'mobile-channel-sidebar-item',
         'mobile-menu-item',
+        'mobile-nav-stack',
         'mobile-search-field',
+        'mobile-time-picker',
       ],
     },
     {
@@ -168,6 +170,9 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'menu-group-heading',
         'menu-item',
         'right-sidebar-header',
+        'settings-section',
+        'settings-sidebar',
+        'user-settings-modal',
       ],
     },
     {
@@ -204,6 +209,7 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'mobile-message',
         'mobile-message-input',
         'mobile-bottom-sheet',
+        'mobile-emoji-picker',
       ],
     },
     {

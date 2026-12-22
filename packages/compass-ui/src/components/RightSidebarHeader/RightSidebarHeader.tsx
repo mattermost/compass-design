@@ -112,12 +112,7 @@ export default function RightSidebarHeader({
           <span className={styles['right-sidebar-header__title']}>{title}</span>
           {tag && (
             <span className={styles['right-sidebar-header__tag']}>
-              <Tag
-                label={tag}
-                type={tagType}
-                size="x-small"
-                casing="all-caps"
-              />
+              <Tag label={tag} type={tagType} size="small" casing="all-caps" />
             </span>
           )}
         </div>

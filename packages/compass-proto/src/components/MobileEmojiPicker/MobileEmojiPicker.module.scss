@@ -1,0 +1,163 @@
+.mobile-emoji-picker {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 350px;
+  max-height: 75vh;
+  margin: calc(-1 * var(--spacing-xs)) 0;
+  overflow: hidden;
+
+  &__header {
+    position: relative;
+    flex-shrink: 0;
+    height: 68px;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
+    box-sizing: border-box;
+  }
+
+  // Both rows stay mounted side by side and slide together.
+  &__search-row,
+  &__skin-tone-row {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: 0 var(--spacing-m) 0 calc(var(--spacing-xs) + var(--spacing-xxs));
+    box-sizing: border-box;
+    transition: transform var(--duration-moderate) var(--ease-transition);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__skin-tone-row {
+    transform: translateX(100%);
+  }
+
+  &__header--skin-tone &__search-row {
+    transform: translateX(-100%);
+  }
+
+  &__header--skin-tone &__skin-tone-row {
+    transform: none;
+  }
+
+  &__search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    // Filled variant from the design; compass-ui only ships a bordered field.
+    // The extra ancestor outranks SearchInput's own size modifier.
+    .mobile-emoji-picker__search-row & > div {
+      min-height: 40px;
+      background-color: rgba(var(--center-channel-color-rgb), 0.08);
+      border-radius: var(--radius-m);
+
+      &:not(:focus-within) {
+        box-shadow: none;
+      }
+
+      > div {
+        gap: var(--spacing-xs);
+        padding: var(--spacing-xs) var(--spacing-l);
+      }
+    }
+  }
+
+  &__skin-tone-label {
+    flex-shrink: 0;
+    width: min-content;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-75);
+    color: var(--center-channel-color);
+  }
+
+  &__skin-tone-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1 1 auto;
+    min-width: 0;
+
+    // Six 48px cells don't fit beside the label, so they narrow to share the row.
+    .mobile-emoji-picker__emoji-btn {
+      flex: 0 1 48px;
+      min-width: 0;
+      padding-inline: 0;
+    }
+  }
+
+  &__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-m) 0;
+    box-sizing: border-box;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+
+    .mobile-emoji-picker__heading {
+      box-sizing: border-box;
+      padding-inline: calc(var(--spacing-m) + var(--spacing-xxs));
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 48px);
+    justify-content: space-between;
+    padding-inline: var(--spacing-m);
+  }
+
+  &__emoji-btn {
+    flex-shrink: 0;
+
+    // EmojiButton tops out at a 28px emoji; the design uses 32px.
+    [role='img'] {
+      width: var(--icon-size-32);
+      height: var(--icon-size-32);
+      font-size: var(--icon-size-32);
+    }
+  }
+
+  &__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    padding: var(--spacing-xl);
+    box-sizing: border-box;
+  }
+
+  &__categories {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    padding: var(--spacing-s) var(--spacing-m) 0;
+    border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.08);
+    background-color: var(--center-channel-bg);
+    box-sizing: border-box;
+  }
+}

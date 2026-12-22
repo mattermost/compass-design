@@ -173,7 +173,7 @@ const Message = forwardRef<HTMLDivElement, MessageProps>(function Message(
                           (priority === 'urgent' ? 'Urgent' : 'Important')
                         }
                         type={priority === 'urgent' ? 'danger' : 'info'}
-                        size="x-small"
+                        size="small"
                         casing="all-caps"
                       />
                     </>

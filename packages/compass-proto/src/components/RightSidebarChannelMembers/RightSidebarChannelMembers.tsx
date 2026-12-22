@@ -191,7 +191,7 @@ export default function RightSidebarChannelMembers({
                     trailingElement={Boolean(member.tag)}
                     trailingVisual={
                       member.tag ? (
-                        <Tag label={member.tag} size="x-small" />
+                        <Tag label={member.tag} size="small" />
                       ) : undefined
                     }
                     onClick={
