@@ -159,6 +159,17 @@ export default function MobileEmojiPicker({
   const toneRowRef = useRef<HTMLDivElement>(null);
   const prevShowSkinTonePickerRef = useRef(showSkinTonePicker);
 
+  // Ref callbacks initialize `inert` on mount (rows only mount once the sheet
+  // opens, when the sync effect below may not re-run); the effect keeps it in sync.
+  const setSearchRowRef = (el: HTMLDivElement | null) => {
+    searchRowRef.current = el;
+    if (el) el.inert = showSkinTonePicker;
+  };
+  const setToneRowRef = (el: HTMLDivElement | null) => {
+    toneRowRef.current = el;
+    if (el) el.inert = !showSkinTonePicker;
+  };
+
   // React 18 (supported peer) drops boolean `inert`, so set the DOM property directly.
   useEffect(() => {
     if (searchRowRef.current) {
@@ -312,7 +323,7 @@ export default function MobileEmojiPicker({
             .join(' ')}
         >
           <div
-            ref={searchRowRef}
+            ref={setSearchRowRef}
             className={styles['mobile-emoji-picker__search-row']}
           >
             <SearchInput
@@ -337,7 +348,7 @@ export default function MobileEmojiPicker({
             )}
           </div>
           <div
-            ref={toneRowRef}
+            ref={setToneRowRef}
             id={skinTonePickerId}
             className={styles['mobile-emoji-picker__skin-tone-row']}
             role="group"

@@ -135,6 +135,22 @@ describe('MobileEmojiPicker', () => {
     );
   });
 
+  it('inerts the hidden tone row when opened after mounting closed', () => {
+    const { container, rerender } = render(<MobileEmojiPicker open={false} />);
+    rerender(<MobileEmojiPicker open />);
+
+    const isInert = (selector: string) => {
+      let el: HTMLElement | null = container.querySelector(selector);
+      while (el) {
+        if (el.inert) return true;
+        el = el.parentElement;
+      }
+      return false;
+    };
+    expect(isInert('input[placeholder="Search"]')).toBe(false);
+    expect(isInert('button[aria-label="Close skin tone picker"]')).toBe(true);
+  });
+
   it('renders an icon in the skin tone picker close button', () => {
     const { container } = render(<MobileEmojiPicker open />);
     click(
