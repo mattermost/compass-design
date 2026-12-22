@@ -17,7 +17,7 @@ export default function MobileEmojiPickerSpecimen() {
         )}
       </div>
 
-      <DeviceFrame>
+      <DeviceFrame insetContent={false} statusBarStyle="dark">
         <div
           style={{
             position: 'relative',
