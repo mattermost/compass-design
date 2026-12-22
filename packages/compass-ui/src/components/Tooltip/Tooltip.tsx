@@ -87,7 +87,6 @@ export default function Tooltip({
           <div className={styles['tooltip__shortcuts']}>
             <ShortcutTagGroup
               labels={shortcutKeys.map((key) => key.label)}
-              location="tooltips"
               size="small"
             />
           </div>

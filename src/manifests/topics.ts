@@ -556,6 +556,16 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/image-preview/image-preview.specimen'),
   },
   {
+    slug: 'shortcut-tag',
+    name: 'Shortcut Tag',
+    category: 'components',
+    status: 'stable',
+    guidelinePage: () =>
+      import('@/guidelines/components/shortcut-tag/shortcut-tag.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/shortcut-tag/shortcut-tag.specimen'),
+  },
+  {
     slug: 'tag',
     name: 'Tag',
     category: 'components',
