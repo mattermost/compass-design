@@ -7,6 +7,14 @@
   padding: var(--spacing-xxxxl) var(--spacing-xxxl);
   max-width: 960px;
   margin: 0 auto;
+
+  &__specimen-heading {
+    margin: 0 0 var(--spacing-xxl);
+  }
+
+  &__specimen-paragraph {
+    margin: 0;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -105,14 +113,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xl);
-}
-
-.components__specimen-heading {
-  margin: 0 0 var(--spacing-xxl);
-}
-
-.components__specimen-paragraph {
-  margin: 0;
 }
 
 .components__button-variant-grid {
