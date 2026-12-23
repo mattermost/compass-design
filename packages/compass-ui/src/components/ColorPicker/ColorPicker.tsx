@@ -22,6 +22,7 @@ import { useAnchoredPopupPortal } from '@/hooks/useAnchoredPopupPortal';
 import { useOutsideClose } from '@/hooks/useOutsideClose';
 import { usePopoverTransition } from '@/hooks/usePopoverTransition';
 import { mergeClassNames } from '@/utils/props';
+import type { BuiltInButtonProps } from '@/utils/props';
 import { toKebab } from '@/utils/string';
 import { hexToHsv, hsvToHex, normalizeHex } from './colorUtils';
 import type { Hsv } from './colorUtils';
@@ -98,6 +99,8 @@ export interface ColorPickerProps extends Omit<
   hueLabel?: string;
   /** Accessible name of the preset swatch group. Default: "Preset colors". */
   presetsLabel?: string;
+  /** Extra attributes for the swatch button that opens the picker (e.g. `data-testid`). Its `aria-label`, `aria-expanded` and open behavior win; `onClick` runs first. */
+  triggerButtonProps?: BuiltInButtonProps;
   /** Portal mount node for the popover. Default: `document.body`. */
   portalContainer?: HTMLElement | null;
   /** z-index of the popover. */
@@ -144,6 +147,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       areaLabel = 'Saturation and brightness',
       hueLabel = 'Hue',
       presetsLabel = 'Preset colors',
+      triggerButtonProps,
       portalContainer,
       zIndex,
       className,
@@ -211,6 +215,22 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     }, []);
 
     useOutsideClose(rootRef, isOpen, () => close(false), portalRef);
+
+    // A popover left open must not keep editing a field that just became disabled.
+    useEffect(() => {
+      if (disabled) setIsOpen(false);
+    }, [disabled]);
+
+    // Escape inside the popover or on the field is handled here, in React, so it
+    // runs before a host Modal's dialog-root handler (events bubble through the
+    // portal) and keeps the Modal open.
+    const onEscape = (e: KeyboardEvent<HTMLElement>) => {
+      if (isOpen && e.key === 'Escape' && !e.defaultPrevented) {
+        e.preventDefault();
+        e.stopPropagation();
+        close(true);
+      }
+    };
 
     useEffect(() => {
       if (!isOpen) return;
@@ -287,6 +307,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     const showSliders = modes.includes('sliders');
     const showSwatches = modes.includes('swatches') && presets.length > 0;
     const showHue = showArea || showSliders;
+    const hasPanelContent = showHue || showSwatches;
     const sliderStyle = (kind: 'sat' | 'bri'): CSSProperties =>
       ({
         '--color-picker-from':
@@ -338,7 +359,9 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                   checked={checked}
                   disabled={disabled || option.disabled}
                   aria-label={option.label}
-                  onChange={() => commit(option.value)}
+                  onChange={() =>
+                    commit(normalizeHex(option.value) ?? option.value)
+                  }
                 />
                 <span
                   className={styles['color-picker__radio-chip']}
@@ -386,19 +409,28 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
           messageTone={hexError ? 'error' : messageTone}
           leadingIcon={
             <button
-              ref={triggerRef}
               type="button"
+              {...triggerButtonProps}
+              ref={triggerRef}
               className={mergeClassNames(
                 styles['color-picker__trigger'],
                 normalized == null && styles['color-picker__trigger--empty'],
+                triggerButtonProps?.className,
               )}
               style={swatchStyle}
               disabled={disabled}
               aria-label={triggerLabel}
-              aria-haspopup="dialog"
+              aria-haspopup={hasPanelContent ? 'dialog' : undefined}
               aria-expanded={isOpen}
               aria-controls={mounted ? panelId : undefined}
-              onClick={() => setIsOpen((o) => !o)}
+              onKeyDown={(e) => {
+                triggerButtonProps?.onKeyDown?.(e);
+                onEscape(e);
+              }}
+              onClick={(e) => {
+                triggerButtonProps?.onClick?.(e);
+                if (hasPanelContent) setIsOpen((o) => !o);
+              }}
             />
           }
           onChange={(e) => {
@@ -431,11 +463,13 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             }
           }}
           onKeyDown={(e) => {
+            onEscape(e);
             if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
           }}
         />
         {mounted &&
           renderPortal(
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- WAI-ARIA dialog pattern: Escape closes the popover
             <div
               ref={portalRef}
               id={panelId}
@@ -448,6 +482,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                 visible && styles['color-picker__panel--visible'],
               )}
               style={panelStyle}
+              onKeyDown={onEscape}
             >
               {showArea && (
                 <div

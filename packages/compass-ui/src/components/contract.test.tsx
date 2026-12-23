@@ -220,6 +220,15 @@ const BUTTON_CASES: Record<
       </TourPoint>
     ),
   },
+  'ColorPicker triggerButtonProps': {
+    label: 'Choose color',
+    render: (p, on) => (
+      <ColorPicker
+        aria-label="Color"
+        triggerButtonProps={{ ...p, onClick: on }}
+      />
+    ),
+  },
   'PopoverNotice closeButtonProps': {
     label: 'Close',
     render: (p, on) => (

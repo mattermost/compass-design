@@ -167,6 +167,55 @@ describe('ColorPicker controlled value', () => {
   });
 });
 
+describe('ColorPicker review fixes', () => {
+  it('does not let Escape reach a parent keydown handler while open', () => {
+    const parent = vi.fn();
+    render(
+      // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+      <div onKeyDown={parent}>
+        <ColorPicker />
+      </div>,
+    );
+    open();
+    keyDown(getByRole('slider', 'Saturation and brightness'), 'Escape');
+    expect(parent).not.toHaveBeenCalled();
+    expect(
+      getByRole('button', 'Choose color').getAttribute('aria-expanded'),
+    ).toBe('false');
+  });
+
+  it('does not open an empty popover', () => {
+    render(<ColorPicker modes={['swatches']} colors={[]} />);
+    open();
+    expect(queryAllByRole('dialog')).toHaveLength(0);
+  });
+
+  it('closes the popover when disabled turns on', () => {
+    const { rerender } = render(<ColorPicker />);
+    open();
+    rerender(<ColorPicker disabled />);
+    expect(
+      (getByRole('button', 'Choose color') as HTMLButtonElement).getAttribute(
+        'aria-expanded',
+      ),
+    ).toBe('false');
+  });
+
+  it('normalizes the swatch-picker onChange value', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <ColorPicker
+        variant="swatch-picker"
+        aria-label="C"
+        colors={[{ value: '#abc', label: 'Teal' }]}
+        onChange={onChange}
+      />,
+    );
+    click(container.querySelector('input[type="radio"]')!);
+    expect(onChange).toHaveBeenCalledWith('#AABBCC');
+  });
+});
+
 describe('ColorPicker modes', () => {
   const ranges = () => document.querySelectorAll('input[type="range"]');
   const hasArea = () => queryAllByRole('slider', 'Saturation and brightness');
