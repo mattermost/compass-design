@@ -68,8 +68,8 @@ export function ParticipantListItem({
         {isYou && (
           <span className={styles['participants-panel__you']}>(you)</span>
         )}
-        {host && <Tag label="HOST" size="x-small" casing="all-caps" />}
-        {external && <Tag label="EXTERNAL" size="x-small" casing="all-caps" />}
+        {host && <Tag label="HOST" size="small" casing="all-caps" />}
+        {external && <Tag label="EXTERNAL" size="small" casing="all-caps" />}
       </div>
 
       <div className={styles['participants-panel__item-actions']}>

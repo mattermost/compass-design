@@ -18,8 +18,8 @@
     border-radius: var(--radius-pill);
   }
 
-  // Fallback — initials on a deterministic colour background.
-  // Text is white at 92% opacity per Figma spec.
+  // Fallback — initials on a deterministic theme-aware colour background.
+  // Opaque white on light-theme fills, near-black on dark-theme fills.
   &__fallback {
     display: flex;
     align-items: center;
@@ -27,47 +27,91 @@
     width: 100%;
     height: 100%;
     border-radius: var(--radius-pill);
-    color: rgba(255, 255, 255, 0.92);
+    color: var(--avatar-fallback-color);
+    box-sizing: border-box;
+    // Offset Metropolis cap-height (687/1000 UPM, ascent 795, descent -205) to optically centre uppercase initials.
+    padding-top: 0.097em;
     font-family: var(--font-family-heading);
     font-weight: var(--font-weight-semibold);
     line-height: 1;
     user-select: none;
   }
 
-  // Eight Fallback colour modifiers — match Figma's Color enum on User Avatar.
-  &__fallback--red {
-    background-color: var(--color-red-500);
+  // Twelve fallback palette colour modifiers.
+  &__fallback--teal {
+    background-color: var(--avatar-fallback-teal);
   }
-  &__fallback--purple {
-    background-color: var(--color-purple-500);
+  &__fallback--lagoon {
+    background-color: var(--avatar-fallback-lagoon);
+  }
+  &__fallback--jade {
+    background-color: var(--avatar-fallback-jade);
+  }
+  &__fallback--cornflower {
+    background-color: var(--avatar-fallback-cornflower);
+  }
+  &__fallback--violet {
+    background-color: var(--avatar-fallback-violet);
+  }
+  &__fallback--fuchsia {
+    background-color: var(--avatar-fallback-fuchsia);
+  }
+  &__fallback--berry {
+    background-color: var(--avatar-fallback-berry);
+  }
+  &__fallback--pink {
+    background-color: var(--avatar-fallback-pink);
+  }
+  &__fallback--caramel {
+    background-color: var(--avatar-fallback-caramel);
+  }
+  &__fallback--ochre {
+    background-color: var(--avatar-fallback-ochre);
+  }
+  &__fallback--bark {
+    background-color: var(--avatar-fallback-bark);
   }
   &__fallback--neutral {
-    background-color: var(--color-neutral-500);
+    background-color: var(--avatar-fallback-neutral);
+  }
+
+  // Legacy fallback colour modifiers mapped to the nearest safe palette token.
+  &__fallback--red {
+    background-color: var(--avatar-fallback-berry);
+  }
+  &__fallback--purple {
+    background-color: var(--avatar-fallback-violet);
   }
   &__fallback--charcoal {
-    background-color: var(--color-neutral-900);
+    background-color: var(--avatar-fallback-neutral);
   }
   &__fallback--indigo {
-    background-color: var(--color-indigo-500);
-  }
-  // Teal-500 is too light for white initials; -700 keeps them readable.
-  &__fallback--teal {
-    background-color: var(--color-teal-700);
+    background-color: var(--avatar-fallback-violet);
   }
   &__fallback--blue {
-    background-color: var(--color-blue-500);
+    background-color: var(--avatar-fallback-cornflower);
   }
   &__fallback--cyan {
-    background-color: var(--color-cyan-500);
+    background-color: var(--avatar-fallback-teal);
   }
   &__fallback--yellow {
-    background-color: var(--color-yellow-500);
+    background-color: var(--avatar-fallback-ochre);
   }
   &__fallback--green {
-    background-color: var(--color-green-500);
+    background-color: var(--avatar-fallback-jade);
   }
   &__fallback--orange {
-    background-color: var(--color-orange-500);
+    background-color: var(--avatar-fallback-caramel);
+  }
+
+  // Ring that separates the badge from the avatar. StatusBadge's glyph fills its box (it renders
+  // an Icon), so the badge background no longer leaves a ring; draw one outside the badge box in
+  // the surface colour (same property the badge background follows).
+  // The ring is 2px by default, 1.5px on 48–72px avatars and 1px on avatars up to 40px, where
+  // 2px would dominate the badge.
+  &__badge {
+    box-shadow: 0 0 0 var(--user-avatar-status-ring, var(--spacing-xxxxs))
+      var(--status-badge-bg, var(--center-channel-bg));
   }
 
   // Status badge slot (positions StatusBadge component at bottom-right)
@@ -87,16 +131,36 @@
   // the Figma spec (e.g. 22.4px at 48px, 14.93px at 32px).
   // ---------------------------------------------------------------------------
   $sizes: 12, 16, 20, 24, 28, 32, 36, 40, 48, 50, 56, 64, 72, 80, 96, 120, 128;
-  // Sizes that use the Medium status badge; keep in sync with
+  // Sizes that use the Medium status badge (80–120px); keep in sync with
   // USER_AVATAR_TO_BADGE_SIZE in UserAvatar.tsx.
-  $medium-badge-min: 56;
-  $medium-badge-max: 80;
+  $medium-badge-min: 80;
+  $medium-badge-max: 120;
+  // Sizes that use the XX-Small status badge (20–28px) and the X-Small badge (32–40px); keep in
+  // sync with USER_AVATAR_TO_BADGE_SIZE in UserAvatar.tsx.
+  $xx-small-badge-max: 28;
+  // Avatars under this size (12, 16) show no status badge; see USER_AVATAR_TO_BADGE_SIZE.
+  $status-badge-min: 20;
+  $x-small-badge-max: 40;
+  // Avatars up to this size get the 1px status ring; 48–72px get a 1.5px ring; larger ones keep
+  // the 2px default.
+  $thin-ring-max: 40;
+  $mid-ring-min: 48;
+  $mid-ring-max: 72;
   // Per-size right/bottom offsets (px) for the larger avatars.
+  // Badge offsets. 48 and 50px put the 16px small box flush with the avatar corner (0). The larger
+  // sizes keep their centre where the previous badge had it: 56–72px (was a 20px medium box at 0,
+  // so the 16px small box sits at 2), 96px (large at 0), 120px (large at 3) and 128px (x-large at
+  // 2).
   $status-offsets: (
+    48: 0,
+    50: 0,
+    56: 2,
+    64: 2,
+    72: 2,
     80: 1,
-    96: 0,
-    120: 3,
-    128: 2,
+    96: 4,
+    120: 7,
+    128: 4,
   );
 
   @each $size in $sizes {
@@ -109,7 +173,7 @@
         font-size: #{$size * 0.467}px;
       }
 
-      // Badge box is locked to the avatar size. 56–80px use the Medium badge,
+      // Badge box is locked to the avatar size. 80–120px use the Medium badge,
       // whose 24px box leaves a 2px ring; drop it so the box is the 20px glyph.
       // Scoped to the avatar; standalone StatusBadge is unchanged.
       @if $size >= $medium-badge-min and $size <= $medium-badge-max {
@@ -119,14 +183,31 @@
         }
       }
 
+      // XX-Small badges (20–28px avatars) have a 12px box around a 10px glyph, which leaves a
+      // 1px margin of badge background; drop it so the box is the 10px glyph and the ring below
+      // is the only separator.
+      @if $size >= $status-badge-min and $size <= $xx-small-badge-max {
+        .user-avatar__status .user-avatar__badge {
+          width: var(--icon-size-10);
+          height: var(--icon-size-10);
+        }
+      }
+
+      @if $size <= $thin-ring-max {
+        --user-avatar-status-ring: 1px;
+      } @else if $size >= $mid-ring-min and $size <= $mid-ring-max {
+        --user-avatar-status-ring: 1.5px;
+      }
+
       .user-avatar__status {
         @if map.has-key($status-offsets, $size) {
           // Inset from the avatar corner, nudged up/left of the default.
           right: #{map.get($status-offsets, $size)}px;
           bottom: #{map.get($status-offsets, $size)}px;
-        } @else if $size <= 28 {
-          right: -1px;
-          bottom: -1px;
+        } @else if $size <= $x-small-badge-max {
+          // XX-Small (10px box) and X-Small (12px box) badges sit flush with the avatar corner.
+          right: 0;
+          bottom: 0;
         } @else if $size >= $medium-badge-min and $size <= $medium-badge-max {
           // 20px box (was 24px at -2px): 0 keeps the badge centre in place.
           right: 0;

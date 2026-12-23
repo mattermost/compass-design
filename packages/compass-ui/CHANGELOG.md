@@ -10,6 +10,124 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 - **`ColorPicker` component ([#242](https://github.com/mattermost/compass-design/issues/242)):** pick a color from a swatch palette, with an optional hex field (`showHexInput`) for custom colors. Swatches are native radios in a `radiogroup` (Arrow-key navigation); each has an accessible name, the selected one shows a check drawn in white or dark by WCAG contrast. Props: `colors` (`{ value, label, disabled? }`, default `COLOR_PICKER_DEFAULT_COLORS`), `value` / `defaultValue` / `onChange(hex)`, `size` (`small` | `medium` | `large`), `disabled`, `hexInputLabel` and `invalidHexMessage` (`ReactNode`, English defaults), `name`. Ref goes to the group root. New component, so no existing markup changes. Exported from `@mattermost/compass-ui/components/color-picker`.
 
+## [0.1.0-alpha.39] - 2026-12-23
+
+### Added
+
+- **`ShortcutTag` and `ShortcutTagGroup` `location="inverted"`, `ref` forwarding, and HTML attribute pass-through:** added the `'inverted'` location variant (solid `--center-channel-color` background with `--center-channel-bg` text for high-contrast keycaps such as shortcut modals), `forwardRef` to the `<kbd>` / `<span>` root, and `HTMLAttributes` (`...rest`) pass-through. Default markup is unchanged.
+- **`Tag` `danger-dim` type, `ref` forwarding, and label truncation:** added `'danger-dim'` to `TagType` (tinted danger surface using `--error-text-color-rgb` / `--error-text` with `--color-danger-rgb` / `--color-danger` fallbacks); wrapped `Tag` with `forwardRef<HTMLSpanElement, TagProps>` so tooltip hosts and DOM refs attach to the root `<span>`; added ellipsis truncation (`min-width: 0; overflow: hidden; text-overflow: ellipsis;`) to `.tag__label`.
+- **`TypingIndicator` ([#265](https://github.com/mattermost/compass-design/issues/265)):** new presentational primitive, three dots in a rising wave (matching the agent thinking indicator) at 64% opacity, with a `size` prop (`'small'` or `'medium'`, default `'medium'`), an `appearance` prop (`'default'` or `'inverted'`, default `'default'`), an optional visible `label` (e.g. "Alice is typing") and a `typingLabel` screen-reader fallback (default "Typing"), exported from the root barrel and `@mattermost/compass-ui/components/typing-indicator`. Renders `role="status"`, passes root attributes through, and stops animating under `prefers-reduced-motion`. Passing `aria-hidden` drops `role="status"` and the hidden `typingLabel` for indicators whose parent already announces the state. The host decides who is typing and when to show it. No existing markup changes.
+- **`SegmentedControl` `appearance="inverted"`, icon-only square segments, and `renderOption`:** `SegmentedControl` now accepts `appearance="inverted"` for dark chrome surfaces (using `--sidebar-text` tokens), optional `label` + `'aria-label'` on `SegmentedControlOption` for square icon-only segments (24×24px with 16px icons at `small`, 28×28px with 20px icons at `medium`), and `renderOption` to wrap each rendered segment `<button>` (for example with a host tooltip such as `WithTooltip`) while preserving ARIA roles, roving `tabIndex`, keyboard navigation, and indicator measurement. Default markup is unchanged.
+- **`IconButton` `menu` variant ([#467](https://github.com/mattermost/compass-design/issues/467)):** optional `menu` boolean prop (default `false`) renders a trailing down chevron sized to match `SplitIconButton` (`12px` for `x-small`, `16px` for `small` / `medium` / `large`), widens the button while preserving height, and defaults `aria-haspopup` to `'menu'`. Default markup is unchanged when `menu` is omitted.
+- **`ShortcutTag` theming custom properties (`--shortcut-tag-bg`, `--shortcut-tag-color`):** a surface can set these to theme every `ShortcutTag` / `ShortcutTagGroup` inside it; when unset, the `location` defaults apply. `MenuItem` and `Tooltip` now use them for their shortcuts instead of overriding `kbd` styles or passing `location="tooltips"`. Default markup and appearance are unchanged.
+- **Avatar fallback palette tokens (`--avatar-fallback-teal`, `--avatar-fallback-lagoon`, `--avatar-fallback-jade`, `--avatar-fallback-cornflower`, `--avatar-fallback-violet`, `--avatar-fallback-fuchsia`, `--avatar-fallback-berry`, `--avatar-fallback-pink`, `--avatar-fallback-caramel`, `--avatar-fallback-ochre`, `--avatar-fallback-bark`, `--avatar-fallback-neutral`, `--avatar-fallback-color`):** theme-aware palette tokens (light defaults in `tokens.scss`, light/dark theme overrides in `themes.scss`) with widened lightness variety across twelve hues, OKLab ΔE `≥ 10` from all six US classification markings, and pairwise CVD separation across normal, deuteranopia, and tritanopia vision. Under protanopia, `cornflower` and `pink` are a documented exception (OKLab ΔE 5.99, below the 7.25 target).
+- **`USER_AVATAR_FALLBACK_COLORS` export:** ordered list of the twelve fallback palette token keys.
+- **`SplitButton` and `SplitIconButton` `disableTriggerWhileLoading` ([#454](https://github.com/mattermost/compass-design/issues/454)):** optional boolean (default `false`) to opt into disabling `SplitButtonTrigger` while the primary segment is loading. Default markup is unchanged.
+
+### Changed
+
+- **Breaking: `ShortcutTag` and `ShortcutTagGroup` no longer accept `size="large"`:** the `'large'` size is removed from `ShortcutTagSize` (and its `--size-large` style). It had no consumers; use `'medium'` instead. Default markup (`size="small"`) is unchanged.
+- **`ShortcutTag` `tooltips` location text contrast:** the key text is now 75% `--neutral-0` (was 72%) to meet the text opacity floor, and `Tooltip` shortcuts match. Fill and markup are unchanged.
+- **`ShortcutTag` `label` and `ShortcutTagGroup` `labels`:** widened from `string` / `string[]` to `ReactNode` / `ReactNode[]` so translated nodes (such as `<FormattedMessage />`) can be passed directly. Default markup is unchanged.
+- **`Tag` size scale (`TagSize`, breaking):** renamed `'x-small'` → `'small'` (new default: 18px height, 10px text, `'10'` icon slot) and `'small'` → `'medium'` (22px height, 12px text, `'12'` icon slot) to match compact `Chip` heights. Existing `size="x-small"` callers must migrate to `size="small"` (or omit `size`), and `size="small"` callers wanting the larger size must migrate to `size="medium"`. Default markup changes in the size modifier class (`tag--size-small`).
+- **`UserAvatar` fallback colours and initials:** deterministic name hashing now selects from the twelve fallback palette tokens (`teal`, `lagoon`, `jade`, `cornflower`, `violet`, `fuchsia`, `berry`, `pink`, `caramel`, `ochre`, `bark`, `neutral`) with opaque `--avatar-fallback-color` initials (`#ffffff` on light fills, `#090a0b` on dark fills) instead of `rgba(255, 255, 255, 0.92)`. Legacy `fallbackColor` values (`red`, `purple`, `charcoal`, `indigo`, `blue`, `cyan`, `yellow`, `green`, `orange`) remain accepted for backwards compatibility and map to the nearest safe palette token in CSS. Default markup changes only in the fallback colour modifier class.
+
+### Fixed
+
+- **`Dropdown` `aria-haspopup`:** the trigger now defaults to `aria-haspopup="menu"` instead of `"listbox"`, matching its guideline (a Dropdown opens a Popover Menu) and the WAI-ARIA menu button pattern, where `aria-haspopup` must match the popup's role. Default markup changes only in this attribute; a host can still override it by passing `aria-haspopup`. Put `role="menu"` on the `PopoverMenu` and give each row `menuitem`, `menuitemradio` or `menuitemcheckbox` (with `aria-checked`) as fits. To fill a form field with a value, use `Select` (a combobox with a listbox popup), not `Dropdown`.
+- **`Button`, `IconButton`, `SplitButton`, `SplitIconButton`, and `SplitButtonTrigger` loading focus and `aria-disabled` styling ([#454](https://github.com/mattermost/compass-design/issues/454)):** `loading` on `Button` and `IconButton` now uses `aria-disabled="true"`, `aria-busy="true"`, and click suppression instead of native `disabled` so keyboard focus stays on the button; only an explicit `disabled` prop sets native `disabled`. A loading primary inside `SplitButton` or `SplitIconButton` no longer disables `SplitButtonTrigger` by default (opt in via `disableTriggerWhileLoading`). `Button`, `IconButton`, and `SplitButtonTrigger` now style `[aria-disabled='true']` like `:disabled`, including hover/active guards. Default (non-loading) markup is unchanged.
+
+## [0.1.0-alpha.38] - 2026-12-14
+
+### Added
+
+- **`SplitButton`, `SplitIconButton`, and `SplitButtonTrigger` ([#445](https://github.com/mattermost/compass-design/issues/445)):** composable split-button containers (`role="group"`) and icon-only chevron menu trigger exported from `@mattermost/compass-ui/components/split-button` and the root barrel. `SplitButton` propagates `Button` variants (`emphasis` excluding `'link'`, `size`, `appearance`, `compact`, `destructive`, `disabled`) and shares surface tokens via `_button-surfaces.scss`; `SplitIconButton` propagates `IconButton` variants (`size`, `appearance`, `padding`, `destructive`, `disabled`). Both segments are focusable `<button>` elements with inset `:focus-visible` rings; `SplitButtonTrigger` sets `aria-haspopup="menu"`, `aria-expanded`, active styling via `open`, and a translatable `aria-label` (default `'More options'`). Standalone `Button` and `IconButton` default markup and visuals are unchanged.
+- **`--center-channel-color-muted` and `--opacity-75` tokens:** muted (secondary) text color, `rgba(var(--center-channel-color-rgb), var(--opacity-75))`. It measures 4.8:1 on white (WCAG AA needs 4.5:1), where the hand-written 0.56 / 0.64 / 0.72 alphas it replaces measured 3.6 to 4.4:1. Additive; hosts keep owning `--center-channel-color-rgb`. Compass components compose the same `rgba(var(--center-channel-color-rgb), var(--opacity-75))` in their own styles, so they follow a theme scoped to a subtree. The token itself resolves against the `--center-channel-color-rgb` set on `:root`; a host that uses it inside a subtree that sets the rgb on a descendant element must redeclare `--center-channel-color-muted` in that scope. The standalone theme blocks (`themes.scss`, not shipped to hosts that own their theme) redeclare it for each built-in theme.
+- **`MessageActions` `moreButtonProps` / `saveButtonProps` / `replyButtonProps`:** optional `BuiltInButtonProps` for the More actions button (all types) and the Save and Reply buttons (`center-channel` and `search-results`), so hosts can wire `onClick` or add `data-testid`. Their `aria-label` wins. Default markup is unchanged.
+- **`PinnedSavedIndicators` `pinned` / `saved`:** optional booleans (default `true`, so default markup is unchanged) to show only the Pinned or only the Saved icon and label; the `•` separator renders only when both show, and nothing renders when both are `false`. When only one shows, the default `aria-label` is that label ("Pinned" or "Saved") instead of "Pinned and Saved". The component now also spreads other `div` attributes (`data-*`, `id`, `aria-*`) onto its root.
+- **`--font-weight-extra-bold` (700):** new token for the heaviest weight. Open Sans is now served as a variable font (`@fontsource-variable/open-sans`, weight axis 300–800); consumers must register a variable Open Sans under the `Open Sans` family name to get weights between 600 and 700 (see INTEGRATION.md). `--font-family-body` is unchanged.
+- **`DateRangePicker` `clearable`, `clearLabel` and `clearButtonProps` ([#284](https://github.com/mattermost/compass-design/issues/284)):** set `clearable` to show a clear button once a date (or range) is set. It calls `onChange('')` in single mode and `onRangeChange('', '')` in range mode, and returns focus to the field. `clearLabel` (default `'Clear'`) names the button; `clearButtonProps` passes attributes to it. Off by default, so default markup is unchanged.
+
+### Changed
+
+- **`SplitButton` `compact` inline padding:** the primary segment's inline-end padding is one step smaller at `small`, `medium` and `large` (`--spacing-xs`, `--spacing-s`, `--spacing-m` in place of `--spacing-s`, `--spacing-m`, `--spacing-l`, paired with the start padding). Only `compact` groups change; default markup is unchanged.
+- **`IconButton` with a count and `CardButton` icon:** a count button's resting color is now the muted text color (75%) instead of the 64% icon color, because the count is text (4.8:1 on white instead of 3.6:1); inverted count buttons use 75% sidebar text, and a default count button steps up to 80% on its 8% hover/focus fill (about 4.4:1 at 75%). The `CardButton` icon is 64% (was 56%), the icon floor. Variant, active and hover colors are unchanged; default markup is unchanged.
+- **Muted text is darker (WCAG AA contrast):** resting secondary text in compass-ui components (labels, helper text, `Button` `dim`, `TileButton`, `Tabs`, `SegmentedControl`, `ShortcutTag`, `TeamAvatar` fallback, and others) now uses `--center-channel-color-muted` (75%) instead of 56 to 72% alpha, and a few labels on 8% tinted fills use 80%. Placeholder, icon and disabled colors are unchanged. Default markup is unchanged.
+- **Internal module split (no API change):** `SVG_SIZE_MAP`, `IconSlotContext` and `useIconSlotContext` now live in `Icon/iconSlot.ts`, `ICON_BUTTON_ICON_SIZES` in `IconButton/iconButtonSizes.ts`, and `EMOJI_BUTTON_EMOJI_SIZES` in `EmojiButton/emojiButtonSizes.ts`, so component files export only components (Fast Refresh). Every one is still exported from its component's subpath (`@mattermost/compass-ui/components/icon`, `…/icon-button`, `…/emoji-button`); only deep imports of the old files change. Default markup is unchanged.
+- **`--font-weight-bold` is now 640** (was 700), a deliberate revalue of a shipped token; nothing in compass-ui read it. 700 is now `--font-weight-extra-bold`.
+- **`MessageHeader` username and unread `ChannelSidebarItem` name:** use the bold weight (640) instead of semibold.
+
+### Fixed
+
+- **`Button` `trailingIcon` inside `SplitButton`:** a `Button` rendered as a `SplitButton` segment no longer renders `trailingIcon`, so the trailing slot can't sit beside the `SplitButtonTrigger`. `leadingIcon` is unchanged. Standalone `Button` markup is unchanged.
+- **`Chip` `onRemove` no longer nests a focusable button in the chip:** the remove control is now a presentational `span[data-chip-remove]` (still `aria-hidden`, not in the tab order) inside the chip's `role="button"`, which fixes an axe `nested-interactive` violation. The chip itself is the single control: click the icon, or press Delete, Backspace or Enter on the chip, as before. `onRemove` still receives the click event, typed `MouseEvent<HTMLButtonElement>` for compatibility, but its `currentTarget` is now the `span`, so don't read button-only members from it. A chip inside a disabled `<fieldset>` still doesn't remove, as the old button didn't. Default markup changes (`button` to `span`).
+- **`PaginationDots` hit area:** each dot's button is now 24×24px (was 20×20), the WCAG 2.2 minimum target size. The visible dot stays 6px; the row is 4px wider per dot.
+- **`IconButton` `destructive` with `active`:** a destructive button held `active` keeps the danger color with a tinted background (16%, 24% on hover) instead of falling back to the link-colored active look.
+- **`DateRangePicker` opens on the selected month ([#284](https://github.com/mattermost/compass-design/issues/284)):** the calendar now opens on the month of the selected date, or of the range start, instead of always today's month. With no value it still opens on today. No markup change.
+- **`DateRangePicker` long values and RTL spacing:** a value too long for the field now ends in an ellipsis (the value element is `display: block` instead of `flex`, so `text-overflow: ellipsis` applies; vertical centering is unchanged), and the chevron's end margin uses `margin-inline-end` so it sits on the correct side in RTL. A date or range given with a time suffix (`2031-03-15T10:00`) now highlights its day. Default markup is unchanged.
+
+## [0.1.0-alpha.37] - 2026-12-01
+
+### Fixed
+
+- **`StatusBadge` renders a real `Icon`:** the glyph is now `<Icon glyph={…} size={…} />`, as in the Figma Status Badge (an `Icon` at the badge's size), instead of a raw SVG at the box size. The glyph SVG is drawn at `SVG_SIZE_MAP[size]` (10→12, 12→14, 16→18, 20→24, 28→32, 32→36), so the visible circle matches the nominal size instead of being about 17% smaller from the compass-icons clear-space padding. Badge dimensions and props are unchanged; the inner `status-badge__glyph` span is replaced by `Icon`'s own markup, and the badge's pill clips the glyph overscan. `x-large` renders as before.
+- **`UserAvatar` status ring:** the badge gets a 2px ring (`--spacing-xxxxs`; 1.5px on 48–72px and 1px on up to 40px avatars via `--user-avatar-status-ring`) in `--status-badge-bg` (default `--center-channel-bg`) drawn outside the badge box, so it still separates from the avatar now that the `StatusBadge` glyph fills its box. Badge position and size are unchanged.
+- **`UserAvatar` status badge sizes:** avatars under 20px (`12`, `16`) never show a status badge, whatever `status` is. 20–28px use the smallest badge (`xx-small`, 10px `Icon`), 32–40px use `x-small`, 48–72px use `small`, 80–120px use `medium` and 128px uses `large`. They were `xx-small` up to 20px, `x-small` at 24–28px, `small` at 32–50px, `medium` at 56–80px, `large` at 96–120px and `x-large` at 128px. On 20–28px avatars the badge box is the 10px glyph (it was a 12px box that left a 1px margin of badge background inside the ring), the 96 and 120px avatars get the same 20px `medium` box as 80px, and badges keep their centre where the previous size had it (offsets: up to 40px flush, 48–50px flush, 56–72px 2px, 80px 1px, 96px 4px, 120px 7px, 128px 4px).
+- **`PopoverMenu` transform origin:** transition uses `transform-origin: var(--popover-transform-origin, top left)` so hosts that end-align or flip a menu can set the origin toward the trigger (e.g. `top right` / `bottom right`) on the portaled layer. Default remains `top left`.
+
+## [0.1.0-alpha.36] - 2026-11-20
+
+### Fixed
+
+- **`Dropdown` long-label truncation in flex hosts:** the standalone button now sets `overflow: hidden`, `justify-content: flex-start`, and `text-align: start` (overrides the UA button center align so a hard clip keeps the start of the label). `__trigger` is `display: flex; width: 100%`, and `__content` uses `flex: 1 1 0%`, so a host that constrains width (flex row with `min-width: 0`) can ellipsize the label from the end instead of overflowing or cutting both ends. Default markup is unchanged; hosts still must constrain the button's available width.
+
+## [0.1.0-alpha.35] - 2026-11-20
+
+### Fixed
+
+- **`usePopoverTransition` / `TourPoint` open animation from the closed dot:** `usePopoverTransition` mounts the surface during render while it is still hidden, then fades and scales it in on the next frame. The surface was being created and marked visible in the same turn, so the enter transition had no starting frame (visible when `TourPoint` opens from the closed pulsing dot). Close is unchanged. Default markup is unchanged.
+
+## [0.1.0-alpha.34] - 2026-11-20
+
+### Added
+
+- **`TourPoint` closed pulsing-dot state:** optional controlled `open` / uncontrolled `defaultOpen` (default `true`, so current auto-show callers are unchanged) and `onOpenChange`. When closed, the pulsing dot stays mounted as a clickable control (`openLabel` / `openButtonProps`) and opens the card on click. Close and Escape collapse to the dot when the host keeps the instance; mid-series `Next` / `Previous` reopen after exit on retained hosts. `showPulsingDot` controls the tip rings; the closed control always keeps the core dot.
+- **`TourPoint` `secondaryAction`:** optional Previous control for multi-step series (same exit-then-callback timing as `primaryAction`). `TourPointAction` is the shared action shape; `TourPointPrimaryAction` remains an alias. Wire `progress.onPageChange` for clickable step dots (`activePage` is 1-indexed). Pagination dots render only when `progress.pages > 1`. Uncontrolled retained hosts reopen after Previous always, and after primary only for mid-series `Next` (`activePage < pages`); `Got it` / last-step `Done` stay collapsed like close / Escape.
+
+### Fixed
+
+- **`TourPoint` title font vs host Metropolis:** the title rule is now `.tour-point__title.tour-point__title:is(h2)` (specificity 0,2,1) so Mattermost `.app__body h2` cannot override `font-family: var(--font-family-body)`. Hosts can drop the `.app__body .anchored-tour-point h2` workaround after bumping.
+- **`TourPoint` exit animation before dismiss callbacks:** close, Escape (when the event target is inside the card), and `primaryAction` / `secondaryAction` play the PopoverMenu-style scale/fade exit (`usePopoverTransition`, `--duration-quick`) and only then call their callbacks. A second dismiss while exiting is ignored. Escape is handled on the card root only (no window listener, no focus trap). Triangle and panel share a `tour-point__surface` so the arrow exits with the card; the pulsing tip stays on a fixed `tour-point__tip-pulse` at the tip origin so open/close scale does not drag it.
+- **`TourPoint` pulsing tip stays put when collapsing:** the root’s `(0,0)` is the pointer tip. Closing to the pulsing-dot control no longer shifts the tip because the open card used to size the root. Hosts should position the root at the UI anchor (tip), not the card’s top-left. Markup adds a `tour-point__anchor` wrapper around the panel.
+- **`TourPoint` card width with tip-anchored root:** panel uses `width: max-content` so copy still grows the card (the 0-wide tip root was resolving to `min-width` only).
+
+### Changed
+
+- **`TourPoint` body padding:** `var(--spacing-xxxs) var(--spacing-xl) var(--spacing-l)` (was `var(--spacing-m) var(--spacing-xl) var(--spacing-xl)`).
+- **`TourPoint` pointer overlap:** the arrow sits 1px onto the panel on every `pointerPosition` so no hairline gap shows at the card edge.
+- **`TourPoint` closed pulsing-dot hit area:** the open control is 32×32 (visual pulse remains 40×40).
+- **`TourPoint` stacking:** root uses `z-index: var(--z-popover, 1200)` so a tip-positioned card clears page chrome; hosts can still override via `style` / `className`.
+- **`TourPoint` Next / Previous focus:** after a mid-series step action’s exit, focus returns into the tip when the panel remounts for controlled `open` as well as uncontrolled retained hosts (so Escape and further keys keep working).
+- **`SuggestionList` and `useSuggestionList` moved to `@mattermost/compass-proto`:** they were added after `0.1.0-alpha.32` and never published from this package, so there is nothing to migrate. The `components/suggestion-list` subpath and root exports are not in any compass-ui release.
+
+## [0.1.0-alpha.33] - 2026-11-18
+
+### Changed
+
+- **`Dropdown` renders its own button:** the trigger no longer composes Compass `Button` (it was a quaternary medium button, so Button's padding and link-coloured hover won when that stylesheet loaded later). It is a `<button type="button">` with Dropdown's own padding, hover, active, focus and disabled styles. `--button-fg` overrides and the rule that flattened Button's label wrapper are gone. Default markup changes: Button's classes and the `button__label` span are no longer on the trigger. Props are unchanged (`size`, `padding`, `appearance`, `isOpen`, `leadingIcon`, `disabled`, and button attributes including `aria-*`).
+
+### Fixed
+
+- **Text at 72% opacity in `ThreadListItem`, `ThreadFooter` and `MessageActions`:** the `ThreadListItem` timestamp and reply count, the `ThreadFooter` last-reply text and the `MessageActions` button text were the center channel color at 64% opacity; they are 72%, the floor for text.
+- **`MessageHeader` timestamp color:** the timestamp is the center channel color at 72% opacity (it was 56%), matching the design and the text opacity floor.
+- **`MessageSeparator` reply count color:** the `reply-count` label is the center channel color at 72% opacity (it was the full center channel color), matching the design. The line is unchanged.
+- **`ThreadListItem` long channel labels and the mention badge:** a long `channelLabel` now shortens with an ellipsis instead of running into the timestamp (the row keeps a gap between the two), and the mention badge uses the small size, a 14px circle nudged into the gutter's corner, so it no longer sits against the author name. The row's layout is otherwise unchanged.
+
+### Added
+
+- **`useAnchoredPopupPortal` `side` option and virtual anchors ([#258](https://github.com/mattermost/compass-design/issues/258)):** `side` (`auto` default, `above`, `below`) opens the popup on one side and never flips it, so it stays put as the page scrolls (a suggestion list above a composer); `maxHeight` is then the room on that side. The anchor ref now accepts any object with `getBoundingClientRect` (exported type `AnchoredPopupAnchor`), so a popup can be placed against a box that is not an element, such as a character inside a textarea. `Select`, `Combobox` and `DateRangePicker` behave as before.
+- **`MessageActions` `jumpButtonProps`:** extra attributes for the Jump button in the `search-results` toolbar (typically `onClick` to open the message in its channel, or `data-testid`); `className` is merged and `aria-label` / `type` still win. Default markup is unchanged. Part of #264.
+
 ## [0.1.0-alpha.32] - 2026-11-13
 
 ### Fixed
@@ -593,7 +711,14 @@ First alpha on npm (`@alpha` dist-tag). Extracted from `mattermost-proto-playgro
 - **Peer dependencies:** `react`, `react-dom`, `@mattermost/compass-icons`, `simplebar-react` (optional meta for simplebar).
 - **Webapp integration** (webpack) validated separately; switch from `file:` to `@mattermost/compass-ui@alpha` for mergeable PRs.
 
-[Unreleased]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.32...HEAD
+[Unreleased]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.39...HEAD
+[0.1.0-alpha.39]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.38...0.1.0-alpha.39
+[0.1.0-alpha.38]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.37...0.1.0-alpha.38
+[0.1.0-alpha.37]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.36...0.1.0-alpha.37
+[0.1.0-alpha.36]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.35...0.1.0-alpha.36
+[0.1.0-alpha.35]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.34...0.1.0-alpha.35
+[0.1.0-alpha.34]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.33...0.1.0-alpha.34
+[0.1.0-alpha.33]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.32...0.1.0-alpha.33
 [0.1.0-alpha.32]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.31...0.1.0-alpha.32
 [0.1.0-alpha.31]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.30...0.1.0-alpha.31
 [0.1.0-alpha.30]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.29...0.1.0-alpha.30

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import Emoji from '@/components/Emoji/Emoji';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import { ShortcutTagGroup } from '@/components/ShortcutTag/ShortcutTag';
 import styles from './Tooltip.module.scss';
 
@@ -87,7 +87,6 @@ export default function Tooltip({
           <div className={styles['tooltip__shortcuts']}>
             <ShortcutTagGroup
               labels={shortcutKeys.map((key) => key.label)}
-              location="tooltips"
               size="small"
             />
           </div>

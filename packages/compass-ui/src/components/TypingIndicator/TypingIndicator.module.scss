@@ -1,0 +1,80 @@
+// Matches the agent thinking wave in mattermost-plugin-agents. No compass token
+// covers a looping ambient animation (--duration-* is for one-shot transitions).
+$wave-cycle: 1200ms;
+
+.typing-indicator {
+  --typing-indicator-color-rgb: var(--center-channel-color-rgb);
+  --typing-indicator-dot-size: var(--spacing-xxs);
+  --typing-indicator-gap: var(--spacing-xxxs);
+  --typing-indicator-rise: var(--spacing-xxxs);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: rgba(var(--typing-indicator-color-rgb), var(--opacity-75));
+
+  &--inverted {
+    --typing-indicator-color-rgb: var(--sidebar-text-rgb);
+  }
+
+  &--small {
+    --typing-indicator-dot-size: calc(var(--spacing-xxs) / 2);
+    --typing-indicator-gap: calc(var(--spacing-xxxs) / 2);
+    --typing-indicator-rise: calc(var(--spacing-xxxs) / 2);
+
+    .typing-indicator__label {
+      font-size: var(--font-size-75);
+      line-height: var(--line-height-75);
+    }
+  }
+
+  &__dots {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--typing-indicator-gap);
+  }
+
+  &__dot {
+    width: var(--typing-indicator-dot-size);
+    height: var(--typing-indicator-dot-size);
+    border-radius: var(--radius-pill);
+    background-color: rgba(
+      var(--typing-indicator-color-rgb),
+      var(--opacity-64)
+    );
+    animation: typing-indicator-wave $wave-cycle var(--ease-transition) infinite;
+
+    &:nth-child(2) {
+      animation-delay: calc($wave-cycle / 6);
+    }
+
+    &:nth-child(3) {
+      animation-delay: calc($wave-cycle / 3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  &--small &__label {
+    font-size: var(--font-size-75);
+    line-height: var(--line-height-75);
+  }
+
+  &__hint {
+    @include visually-hidden;
+  }
+}
+
+@keyframes typing-indicator-wave {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(calc(var(--typing-indicator-rise) * -1));
+  }
+}

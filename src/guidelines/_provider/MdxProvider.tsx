@@ -65,6 +65,7 @@ import { GlobalHeaderAnatomyStage } from '@/guidelines/_components/GlobalHeaderG
 import { ProductRailAnatomyStage } from '@/guidelines/_components/ProductRailGuidelineAnatomy';
 import { TeamSidebarAnatomyStage } from '@/guidelines/_components/TeamSidebarGuidelineAnatomy';
 import { ChannelSidebarAnatomyStage } from '@/guidelines/_components/ChannelSidebarGuidelineAnatomy';
+import { MobileChannelSidebarAnatomyStage } from '@/guidelines/_components/MobileChannelSidebarGuidelineAnatomy';
 import { AdminConsoleSidebarAnatomyStage } from '@/guidelines/_components/AdminConsoleSidebarGuidelineAnatomy';
 import { MobileNavigationBarAnatomyStage } from '@/guidelines/_components/MobileNavigationBarGuidelineAnatomy';
 import { MobileModalNavigationBarAnatomyStage } from '@/guidelines/_components/MobileModalNavigationBarGuidelineAnatomy';
@@ -72,6 +73,7 @@ import { MobileModalAnatomyStage } from '@/guidelines/_components/MobileModalGui
 import { MobileMessageInputAnatomyStage } from '@/guidelines/_components/MobileMessageInputGuidelineAnatomy';
 import { MobileMessageAnatomyStage } from '@/guidelines/_components/MobileMessageGuidelineAnatomy';
 import { MobileBottomSheetAnatomyStage } from '@/guidelines/_components/MobileBottomSheetGuidelineAnatomy';
+import { MobileEmojiPickerAnatomyStage } from '@/guidelines/_components/MobileEmojiPickerGuidelineAnatomy';
 import Num from '@/guidelines/_components/Num';
 import MdxAnchor from '@/guidelines/_components/MdxAnchor';
 import AnatomyStage from '@/guidelines/_components/AnatomyStage';
@@ -136,6 +138,7 @@ const MDX_COMPONENTS = {
   ProductRailAnatomyStage,
   TeamSidebarAnatomyStage,
   ChannelSidebarAnatomyStage,
+  MobileChannelSidebarAnatomyStage,
   AdminConsoleSidebarAnatomyStage,
   MobileNavigationBarAnatomyStage,
   MobileModalNavigationBarAnatomyStage,
@@ -143,6 +146,7 @@ const MDX_COMPONENTS = {
   MobileMessageInputAnatomyStage,
   MobileMessageAnatomyStage,
   MobileBottomSheetAnatomyStage,
+  MobileEmojiPickerAnatomyStage,
   Num,
   AnatomyStage,
   Divider,

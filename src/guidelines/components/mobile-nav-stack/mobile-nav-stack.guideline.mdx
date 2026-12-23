@@ -1,0 +1,39 @@
+import { MobileNavStack } from '@mattermost/compass-proto';
+
+The Mobile Nav Stack gives a container iOS-style push/pop navigation: the
+next screen slides in from the right while the current one shifts left, and
+going back reverses the motion. The outgoing screen stays mounted (hidden
+from assistive tech) until the slide finishes.
+
+Use it inside a `MobileModalStage` modal for drill-in settings flows
+(Settings → Availability → Working hours). The modal's own slide up/down
+stays with `MobileModalStage` — the stack only animates between screens
+inside it.
+
+<Divider />
+
+## Behavior
+
+- Pass the current screen key as `screen` and render screens with the
+  children render prop.
+- `order` lists screens in drill-in order so forward/back is inferred;
+  without it, revisiting a screen you've seen slides back, and a new screen
+  slides forward.
+- `transitionMs` matches `--duration-moderate` by default (300ms).
+  `prefers-reduced-motion` disables the slide.
+
+<Divider />
+
+## Implementation
+
+```tsx
+<MobileNavStack
+  screen={screen}
+  order={['settings', 'availability', 'schedule']}
+>
+  {(current) => screens[current]}
+</MobileNavStack>
+```
+
+For the interactive demo, see the
+[Mobile Nav Stack specimen page](/components/mobile-nav-stack/specimen).

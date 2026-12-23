@@ -58,6 +58,21 @@ const PALETTES: { label: string; base: string; shades: number[] }[] = [
   },
 ];
 
+const FALLBACK_AND_CHART_SWATCHES: { token: string; label: string }[] = [
+  { token: 'avatar-fallback-pink', label: 'Pink' },
+  { token: 'avatar-fallback-berry', label: 'Berry' },
+  { token: 'avatar-fallback-bark', label: 'Bark' },
+  { token: 'avatar-fallback-caramel', label: 'Caramel' },
+  { token: 'avatar-fallback-ochre', label: 'Ochre' },
+  { token: 'avatar-fallback-jade', label: 'Jade' },
+  { token: 'avatar-fallback-teal', label: 'Teal' },
+  { token: 'avatar-fallback-lagoon', label: 'Lagoon' },
+  { token: 'avatar-fallback-cornflower', label: 'Cornflower' },
+  { token: 'avatar-fallback-violet', label: 'Violet' },
+  { token: 'avatar-fallback-fuchsia', label: 'Fuchsia' },
+  { token: 'avatar-fallback-neutral', label: 'Neutral' },
+];
+
 export function ColorPalettesContent() {
   return (
     <>
@@ -77,6 +92,23 @@ export function ColorPalettesContent() {
           <Divider />
         </div>
       ))}
+      <div className={styles.colorSpecimen__palette}>
+        <div className={styles.colorSpecimen__paletteTitle}>
+          Fallback &amp; Chart Palette (fallbacks and chart UI only)
+        </div>
+        <SwatchGrid size="medium">
+          {FALLBACK_AND_CHART_SWATCHES.map(({ token, label }) => (
+            <Swatch
+              key={token}
+              token={token}
+              label={label}
+              size="medium"
+              showFullColorMeta
+            />
+          ))}
+        </SwatchGrid>
+        <Divider />
+      </div>
     </>
   );
 }

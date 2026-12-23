@@ -28,7 +28,7 @@
   &__value {
     font-family: var(--font-family-mono);
     font-size: var(--font-size-75);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
     text-transform: uppercase;
     letter-spacing: 0.02em;
   }
@@ -45,7 +45,7 @@
   &__rgb {
     font-family: var(--font-family-mono);
     font-size: var(--font-size-75);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
     line-height: var(--line-height-100);
   }
 
@@ -133,7 +133,7 @@
     padding: var(--spacing-xxxs) var(--spacing-xxs);
     font-family: var(--font-family-mono);
     font-size: var(--font-size-50);
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: var(--center-channel-color-muted);
     text-align: center;
   }
 
@@ -154,7 +154,7 @@
     font-family: var(--font-family-mono);
     font-size: var(--font-size-50);
     line-height: var(--line-height-50);
-    color: rgba(var(--center-channel-color-rgb), 0.72);
+    color: var(--center-channel-color-muted);
     word-break: break-all;
     max-width: 100%;
   }

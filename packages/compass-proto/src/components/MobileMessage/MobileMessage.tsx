@@ -3,6 +3,7 @@ import { ChannelInfoMsgHeader } from '@mattermost/compass-ui/components/channel-
 import { Tag } from '@mattermost/compass-ui/components/tag';
 import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
 import { PinnedSavedIndicators } from '@mattermost/compass-ui/components/pinned-saved-indicators';
+import type { PinnedSavedIndicatorsProps } from '@mattermost/compass-ui/components/pinned-saved-indicators';
 import styles from './MobileMessage.module.scss';
 
 export interface MobileMessageProps {
@@ -14,6 +15,8 @@ export interface MobileMessageProps {
   botLabel?: string;
   /** When true, Pinned + Saved row appears at the top of the message container. */
   showPinnedSavedIndicators?: boolean;
+  /** Passed to the Pinned/Saved row, e.g. `{ saved: false }` to show only "Pinned". */
+  pinnedSavedIndicatorsProps?: PinnedSavedIndicatorsProps;
   /**
    * Channel name shown in a Channel Info Message Header above the post —
    * used in Mentions / Saved lists.
@@ -50,6 +53,7 @@ export default function MobileMessage({
   isBot = false,
   botLabel = 'bot',
   showPinnedSavedIndicators = false,
+  pinnedSavedIndicatorsProps,
   channelName,
   teamName,
   onChannelClick,
@@ -77,7 +81,7 @@ export default function MobileMessage({
       )}
       {showPinnedSavedIndicators && (
         <div className={styles['mobile-message__pinned']}>
-          <PinnedSavedIndicators />
+          <PinnedSavedIndicators {...pinnedSavedIndicatorsProps} />
         </div>
       )}
       <div className={styles['mobile-message__layout']}>

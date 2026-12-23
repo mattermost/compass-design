@@ -1,0 +1,329 @@
+@use '../Button/button-surfaces' as *;
+
+// ---------------------------------------------------------------------------
+// Block
+// ---------------------------------------------------------------------------
+.split-button {
+  --button-fg-rest: inherit;
+  --button-fg-hover: var(--button-fg-rest);
+  --button-fg-active: var(--button-fg-rest);
+  --button-fg-disabled: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-40)
+  );
+  --button-bg-rest: transparent;
+  --button-bg-hover: transparent;
+  --button-bg-active: transparent;
+  --button-bg-disabled: transparent;
+  --button-border-rest: transparent;
+  --button-border-disabled: transparent;
+  --button-divider: transparent;
+  --button-divider-disabled: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-16)
+  );
+  --split-focus-ring-color: var(--focus-ring-color);
+
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+
+  // Let tooltip wrappers (e.g. WithTooltip) stretch to match the group height.
+  > span {
+    display: inline-flex;
+    align-items: stretch;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Surface variants (shared with Button)
+  // ---------------------------------------------------------------------------
+  @include button-surface-variants('split-button');
+
+  // Contrast-appropriate inset focus ring colors per surface.
+  &--emphasis-primary {
+    --split-focus-ring-color: var(--button-color);
+  }
+
+  &--emphasis-secondary {
+    --split-focus-ring-color: var(--link-color);
+
+    // Single outer border painted over segment hover/active fills (no doubled border).
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px var(--button-border-rest);
+      pointer-events: none;
+    }
+
+    &.split-button--disabled::after {
+      box-shadow: inset 0 0 0 1px var(--button-border-disabled);
+    }
+  }
+
+  &--destructive {
+    &:not(.split-button--emphasis-primary) {
+      --split-focus-ring-color: var(--error-text, var(--color-danger));
+    }
+  }
+
+  &--appearance-inverted {
+    &.split-button--emphasis-primary {
+      --split-focus-ring-color: var(--sidebar-bg);
+    }
+
+    &:not(.split-button--emphasis-primary):not(.split-button--destructive) {
+      --split-focus-ring-color: var(--sidebar-text);
+    }
+  }
+
+  &--disabled {
+    --button-divider: var(--button-divider-disabled);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Child segments (Button / asChild link / SplitButtonTrigger)
+  // Parent owns border-radius, clipping, and outer border. Each segment paints
+  // its own state fills over the page surface, so a segment whose emphasis
+  // differs from the group keeps its own fill.
+  // ---------------------------------------------------------------------------
+  :is(button, a)#{$host-reset-boost} {
+    --button-fg-disabled: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-40)
+    );
+
+    border-radius: 0;
+    box-shadow: none;
+
+    &:focus-visible {
+      outline-color: var(--split-focus-ring-color);
+      outline-offset: -3px;
+    }
+  }
+
+  // Match outer corners to the group radius so inset :focus-visible outlines
+  // follow the curve while inner seam corners stay square.
+  > :is(button, a):first-child#{$host-reset-boost},
+  > span:first-child :is(button, a)#{$host-reset-boost} {
+    border-start-start-radius: var(--radius-s);
+    border-end-start-radius: var(--radius-s);
+  }
+
+  > :is(button, a):last-child#{$host-reset-boost},
+  > span:last-child :is(button, a)#{$host-reset-boost} {
+    border-start-end-radius: var(--radius-s);
+    border-end-end-radius: var(--radius-s);
+  }
+
+  &--appearance-inverted:not(&--emphasis-secondary)
+    :is(button, a)#{$host-reset-boost} {
+    --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
+  }
+
+  // When only one segment is disabled/loading inside an enabled primary group,
+  // keep its foreground legible against the filled primary surface.
+  &:not(.split-button--disabled).split-button--emphasis-primary
+    :is(button, a)#{$host-reset-boost}:is(:disabled, [aria-disabled='true']) {
+    --button-fg-disabled: color-mix(
+      in srgb,
+      var(--button-fg-rest) 64%,
+      transparent
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Trigger segment (icon-only chevron button inside SplitButton)
+  // ---------------------------------------------------------------------------
+  &__trigger {
+    --button-fg: var(--button-fg-rest);
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0 var(--spacing-xs);
+    border: 0;
+    border-radius: 0;
+    background-color: var(--button-bg-rest);
+    color: var(--button-fg);
+    cursor: pointer;
+    @include focus-ring($color: var(--split-focus-ring-color), $offset: -3px);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: var(--spacing-xs);
+      bottom: var(--spacing-xs);
+      width: 1px;
+      background-color: var(--button-divider);
+      pointer-events: none;
+    }
+
+    &:is(:disabled, [aria-disabled='true']) {
+      --button-fg: var(--button-fg-disabled);
+
+      background-color: var(--button-bg-disabled);
+      cursor: not-allowed;
+    }
+
+    &:hover:not(:disabled, [aria-disabled='true']) {
+      --button-fg: var(--button-fg-hover);
+
+      background-color: var(--button-bg-hover);
+    }
+
+    &:active:not(:disabled, [aria-disabled='true']),
+    &--active:not(:disabled, [aria-disabled='true']) {
+      --button-fg: var(--button-fg-active);
+
+      background-color: var(--button-bg-active);
+    }
+  }
+
+  &__trigger-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--button-fg);
+  }
+
+  // Quiet emphases: parent hover/active fill behind the hovered segment and
+  // keyboard focus-visible tint on the trigger.
+  &--emphasis-quaternary,
+  &--emphasis-dim {
+    .split-button__trigger {
+      &:focus-visible:not(:disabled, [aria-disabled='true']):not(
+          .split-button__trigger--active
+        ):not(:active) {
+        --button-fg: var(--button-fg-hover);
+
+        background-color: var(--button-bg-hover);
+      }
+    }
+
+    &.split-button--size-x-small:not(.split-button--compact)
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxs);
+    }
+
+    &.split-button--size-small:not(.split-button--compact)
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-m) var(--spacing-xs);
+    }
+
+    &.split-button--size-medium:not(.split-button--compact)
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-l) var(--spacing-s);
+    }
+
+    &.split-button--size-large:not(.split-button--compact)
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-xl) var(--spacing-m);
+    }
+
+    &:not(.split-button--disabled):is(
+        :hover,
+        :has(.split-button__trigger--active),
+        :has(:is(button, a):active:not(:disabled, [aria-disabled='true']))
+      ) {
+      background-color: var(--button-bg-hover);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Size modifiers (primary segment & trigger horizontal padding per ButtonSize)
+  // ---------------------------------------------------------------------------
+  &--size-x-small {
+    :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-xs);
+    }
+
+    .split-button__trigger {
+      padding-inline: var(--spacing-xxxs);
+
+      &::before {
+        top: var(--spacing-xxxs);
+        bottom: var(--spacing-xxxs);
+      }
+    }
+
+    &.split-button--compact {
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+        padding-inline: var(--spacing-xxs);
+      }
+
+      .split-button__trigger {
+        padding-inline: var(--spacing-xxxxs);
+      }
+    }
+  }
+
+  &--size-small {
+    :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-l) var(--spacing-m);
+    }
+
+    .split-button__trigger {
+      padding-inline: var(--spacing-xxs);
+    }
+
+    &.split-button--compact {
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+        padding-inline: var(--spacing-s) var(--spacing-xs);
+      }
+
+      .split-button__trigger {
+        padding-inline: var(--spacing-xxs);
+      }
+    }
+  }
+
+  &--size-medium {
+    :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-xl) var(--spacing-l);
+    }
+
+    .split-button__trigger {
+      padding-inline: var(--spacing-xs);
+    }
+
+    &.split-button--compact {
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+        padding-inline: var(--spacing-m) var(--spacing-s);
+      }
+
+      .split-button__trigger {
+        padding-inline: var(--spacing-xs);
+      }
+    }
+  }
+
+  &--size-large {
+    :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxl) var(--spacing-xl);
+    }
+
+    .split-button__trigger {
+      padding-inline: var(--spacing-s);
+    }
+
+    &.split-button--compact {
+      :is(button, a):not(.split-button__trigger)#{$host-reset-boost} {
+        padding-inline: var(--spacing-l) var(--spacing-m);
+      }
+
+      .split-button__trigger {
+        padding-inline: var(--spacing-s);
+      }
+    }
+  }
+}

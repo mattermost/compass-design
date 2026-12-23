@@ -18,7 +18,12 @@ export type TypeLevel =
   | 1000;
 
 export type TypeKind = 'heading' | 'body';
-export type TypeWeight = 'light' | 'regular' | 'semibold' | 'bold';
+export type TypeWeight =
+  | 'light'
+  | 'regular'
+  | 'semibold'
+  | 'bold'
+  | 'extra-bold';
 
 const FONT_SIZE_PX: Record<TypeLevel, number> = {
   25: 10,
@@ -56,7 +61,8 @@ const FONT_WEIGHT_VAL: Record<TypeWeight, number> = {
   light: 300,
   regular: 400,
   semibold: 600,
-  bold: 700,
+  bold: 640,
+  'extra-bold': 700,
 };
 
 function familyFor(

@@ -10,7 +10,7 @@ import CogOutlineIcon from '@mattermost/compass-icons/components/cog-outline';
 import MattermostIcon from '@mattermost/compass-icons/components/mattermost';
 import Button from '@/components/Button/Button';
 import Icon from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import IconButton from '@/components/IconButton/IconButton';
 import Tag from '@/components/Tag/Tag';
 import Switch from '@/components/Switch/Switch';
@@ -169,13 +169,13 @@ export default function AdminPanelHeader({
               {showEnterpriseLabel ? (
                 <Tag
                   label={enterpriseLabel}
-                  size="x-small"
+                  size="small"
                   type="default"
                   leadingIcon={<Icon size="10" glyph={<MattermostIcon />} />}
                 />
               ) : null}
               {showBeta ? (
-                <Tag label={betaLabel} size="x-small" type="default" />
+                <Tag label={betaLabel} size="small" type="default" />
               ) : null}
             </div>
             {subtitle != null ? (

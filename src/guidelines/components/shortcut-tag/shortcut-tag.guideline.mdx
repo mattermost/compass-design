@@ -1,0 +1,128 @@
+import {
+  ShortcutTag,
+  ShortcutTagGroup,
+} from '@mattermost/compass-ui/components/shortcut-tag';
+
+Shortcut tags are small keycaps that show a keyboard shortcut next to the
+action it triggers. They appear in menus, tooltips, popovers, and inline help
+copy, so people can learn a shortcut where they already look for the action.
+
+<Divider />
+
+## Anatomy
+
+A single keycap holds one key. A shortcut made of several keys is a row of
+keycaps, one per key.
+
+<AnatomyStage style={{ gap: '0.75rem', flexWrap: 'wrap' }}>
+  <ShortcutTag label="K" />
+  <ShortcutTagGroup labels={['Ctrl', 'K']} />
+</AnatomyStage>
+
+- <Num>1</Num> **Keycap** — a rounded rectangle with a muted fill. It renders as
+  a `kbd` element, so assistive technology reads it as keyboard input.
+- <Num>2</Num> **Label** — the key name: a symbol (`⌘`), a word (`Shift`), or a
+  letter (`K`). Pass translated content directly when the key name is localised.
+- <Num>3</Num> **Group** — a row that keeps the keycaps of one shortcut
+  together, with a small gap between them.
+
+<Divider />
+
+## Sizes
+
+Two sizes. Match the size to the text it sits beside.
+
+<AnatomyStage style={{ gap: '0.75rem' }}>
+  <ShortcutTag label="K" size="small" />
+  <ShortcutTag label="K" size="medium" />
+</AnatomyStage>
+
+| Size   | Use when                                                                                     |
+| ------ | -------------------------------------------------------------------------------------------- |
+| Small  | Trailing a menu item or tooltip. This is the default.                                        |
+| Medium | Inline in body copy, banners, and notices, and standalone hints such as the search shortcut. |
+
+<Divider />
+
+## Locations
+
+The location picks the keycap's colours for the surface it sits on.
+
+<AnatomyStage style={{ gap: '1.5rem', alignItems: 'flex-start' }}>
+  {[
+    {
+      name: 'Default',
+      location: 'default',
+      background: 'var(--center-channel-bg)',
+    },
+    {
+      name: 'Tooltips',
+      location: 'tooltips',
+      background: 'var(--neutral-1200)',
+    },
+    { name: 'Inverted', location: 'inverted', background: 'var(--sidebar-bg)' },
+  ].map(({ name, location, background }) => (
+    <div
+      key={name}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '0.5rem',
+      }}
+    >
+      <span
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          minWidth: '5rem',
+          padding: '0.75rem',
+          background,
+          borderRadius: '8px',
+        }}
+      >
+        <ShortcutTag label="K" location={location} size="medium" />
+      </span>
+      <span style={{ color: 'var(--center-channel-color)' }}>{name}</span>
+    </div>
+  ))}
+</AnatomyStage>
+
+| Location | Use when                                                                           |
+| -------- | ---------------------------------------------------------------------------------- |
+| Default  | Menus, inline copy, and other light surfaces.                                      |
+| Tooltips | Dark tooltip overlays, where the keycap needs a lighter fill.                      |
+| Inverted | Dark chrome surfaces such as the sidebar, where a solid keycap needs to stand out. |
+
+<Divider />
+
+## On colored surfaces
+
+A keycap usually sits on whatever surface its row or tooltip is on. Instead of
+passing a location to every tag, a surface can theme all the shortcut tags
+inside it. This is how Menu Item renders shortcuts as plain text in its
+trailing slot and steps the text up on hover.
+
+<Divider />
+
+## Implementation
+
+For every size and location side by side, see the
+[Shortcut Tag specimen page](/components/shortcut-tag/specimen). Use
+`ShortcutTag` for one key and `ShortcutTagGroup` for a whole shortcut. Both
+forward refs and pass standard HTML attributes through to the rendered element.
+
+Two custom properties theme the tags inside a surface. Without them, the
+`location` defaults apply:
+
+| Property               | Default                       |
+| ---------------------- | ----------------------------- |
+| `--shortcut-tag-bg`    | Set by `location` (fill)      |
+| `--shortcut-tag-color` | Set by `location` (key label) |
+
+```css
+.menu-row {
+  --shortcut-tag-bg: transparent;
+  --shortcut-tag-color: rgba(var(--center-channel-color-rgb), 0.75);
+}
+```

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import ChannelLayout from '@/guidelines/layouts/channel/channel.specimen';
-import type { ThemeId } from '@/contexts/ThemeContext';
+import type { ThemeId } from '@/contexts/theme';
 import styles from './LayoutPreview.module.scss';
 
 interface LayoutPreviewProps {

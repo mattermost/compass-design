@@ -1,0 +1,49 @@
+import { UserSettingsModal } from '@mattermost/compass-proto';
+
+The User Settings Modal is the Mattermost settings dialog shell: a large
+`Modal` with a `SettingsSidebar` rail on the left and an independently
+scrolling content pane on the right. The host owns the tab content and
+state; the shell owns the layout, sizing, and pane scrolling.
+
+Use it for any prototype that opens User Settings. For one-off dialogs,
+prefer the plain `Modal` from compass-ui.
+
+<Divider />
+
+## Anatomy
+
+- <Num>1</Num> **Modal** — large size, no body padding, dialog-height pane
+  scrolling (the modal body itself doesn't scroll).
+- <Num>2</Num> **Sidebar rail** — `SettingsSidebar` groups; selection is
+  host-owned via `activeNavId` / `onNavSelect`.
+- <Num>3</Num> **Pane** — your tab content, usually a heading plus
+  `SettingsSection` rows.
+
+<Divider />
+
+## Behavior
+
+- `container`, `lockScroll`, `zIndex` and `overlayStyle` pass through to
+  `ModalOverlay` for hosts that stage the scrim inside a frame or prototype
+  shell.
+- The pane scrolls on its own (`overscroll-behavior: contain`); the modal
+  body scrolling is turned off so the two never compete.
+
+<Divider />
+
+## Implementation
+
+```tsx
+<UserSettingsModal
+  open={open}
+  onClose={() => setOpen(false)}
+  navGroups={groups}
+  activeNavId={tab}
+  onNavSelect={setTab}
+>
+  {/* tab content */}
+</UserSettingsModal>
+```
+
+For the staged demo, see the
+[User Settings Modal specimen page](/components/user-settings-modal/specimen).

@@ -1,5 +1,6 @@
+import { act, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import type { ReactNode } from 'react';
+import { POPOVER_TRANSITION_MS } from '@/hooks/usePopoverTransition';
 import { click, getByRole, render } from '@/test-utils/render';
 import TileButton from './TileButton/TileButton';
 import AdminPanel from './AdminPanel/AdminPanel';
@@ -14,6 +15,7 @@ import MenuItem from './MenuItem/MenuItem';
 import PopoverNotice from './PopoverNotice/PopoverNotice';
 import SectionNotice from './SectionNotice/SectionNotice';
 import SegmentedControl from './SegmentedControl/SegmentedControl';
+import ShortcutTag, { ShortcutTagGroup } from './ShortcutTag/ShortcutTag';
 import Tabs from './Tabs/Tabs';
 import Tag from './Tag/Tag';
 import Toast from './Toast/Toast';
@@ -38,6 +40,16 @@ describe('text props accept translated nodes', () => {
   it('Tag label', () => {
     const { container } = render(<Tag label={<Msg>Beta</Msg>} />);
     expect(messages(container)).toEqual(['Beta']);
+  });
+
+  it('ShortcutTag label and ShortcutTagGroup labels', () => {
+    const { container } = render(
+      <>
+        <ShortcutTag label={<Msg>Ctrl</Msg>} />
+        <ShortcutTagGroup labels={[<Msg>Shift</Msg>, <Msg>K</Msg>]} />
+      </>,
+    );
+    expect(messages(container)).toEqual(['Ctrl', 'Shift', 'K']);
   });
 
   it('MenuItem label', () => {
@@ -154,6 +166,7 @@ describe('text props accept translated nodes', () => {
 
   it('TourPoint title and primary action label', () => {
     const onNext = vi.fn();
+    vi.useFakeTimers();
     const { container } = render(
       <TourPoint
         title={<Msg>Meet Agents</Msg>}
@@ -165,7 +178,11 @@ describe('text props accept translated nodes', () => {
     expect(container.querySelector('h2')?.textContent).toBe('Meet Agents');
     expect(messages(container)).toEqual(['Meet Agents', 'Next']);
     click(getByRole('button', 'Next'));
+    act(() => {
+      vi.advanceTimersByTime(POPOVER_TRANSITION_MS + 1);
+    });
     expect(onNext).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
   });
 
   it('PopoverNotice checkboxLabel', () => {

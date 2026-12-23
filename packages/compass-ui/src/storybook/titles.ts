@@ -14,6 +14,9 @@ export const TITLE_BANNERS_SEARCH_TIP_BANNER =
 export const TITLE_ACTIONS_TILE_BUTTON = 'Components/Actions/Tile Button';
 export const TITLE_ACTIONS_BUTTON = 'Components/Actions/Button';
 export const TITLE_ACTIONS_ICON_BUTTON = 'Components/Actions/Icon Button';
+export const TITLE_ACTIONS_SPLIT_BUTTON = 'Components/Actions/Split Button';
+export const TITLE_ACTIONS_SPLIT_ICON_BUTTON =
+  'Components/Actions/Split Icon Button';
 
 export const TITLE_FEEDBACK_ERROR_MESSAGE =
   'Components/Feedback and Notices/Error Message';
@@ -70,6 +73,8 @@ export const TITLE_PROGRESS_PAGINATION_DOTS =
 export const TITLE_PROGRESS_PROGRESS_BAR =
   'Components/Progress Indicators/Progress Bar';
 export const TITLE_PROGRESS_SPINNER = 'Components/Progress Indicators/Spinner';
+export const TITLE_PROGRESS_TYPING_INDICATOR =
+  'Components/Progress Indicators/Typing Indicator';
 
 export const TITLE_STATUS_TAG = 'Components/Status Indicators/Tag';
 export const TITLE_STATUS_SHORTCUT_TAG =

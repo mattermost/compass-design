@@ -397,6 +397,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/checkbox/checkbox.specimen'),
   },
   {
+    slug: 'checklist-item',
+    name: 'Checklist Item',
+    category: 'components',
+    description:
+      'A Playbooks checklist task row: checkbox, title, description, meta chips, and a Message Actions–style hover toolbar.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/checklist-item/checklist-item.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/checklist-item/checklist-item.specimen'),
+  },
+  {
     slug: 'chip',
     name: 'Chip',
     category: 'components',
@@ -554,6 +566,16 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/image-preview/image-preview.specimen'),
   },
   {
+    slug: 'shortcut-tag',
+    name: 'Shortcut Tag',
+    category: 'components',
+    status: 'stable',
+    guidelinePage: () =>
+      import('@/guidelines/components/shortcut-tag/shortcut-tag.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/shortcut-tag/shortcut-tag.specimen'),
+  },
+  {
     slug: 'tag',
     name: 'Tag',
     category: 'components',
@@ -607,6 +629,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/menu-group-heading/menu-group-heading.specimen'),
   },
   {
+    slug: 'suggestion-list',
+    name: 'Suggestion List',
+    category: 'patterns',
+    description:
+      'Autocomplete listbox for a composer: @mention, ~channel, :emoji: and /slash rows with avatar, status and grouped headings.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/suggestion-list/suggestion-list.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/suggestion-list/suggestion-list.specimen'),
+  },
+  {
     slug: 'menu-item',
     name: 'Menu Item',
     category: 'components',
@@ -629,6 +663,30 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/mobile-menu-item/mobile-menu-item.specimen'),
   },
   {
+    slug: 'mobile-nav-stack',
+    name: 'Mobile Nav Stack',
+    category: 'components',
+    description:
+      'iOS push/pop slide transitions between screens inside a modal container.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/mobile-nav-stack/mobile-nav-stack.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/mobile-nav-stack/mobile-nav-stack.specimen'),
+  },
+  {
+    slug: 'mobile-time-picker',
+    name: 'Mobile Time Picker',
+    category: 'components',
+    description:
+      'iOS-style start/end time pills with an inline animated scroll-wheel picker.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/mobile-time-picker/mobile-time-picker.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/mobile-time-picker/mobile-time-picker.specimen'),
+  },
+  {
     slug: 'mobile-search-field',
     name: 'Mobile Search Field',
     category: 'components',
@@ -639,6 +697,41 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/mobile-search-field/mobile-search-field.guideline.mdx'),
     specimenPage: () =>
       import('@/guidelines/components/mobile-search-field/mobile-search-field.specimen'),
+  },
+  {
+    slug: 'settings-section',
+    name: 'Settings Section',
+    category: 'components',
+    description:
+      'Collapsible settings row: summary with Edit, expanding to a panel with Save/Cancel.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/settings-section/settings-section.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/settings-section/settings-section.specimen'),
+  },
+  {
+    slug: 'settings-sidebar',
+    name: 'Settings Sidebar',
+    category: 'components',
+    description: 'Grouped settings navigation rail with optional NEW badges.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/settings-sidebar/settings-sidebar.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/settings-sidebar/settings-sidebar.specimen'),
+  },
+  {
+    slug: 'user-settings-modal',
+    name: 'User Settings Modal',
+    category: 'components',
+    description:
+      'Mattermost user settings dialog shell: sidebar rail plus independently scrolling pane.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/user-settings-modal/user-settings-modal.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/user-settings-modal/user-settings-modal.specimen'),
   },
   {
     slug: 'message-actions',
@@ -860,6 +953,36 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/spinner/spinner.specimen'),
   },
   {
+    slug: 'split-button',
+    name: 'Split Button',
+    category: 'components',
+    status: 'stable',
+    guidelinePage: () =>
+      import('@/guidelines/components/split-button/split-button.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/split-button/split-button.specimen'),
+  },
+  {
+    slug: 'split-icon-button',
+    name: 'Split Icon Button',
+    category: 'components',
+    status: 'stable',
+    guidelinePage: () =>
+      import('@/guidelines/components/split-icon-button/split-icon-button.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/split-icon-button/split-icon-button.specimen'),
+  },
+  {
+    slug: 'typing-indicator',
+    name: 'Typing Indicator',
+    category: 'components',
+    status: 'stable',
+    guidelinePage: () =>
+      import('@/guidelines/components/typing-indicator/typing-indicator.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/typing-indicator/typing-indicator.specimen'),
+  },
+  {
     slug: 'status-badge',
     name: 'Status Badge',
     category: 'components',
@@ -1038,6 +1161,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/call-widget/call-widget.specimen'),
   },
   {
+    slug: 'call-card',
+    name: 'Call Card',
+    category: 'patterns',
+    description:
+      'The post a call leaves in a channel: Join call while it is live, then its duration and recordings once it ends.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/call-card/call-card.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/call-card/call-card.specimen'),
+  },
+  {
     slug: 'emoji-popover',
     name: 'Emoji Popover',
     category: 'patterns',
@@ -1062,6 +1197,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/quick-switch-modal/quick-switch-modal.specimen'),
   },
   {
+    slug: 'search-modal',
+    name: 'Search Modal',
+    category: 'patterns',
+    description:
+      'Dialog behind the global Search field with recent searches, search modifiers, and suggestions.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/search-modal/search-modal.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/search-modal/search-modal.specimen'),
+  },
+  {
     slug: 'channel-header',
     name: 'Channel Header',
     category: 'patterns',
@@ -1072,6 +1219,42 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/channel-header/channel-header.guideline.mdx'),
     specimenPage: () =>
       import('@/guidelines/patterns/channel-header/channel-header.specimen'),
+  },
+  {
+    slug: 'channel-banner',
+    name: 'Channel Banner',
+    category: 'patterns',
+    description:
+      'The slim strip across the top of a channel for a notice or classification, in the color a channel admin chooses.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/channel-banner/channel-banner.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/channel-banner/channel-banner.specimen'),
+  },
+  {
+    slug: 'channel-bookmarks-bar',
+    name: 'Channel Bookmarks Bar',
+    category: 'patterns',
+    description:
+      'Quick links under the channel header, with overflow handling, an actions menu, and a create modal.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/channel-bookmarks-bar/channel-bookmarks-bar.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/channel-bookmarks-bar/channel-bookmarks-bar.specimen'),
+  },
+  {
+    slug: 'collapsible-checklist',
+    name: 'Collapsible Checklist',
+    category: 'patterns',
+    description:
+      'A Playbooks checklist section: collapsible header, progress, ChecklistItem rows, and add-task.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/collapsible-checklist/collapsible-checklist.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/collapsible-checklist/collapsible-checklist.specimen'),
   },
   {
     slug: 'mobile-navigation-bar',
@@ -1170,6 +1353,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/mobile-bottom-sheet/mobile-bottom-sheet.specimen'),
   },
   {
+    slug: 'mobile-emoji-picker',
+    name: 'Mobile Emoji Picker',
+    category: 'patterns',
+    description:
+      'Mobile emoji picker presented in a bottom sheet with search, skin-tone selector, 7-column grid, and category bar.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/mobile-emoji-picker/mobile-emoji-picker.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/mobile-emoji-picker/mobile-emoji-picker.specimen'),
+  },
+  {
     slug: 'mobile-message',
     name: 'Mobile Message',
     category: 'patterns',
@@ -1216,6 +1411,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/message/message.guideline.mdx'),
     specimenPage: () =>
       import('@/guidelines/patterns/message/message.specimen'),
+  },
+  {
+    slug: 'message-attachment',
+    name: 'Message Attachment',
+    category: 'patterns',
+    description:
+      'The card an integration posts under a message: color bar, title, fields, actions, and footer.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/message-attachment/message-attachment.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/message-attachment/message-attachment.specimen'),
   },
   {
     slug: 'message-input',

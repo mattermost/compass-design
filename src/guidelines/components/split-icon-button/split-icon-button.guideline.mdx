@@ -1,0 +1,197 @@
+import SendIcon from '@mattermost/compass-icons/components/send';
+import { Icon } from '@mattermost/compass-ui/components/icon';
+import { IconButton } from '@mattermost/compass-ui/components/icon-button';
+import {
+  SplitButtonTrigger,
+  SplitIconButton,
+} from '@mattermost/compass-ui/components/split-button';
+
+Split Icon Buttons pair a default [Icon Button](/components/icon-button) action
+with an icon-only menu trigger for closely related secondary actions — such as
+the Message Input send button paired with a schedule-send chevron.
+
+For labelled split controls, see [Split Button](/components/split-button).
+
+<Divider />
+
+## Anatomy
+
+A Split Icon Button is a single rounded surface (`--radius-s`) divided into two
+focusable icon-only segments.
+
+- <Num>1</Num> **Container** — owns the rounded shape (`--radius-s`) and
+  clipping, and announces the pair as a group.
+- <Num>2</Num> **Primary segment** — a real `IconButton` that executes the
+  default action directly and inherits shared variants (`emphasis`, `size`,
+  `appearance`, `padding`, `destructive`, `disabled`, `loading`) from the
+  container.
+- <Num>3</Num> **Divider** — a subtle hairline separating the primary icon
+  action from the menu trigger.
+- <Num>4</Num> **Menu trigger** — an icon-only `SplitButtonTrigger` rendering a
+  chevron `IconButton` sized to match the primary segment. Opens a host-owned
+  menu of secondary actions.
+
+<AnatomyStage>
+  <SplitIconButton aria-label="Send actions" size="small">
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+</AnatomyStage>
+
+<Divider />
+
+## Emphasis
+
+`emphasis` is optional (`'primary'` | `'secondary'` | `'tertiary'`). When
+omitted, `SplitIconButton` keeps the default transparent-at-rest `IconButton`
+surface. Set `emphasis="primary"` when the icon-only split action is the primary
+CTA of a surface (for example, the Message Input send button).
+
+<SampleRow>
+  <SplitIconButton aria-label="Default send actions" size="small">
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton
+    aria-label="Primary send actions"
+    emphasis="primary"
+    size="small"
+  >
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton
+    aria-label="Secondary send actions"
+    emphasis="secondary"
+    size="small"
+  >
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton
+    aria-label="Tertiary send actions"
+    emphasis="tertiary"
+    size="small"
+  >
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+</SampleRow>
+
+<Divider />
+
+## States
+
+Each segment responds independently to hover, press, and keyboard focus. Both
+segments sit in normal Tab order and draw an inset focus ring inside the
+clipped container.
+
+- **Open** — pass `open` to `SplitButtonTrigger` while its menu is open to keep
+  the chevron segment visually active and set `aria-expanded`.
+- **Loading** — pass `loading` to `SplitIconButton` (or to the primary
+  `IconButton`) during async work; the primary action is soft-disabled until
+  loading completes. The chevron trigger stays available unless
+  `disableTriggerWhileLoading` is set.
+- **Disabled** — set `disabled` on `SplitIconButton` to disable both segments
+  together (for example, when the message input is empty), or on an individual
+  segment when only one half is unavailable.
+
+<SampleRow>
+  <SplitIconButton aria-label="Default send actions" size="small">
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton aria-label="Open menu send actions" size="small">
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger open aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton aria-label="Loading send actions" size="small" loading>
+    <IconButton
+      aria-label="Sending message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+  <SplitIconButton aria-label="Disabled send actions" size="small" disabled>
+    <IconButton
+      aria-label="Send message"
+      icon={<Icon glyph={<SendIcon />} />}
+    />
+    <SplitButtonTrigger aria-label="Send options" />
+  </SplitIconButton>
+</SampleRow>
+
+<Divider />
+
+## When to use
+
+- **Split Icon Button** — on compact toolbars, headers, or composers where an
+  icon alone communicates the default action and 2–5 closely related options
+  belong beside it (e.g. Message Input _Send_ + _Schedule send_).
+- **Split Button** — when the primary action needs a visible text label; see
+  [Split Button](/components/split-button).
+- **Plain Icon Button** — when there is no secondary menu, or when the icon
+  only opens a menu with no one-click default, use a single
+  [Icon Button](/components/icon-button).
+
+<Divider />
+
+## Implementation
+
+`SplitIconButton` provides visual chrome and trigger semantics only. The host
+owns open/close state, portals a [Popover Menu](/patterns/popover-menu)
+anchored to the trigger, handles `Escape` (calling `preventDefault()` inside
+modals), and restores focus to the trigger on close.
+
+```tsx
+import SendIcon from '@mattermost/compass-icons/components/send';
+import { Icon } from '@mattermost/compass-ui/components/icon';
+import { IconButton } from '@mattermost/compass-ui/components/icon-button';
+import {
+  SplitButtonTrigger,
+  SplitIconButton,
+} from '@mattermost/compass-ui/components/split-button';
+
+<SplitIconButton
+  aria-label="Send actions"
+  emphasis="primary"
+  size="small"
+  disabled={!hasMessage}
+>
+  <IconButton
+    aria-label="Send message"
+    icon={<Icon glyph={<SendIcon />} />}
+    onClick={handleSend}
+  />
+  <SplitButtonTrigger
+    open={open}
+    aria-label="Send options"
+    onClick={() => setOpen((v) => !v)}
+  />
+</SplitIconButton>;
+```
+
+For full variant matrices, inverted surfaces, and an interactive portaled menu
+demo, see the
+[Split Icon Button specimen page](/components/split-icon-button/specimen).

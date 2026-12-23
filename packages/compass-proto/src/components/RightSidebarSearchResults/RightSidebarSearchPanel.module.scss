@@ -1,0 +1,13 @@
+.right-sidebar-search-panel {
+  &__tabs {
+    padding: 0 var(--spacing-xxl);
+  }
+
+  /* Lets the results fill the stretched body so empty states center. */
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    width: 100%;
+  }
+}

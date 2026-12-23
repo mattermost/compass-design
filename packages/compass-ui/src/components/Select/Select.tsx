@@ -10,7 +10,7 @@ import {
 } from 'react';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import Icon from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import {
   hasFieldMessage,
   isFieldInvalid,

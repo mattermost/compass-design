@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import avatarLeonard from '@/assets/avatars/Leonard Riley.png';
 import PermalinkPreview from './PermalinkPreview';
 
@@ -83,7 +83,7 @@ export const WithRichChildren: Story = {
             gridTemplateColumns: 'max-content 1fr',
             gap: 'var(--spacing-xxs) var(--spacing-m)',
             fontSize: 'var(--font-size-75)',
-            color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+            color: 'var(--center-channel-color-muted)',
           }}
         >
           <span>Severity</span>

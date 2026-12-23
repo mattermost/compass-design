@@ -185,12 +185,4 @@
     position: relative;
     display: inline-flex;
   }
-
-  // Badge for non-online statuses; matches UserAvatar's own badge slot.
-  &__status {
-    position: absolute;
-    right: -1px;
-    bottom: -1px;
-    display: flex;
-  }
 }

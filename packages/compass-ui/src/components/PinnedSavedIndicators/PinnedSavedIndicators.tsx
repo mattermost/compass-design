@@ -1,14 +1,21 @@
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import PinOutlineIcon from '@mattermost/compass-icons/components/pin-outline';
 import BookmarkOutlineIcon from '@mattermost/compass-icons/components/bookmark-outline';
 import Icon from '@/components/Icon/Icon';
 import styles from './PinnedSavedIndicators.module.scss';
 
-export interface PinnedSavedIndicatorsProps {
+export interface PinnedSavedIndicatorsProps extends HTMLAttributes<HTMLDivElement> {
   /** Optional CSS class on the root. */
   className?: string;
-  /** Accessible name for the row. Default: "Pinned and Saved". */
+  /**
+   * Accessible name for the row. Default: "Pinned and Saved" when both show,
+   * otherwise the visible label of the one that does (string labels) — "Pinned" or "Saved".
+   */
   'aria-label'?: string;
+  /** Show the Pinned icon and label. Default: true. */
+  pinned?: boolean;
+  /** Show the Saved icon and label. Default: true. With both `pinned` and `saved` false, nothing renders. */
+  saved?: boolean;
   /** Default: "Pinned". */
   pinnedLabel?: ReactNode;
   /** Default: "Saved". */
@@ -20,30 +27,54 @@ export interface PinnedSavedIndicatorsProps {
  */
 export default function PinnedSavedIndicators({
   className = '',
-  'aria-label': ariaLabel = 'Pinned and Saved',
+  'aria-label': ariaLabelProp,
+  pinned = true,
+  saved = true,
   pinnedLabel = 'Pinned',
   savedLabel = 'Saved',
+  ...rest
 }: PinnedSavedIndicatorsProps) {
+  if (!pinned && !saved) return null;
+
   const rootClass = [styles['pinned-saved-indicators'], className]
     .filter(Boolean)
     .join(' ');
 
+  const single = pinned ? pinnedLabel : savedLabel;
+  const ariaLabel =
+    ariaLabelProp ??
+    (pinned && saved
+      ? 'Pinned and Saved'
+      : typeof single === 'string'
+        ? single
+        : pinned
+          ? 'Pinned'
+          : 'Saved');
+
   return (
-    <div className={rootClass} aria-label={ariaLabel}>
+    <div {...rest} className={rootClass} aria-label={ariaLabel}>
       <div className={styles['pinned-saved-indicators__icons']}>
-        <Icon size="12" glyph={<PinOutlineIcon />} aria-hidden />
-        <Icon size="12" glyph={<BookmarkOutlineIcon />} aria-hidden />
+        {pinned && <Icon size="12" glyph={<PinOutlineIcon />} aria-hidden />}
+        {saved && (
+          <Icon size="12" glyph={<BookmarkOutlineIcon />} aria-hidden />
+        )}
       </div>
       <div className={styles['pinned-saved-indicators__labels']}>
-        <span className={styles['pinned-saved-indicators__label']}>
-          {pinnedLabel}
-        </span>
-        <span className={styles['pinned-saved-indicators__sep']} aria-hidden>
-          •
-        </span>
-        <span className={styles['pinned-saved-indicators__label']}>
-          {savedLabel}
-        </span>
+        {pinned && (
+          <span className={styles['pinned-saved-indicators__label']}>
+            {pinnedLabel}
+          </span>
+        )}
+        {pinned && saved && (
+          <span className={styles['pinned-saved-indicators__sep']} aria-hidden>
+            •
+          </span>
+        )}
+        {saved && (
+          <span className={styles['pinned-saved-indicators__label']}>
+            {savedLabel}
+          </span>
+        )}
       </div>
     </div>
   );

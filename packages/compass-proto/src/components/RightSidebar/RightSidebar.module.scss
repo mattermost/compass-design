@@ -23,6 +23,14 @@
   &__body {
     flex: 1 1 auto;
     min-height: 0;
+
+    // A docked composer (ChannelShellComposer) overlays the bottom of the body.
+    // The padding goes on the scroll container: SimpleBar writes an inline
+    // `padding: 0` on `.simplebar-content`, so padding there never applies. The
+    // wrapper is border-box, so the aligned content's 100% min-height stays inside it.
+    :global(.simplebar-content-wrapper) {
+      padding-bottom: var(--composer-height, 0px);
+    }
   }
 
   &__body--align-end {
@@ -31,6 +39,14 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+    }
+  }
+
+  &__body--stretch {
+    :global(.simplebar-content) {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
     }
   }
 

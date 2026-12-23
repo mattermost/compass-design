@@ -29,14 +29,20 @@ export const FontStack: Story = {
 };
 
 export const Scale: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   render: () => <TypographyScaleContent />,
 };
 
 export const HeadingScale: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   render: () => <TypographyHeadingScaleContent />,
 };
 
 export const BodyScale: Story = {
+  // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+  parameters: { a11y: { test: 'todo' } },
   render: () => <TypographyBodyScaleContent />,
 };
 

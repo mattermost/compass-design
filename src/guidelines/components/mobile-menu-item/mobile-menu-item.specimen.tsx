@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { MobileMenuItem } from '@mattermost/compass-proto';
 import AccountOutlineIcon from '@mattermost/compass-icons/components/account-outline';
@@ -12,6 +12,27 @@ function Stage({ label, children }: { label: string; children: ReactNode }) {
       <p className={styles['mmi-item-specimen__label']}>{label}</p>
       <div className={styles['mmi-item-specimen__frame']}>{children}</div>
     </div>
+  );
+}
+
+function SwitchRows() {
+  const [dnd, setDnd] = useState(true);
+  const [customStatus, setCustomStatus] = useState(false);
+  return (
+    <>
+      <MobileMenuItem
+        label="Do not disturb"
+        secondaryLabel="Pause notifications"
+        checked={dnd}
+        onCheckedChange={setDnd}
+      />
+      <MobileMenuItem
+        label="Custom status"
+        secondaryLabel="Let others know you’re off work"
+        checked={customStatus}
+        onCheckedChange={setCustomStatus}
+      />
+    </>
   );
 }
 
@@ -93,6 +114,10 @@ export default function MobileMenuItemLibrary() {
           destructive
           leadingVisual={<Icon glyph={<LogoutVariantIcon />} size="20" />}
         />
+      </Stage>
+
+      <Stage label="Switch">
+        <SwitchRows />
       </Stage>
 
       <Stage label="Disabled">

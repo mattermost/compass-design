@@ -37,3 +37,6 @@ pnpm-debug.log*
 .vite/
 *.tsbuildinfo
 .vercel
+
+# Vitest coverage output
+coverage/

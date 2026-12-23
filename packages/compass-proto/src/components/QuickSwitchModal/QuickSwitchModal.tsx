@@ -47,6 +47,12 @@ export interface QuickSwitchItem {
    */
   secondaryLabel?: string;
   /**
+   * An emoji shown in place of the default globe (a channel whose name starts
+   * with one; put the rest of the name in `name`). Ignored when `leadingVisual`
+   * is set.
+   */
+  leadingEmoji?: string;
+  /**
    * Leading visual. Pass `<Icon glyph={<SomeIcon />} />` (the row provides the
    * size) or a 16–24px node such as an avatar. Default: a globe icon.
    */
@@ -123,7 +129,7 @@ const DEFAULT_SUBTITLE =
 /**
  * Quick switcher: a search field over a keyboard-navigable list of channels, DMs
  * and group messages (the "Ctrl/Cmd+K" dialog). Composes `ModalOverlay`,
- * `Modal`, `SearchInput` and `ChannelSidebarItem`. Focus stays in the input;
+ * `Modal` (with `ModalHeader`), `SearchInput`, `MenuItem`, and `MenuGroupHeading`. Focus stays in the input;
  * Arrow keys move the highlighted row (`aria-activedescendant`), Enter selects.
  * The host owns `open`, the shortcut, and what selecting does.
  */
@@ -149,6 +155,13 @@ export default function QuickSwitchModal({
   return (
     <ModalOverlay
       {...overlayProps}
+      // Top-anchors the dialog and sizes it to the overlay (see the module SCSS).
+      className={[
+        styles['quick-switch-modal__overlay'],
+        overlayProps?.className,
+      ]
+        .filter(Boolean)
+        .join(' ')}
       open={open}
       onClose={onClose}
       onExited={onExited}
@@ -393,11 +406,33 @@ function QuickSwitchPanel({
                           tabIndex={-1}
                           aria-selected={index === active}
                           label={item.label ?? item.name}
+                          // The emoji sits in the (hidden) leading slot, so
+                          // the accessible name carries it.
+                          aria-label={
+                            item.leadingEmoji && !item.label
+                              ? [
+                                  item.leadingEmoji,
+                                  item.name,
+                                  item.secondaryLabel,
+                                ]
+                                  .filter(Boolean)
+                                  .join(' ')
+                              : undefined
+                          }
                           className={styles['quick-switch-modal__option']}
                           secondaryLabel={item.secondaryLabel}
                           secondaryLabelPosition="inline"
                           leadingVisual={
-                            item.leadingVisual ?? <Icon glyph={<GlobeIcon />} />
+                            item.leadingVisual ??
+                            (item.leadingEmoji ? (
+                              <span
+                                className={styles['quick-switch-modal__emoji']}
+                              >
+                                {item.leadingEmoji}
+                              </span>
+                            ) : (
+                              <Icon glyph={<GlobeIcon />} />
+                            ))
                           }
                           active={index === active}
                           // Focus stays in the input (aria-activedescendant).

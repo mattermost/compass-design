@@ -54,7 +54,14 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
   components: [
     {
       label: 'Actions',
-      slugs: ['button', 'emoji-button', 'icon-button', 'tile-button'],
+      slugs: [
+        'button',
+        'emoji-button',
+        'icon-button',
+        'split-button',
+        'split-icon-button',
+        'tile-button',
+      ],
     },
     {
       label: 'Banners',
@@ -152,7 +159,9 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
       slugs: [
         'mobile-channel-sidebar-item',
         'mobile-menu-item',
+        'mobile-nav-stack',
         'mobile-search-field',
+        'mobile-time-picker',
       ],
     },
     {
@@ -162,21 +171,38 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'menu-group-heading',
         'menu-item',
         'right-sidebar-header',
+        'settings-section',
+        'settings-sidebar',
+        'user-settings-modal',
       ],
     },
     {
+      label: 'Playbooks',
+      slugs: ['checklist-item'],
+    },
+    {
       label: 'Progress Indicators',
-      slugs: ['pagination-dots', 'progress-bar', 'spinner'],
+      slugs: ['pagination-dots', 'progress-bar', 'spinner', 'typing-indicator'],
     },
     {
       label: 'Status Indicators',
-      slugs: ['tag', 'mention-badge', 'status-badge', 'unread-badge'],
+      slugs: [
+        'tag',
+        'shortcut-tag',
+        'mention-badge',
+        'status-badge',
+        'unread-badge',
+      ],
     },
   ],
   patterns: [
     {
       label: 'Admin Console',
       slugs: ['admin-panel', 'admin-console-sidebar'],
+    },
+    {
+      label: 'Playbooks',
+      slugs: ['collapsible-checklist'],
     },
     {
       label: 'Mobile',
@@ -190,6 +216,7 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'mobile-message',
         'mobile-message-input',
         'mobile-bottom-sheet',
+        'mobile-emoji-picker',
       ],
     },
     {
@@ -203,6 +230,8 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'popover-menu',
         'profile-popover',
         'quick-switch-modal',
+        'search-modal',
+        'suggestion-list',
       ],
     },
   ],
@@ -229,6 +258,7 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'modal',
         'threads-view',
         'call-widget',
+        'call-card',
         'call-popout',
         'admin-console',
       ],

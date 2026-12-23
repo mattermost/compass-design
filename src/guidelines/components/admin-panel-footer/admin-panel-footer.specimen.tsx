@@ -15,12 +15,12 @@ const statusStyle = {
   fontSize: 'var(--font-size-75)',
   fontWeight: 'var(--font-weight-regular)' as const,
   lineHeight: 'var(--line-height-75)',
-  color: 'rgba(var(--center-channel-color-rgb), 0.72)',
+  color: 'var(--center-channel-color-muted)',
 };
 
 const bodyStyle = {
   margin: 0,
-  color: 'rgba(var(--center-channel-color-rgb), 0.75)',
+  color: 'var(--center-channel-color-muted)',
   fontSize: 'var(--font-size-100)',
 };
 

@@ -1,17 +1,26 @@
 import {
   forwardRef,
+  useEffect,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
+  type MouseEvent,
   type ReactElement,
   type ReactNode,
   type Ref,
   type RefAttributes,
 } from 'react';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
+import Icon from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import Spinner from '@/components/Spinner/Spinner';
+import { useSplitButtonContext } from '@/components/SplitButton/splitButtonContext';
 import { renderAsChild } from '@/utils/slot';
 import { toKebab } from '@/utils/string';
 import styles from './IconButton.module.scss';
+import {
+  ICON_BUTTON_CHEVRON_SIZES,
+  ICON_BUTTON_ICON_SIZES,
+} from './iconButtonSizes';
 
 export type IconButtonSize = 'x-small' | 'small' | 'medium' | 'large';
 
@@ -31,7 +40,11 @@ interface IconButtonOwnProps {
   destructive?: boolean;
   /** Icon to show. Pass `<Icon glyph={<YourIcon />} />` — IconButton provides the correct size via context; no `size` prop needed on the Icon. */
   icon: ReactNode;
-  /** When true, shows a Spinner in place of the icon and disables the button (or blocks navigation when `asChild`). */
+  /**
+   * When true, shows a Spinner in place of the icon, marks the button
+   * `aria-disabled` and `aria-busy`, and suppresses clicks while keeping keyboard
+   * focus (on both `<button>` and `asChild`).
+   */
   loading?: boolean;
   /** Padding variant. Figma: Padding = Default | Compact. */
   padding?: IconButtonPadding;
@@ -61,6 +74,12 @@ export interface IconButtonProps
    */
   asChild?: false;
   /**
+   * When true, shows a trailing down chevron to indicate the button opens a
+   * menu (defaults `aria-haspopup` to `'menu'`). Only applies to the native
+   * `<button>`; not available with `asChild`. Default: `false`.
+   */
+  menu?: boolean;
+  /**
    * When true, shows toggled/selected state. Figma: Toggled = On. When omitted,
    * the control is not a toggle. Only applies to the native `<button>` (maps to
    * `aria-pressed`); not available with `asChild`.
@@ -75,8 +94,8 @@ export interface IconButtonAsChildProps
   /**
    * Merges IconButton props onto the single child element instead of rendering a
    * `<button>`. The child's own props (`href`, `to`, `target`, …) stay on the
-   * child. Do not pass `type` or `toggled` — they are not available on links.
-   * Pass an empty child; IconButton supplies the icon anatomy.
+   * child. Do not pass `type`, `toggled`, or `menu` — they are not available on
+   * links. Pass an empty child; IconButton supplies the icon anatomy.
    */
   asChild: true;
   /** Single empty element to render as the IconButton (e.g. `<a href="…" />`). */
@@ -88,20 +107,6 @@ export interface IconButtonAsChildProps
   'aria-label': string;
 }
 
-/**
- * @deprecated No longer needed — IconButton sets the icon size via context.
- * Pass `<Icon glyph={<YourIcon />} />` without a size prop.
- */
-export const ICON_BUTTON_ICON_SIZES: Record<
-  IconButtonSize,
-  '12' | '16' | '20' | '24'
-> = {
-  'x-small': '12',
-  small: '16',
-  medium: '20',
-  large: '24',
-};
-
 type IconButtonComponent = {
   (
     props: IconButtonAsChildProps & RefAttributes<HTMLElement>,
@@ -112,10 +117,16 @@ type IconButtonComponent = {
   displayName?: string;
 };
 
+function blockLoadingClick(event: MouseEvent<HTMLButtonElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
 function buildRootClass({
   className = '',
   count,
   destructive = false,
+  menu = false,
   padding = 'default',
   rounded = false,
   size = 'medium',
@@ -126,6 +137,7 @@ function buildRootClass({
   className?: string;
   count?: number;
   destructive?: boolean;
+  menu?: boolean;
   padding?: IconButtonPadding;
   rounded?: boolean;
   size?: IconButtonSize;
@@ -143,6 +155,7 @@ function buildRootClass({
     toggled ? styles['icon-button--toggled'] : '',
     active ? styles['icon-button--active'] : '',
     count !== undefined ? styles['icon-button--has-count'] : '',
+    menu ? styles['icon-button--menu'] : '',
     className,
   ]
     .filter(Boolean)
@@ -162,18 +175,28 @@ const IconButton = forwardRef(function IconButton(
   props: IconButtonProps | IconButtonAsChildProps,
   ref: Ref<HTMLButtonElement | HTMLElement>,
 ) {
+  const splitCtx = useSplitButtonContext();
+  const iconSplit = splitCtx?.kind === 'icon-button' ? splitCtx : null;
+  const ownLoading = Boolean(props.loading);
+
+  useEffect(() => {
+    if (!iconSplit || !ownLoading) return;
+    iconSplit.onLoadingChange(true);
+    return () => iconSplit.onLoadingChange(false);
+  }, [iconSplit, ownLoading]);
+
   if (props.asChild) {
     const {
       active = false,
       className = '',
       count,
-      destructive = false,
+      destructive = iconSplit?.destructive ?? false,
       icon,
-      loading = false,
-      padding = 'default',
+      loading = iconSplit?.loading ?? false,
+      padding = iconSplit?.padding ?? 'default',
       rounded = false,
-      size = 'medium',
-      style = 'default',
+      size = iconSplit?.size ?? 'medium',
+      style = iconSplit?.appearance ?? 'default',
       unreadBadge = false,
       disabled,
       children,
@@ -194,7 +217,7 @@ const IconButton = forwardRef(function IconButton(
       active,
     });
     const spinnerSize = ICON_BUTTON_ICON_SIZES[size];
-    const isDisabled = Boolean(disabled || loading);
+    const isDisabled = Boolean(disabled || iconSplit?.disabled || loading);
     const hasCount = count !== undefined;
 
     const anatomy = (
@@ -238,18 +261,23 @@ const IconButton = forwardRef(function IconButton(
     active = false,
     className = '',
     count,
-    destructive = false,
+    destructive = iconSplit?.destructive ?? false,
     icon,
-    loading = false,
-    padding = 'default',
+    loading = iconSplit?.loading ?? false,
+    menu = false,
+    padding = iconSplit?.padding ?? 'default',
     rounded = false,
-    size = 'medium',
-    style = 'default',
+    size = iconSplit?.size ?? 'medium',
+    style = iconSplit?.appearance ?? 'default',
     toggled,
     unreadBadge = false,
     disabled,
     type = 'button',
     'aria-label': ariaLabel,
+    'aria-disabled': ariaDisabled,
+    'aria-busy': ariaBusy,
+    'aria-haspopup': ariaHaspopup,
+    onClick,
     asChild,
     ...rest
   } = props;
@@ -259,6 +287,7 @@ const IconButton = forwardRef(function IconButton(
     className,
     count,
     destructive,
+    menu,
     padding,
     rounded,
     size,
@@ -267,7 +296,9 @@ const IconButton = forwardRef(function IconButton(
     toggled,
   });
   const spinnerSize = ICON_BUTTON_ICON_SIZES[size];
-  const isDisabled = Boolean(disabled || loading);
+  const chevronSize = ICON_BUTTON_CHEVRON_SIZES[size];
+  const isNativelyDisabled = Boolean(disabled || iconSplit?.disabled);
+  const isLoading = Boolean(loading);
   const hasCount = count !== undefined;
 
   return (
@@ -275,10 +306,14 @@ const IconButton = forwardRef(function IconButton(
       ref={ref as Ref<HTMLButtonElement>}
       className={rootClass}
       type={type}
-      disabled={isDisabled}
+      disabled={isNativelyDisabled}
+      aria-disabled={isLoading && !isNativelyDisabled ? true : ariaDisabled}
+      aria-busy={isLoading ? true : ariaBusy}
       aria-label={ariaLabel}
+      aria-haspopup={ariaHaspopup ?? (menu ? 'menu' : undefined)}
       aria-pressed={toggled === undefined ? undefined : toggled}
       data-active={active ? 'true' : undefined}
+      onClick={isLoading ? blockLoadingClick : onClick}
       {...rest}
     >
       <span className={styles['icon-button__icon-slot']} aria-hidden>
@@ -295,6 +330,13 @@ const IconButton = forwardRef(function IconButton(
       </span>
       {hasCount && (
         <span className={styles['icon-button__count']}>{count}</span>
+      )}
+      {menu && (
+        <span className={styles['icon-button__chevron']} aria-hidden>
+          <IconSlotContext.Provider value={{ size: chevronSize }}>
+            <Icon glyph={<ChevronDownIcon />} />
+          </IconSlotContext.Provider>
+        </span>
       )}
     </button>
   );

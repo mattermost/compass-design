@@ -9,6 +9,10 @@
     font-family: var(--font-family-body);
     font-weight: var(--font-weight-semibold);
     white-space: nowrap;
+    // Surfaces can theme every tag inside them by setting `--shortcut-tag-bg` / `--shortcut-tag-color`
+    // (custom properties inherit). Without them, the `location` defaults below apply.
+    background-color: var(--shortcut-tag-bg, var(--shortcut-tag-location-bg));
+    color: var(--shortcut-tag-color, var(--shortcut-tag-location-color));
 
     &--size-small {
       padding: var(--spacing-xxxxs) var(--spacing-xxxs);
@@ -22,20 +26,31 @@
       line-height: var(--line-height-100);
     }
 
-    &--size-large {
-      padding: var(--spacing-xxxxs) var(--spacing-xs);
-      font-size: var(--font-size-200);
-      line-height: var(--line-height-200);
-    }
-
     &--location-default {
-      background-color: rgba(var(--center-channel-color-rgb), 0.08);
-      color: rgba(var(--center-channel-color-rgb), 0.75);
+      --shortcut-tag-location-bg: rgba(var(--center-channel-color-rgb), 0.08);
+      // Text on an 8% tinted fill: 0.75 dips to ~4.4:1 there, so step up to 0.8 (5.0:1).
+      --shortcut-tag-location-color: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-80)
+      );
     }
 
     &--location-tooltips {
-      background-color: color-mix(in srgb, var(--neutral-0) 8%, transparent);
-      color: color-mix(in srgb, var(--neutral-0) 72%, transparent);
+      --shortcut-tag-location-bg: color-mix(
+        in srgb,
+        var(--neutral-0) 8%,
+        transparent
+      );
+      --shortcut-tag-location-color: color-mix(
+        in srgb,
+        var(--neutral-0) 75%,
+        transparent
+      );
+    }
+
+    &--location-inverted {
+      --shortcut-tag-location-bg: var(--center-channel-color);
+      --shortcut-tag-location-color: var(--center-channel-bg);
     }
   }
 }

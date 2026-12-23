@@ -35,7 +35,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
         style={{
           margin: 0,
           fontSize: 12,
-          fontWeight: 600,
+          fontWeight: 'var(--font-weight-semibold)',
           lineHeight: 1,
           color: 'var(--center-channel-color)',
         }}
@@ -189,7 +189,7 @@ export const AllStates: Story = {
   ),
 };
 
-/** Long labels end in an ellipsis and the trigger shrinks to the space its host gives it. */
+/** Long labels ellipsize when the host constrains width (flex + minWidth: 0). */
 export const LongLabel: Story = {
   render: () => (
     <div

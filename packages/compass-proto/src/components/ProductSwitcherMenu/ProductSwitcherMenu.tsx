@@ -11,10 +11,8 @@ import {
   PopoverMenuDivider,
   PopoverMenuGroup,
 } from '@mattermost/compass-ui/components/popover-menu';
-import BullseyeArrowIcon from '../../icons/BullseyeArrowIcon';
-import ClipboardTextOutlineIcon from '../../icons/ClipboardTextOutlineIcon';
-import MessageProcessingOutlineIcon from '../../icons/MessageProcessingOutlineIcon';
 import styles from './ProductSwitcherMenu.module.scss';
+import { DEFAULT_PRODUCT_SWITCHER_PRODUCTS } from './productSwitcherProducts';
 
 /** Built-in products shipped with the switcher. */
 export type BuiltInProductSwitcherProduct = 'channels' | 'boards' | 'playbooks';
@@ -55,24 +53,6 @@ export interface ProductSwitcherMenuProps extends HTMLAttributes<HTMLDivElement>
   /** Called when any product row (built-in or additional) is activated. */
   onProductSelect?: (productId: string) => void;
 }
-
-export const DEFAULT_PRODUCT_SWITCHER_PRODUCTS: ProductSwitcherProductItem[] = [
-  {
-    id: 'channels',
-    label: 'Channels',
-    icon: <MessageProcessingOutlineIcon />,
-  },
-  {
-    id: 'boards',
-    label: 'Boards',
-    icon: <BullseyeArrowIcon />,
-  },
-  {
-    id: 'playbooks',
-    label: 'Playbooks',
-    icon: <ClipboardTextOutlineIcon />,
-  },
-];
 
 function productLeadingVisual(glyph: ReactNode) {
   return <Icon glyph={glyph} size="24" />;

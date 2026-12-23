@@ -1,0 +1,40 @@
+.shortcut-tag-specimen {
+  &__surface {
+    display: grid;
+    gap: var(--spacing-m);
+    padding: var(--spacing-l);
+    border-radius: var(--radius-m);
+    background-color: var(--center-channel-bg);
+
+    &--tooltips {
+      // Matches the dark tooltip overlay the `tooltips` location is built for.
+      background-color: var(--neutral-1200);
+    }
+
+    // Inverted keycaps always sit on the sidebar background.
+    &--inverted {
+      background-color: var(--sidebar-bg);
+    }
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-s);
+  }
+
+  &__label {
+    width: 9rem;
+    font-size: var(--font-size-75);
+    color: var(--center-channel-color);
+
+    .shortcut-tag-specimen__surface--tooltips & {
+      color: var(--neutral-0);
+    }
+
+    .shortcut-tag-specimen__surface--inverted & {
+      color: var(--sidebar-text);
+    }
+  }
+}

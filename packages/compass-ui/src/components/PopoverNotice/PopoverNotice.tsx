@@ -8,7 +8,7 @@ import Button from '@/components/Button/Button';
 import Checkbox from '@/components/Checkbox/Checkbox';
 import IconButton from '@/components/IconButton/IconButton';
 import Icon from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import type { BuiltInButtonProps } from '@/utils/props';
 import { mergeClassNames } from '@/utils/props';
 import styles from './PopoverNotice.module.scss';

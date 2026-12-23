@@ -4,6 +4,46 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from '@/test-utils/render';
 import IconButton from './IconButton';
 
+describe('IconButton', () => {
+  it('keeps focus, sets aria-disabled and aria-busy, and suppresses clicks when loading', () => {
+    const onClick = vi.fn();
+    const { container, rerender } = render(
+      <IconButton aria-label="Start call" icon={null} onClick={onClick} />,
+    );
+    const button = container.querySelector('button')!;
+    button.focus();
+    expect(document.activeElement).toBe(button);
+
+    rerender(
+      <IconButton
+        aria-label="Start call"
+        icon={null}
+        loading
+        onClick={onClick}
+      />,
+    );
+    expect(button.disabled).toBe(false);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(document.activeElement).toBe(button);
+
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    button.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('sets native disabled only when disabled is explicitly true', () => {
+    const { container } = render(
+      <IconButton aria-label="Start call" icon={null} disabled loading />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.disabled).toBe(true);
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.hasAttribute('aria-disabled')).toBe(false);
+  });
+});
+
 describe('IconButton asChild', () => {
   it('renders a single <a> with icon anatomy and no nested <button>', () => {
     const { container } = render(
@@ -129,4 +169,99 @@ describe('IconButton asChild', () => {
       'From link',
     );
   });
+});
+
+describe('IconButton menu variant', () => {
+  it('omits the chevron and aria-haspopup by default', () => {
+    const { container } = render(
+      <IconButton aria-label="Start call" icon={null} />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.className).not.toMatch(/icon-button--menu/);
+    expect(button.querySelector('[class*="icon-button__chevron"]')).toBeNull();
+    expect(button.hasAttribute('aria-haspopup')).toBe(false);
+  });
+
+  it('renders a trailing chevron and defaults aria-haspopup="menu" when menu is true', () => {
+    const { container } = render(
+      <IconButton
+        menu
+        aria-label="Start call options"
+        aria-expanded={false}
+        icon={null}
+      />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.className).toMatch(/icon-button--menu/);
+    expect(button.getAttribute('aria-label')).toBe('Start call options');
+    expect(button.getAttribute('aria-haspopup')).toBe('menu');
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    const chevron = button.querySelector('[class*="icon-button__chevron"]');
+    expect(chevron).not.toBeNull();
+    expect(chevron?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  it('allows overriding aria-haspopup and supports active open state', () => {
+    const { container } = render(
+      <IconButton
+        menu
+        active
+        aria-label="Start call options"
+        aria-haspopup="listbox"
+        aria-expanded
+        icon={null}
+      />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.getAttribute('aria-haspopup')).toBe('listbox');
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(button.getAttribute('data-active')).toBe('true');
+    expect(button.className).toMatch(/icon-button--active/);
+  });
+
+  it('allows disabling aria-haspopup with false when menu is true', () => {
+    const { container } = render(
+      <IconButton
+        menu
+        aria-label="Start call options"
+        aria-haspopup={false}
+        icon={null}
+      />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.getAttribute('aria-haspopup')).toBe('false');
+  });
+
+  it('keeps the trailing chevron and soft-disables the button when menu is combined with loading', () => {
+    const { container } = render(
+      <IconButton menu loading aria-label="Loading options" icon={null} />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.disabled).toBe(false);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.className).toMatch(/icon-button--menu/);
+    expect(
+      button.querySelector('[class*="icon-button__chevron"]'),
+    ).not.toBeNull();
+  });
+
+  it.each([
+    ['x-small', '12'],
+    ['small', '16'],
+    ['medium', '16'],
+    ['large', '16'],
+  ] as const)(
+    'sizes the trailing chevron for size="%s" to %spx',
+    (size, expectedSize) => {
+      const { container } = render(
+        <IconButton menu size={size} aria-label="Menu" icon={null} />,
+      );
+      const chevronIcon = container.querySelector(
+        '[class*="icon-button__chevron"] [class*="icon--size-"]',
+      );
+      expect(chevronIcon?.className).toMatch(
+        new RegExp(`icon--size-${expectedSize}`),
+      );
+    },
+  );
 });

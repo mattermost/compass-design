@@ -28,12 +28,12 @@ Admin console pages (only) sit on a tinted background: `rgba(var(--center-channe
 
 ## Opacity floors
 
-| Element                               | Minimum alpha                         |
-| ------------------------------------- | ------------------------------------- |
-| Text                                  | 0.72 (placeholder 0.64, disabled 0.4) |
-| Icons                                 | 0.56                                  |
-| Disabled controls                     | 0.4                                   |
-| Backgrounds, borders, fills, overlays | any                                   |
+| Element                               | Minimum alpha                                                         |
+| ------------------------------------- | --------------------------------------------------------------------- |
+| Text                                  | 0.75, `--center-channel-color-muted` (placeholder 0.64, disabled 0.4) |
+| Icons                                 | 0.64                                                                  |
+| Disabled controls                     | 0.4                                                                   |
+| Backgrounds, borders, fills, overlays | any                                                                   |
 
 ## Accent discipline **[proposed]**
 
@@ -43,3 +43,7 @@ Admin console pages (only) sit on a tinted background: `rgba(var(--center-channe
 ## Theme testing
 
 Check every new surface on at least one light and one dark theme. Borders and translucent fills that look right on Denim often vanish on Indigo or Onyx.
+
+Older compass-ui installs do not define `--center-channel-color-muted`. Write it as `var(--center-channel-color-muted, rgba(var(--center-channel-color-rgb), 0.75))` so the text keeps its 0.75 alpha there.
+
+`--center-channel-color-muted` resolves against the `--center-channel-color-rgb` on `:root`. Inside a subtree that sets its own `--center-channel-color-rgb`, compose `rgba(var(--center-channel-color-rgb), var(--opacity-75))` at the use site (or redeclare the muted token in that scope), or the text keeps the root theme's color.

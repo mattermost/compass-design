@@ -68,7 +68,7 @@
     line-height: 0;
 
     &:hover {
-      color: rgba(var(--center-channel-color-rgb), 0.64);
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
     }
   }
 

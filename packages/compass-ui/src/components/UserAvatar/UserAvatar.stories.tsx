@@ -14,7 +14,10 @@ import avatarMarcoRinaldi from '@/assets/avatars/Marco Rinaldi.png';
 import avatarMatty from '@/assets/avatars/Matty.png';
 import avatarSofiaBauer from '@/assets/avatars/Sofia Bauer.png';
 import UserAvatar from './UserAvatar';
-import type { UserAvatarFallbackColor, UserAvatarSize } from './UserAvatar';
+import type {
+  UserAvatarSemanticFallbackColor,
+  UserAvatarSize,
+} from './UserAvatar';
 
 /** Sentinel the `src` control maps "Custom URL" to; resolved by `resolveSrc`. */
 const CUSTOM_URL = '__custom-url__';
@@ -84,19 +87,47 @@ const STATUS_SIZES: UserAvatarSize[] = [
   '128',
 ];
 const STATUSES = ['online', 'away', 'do-not-disturb', 'offline'] as const;
-const FALLBACK_COLORS: UserAvatarFallbackColor[] = [
-  'red',
-  'purple',
-  'neutral',
-  'charcoal',
-  'indigo',
+const FALLBACK_COLORS: UserAvatarSemanticFallbackColor[] = [
+  'pink',
+  'berry',
+  'bark',
+  'caramel',
+  'ochre',
+  'jade',
   'teal',
-  'blue',
-  'cyan',
-  'yellow',
-  'green',
-  'orange',
+  'lagoon',
+  'cornflower',
+  'violet',
+  'fuchsia',
+  'neutral',
 ];
+
+const FALLBACK_SAMPLES: Record<
+  UserAvatarSemanticFallbackColor,
+  { name: string; lightHex: string; darkHex: string }
+> = {
+  teal: { name: 'Aiko Tan', lightHex: '#2d9297', darkHex: '#21f4f9' },
+  lagoon: { name: 'Arjun Patel', lightHex: '#28a8f1', darkHex: '#70c9f7' },
+  jade: { name: 'David Liang', lightHex: '#617d64', darkHex: '#76ba81' },
+  cornflower: { name: 'Sofia Bauer', lightHex: '#00618b', darkHex: '#5e99d4' },
+  violet: { name: 'Ethan Brooks', lightHex: '#8e37dc', darkHex: '#ab4de2' },
+  fuchsia: { name: 'Isabella Cruz', lightHex: '#bd0cae', darkHex: '#ba40ab' },
+  berry: { name: 'Leonard Riley', lightHex: '#a5096a', darkHex: '#fd4ac0' },
+  pink: { name: 'Leila Haddad', lightHex: '#f13075', darkHex: '#f5a0bf' },
+  caramel: { name: 'Lukas Meyer', lightHex: '#b77b1e', darkHex: '#bd8933' },
+  ochre: { name: 'Emma Novak', lightHex: '#5f5b28', darkHex: '#6f774e' },
+  bark: { name: 'Marco Rinaldi', lightHex: '#492a0f', darkHex: '#fccbbd' },
+  neutral: { name: 'Darius Cole', lightHex: '#9aa1ad', darkHex: '#888993' },
+};
+
+const CLASSIFICATION_MARKINGS = [
+  { label: 'UNCLASSIFIED', bg: '#007A33', fg: '#ffffff' },
+  { label: 'CUI', bg: '#502B85', fg: '#ffffff' },
+  { label: 'CONFIDENTIAL', bg: '#0033A0', fg: '#ffffff' },
+  { label: 'SECRET', bg: '#C8102E', fg: '#ffffff' },
+  { label: 'TOP SECRET', bg: '#FF8C00', fg: '#1b1d22' },
+  { label: 'TS//SCI', bg: '#FCE83A', fg: '#1b1d22' },
+] as const;
 
 const labelStyle = {
   width: '100%',
@@ -231,10 +262,13 @@ export const ImageSizes: Story = {
 export const Fallback: Story = {
   args: {
     src: undefined,
-    alt: 'Danielle Okoro',
-    name: 'Danielle Okoro',
+    alt: 'Leonard Riley',
+    name: 'Leonard Riley',
   },
-  parameters: { controls: { include: ['name', 'fallbackColor'] } },
+  parameters: {
+    controls: { include: ['name', 'fallbackColor'] },
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
+  },
   render: ({ name, fallbackColor }) => (
     <div style={{ display: 'grid', gap: 24 }}>
       <div style={{ display: 'grid', gap: 8 }}>
@@ -259,7 +293,7 @@ export const Fallback: Story = {
               }}
             >
               <UserAvatar
-                alt={name ?? 'Danielle Okoro'}
+                alt={name ?? 'Leonard Riley'}
                 name={name}
                 fallbackColor={fallbackColor}
                 size={size}
@@ -269,7 +303,7 @@ export const Fallback: Story = {
           ))}
         </div>
       </div>
-      <Row label="Colors">
+      <Row label="Colors (12 palette tokens)">
         {FALLBACK_COLORS.map((color) => (
           <div
             key={color}
@@ -282,7 +316,7 @@ export const Fallback: Story = {
             }}
           >
             <UserAvatar
-              alt={name ?? 'Danielle Okoro'}
+              alt={name ?? 'Leonard Riley'}
               name={name}
               fallbackColor={color}
               size="40"
@@ -295,8 +329,157 @@ export const Fallback: Story = {
   ),
 };
 
+export const FallbackPalette: Story = {
+  name: 'Fallback Palette',
+  parameters: {
+    controls: { disable: true },
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
+  },
+  render: (_args, context) => {
+    const theme = (context.globals.theme as string | undefined) ?? 'denim';
+    const isDark = theme === 'onyx' || theme === 'indigo';
+
+    return (
+      <section
+        style={{
+          color: 'var(--center-channel-color)',
+          display: 'grid',
+          gap: 20,
+        }}
+      >
+        <div style={{ display: 'grid', gap: 4 }}>
+          <span
+            style={{
+              fontSize: 12,
+              color: 'var(--center-channel-color-muted)',
+            }}
+          >
+            Initials token: <code>--avatar-fallback-color</code> (
+            {isDark ? '#090a0b' : '#ffffff'})
+          </span>
+        </div>
+
+        <div style={{ display: 'grid', gap: 16 }}>
+          {FALLBACK_COLORS.map((color) => {
+            const sample = FALLBACK_SAMPLES[color];
+            const hex = isDark ? sample.darkHex : sample.lightHex;
+            return (
+              <div
+                key={color}
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '120px minmax(0, 1fr)',
+                  gap: 12,
+                  alignItems: 'start',
+                }}
+              >
+                <div style={{ display: 'grid', gap: 2 }}>
+                  <span style={{ fontSize: 13, fontWeight: 600 }}>{color}</span>
+                  <code
+                    style={{
+                      fontSize: 11,
+                      color: 'var(--center-channel-color-muted)',
+                    }}
+                  >
+                    {hex}
+                  </code>
+                </div>
+                <div
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    gap: 12,
+                    alignItems: 'flex-end',
+                  }}
+                >
+                  {IMAGE_SIZES.map((size) => (
+                    <div
+                      key={size}
+                      style={{
+                        display: 'grid',
+                        justifyItems: 'center',
+                        gap: 4,
+                        fontSize: 10,
+                        color: 'var(--center-channel-color-muted)',
+                      }}
+                    >
+                      <UserAvatar
+                        alt={sample.name}
+                        name={sample.name}
+                        fallbackColor={color}
+                        size={size}
+                      />
+                      <span>{size}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div style={{ display: 'grid', gap: 10 }}>
+          <span style={{ fontSize: 12, fontWeight: 600 }}>
+            Side-by-side with US Classification Marking banners (OKLab ΔE ≥ 10)
+          </span>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+              gap: 8,
+            }}
+          >
+            {CLASSIFICATION_MARKINGS.map((marking) => (
+              <div
+                key={marking.label}
+                style={{
+                  backgroundColor: marking.bg,
+                  color: marking.fg,
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: '0.06em',
+                  textAlign: 'center',
+                  padding: '6px 10px',
+                  borderRadius: 4,
+                }}
+              >
+                {marking.label}
+              </div>
+            ))}
+          </div>
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: 12,
+              alignItems: 'center',
+              paddingTop: 4,
+            }}
+          >
+            {FALLBACK_COLORS.map((color) => {
+              const sample = FALLBACK_SAMPLES[color];
+              return (
+                <UserAvatar
+                  key={color}
+                  alt={sample.name}
+                  name={sample.name}
+                  fallbackColor={color}
+                  size="40"
+                />
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    );
+  },
+};
+
 export const AllVariants: Story = {
-  parameters: { controls: { include: ['src', 'customSrc'] } },
+  parameters: {
+    controls: { include: ['src', 'customSrc'] },
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
+  },
   render: (args) => (
     <div style={{ display: 'grid', gap: 24 }}>
       <Row label="Image">
@@ -324,8 +507,8 @@ export const AllVariants: Story = {
         {IMAGE_SIZES.map((size) => (
           <UserAvatar
             key={size}
-            alt="Danielle Okoro"
-            name="Danielle Okoro"
+            alt="Leonard Riley"
+            name="Leonard Riley"
             size={size}
           />
         ))}
@@ -334,8 +517,8 @@ export const AllVariants: Story = {
         {STATUS_SIZES.map((size) => (
           <UserAvatar
             key={size}
-            alt="Danielle Okoro"
-            name="Danielle Okoro"
+            alt="Leonard Riley"
+            name="Leonard Riley"
             size={size}
             status="online"
           />

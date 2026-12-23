@@ -1,15 +1,18 @@
 import {
+  Fragment,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
   type FocusEvent,
   type HTMLAttributes,
+  type ComponentPropsWithRef,
   type KeyboardEvent,
+  type ReactElement,
   type ReactNode,
 } from 'react';
 import type { IconSize } from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import { mergeClassNames, type BuiltInButtonProps } from '@/utils/props';
 import { toKebab } from '@/utils/string';
 import styles from './SegmentedControl.module.scss';
@@ -18,14 +21,32 @@ import styles from './SegmentedControl.module.scss';
 export type SegmentedControlRole = 'tablist' | 'radiogroup';
 
 /**
- * `small` matches a small Button (12px label, 12px icon). `medium` matches a
- * medium Button (14px label, 16px icon).
+ * `small` matches a small Button (12px label, 12px icon; 16px icon when
+ * icon-only). `medium` matches a medium Button (14px label, 16px icon; 20px
+ * icon when icon-only).
  */
 export type SegmentedControlSize = 'small' | 'medium';
+
+/**
+ * `default` sits on standard center-channel surfaces. `inverted` sits on dark
+ * chrome surfaces (sidebars, media/file preview headers) using `--sidebar-text`
+ * tokens.
+ */
+export type SegmentedControlAppearance = 'default' | 'inverted';
+
+export interface SegmentedControlOptionState {
+  selected: boolean;
+  disabled: boolean;
+}
 
 const SIZE_ICON_MAP: Record<SegmentedControlSize, IconSize> = {
   small: '12',
   medium: '16',
+};
+
+const ICON_ONLY_SIZE_MAP: Record<SegmentedControlSize, IconSize> = {
+  small: '16',
+  medium: '20',
 };
 
 export interface SegmentedControlOption {
@@ -34,14 +55,24 @@ export interface SegmentedControlOption {
    * argument, so it is a string rather than translated text.
    */
   key: string;
-  /** Segment label. Accepts translated nodes (e.g. `<FormattedMessage/>`). */
-  label: ReactNode;
   /**
-   * Optional leading icon. Pass `<Icon glyph={<SomeIcon />} />`;
-   * SegmentedControl provides the size via context (12px at `small`, 16px at
-   * `medium`), matching Button. No `size` prop is needed on the Icon.
+   * Segment label. Accepts translated nodes (e.g. `<FormattedMessage/>`).
+   * Omit for an icon-only square segment, and supply `icon` plus `'aria-label'`.
+   */
+  label?: ReactNode;
+  /**
+   * Optional leading icon, or the sole visual content when `label` is omitted.
+   * Pass `<Icon glyph={<SomeIcon />} />`; SegmentedControl provides the size
+   * via context (12px at `small` and 16px at `medium` with a label; 16px at
+   * `small` and 20px at `medium` when icon-only). No `size` prop is needed on
+   * the Icon.
    */
   icon?: ReactNode;
+  /**
+   * Accessible name for this segment. Required when `label` is omitted
+   * (icon-only segments). Takes precedence over `buttonProps['aria-label']`.
+   */
+  'aria-label'?: string;
   /** Optional id for this segment (pair with `panelId` for `aria-controls`). */
   id?: string;
   /**
@@ -81,9 +112,29 @@ export interface SegmentedControlProps extends Omit<
   role?: SegmentedControlRole;
   /**
    * Size of the label and leading icon, matching Button. `small` (default)
-   * is 12px text with a 12px icon. `medium` is 14px text with a 16px icon.
+   * is 12px text with a 12px icon (or 24×24px square with a 16px icon when
+   * icon-only). `medium` is 14px text with a 16px icon (or 28×28px square with
+   * a 20px icon when icon-only).
    */
   size?: SegmentedControlSize;
+  /**
+   * Surface appearance. `default` (default) uses center-channel tokens.
+   * `inverted` uses sidebar-text tokens for dark chrome surfaces.
+   */
+  appearance?: SegmentedControlAppearance;
+  /**
+   * Optional wrapper for each rendered segment `<button>` (for example, to
+   * wrap each segment in a host tooltip such as `WithTooltip`). Return the
+   * provided `button` element (cloned or wrapped) so `SegmentedControl` keeps
+   * its `role`, roving `tabIndex`, keyboard handling, and ref. Prefer
+   * Fragment-based wrappers so `tablist` / `radiogroup` direct-child ARIA
+   * ownership stays intact.
+   */
+  renderOption?: (
+    button: ReactElement<ComponentPropsWithRef<'button'>>,
+    option: SegmentedControlOption,
+    state: SegmentedControlOptionState,
+  ) => ReactNode;
   /** Optional CSS class name. */
   className?: string;
 }
@@ -108,8 +159,23 @@ interface IndicatorBox {
   height: number;
 }
 
-function readBox(node: HTMLElement | null | undefined): IndicatorBox | null {
+function readBox(
+  node: HTMLElement | null | undefined,
+  track: HTMLElement | null | undefined,
+): IndicatorBox | null {
   if (!node || node.offsetWidth === 0) return null;
+  if (track && node.offsetParent && node.offsetParent !== track) {
+    const nodeRect = node.getBoundingClientRect();
+    const trackRect = track.getBoundingClientRect();
+    if (nodeRect.width > 0) {
+      return {
+        x: nodeRect.left - trackRect.left + track.scrollLeft,
+        y: nodeRect.top - trackRect.top + track.scrollTop,
+        width: node.offsetWidth,
+        height: node.offsetHeight,
+      };
+    }
+  }
   return {
     x: node.offsetLeft,
     y: node.offsetTop,
@@ -141,6 +207,8 @@ export default function SegmentedControl({
   onChange,
   role = 'tablist',
   size = 'small',
+  appearance = 'default',
+  renderOption,
   className,
   onBlur,
   ...rest
@@ -155,14 +223,9 @@ export default function SegmentedControl({
   const isRadio = role === 'radiogroup';
   const itemRole = isRadio ? 'radio' : 'tab';
 
-  // A string dependency: `options` is usually a fresh array each render, and
-  // only added or removed segments need new observers (the observers already
-  // cover label-driven size changes).
-  const optionKeys = options.map((option) => option.key).join('\u0000');
-
   useLayoutEffect(() => {
     const publish = () => {
-      const next = readBox(segmentRefs.current.get(value));
+      const next = readBox(segmentRefs.current.get(value), trackRef.current);
       setIndicator((current) => (sameBox(current, next) ? current : next));
     };
     publish();
@@ -175,7 +238,7 @@ export default function SegmentedControl({
       observer.observe(node);
     }
     return () => observer.disconnect();
-  }, [value, optionKeys, size]);
+  });
 
   // Enable motion only after the first real placement has painted, so a first
   // measurement that is empty (hidden container) doesn't animate in later.
@@ -193,6 +256,7 @@ export default function SegmentedControl({
   }
 
   const iconSize = SIZE_ICON_MAP[size];
+  const iconOnlySize = ICON_ONLY_SIZE_MAP[size];
   const enabledKeys = options
     .filter((option) => !option.disabled)
     .map((option) => option.key);
@@ -271,6 +335,8 @@ export default function SegmentedControl({
       className={mergeClassNames(
         styles['segmented-control'],
         styles[`segmented-control--size-${toKebab(size)}`],
+        appearance === 'inverted' &&
+          styles['segmented-control--appearance-inverted'],
         className,
       )}
     >
@@ -294,11 +360,15 @@ export default function SegmentedControl({
       {options.map((option) => {
         const isSelected = option.key === value;
         const isDisabled = option.disabled === true;
+        const hasLabel =
+          option.label != null && option.label !== false && option.label !== '';
+        const isIconOnly = !hasLabel && option.icon != null;
+        const segmentIconSize = isIconOnly ? iconOnlySize : iconSize;
 
-        return (
+        const button = (
           <button
             {...option.buttonProps}
-            key={option.key}
+            key={renderOption ? undefined : option.key}
             ref={(node) => {
               if (node) segmentRefs.current.set(option.key, node);
               else segmentRefs.current.delete(option.key);
@@ -307,6 +377,9 @@ export default function SegmentedControl({
             type="button"
             role={itemRole}
             tabIndex={focusKey === option.key ? 0 : -1}
+            aria-label={
+              option['aria-label'] ?? option.buttonProps?.['aria-label']
+            }
             aria-selected={isRadio ? undefined : isSelected}
             aria-checked={isRadio ? isSelected : undefined}
             aria-controls={
@@ -317,6 +390,7 @@ export default function SegmentedControl({
             title={option.title ?? option.buttonProps?.title}
             className={mergeClassNames(
               styles['segmented-control__segment'],
+              isIconOnly && styles['segmented-control__segment--icon-only'],
               isSelected && styles['segmented-control__segment--active'],
               isDisabled && styles['segmented-control__segment--disabled'],
               option.buttonProps?.className,
@@ -339,15 +413,28 @@ export default function SegmentedControl({
           >
             {option.icon != null && (
               <span className={styles['segmented-control__icon']}>
-                <IconSlotContext.Provider value={{ size: iconSize }}>
+                <IconSlotContext.Provider value={{ size: segmentIconSize }}>
                   {option.icon}
                 </IconSlotContext.Provider>
               </span>
             )}
-            <span className={styles['segmented-control__label']}>
-              {option.label}
-            </span>
+            {hasLabel && (
+              <span className={styles['segmented-control__label']}>
+                {option.label}
+              </span>
+            )}
           </button>
+        );
+
+        return renderOption ? (
+          <Fragment key={option.key}>
+            {renderOption(button, option, {
+              selected: isSelected,
+              disabled: isDisabled,
+            })}
+          </Fragment>
+        ) : (
+          button
         );
       })}
     </div>

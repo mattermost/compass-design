@@ -6,7 +6,7 @@ import CloseIcon from '@mattermost/compass-icons/components/close';
 import InformationOutlineIcon from '@mattermost/compass-icons/components/information-outline';
 import Button from '@/components/Button/Button';
 import Icon from '@/components/Icon/Icon';
-import { IconSlotContext } from '@/components/Icon/Icon';
+import { IconSlotContext } from '@/components/Icon/iconSlot';
 import IconButton from '@/components/IconButton/IconButton';
 import type { BuiltInButtonProps } from '@/utils/props';
 import { mergeClassNames } from '@/utils/props';

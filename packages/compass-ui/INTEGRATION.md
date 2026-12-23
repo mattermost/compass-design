@@ -72,7 +72,7 @@ Components assume CSS variables are present — they do not import tokens direct
 
 **Mattermost webapp:** import `/styles` only. Do **not** import `/styles/standalone` — webapp already owns themes, reset, and document styles.
 
-**Plugins and multiple copies:** every declaration in `/styles` and `/styles/standalone` sits in a `compass-ui.*` cascade layer, so unlayered host values of the same name always win and several copies (core + each plugin, any versions) can load `/styles` without overriding each other. Tokens are additive-only; pills use `--radius-pill` (`--radius-full` is deprecated because the webapp defines it as `50%`). Component CSS stays unlayered — never wrap it in `@layer`. See the [Plugin Integration](../../src/guidelines/foundations/plugin-integration/plugin-integration.guideline.mdx) docs topic (`/foundations/plugin-integration`) and the README.
+**Plugins and multiple copies:** every declaration in `/styles` and `/styles/standalone` sits in a `compass-ui.*` cascade layer, so unlayered host values of the same name always win and several copies (core + each plugin, any versions that use these layers) can load `/styles` without overriding each other. Tokens are additive-only, with one exception: `--font-weight-bold` changed from 700 to 640 (the real 700 is now `--font-weight-extra-bold`), and `MessageHeader` and `ChannelSidebarItem` now read it. The "any versions" guarantee holds only for copies that declare their tokens in `compass-ui.*` layers; a copy from before that change declares `--font-weight-bold` unlayered at 700, which beats the layered 640 of a newer copy whatever the load order, so those two components render at 700 on that page. A layered older copy also declares 700 in the same `compass-ui.tokens` layer as the new 640, so whichever copy loads last wins. Upgrade the older copy to a release that includes this change, or set `--font-weight-bold: 640` in an unlayered host rule. Pills use `--radius-pill` (`--radius-full` is deprecated because the webapp defines it as `50%`). Component CSS stays unlayered — never wrap it in `@layer`. See the [Plugin Integration](../../src/guidelines/foundations/plugin-integration/plugin-integration.guideline.mdx) docs topic (`/foundations/plugin-integration`) and the README.
 
 **Standalone hosts** (playground, Storybook, local demos): also import `/styles/standalone` after `/styles`.
 
@@ -93,15 +93,37 @@ Supported presets: `denim`, `sapphire`, `quartz`, `indigo`, `onyx`. Toggle via `
 Compass typography expects Metropolis (headings) and Open Sans (body):
 
 ```bash
-npm install @fontsource/metropolis @fontsource/open-sans
+npm install @fontsource/metropolis @fontsource-variable/open-sans
 ```
 
 ```tsx
 import '@fontsource/metropolis/400.css';
 import '@fontsource/metropolis/600.css';
-import '@fontsource/open-sans/400.css';
-import '@fontsource/open-sans/600.css';
 ```
+
+Open Sans should be a **variable font** (weight axis 300–800); the bold weight (`--font-weight-bold: 640`) is an in-between weight that static files can't render. `--font-family-body` uses the plain family name `Open Sans`, but `@fontsource-variable/open-sans` registers its faces as `Open Sans Variable`, so don't import its `wght.css` as is. Instead:
+
+1. Copy the `@font-face` blocks from `node_modules/@fontsource-variable/open-sans/wght.css` into a stylesheet in your app (one block per script: Latin, Latin Ext, Cyrillic, Greek, Vietnamese, …; keep the ones you support).
+2. Change each block's `font-family` from `'Open Sans Variable'` to `'Open Sans'`.
+3. Point each `src: url(...)` at the font file, either the package's `files/*.woff2` (resolved by your bundler) or your own static path.
+4. Load that stylesheet once from your app entry (or any stylesheet your app already loads), for example `import './open-sans-variable.css';`.
+
+```css
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 800;
+  src: url('@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+```
+
+The playground does this in `src/styles/open-sans-variable.css`.
 
 Fonts are not bundled in the library — consumers load them (same pattern as the playground).
 

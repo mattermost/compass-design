@@ -268,7 +268,8 @@
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-semibold: 600;
-  --font-weight-bold: 700;
+  --font-weight-bold: 640;
+  --font-weight-extra-bold: 700;
 
   // Line height (scale 25–1000)
   --line-height-25: 16px;
@@ -411,4 +412,26 @@
   --opacity-88: 0.88;
   --opacity-96: 0.96;
   --opacity-100: 1;
+}
+
+@layer compass-ui.tokens {
+  :root {
+    // ============================================================
+    // User Avatar fallback colors (theme-aware palette tokens)
+    // Light-theme defaults; dark themes override in themes.scss.
+    // ============================================================
+    --avatar-fallback-teal: #2d9297;
+    --avatar-fallback-lagoon: #28a8f1;
+    --avatar-fallback-jade: #617d64;
+    --avatar-fallback-cornflower: #00618b;
+    --avatar-fallback-violet: #8e37dc;
+    --avatar-fallback-fuchsia: #bd0cae;
+    --avatar-fallback-berry: #a5096a;
+    --avatar-fallback-pink: #f13075;
+    --avatar-fallback-caramel: #b77b1e;
+    --avatar-fallback-ochre: #5f5b28;
+    --avatar-fallback-bark: #492a0f;
+    --avatar-fallback-neutral: #9aa1ad;
+    --avatar-fallback-color: var(--color-neutral-0);
+  }
 }

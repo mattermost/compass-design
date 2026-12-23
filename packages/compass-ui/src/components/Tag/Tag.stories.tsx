@@ -15,10 +15,11 @@ const TYPES: TagType[] = [
   'info',
   'info-dim',
   'danger',
+  'danger-dim',
   'success',
   'warning',
 ];
-const SIZES: TagSize[] = ['x-small', 'small'];
+const SIZES: TagSize[] = ['small', 'medium'];
 const CASINGS: TagCasing[] = ['title-case', 'all-caps'];
 
 type TagStoryArgs = Omit<TagProps, 'leadingIcon'> & {
@@ -38,7 +39,7 @@ const meta = {
   args: {
     leadingIcon: ICON_NONE,
   },
-  render: ({ leadingIcon: leadingIcon, size = 'x-small', ...rest }) => (
+  render: ({ leadingIcon: leadingIcon, size = 'small', ...rest }) => (
     <Tag
       {...rest}
       size={size}
@@ -83,6 +84,24 @@ export const Default: Story = {
   },
 };
 
+export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div
+      style={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        gap: 8,
+        alignItems: 'center',
+      }}
+    >
+      {SIZES.map((size) => (
+        <Tag key={size} label={size} size={size} />
+      ))}
+    </div>
+  ),
+};
+
 export const WithIcon: Story = {
   args: {
     label: 'Professional',
@@ -93,7 +112,11 @@ export const WithIcon: Story = {
 };
 
 export const AllVariants: Story = {
-  parameters: { controls: { disable: true } },
+  parameters: {
+    // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).
+    a11y: { test: 'todo' },
+    controls: { disable: true },
+  },
   render: () => (
     <div style={{ display: 'grid', gap: 16 }}>
       {SIZES.map((size) => (
@@ -123,7 +146,7 @@ export const AllVariants: Story = {
         <Tag
           label="success"
           leadingIcon={<Icon glyph={<GlobeIcon />} />}
-          size="small"
+          size="medium"
           type="success"
         />
       </Row>

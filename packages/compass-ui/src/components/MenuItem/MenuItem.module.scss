@@ -21,6 +21,14 @@
 
   &:hover:not(:disabled) {
     background-color: rgba(var(--center-channel-color-rgb), 0.08);
+
+    // Shortcut text steps up on the 8% hover tint to keep 4.5:1.
+    .menu-item__trailing-visual {
+      --shortcut-tag-color: rgba(
+        var(--center-channel-color-rgb),
+        var(--opacity-80)
+      );
+    }
   }
 
   &:active:not(:disabled) {
@@ -75,7 +83,7 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    color: rgba(var(--center-channel-color-rgb), 0.64);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-75));
   }
 
   // 16px icon centered in a 24px box — the same height as the label line
@@ -90,14 +98,19 @@
   &__trailing-visual {
     padding: var(--spacing-xxxs);
 
-    // Keyboard shortcuts (`ShortcutTag`) read as plain text here: no chip background or padding,
-    // regular weight, 72% center-channel text. Keys in a group get a gap since the chips no
-    // longer separate them.
+    // Keyboard shortcuts (`ShortcutTag`) read as plain text here: no chip background, no padding, regular
+    // weight, 75% center-channel text. The tag is themed through its custom properties.
+    --shortcut-tag-bg: transparent;
+    --shortcut-tag-color: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-75)
+    );
+
+    // Zero padding keeps the text flush with other trailing visuals (checks, chevrons); the
+    // margin separates keys in a group now that the chips no longer do.
     kbd {
       padding: 0;
-      background: transparent;
       font-weight: var(--font-weight-regular);
-      color: rgba(var(--center-channel-color-rgb), 0.72);
 
       + kbd {
         margin-inline-start: var(--spacing-xxxs);

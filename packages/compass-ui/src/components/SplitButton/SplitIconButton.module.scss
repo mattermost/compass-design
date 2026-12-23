@@ -1,0 +1,281 @@
+@use '../Button/button-surfaces' as *;
+
+// ---------------------------------------------------------------------------
+// Block
+// ---------------------------------------------------------------------------
+.split-icon-button {
+  --button-fg-disabled: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-40)
+  );
+  --button-divider-disabled: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-16)
+  );
+  --split-icon-button-divider: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-16)
+  );
+  --split-icon-button-bg-hover: rgba(
+    var(--center-channel-color-rgb),
+    var(--opacity-8)
+  );
+  --split-focus-ring-color: var(--focus-ring-color);
+
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+
+  // Let tooltip wrappers (e.g. WithTooltip) stretch to match the group height.
+  > span {
+    display: inline-flex;
+    align-items: stretch;
+  }
+
+  &--appearance-inverted {
+    --split-icon-button-divider: rgba(
+      var(--sidebar-text-rgb),
+      var(--opacity-16)
+    );
+    --split-icon-button-bg-hover: rgba(
+      var(--sidebar-text-rgb),
+      var(--opacity-8)
+    );
+    --split-focus-ring-color: var(--sidebar-text);
+
+    &.split-icon-button--disabled {
+      --split-icon-button-divider: rgba(
+        var(--sidebar-text-rgb),
+        var(--opacity-12)
+      );
+    }
+  }
+
+  &--destructive {
+    --split-icon-button-divider: rgba(
+      var(--error-text-color-rgb, var(--color-danger-rgb)),
+      var(--opacity-24)
+    );
+    --split-icon-button-bg-hover: rgba(
+      var(--error-text-color-rgb, var(--color-danger-rgb)),
+      var(--opacity-8)
+    );
+    --split-focus-ring-color: var(--error-text, var(--color-danger));
+  }
+
+  // Default (transparent-at-rest) SplitIconButton follows the same parent hover
+  // pattern as quiet SplitButtons: show the group hover fill across both segments
+  // with the hovered/active segment's fill layered on top.
+  &:not(.split-icon-button--has-emphasis):not(.split-icon-button--disabled):is(
+      :hover,
+      :has([data-active='true']),
+      :has([aria-pressed='true']),
+      :has([aria-expanded='true']),
+      :has(:is(button, a):active:not(:disabled, [aria-disabled='true']))
+    ) {
+    background-color: var(--split-icon-button-bg-hover);
+  }
+
+  &--disabled {
+    --split-icon-button-divider: rgba(
+      var(--center-channel-color-rgb),
+      var(--opacity-12)
+    );
+  }
+
+  // ---------------------------------------------------------------------------
+  // Optional emphasis surface variants (shared with Button & SplitButton)
+  // ---------------------------------------------------------------------------
+  @include button-surface-variants('split-icon-button');
+
+  &--has-emphasis {
+    --split-icon-button-divider: var(--button-divider);
+
+    &.split-icon-button--disabled {
+      --split-icon-button-divider: var(--button-divider-disabled);
+    }
+
+    &.split-icon-button--appearance-inverted:not(
+        .split-icon-button--emphasis-secondary
+      ) {
+      --button-fg-disabled: rgba(var(--sidebar-text-rgb), var(--opacity-40));
+    }
+
+    // Double host-reset-boost outranks IconButton's multi-pseudo-class hover/active/inverted rules.
+    :is(button, a)#{$host-reset-boost}#{$host-reset-boost} {
+      --icon-button-fg: var(--button-fg-rest);
+
+      color: var(--button-fg-rest);
+      background-color: var(--button-bg-rest);
+      box-shadow: none;
+
+      &:hover:not(:disabled, [aria-disabled='true']) {
+        --icon-button-fg: var(--button-fg-hover, var(--button-fg-rest));
+
+        color: var(--button-fg-hover, var(--button-fg-rest));
+        background-color: var(--button-bg-hover);
+      }
+
+      &:active:not(:disabled, [aria-disabled='true']),
+      &[data-active='true']:not(:disabled, [aria-disabled='true']),
+      &[aria-pressed='true']:not(:disabled, [aria-disabled='true']) {
+        --icon-button-fg: var(--button-fg-active, var(--button-fg-rest));
+
+        color: var(--button-fg-active, var(--button-fg-rest));
+        background-color: var(--button-bg-active);
+      }
+
+      &:is(:disabled, [aria-disabled='true']) {
+        --icon-button-fg: var(--button-fg-disabled);
+
+        color: var(--button-fg-disabled);
+        background-color: var(--button-bg-disabled);
+        opacity: 1;
+      }
+    }
+
+    &:not(.split-icon-button--disabled).split-icon-button--emphasis-primary
+      :is(button, a)#{$host-reset-boost}#{$host-reset-boost}:is(
+        :disabled,
+        [aria-disabled='true']
+      ) {
+      --icon-button-fg: color-mix(
+        in srgb,
+        var(--button-fg-rest) 64%,
+        transparent
+      );
+
+      color: var(--icon-button-fg);
+      background-color: var(--button-bg-rest);
+    }
+  }
+
+  &--emphasis-primary {
+    --split-focus-ring-color: var(--button-color);
+
+    &.split-icon-button--appearance-inverted {
+      --split-focus-ring-color: var(--sidebar-bg);
+    }
+  }
+
+  &--emphasis-secondary {
+    --split-focus-ring-color: var(--link-color);
+
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px var(--button-border-rest);
+      pointer-events: none;
+    }
+
+    &.split-icon-button--disabled::after {
+      box-shadow: inset 0 0 0 1px var(--button-border-disabled);
+    }
+
+    &.split-icon-button--destructive {
+      --split-focus-ring-color: var(--error-text, var(--color-danger));
+    }
+  }
+
+  // Child IconButtons surrender border-radius to the container and draw an
+  // inset focus ring so overflow: hidden never clips it.
+  // Specificity (0,3,1) outranks IconButton's $host-reset-boost (0,3,0).
+  :is(button, a)#{$host-reset-boost} {
+    // Adjacent split segments have zero gap, so floor at the WCAG 2.2 AA 24px minimum target size.
+    min-width: var(--icon-size-24);
+    min-height: var(--icon-size-24);
+    border-radius: 0;
+
+    &:focus-visible {
+      outline-color: var(--split-focus-ring-color);
+      outline-offset: -3px;
+    }
+  }
+
+  // Match outer corners to the group radius so inset :focus-visible outlines
+  // follow the curve while inner seam corners stay square.
+  > :is(button, a):first-child#{$host-reset-boost},
+  > span:first-child :is(button, a)#{$host-reset-boost} {
+    border-start-start-radius: var(--radius-s);
+    border-end-start-radius: var(--radius-s);
+  }
+
+  > :is(button, a):last-child#{$host-reset-boost},
+  > span:last-child :is(button, a)#{$host-reset-boost} {
+    border-start-end-radius: var(--radius-s);
+    border-end-end-radius: var(--radius-s);
+  }
+
+  .split-icon-button__trigger#{$host-reset-boost} {
+    position: relative;
+    width: auto;
+    border-inline-start: 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      top: var(--spacing-xs);
+      bottom: var(--spacing-xs);
+      width: 1px;
+      background-color: var(--split-icon-button-divider);
+      pointer-events: none;
+    }
+  }
+
+  &--size-x-small {
+    .split-icon-button__trigger#{$host-reset-boost} {
+      min-width: 0;
+      padding-inline: var(--spacing-xxxs);
+
+      &::before {
+        top: var(--spacing-xxxs);
+        bottom: var(--spacing-xxxs);
+      }
+    }
+
+    &.split-icon-button--padding-compact
+      .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxxxs);
+    }
+  }
+
+  &--size-small {
+    .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxxs);
+    }
+
+    &.split-icon-button--padding-compact
+      .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxxxs);
+    }
+  }
+
+  &--size-medium {
+    .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxs);
+    }
+
+    &.split-icon-button--padding-compact
+      .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxxs);
+    }
+  }
+
+  &--size-large {
+    .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xs);
+    }
+
+    &.split-icon-button--padding-compact
+      .split-icon-button__trigger#{$host-reset-boost} {
+      padding-inline: var(--spacing-xxs);
+    }
+  }
+}

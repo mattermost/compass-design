@@ -71,7 +71,7 @@ Compass has no collapsible component yet. Until it does, hand-build it to the Fi
 - **Expanded body:** 16px padding. Content title and text sit 8px apart.
 - **Stacked collapsibles:** 12px between them.
 - Behavior as above: `aria-expanded`, `aria-controls`, animated per `motion-and-states.md`, collapsed content `inert` so it is neither tabbable nor exposed to assistive technology.
-- Figma's detail text is 56% opacity; the skill keeps the text floor of 72%.
+- Figma's detail text is 56% opacity; the skill keeps the text floor of 75%.
 
 ## Forgiving, not noisy
 

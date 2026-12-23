@@ -20,7 +20,7 @@
   line-height: var(--line-height-75);
   text-transform: uppercase;
   letter-spacing: 0.075em;
-  color: rgba(var(--center-channel-color-rgb), 0.64);
+  color: var(--center-channel-color-muted);
   margin: 0 0 var(--spacing-xs) 0;
 }
 
@@ -55,7 +55,7 @@
   padding: var(--spacing-xxxs) var(--spacing-l);
   font-size: var(--font-size-75);
   line-height: var(--line-height-75);
-  color: rgba(var(--center-channel-color-rgb), 0.75);
+  color: var(--center-channel-color-muted);
   text-decoration: none;
   transition: color var(--duration-quick) var(--ease-transition);
 

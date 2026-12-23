@@ -5,21 +5,23 @@ import InformationOutlineIcon from '@mattermost/compass-icons/components/informa
 import LayersOutlineIcon from '@mattermost/compass-icons/components/layers-outline';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import {
+  DeviceFrame,
   MobileMenuItem,
   MobileModal,
+  MobileModalStage,
   MobileNavigationBar,
 } from '@mattermost/compass-proto';
-import DeviceFrame from '@/components/layout/DeviceFrame';
-import MobileModalStage from '@/components/layout/MobileModalStage';
+import { mobileChannel } from '@/fixtures/mobilePatternFixtures';
 import styles from './mobile-modal.specimen.module.scss';
 
+/** The screen behind the modal: the workspace's busiest channel. */
 function ChannelPeek() {
   return (
     <div className={styles['mobile-modal-layout__peek']}>
       <MobileNavigationBar
         variant="channel"
-        name="UX Design"
-        memberCount={32}
+        name={mobileChannel?.name ?? 'Channel'}
+        memberCount={mobileChannel?.memberIds?.length}
       />
       <div className={styles['mobile-modal-layout__peek-body']}>
         <p className={styles['mobile-modal-layout__peek-copy']}>

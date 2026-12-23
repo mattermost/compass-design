@@ -74,6 +74,12 @@
     min-width: 0;
   }
 
+  // Priority label after the timestamp, in the header row.
+  &__priority {
+    margin-left: var(--spacing-xs);
+    vertical-align: middle;
+  }
+
   &__status-emoji {
     margin: 0 0 0 var(--spacing-xxs);
     padding: 0;
@@ -114,6 +120,11 @@
     line-height: var(--line-height-100);
     color: var(--center-channel-color);
     margin: 0;
+
+    strong,
+    b {
+      font-weight: var(--font-weight-bold);
+    }
   }
 
   &__link-preview-slot {
