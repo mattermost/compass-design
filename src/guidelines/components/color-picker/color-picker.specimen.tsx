@@ -11,36 +11,44 @@ export default function ColorPickerLibrary() {
         className={styles['components__subheading']}
         style={{ marginBottom: 'var(--spacing-m)' }}
       >
-        Swatch palette as a native radio group, with an optional hex field. Pass
-        your own <code>colors</code> to translate names or change the palette.
+        A hex field with a swatch that opens a picker: color area, hue slider
+        and preset swatches. Sizes match Text Input. Pass your own{' '}
+        <code>colors</code> to translate names or change the presets.
       </p>
       <div className={styles['components__settings-demo']}>
         <section className={styles['components__settings-group']}>
           <h3 className={styles['components__settings-group-label']}>
             Default palette
           </h3>
-          <ColorPicker aria-label="Default palette" defaultValue="#1C58D9" />
+          <ColorPicker label="Label color" defaultValue="#1C58D9" />
         </section>
 
-        <Divider />
-
         <section className={styles['components__settings-group']}>
-          <h3 className={styles['components__settings-group-label']}>Sizes</h3>
+          <h3 className={styles['components__settings-group-label']}>Modes</h3>
           <div className={styles['components__settings-stack']}>
             <ColorPicker
-              aria-label="Small"
-              size="small"
+              label="Area and swatches (default)"
+              defaultValue="#1C58D9"
+            />
+            <ColorPicker
+              label="Swatches only"
+              modes={['swatches']}
               defaultValue="#2F9E5B"
             />
             <ColorPicker
-              aria-label="Medium"
-              size="medium"
-              defaultValue="#2F9E5B"
+              label="Sliders only"
+              modes={['sliders']}
+              defaultValue="#D24B4E"
             />
             <ColorPicker
-              aria-label="Large"
-              size="large"
-              defaultValue="#2F9E5B"
+              label="Area only"
+              modes={['area']}
+              defaultValue="#7F57D6"
+            />
+            <ColorPicker
+              label="All modes"
+              modes={['area', 'sliders', 'swatches']}
+              defaultValue="#C99A0B"
             />
           </div>
         </section>
@@ -49,11 +57,40 @@ export default function ColorPickerLibrary() {
 
         <section className={styles['components__settings-group']}>
           <h3 className={styles['components__settings-group-label']}>
-            With hex field (controlled: {custom})
+            Swatch sizes
+          </h3>
+          <div className={styles['components__settings-stack']}>
+            {(['small', 'medium', 'large'] as const).map((swatchSize) => (
+              <ColorPicker
+                key={swatchSize}
+                label={`${swatchSize} swatches`}
+                modes={['swatches']}
+                swatchSize={swatchSize}
+                defaultValue="#1C58D9"
+              />
+            ))}
+          </div>
+        </section>
+
+        <Divider />
+
+        <section className={styles['components__settings-group']}>
+          <h3 className={styles['components__settings-group-label']}>Sizes</h3>
+          <div className={styles['components__settings-stack']}>
+            <ColorPicker label="Small" size="small" defaultValue="#2F9E5B" />
+            <ColorPicker label="Medium" size="medium" defaultValue="#2F9E5B" />
+            <ColorPicker label="Large" size="large" defaultValue="#2F9E5B" />
+          </div>
+        </section>
+
+        <Divider />
+
+        <section className={styles['components__settings-group']}>
+          <h3 className={styles['components__settings-group-label']}>
+            Controlled ({custom})
           </h3>
           <ColorPicker
-            aria-label="Theme color"
-            showHexInput
+            label="Theme color"
             value={custom}
             onChange={setCustom}
           />
@@ -66,13 +103,9 @@ export default function ColorPickerLibrary() {
             Disabled
           </h3>
           <div className={styles['components__settings-stack']}>
+            <ColorPicker label="Disabled" disabled defaultValue="#D24B4E" />
             <ColorPicker
-              aria-label="Disabled"
-              disabled
-              defaultValue="#D24B4E"
-            />
-            <ColorPicker
-              aria-label="One swatch disabled"
+              label="One preset disabled"
               defaultValue="#1C58D9"
               colors={[
                 { value: '#1C58D9', label: 'Blue' },

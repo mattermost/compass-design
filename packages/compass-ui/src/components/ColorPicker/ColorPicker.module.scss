@@ -1,97 +1,225 @@
 .color-picker {
-  --color-picker-size: var(--icon-size-24);
-
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-m);
   font-family: var(--font-family-body);
   color: var(--center-channel-color);
 
-  &--size-small {
-    --color-picker-size: var(--icon-size-20);
-  }
-
-  &--size-large {
-    --color-picker-size: var(--icon-size-32);
-  }
-
-  &__swatches {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-s);
-  }
-
-  &__swatch {
-    position: relative;
-    display: inline-flex;
+  // Swatch button in the Text Input leading slot.
+  &__trigger {
+    display: inline-block;
+    box-sizing: border-box;
     flex-shrink: 0;
+    width: var(--color-picker-swatch-size);
+    height: var(--color-picker-swatch-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background-color: var(--color-picker-swatch);
+    // Hairline keeps pale swatches visible on a pale surface.
+    box-shadow: inset 0 0 0 1px
+      rgba(var(--center-channel-color-rgb), var(--opacity-16));
     cursor: pointer;
 
-    &:has(.color-picker__input:disabled) {
+    &--empty {
+      background-color: transparent;
+      box-shadow: inset 0 0 0 1px
+        rgba(var(--center-channel-color-rgb), var(--opacity-32));
+    }
+
+    &:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 1px
+        rgba(var(--center-channel-color-rgb), var(--opacity-32));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: var(--spacing-xxxxs);
+    }
+
+    &:disabled {
       cursor: not-allowed;
       opacity: var(--opacity-40);
     }
   }
 
-  // Native radio, visually hidden but focusable — gives Arrow-key navigation.
-  &__input {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    padding: 0;
+  // Popover panel — coords from the portal hook's inline style.
+  &__panel {
+    width: 240px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+    padding: var(--spacing-s);
+    font-family: var(--font-family-body);
+    background-color: var(--center-channel-bg);
+    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+    border-radius: var(--radius-m);
+    box-shadow: var(--elevation-4);
     opacity: 0;
-    cursor: inherit;
+    transform: scale(0.9);
+    transform-origin: top left;
+    transition:
+      opacity var(--duration-quick) var(--ease-exit),
+      transform var(--duration-quick) var(--ease-exit);
+    pointer-events: none;
+
+    --color-picker-preset-size: var(--icon-size-24);
+
+    &--swatch-small {
+      --color-picker-preset-size: var(--icon-size-20);
+    }
+
+    &--swatch-large {
+      --color-picker-preset-size: var(--icon-size-32);
+    }
+
+    &--above {
+      transform-origin: bottom left;
+    }
+
+    &--visible {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+      transition:
+        opacity var(--duration-quick) var(--ease-entrance),
+        transform var(--duration-quick) var(--ease-entrance);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
   }
 
-  &__chip {
+  &__area {
+    position: relative;
+    height: 150px;
+    border-radius: var(--radius-s);
+    cursor: crosshair;
+    touch-action: none;
+    background:
+      linear-gradient(to top, var(--color-neutral-1000), transparent),
+      linear-gradient(to right, var(--color-neutral-0), transparent),
+      var(--color-picker-hue);
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: var(--spacing-xxxxs);
+    }
+  }
+
+  &__thumb {
+    position: absolute;
+    box-sizing: border-box;
+    width: var(--icon-size-16);
+    height: var(--icon-size-16);
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--color-neutral-0);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-picker-swatch);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.32);
+    pointer-events: none;
+  }
+
+  // Native range keeps keyboard and AT behavior; only the chrome is restyled.
+  &__hue,
+  &__slider {
+    appearance: none;
+    width: 100%;
+    height: var(--spacing-s);
+    margin: 0;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(
+      to right,
+      hsl(0 100% 50%),
+      hsl(60 100% 50%),
+      hsl(120 100% 50%),
+      hsl(180 100% 50%),
+      hsl(240 100% 50%),
+      hsl(300 100% 50%),
+      hsl(360 100% 50%)
+    );
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      box-sizing: border-box;
+      width: var(--icon-size-16);
+      height: var(--icon-size-16);
+      border: 2px solid var(--color-neutral-0);
+      border-radius: var(--radius-pill);
+      background: transparent;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.32);
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      width: var(--icon-size-16);
+      height: var(--icon-size-16);
+      border: 2px solid var(--color-neutral-0);
+      border-radius: var(--radius-pill);
+      background: transparent;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.32);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: var(--spacing-xxxxs);
+    }
+  }
+
+  &__slider--fade {
+    background: linear-gradient(
+      to right,
+      var(--color-picker-from),
+      var(--color-picker-to)
+    );
+  }
+
+  &__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+  }
+
+  &__preset {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: var(--color-picker-size);
-    height: var(--color-picker-size);
-    border-radius: var(--radius-pill);
+    width: var(--color-picker-preset-size);
+    height: var(--color-picker-preset-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xs);
     background-color: var(--color-picker-swatch);
-    // Hairline keeps pale swatches visible on a pale surface.
     box-shadow: inset 0 0 0 1px
       rgba(var(--center-channel-color-rgb), var(--opacity-16));
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      box-shadow: inset 0 0 0 1px
+        rgba(var(--center-channel-color-rgb), var(--opacity-32));
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: var(--spacing-xxxxs);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: var(--opacity-40);
+    }
+
+    &--tone-light .color-picker__check {
+      color: var(--color-neutral-0);
+    }
+
+    &--tone-dark .color-picker__check {
+      color: var(--color-neutral-1000);
+    }
   }
 
   &__check {
     flex-shrink: 0;
-  }
-
-  &__swatch--tone-light &__check {
-    color: var(--color-neutral-0);
-  }
-
-  &__swatch--tone-dark &__check {
-    color: var(--color-neutral-1000);
-  }
-
-  &__swatch:has(&__input:not(:disabled)):hover &__chip {
-    box-shadow: inset 0 0 0 1px
-      rgba(var(--center-channel-color-rgb), var(--opacity-32));
-  }
-
-  &__swatch:has(&__input:focus-visible) &__chip {
-    outline: 2px solid var(--focus-ring-color);
-    outline-offset: var(--spacing-xxxxs);
-    animation: color-picker-focus-in var(--duration-quick)
-      var(--ease-transition);
-
-    @media (prefers-reduced-motion: reduce) {
-      animation: none;
-    }
-  }
-
-  &__hex {
-    max-width: 200px;
-  }
-}
-
-@keyframes color-picker-focus-in {
-  from {
-    outline-color: transparent;
   }
 }

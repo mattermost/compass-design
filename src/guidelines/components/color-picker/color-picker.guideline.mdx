@@ -1,15 +1,15 @@
 import { ColorPicker } from '@mattermost/compass-ui/components/color-picker';
 
-A ColorPicker lets someone choose one color from a short, fixed palette, with
-an optional hex field for a color outside it. Use it where a person labels or
-themes something: a channel label color, a board option color, an accent.
+A ColorPicker is a hex field with a swatch that opens a picker: a color area,
+a hue slider and preset swatches. Use it where a person labels or themes
+something: a channel label color, a board option color, an accent.
 
 Two good fits for a ColorPicker:
 
-1. **A named palette** — a handful of colors the product has vetted for
-   contrast, such as label or category colors.
-2. **A palette plus a custom color** — turn on the hex field when people need
-   a brand color the palette can't cover.
+1. **A named palette** — presets the product has vetted for contrast, such as
+   label or category colors.
+2. **A palette plus a custom color** — people can drag the area or type a hex
+   when the presets can't cover a brand color.
 
 If the choice is one of a few labeled options rather than colors, use a
 [Radio](/components/radio) group or [Select](/components/select) instead.
@@ -19,38 +19,61 @@ If the choice is one of a few labeled options rather than colors, use a
 ## Anatomy
 
 <AnatomyStage>
-  <ColorPicker aria-label="Label color" defaultValue="#7F57D6" showHexInput />
+  <ColorPicker label="Label color" defaultValue="#7F57D6" />
 </AnatomyStage>
 
-- <Num>1</Num> **Swatch** — one palette color. Each has a name (for example
-  "Blue") that screen readers announce, and it also shows as a tooltip.
-- <Num>2</Num> **Selection mark** — a check on the chosen swatch, drawn in white
-  or dark by WCAG contrast so it reads on any color.
-- <Num>3</Num> **Hex field** — optional. Accepts `#RRGGBB` or `#RGB`.
+- <Num>1</Num> **Swatch** — shows the current color; opens the picker.
+- <Num>2</Num> **Hex field** — accepts `#RRGGBB` or `#RGB`. Same field as [Text
+  Input](/components/text-input), with the same label, message and error.
+- <Num>3</Num> **Color area** — drag for saturation (across) and brightness
+  (up).
+- <Num>4</Num> **Hue slider** — and saturation and brightness sliders in
+  `sliders` mode.
+- <Num>5</Num> **Presets** — a check marks the matching color, drawn in white or
+  dark by WCAG contrast.
 
 <Divider />
 
 ## Sizes
 
 <div style={{ display: 'grid', gap: '1rem', padding: '1rem 0' }}>
-  <ColorPicker aria-label="Small" size="small" defaultValue="#1C58D9" />
-  <ColorPicker aria-label="Medium" size="medium" defaultValue="#1C58D9" />
-  <ColorPicker aria-label="Large" size="large" defaultValue="#1C58D9" />
+  <ColorPicker label="Small" size="small" defaultValue="#1C58D9" />
+  <ColorPicker label="Medium" size="medium" defaultValue="#1C58D9" />
+  <ColorPicker label="Large" size="large" defaultValue="#1C58D9" />
 </div>
+
+<Divider />
+
+## Modes
+
+Choose what the picker offers with `modes`, in any combination: `area` (a 2D
+saturation and brightness area with a hue slider), `sliders` (hue, saturation
+and brightness sliders; with `area` on, only hue shows) and `swatches` (preset
+colors). The default is area and swatches. Use `swatches` alone when the
+palette is closed; add `area` or `sliders` when people may need any color.
+
+Preset swatches come in small (20px), medium (24px) and large (32px) with
+`swatchSize`.
+
+<Divider />
+
+## Sizes match Text Input
+
+Small, medium and large use the same heights as Text Input (32, 40 and 48px).
 
 <Divider />
 
 ## Behavior
 
-- **Keyboard.** The swatches form one radio group. Tab moves into and out of
-  it; Arrow keys move between swatches and select, as with any radio group.
-- **Naming.** Name the group with `aria-label` or `aria-labelledby`, and give
-  every palette color a `label`. Color alone never carries the meaning.
-- **Custom colors.** A value outside the palette leaves every swatch
-  unselected and shows in the hex field. A 6-digit hex applies as you type; a
-  3-digit shorthand applies when the field loses focus. Invalid input shows a
-  message and keeps what you typed.
-- **Disabled.** Disable the whole group, or a single swatch with
+- **Keyboard.** The swatch opens the picker and focus moves to the color area.
+  Arrow keys move the area (Shift for 10 steps); the hue slider is a native
+  range. Escape closes and returns focus to the swatch.
+- **Naming.** Give the field a `label`, or `aria-label` when none shows.
+  Every preset needs a `label`; color alone never carries the meaning.
+- **Typing.** A 6-digit hex applies as you type; a 3-digit shorthand applies
+  when the field loses focus. Invalid input shows a message and keeps what you
+  typed.
+- **Disabled.** Disables the swatch and field; a single preset takes
   `disabled` on its option.
 
 <Divider />

@@ -1,44 +1,103 @@
-import type { HTMLAttributes, ReactNode } from 'react';
-import { forwardRef, useId, useState } from 'react';
+import type {
+  CSSProperties,
+  HTMLAttributes,
+  KeyboardEvent,
+  PointerEvent,
+  ReactNode,
+} from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import CheckIcon from '@mattermost/compass-icons/components/check';
 import Icon from '@/components/Icon/Icon';
+import type { FieldMessageTone } from '@/components/FieldMessage/FieldMessage';
 import TextInput from '@/components/TextInput/TextInput';
+import { useAnchoredPopupPortal } from '@/hooks/useAnchoredPopupPortal';
+import { useOutsideClose } from '@/hooks/useOutsideClose';
+import { usePopoverTransition } from '@/hooks/usePopoverTransition';
 import { mergeClassNames } from '@/utils/props';
 import { toKebab } from '@/utils/string';
-import { contrastingTone, normalizeHex } from './colorUtils';
-import { COLOR_PICKER_DEFAULT_COLORS } from './palette';
-import type { ColorPickerOption } from './palette';
+import {
+  contrastingTone,
+  hexToHsv,
+  hsvToHex,
+  normalizeHex,
+} from './colorUtils';
+import type { Hsv } from './colorUtils';
+import {
+  COLOR_PICKER_DEFAULT_COLORS,
+  COLOR_PICKER_DEFAULT_MODES,
+} from './palette';
+import type { ColorPickerMode, ColorPickerOption } from './palette';
 import styles from './ColorPicker.module.scss';
 
-export type { ColorPickerOption } from './palette';
-export { COLOR_PICKER_DEFAULT_COLORS } from './palette';
+export type { ColorPickerMode, ColorPickerOption } from './palette';
+export {
+  COLOR_PICKER_DEFAULT_COLORS,
+  COLOR_PICKER_DEFAULT_MODES,
+} from './palette';
 
 export type ColorPickerSize = 'small' | 'medium' | 'large';
+
+const PANEL_PREFERRED_HEIGHT = 320;
+const KEY_STEP = 0.01;
 
 export interface ColorPickerProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'onChange' | 'defaultValue'
 > {
-  /** Swatches to offer. Default: {@link COLOR_PICKER_DEFAULT_COLORS}. */
+  /** Which pickers the popover offers, in a fixed order (area, sliders, swatches). Default: area and swatches. */
+  modes?: ColorPickerMode[];
+  /** Preset swatch size: 20, 24 or 32px. Independent of the field `size`. Default: `medium`. */
+  swatchSize?: ColorPickerSize;
+  /** Accessible name of the saturation slider. Default: "Saturation". */
+  saturationLabel?: string;
+  /** Accessible name of the brightness slider. Default: "Brightness". */
+  brightnessLabel?: string;
+  /** Preset swatches shown under the color area. Pass `[]` to hide them. Default: {@link COLOR_PICKER_DEFAULT_COLORS}. */
   colors?: ColorPickerOption[];
-  /** Selected hex color (controlled). May be a custom color that is not in `colors`. */
+  /** Selected hex color (controlled), `#RRGGBB`. */
   value?: string;
   /** Initial hex color when uncontrolled. */
   defaultValue?: string;
-  /** Called with the normalized hex color (`#RRGGBB`, or the option's own `value`). */
+  /** Called with the normalized hex color (`#RRGGBB`). */
   onChange?: (value: string) => void;
-  /** Swatch size. Default: `medium`. */
+  /** Field size, matching Text Input. Default: `medium`. */
   size?: ColorPickerSize;
-  /** Disables every swatch and the hex input. */
+  /** Disables the swatch button and the hex field. */
   disabled?: boolean;
-  /** Shows a hex input after the swatches for colors outside the palette. Default: false. */
-  showHexInput?: boolean;
-  /** Label of the hex input. Default: "Hex color". */
-  hexInputLabel?: ReactNode;
-  /** Message under the hex input for an invalid value. */
+  /** Floating label of the hex field. Accepts translated nodes. */
+  label?: ReactNode;
+  /** Message under the field. Shows error tone for an invalid hex unless overridden. */
+  message?: ReactNode;
+  /** Visual tone for `message`. Default: error. */
+  messageTone?: FieldMessageTone;
+  /** Builds the area's screen-reader value text from saturation and brightness (0–100). */
+  formatAreaValueLabel?: (saturation: number, brightness: number) => string;
+  /** Message shown when typed text is not a valid hex color. */
   invalidHexMessage?: ReactNode;
-  /** Name for the radios' form field. Default: generated. */
+  /** Name of the hex field for form submission. */
   name?: string;
+  /** Accessible name of the swatch button that opens the picker. Default: "Choose color". */
+  triggerLabel?: string;
+  /** Accessible name of the popover dialog. Default: "Color picker". */
+  dialogLabel?: string;
+  /** Accessible name of the saturation and brightness area. Default: "Saturation and brightness". */
+  areaLabel?: string;
+  /** Accessible name of the hue slider. Default: "Hue". */
+  hueLabel?: string;
+  /** Accessible name of the preset swatch group. Default: "Preset colors". */
+  presetsLabel?: string;
+  /** Portal mount node for the popover. Default: `document.body`. */
+  portalContainer?: HTMLElement | null;
+  /** z-index of the popover. */
+  zIndex?: number | string;
   className?: string;
 }
 
@@ -48,137 +107,422 @@ function sameColor(a: string | undefined, b: string): boolean {
   return na != null && na === normalizeHex(b);
 }
 
+const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
+
 /**
- * A ColorPicker lets someone choose one color from a short, fixed palette, with an optional
- * hex field for a color outside it. Use it where a person labels or themes something: a
- * channel label color, a board option color, an accent.
+ * A ColorPicker is a hex field with a swatch that opens a popover: a saturation and
+ * brightness area, a hue slider and preset swatches. Use it where a person labels or
+ * themes something: a channel label color, a board option color, an accent.
  */
 const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
   function ColorPicker(
     {
+      modes = COLOR_PICKER_DEFAULT_MODES,
+      swatchSize = 'medium',
+      saturationLabel = 'Saturation',
+      brightnessLabel = 'Brightness',
       colors = COLOR_PICKER_DEFAULT_COLORS,
       value,
       defaultValue,
       onChange,
       size = 'medium',
       disabled = false,
-      showHexInput = false,
-      hexInputLabel = 'Hex color',
+      label,
+      message,
+      messageTone,
+      formatAreaValueLabel = (sat, bri) =>
+        `Saturation ${sat}%, brightness ${bri}%`,
       invalidHexMessage = 'Enter a valid hex color, like #1C58D9',
-      name: nameProp,
+      name,
+      triggerLabel = 'Choose color',
+      dialogLabel = 'Color picker',
+      areaLabel = 'Saturation and brightness',
+      hueLabel = 'Hue',
+      presetsLabel = 'Preset colors',
+      portalContainer,
+      zIndex,
       className,
+      'aria-label': ariaLabel,
       ...rest
     },
     ref,
   ) {
-    const generatedName = useId();
-    const name = nameProp ?? generatedName;
     const isControlled = value !== undefined;
     const [inner, setInner] = useState(defaultValue);
     const current = isControlled ? value : inner;
-    /** Hex field text while editing; `null` mirrors the current value. */
+    const normalized = current != null ? normalizeHex(current) : null;
+
+    const [isOpen, setIsOpen] = useState(false);
     const [draft, setDraft] = useState<string | null>(null);
     const [hexError, setHexError] = useState(false);
+
+    // HSV is the source of truth while dragging so hue survives gray/black and
+    // rounding to hex doesn't make the thumb jump.
+    const [hsv, setHsv] = useState<Hsv>(
+      () => (normalized ? hexToHsv(normalized) : null) ?? { h: 0, s: 0, v: 0 },
+    );
+    useEffect(() => {
+      if (!normalized) return;
+      setHsv((prev) =>
+        hsvToHex(prev) === normalized ? prev : (hexToHsv(normalized) ?? prev),
+      );
+    }, [normalized]);
+
+    const rootRef = useRef<HTMLDivElement | null>(null);
+    const triggerRef = useRef<HTMLButtonElement | null>(null);
+    const areaRef = useRef<HTMLDivElement | null>(null);
+    const panelId = useId();
+
+    const setRoot = useCallback(
+      (node: HTMLDivElement | null) => {
+        rootRef.current = node;
+        if (typeof ref === 'function') ref(node);
+        else if (ref) ref.current = node;
+      },
+      [ref],
+    );
+
+    const { mounted, visible } = usePopoverTransition(isOpen);
+    const {
+      placement,
+      style: panelStyle,
+      portalRef,
+      renderPortal,
+    } = useAnchoredPopupPortal(rootRef, mounted, {
+      preferredHeight: PANEL_PREFERRED_HEIGHT,
+      portalContainer,
+      zIndex,
+      matchWidth: false,
+    });
+
+    const close = useCallback((restoreFocus = true) => {
+      setIsOpen(false);
+      if (restoreFocus) triggerRef.current?.focus();
+    }, []);
+
+    useOutsideClose(rootRef, isOpen, () => close(false), portalRef);
+
+    useEffect(() => {
+      if (!isOpen) return;
+      const onKey = (e: globalThis.KeyboardEvent) => {
+        if (e.key === 'Escape' && !e.defaultPrevented) {
+          e.preventDefault();
+          close(true);
+        }
+      };
+      document.addEventListener('keydown', onKey);
+      return () => document.removeEventListener('keydown', onKey);
+    }, [isOpen, close]);
+
+    useEffect(() => {
+      if (!isOpen || !mounted) return;
+      const first = portalRef.current?.querySelector<HTMLElement>(
+        '[tabindex="0"], input, button:not(:disabled)',
+      );
+      first?.focus();
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- focus once on open
+    }, [isOpen]);
 
     const commit = (next: string) => {
       if (!isControlled) setInner(next);
       onChange?.(next);
     };
 
-    const normalizedCurrent = current != null ? normalizeHex(current) : null;
-    const hexText = draft ?? normalizedCurrent ?? current ?? '';
+    const applyHsv = (next: Hsv) => {
+      setHsv(next);
+      setDraft(null);
+      setHexError(false);
+      commit(hsvToHex(next));
+    };
+
+    const pointFromEvent = (e: PointerEvent<HTMLDivElement>) => {
+      const rect = areaRef.current!.getBoundingClientRect();
+      return {
+        s: clamp01((e.clientX - rect.left) / (rect.width || 1)),
+        v: clamp01(1 - (e.clientY - rect.top) / (rect.height || 1)),
+      };
+    };
+
+    const onAreaPointer = (e: PointerEvent<HTMLDivElement>) => {
+      applyHsv({ ...hsv, ...pointFromEvent(e) });
+    };
+
+    const onAreaKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+      const step = (e.shiftKey ? 10 : 1) * KEY_STEP;
+      const next = { ...hsv };
+      switch (e.key) {
+        case 'ArrowLeft':
+          next.s = clamp01(hsv.s - step);
+          break;
+        case 'ArrowRight':
+          next.s = clamp01(hsv.s + step);
+          break;
+        case 'ArrowDown':
+          next.v = clamp01(hsv.v - step);
+          break;
+        case 'ArrowUp':
+          next.v = clamp01(hsv.v + step);
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+      applyHsv(next);
+    };
+
+    const hex = normalized ?? hsvToHex(hsv);
+    const hexText = draft ?? normalized ?? current ?? '';
+    const presets = useMemo(() => colors, [colors]);
+    const showArea = modes.includes('area');
+    const showSliders = modes.includes('sliders');
+    const showSwatches = modes.includes('swatches') && presets.length > 0;
+    const showHue = showArea || showSliders;
+    const sliderStyle = (kind: 'sat' | 'bri'): CSSProperties =>
+      ({
+        '--color-picker-from':
+          kind === 'sat'
+            ? hsvToHex({ ...hsv, s: 0 })
+            : hsvToHex({ ...hsv, v: 0 }),
+        '--color-picker-to':
+          kind === 'sat'
+            ? hsvToHex({ ...hsv, s: 1 })
+            : hsvToHex({ ...hsv, v: 1 }),
+      }) as CSSProperties;
+    const iconSize = size === 'small' ? 12 : 16;
+
+    const swatchStyle = {
+      '--color-picker-swatch': normalized ?? 'transparent',
+      '--color-picker-swatch-size': `${iconSize}px`,
+    } as CSSProperties;
 
     return (
       <div
         {...rest}
-        ref={ref}
-        role="radiogroup"
-        aria-disabled={disabled || undefined}
+        ref={setRoot}
+        role="group"
+        aria-label={ariaLabel}
         className={mergeClassNames(
           styles['color-picker'],
           styles[`color-picker--size-${toKebab(size)}`],
           className,
         )}
       >
-        <div className={styles['color-picker__swatches']}>
-          {colors.map((option) => {
-            const checked = sameColor(current, option.value);
-            const hex = normalizeHex(option.value) ?? option.value;
-            return (
-              <label
-                key={option.value}
-                className={mergeClassNames(
-                  styles['color-picker__swatch'],
-                  styles[
-                    `color-picker__swatch--tone-${contrastingTone(option.value)}`
-                  ],
-                )}
-                style={{ '--color-picker-swatch': hex } as React.CSSProperties}
-                title={option.label}
-              >
-                <input
-                  type="radio"
-                  className={styles['color-picker__input']}
-                  name={name}
-                  value={option.value}
-                  checked={checked}
-                  disabled={disabled || option.disabled}
-                  aria-label={option.label}
-                  onChange={() => {
-                    setDraft(null);
-                    setHexError(false);
-                    commit(option.value);
-                  }}
-                />
-                <span className={styles['color-picker__chip']} aria-hidden>
-                  {checked && (
-                    <Icon
-                      glyph={<CheckIcon />}
-                      size="16"
-                      className={styles['color-picker__check']}
-                    />
-                  )}
-                </span>
-              </label>
-            );
-          })}
-        </div>
-        {showHexInput && (
-          <div className={styles['color-picker__hex']}>
-            <TextInput
-              label={hexInputLabel}
-              value={hexText}
+        <TextInput
+          label={label}
+          aria-label={label == null ? ariaLabel : undefined}
+          size={size}
+          name={name}
+          value={hexText}
+          disabled={disabled}
+          maxLength={7}
+          spellCheck={false}
+          autoComplete="off"
+          invalid={hexError}
+          message={hexError ? invalidHexMessage : message}
+          messageTone={hexError ? 'error' : messageTone}
+          leadingIcon={
+            <button
+              ref={triggerRef}
+              type="button"
+              className={mergeClassNames(
+                styles['color-picker__trigger'],
+                normalized == null && styles['color-picker__trigger--empty'],
+              )}
+              style={swatchStyle}
               disabled={disabled}
-              maxLength={7}
-              spellCheck={false}
-              autoComplete="off"
-              invalid={hexError}
-              message={hexError ? invalidHexMessage : undefined}
-              onChange={(e) => {
-                const text = e.target.value;
-                setDraft(text);
-                setHexError(false);
-                // 6 digits commit as typed; 3-digit shorthand waits for blur so
-                // it doesn't expand under a user still typing a 6-digit color.
-                if (/^#?[0-9a-f]{6}$/i.test(text.trim())) {
-                  commit(normalizeHex(text)!);
-                }
-              }}
-              onBlur={() => {
-                if (draft == null) return;
-                const normalized = normalizeHex(draft);
-                if (draft.trim() === '') {
-                  setDraft(null);
-                } else if (normalized) {
-                  if (!sameColor(current, normalized)) commit(normalized);
-                  setDraft(null);
-                } else {
-                  setHexError(true);
-                }
-              }}
+              aria-label={triggerLabel}
+              aria-haspopup="dialog"
+              aria-expanded={isOpen}
+              aria-controls={mounted ? panelId : undefined}
+              onClick={() => setIsOpen((o) => !o)}
             />
-          </div>
-        )}
+          }
+          onChange={(e) => {
+            const text = e.target.value;
+            setDraft(text);
+            setHexError(false);
+            // 6 digits commit as typed; 3-digit shorthand waits for blur so
+            // it doesn't expand under a user still typing a 6-digit color.
+            if (/^#?[0-9a-f]{6}$/i.test(text.trim())) {
+              const next = normalizeHex(text)!;
+              const parsed = hexToHsv(next);
+              if (parsed) setHsv(parsed);
+              commit(next);
+            }
+          }}
+          onBlur={() => {
+            if (draft == null) return;
+            const next = normalizeHex(draft);
+            if (draft.trim() === '') {
+              setDraft(null);
+            } else if (next) {
+              if (!sameColor(current, next)) {
+                const parsed = hexToHsv(next);
+                if (parsed) setHsv(parsed);
+                commit(next);
+              }
+              setDraft(null);
+            } else {
+              setHexError(true);
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+          }}
+        />
+        {mounted &&
+          renderPortal(
+            <div
+              ref={portalRef}
+              id={panelId}
+              role="dialog"
+              aria-label={dialogLabel}
+              className={mergeClassNames(
+                styles['color-picker__panel'],
+                styles[`color-picker__panel--swatch-${toKebab(swatchSize)}`],
+                placement === 'above' && styles['color-picker__panel--above'],
+                visible && styles['color-picker__panel--visible'],
+              )}
+              style={panelStyle}
+            >
+              {showArea && (
+                <div
+                  ref={areaRef}
+                  role="slider"
+                  tabIndex={0}
+                  aria-label={areaLabel}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(hsv.s * 100)}
+                  aria-valuetext={formatAreaValueLabel(
+                    Math.round(hsv.s * 100),
+                    Math.round(hsv.v * 100),
+                  )}
+                  className={styles['color-picker__area']}
+                  style={
+                    {
+                      '--color-picker-hue': `hsl(${hsv.h} 100% 50%)`,
+                    } as CSSProperties
+                  }
+                  onPointerDown={(e) => {
+                    e.currentTarget.setPointerCapture?.(e.pointerId);
+                    e.currentTarget.focus();
+                    onAreaPointer(e);
+                  }}
+                  onPointerMove={(e) => {
+                    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+                      onAreaPointer(e);
+                    }
+                  }}
+                  onKeyDown={onAreaKeyDown}
+                >
+                  <span
+                    className={styles['color-picker__thumb']}
+                    style={
+                      {
+                        left: `${hsv.s * 100}%`,
+                        top: `${(1 - hsv.v) * 100}%`,
+                        '--color-picker-swatch': hex,
+                      } as CSSProperties
+                    }
+                  />
+                </div>
+              )}
+              {showHue && (
+                <input
+                  type="range"
+                  min={0}
+                  max={360}
+                  step={1}
+                  value={Math.round(hsv.h)}
+                  aria-label={hueLabel}
+                  className={styles['color-picker__hue']}
+                  onChange={(e) =>
+                    applyHsv({ ...hsv, h: Number(e.target.value) })
+                  }
+                />
+              )}
+              {showSliders && !showArea && (
+                <>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={1}
+                    value={Math.round(hsv.s * 100)}
+                    aria-label={saturationLabel}
+                    className={mergeClassNames(
+                      styles['color-picker__slider'],
+                      styles['color-picker__slider--fade'],
+                    )}
+                    style={sliderStyle('sat')}
+                    onChange={(e) =>
+                      applyHsv({ ...hsv, s: Number(e.target.value) / 100 })
+                    }
+                  />
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={1}
+                    value={Math.round(hsv.v * 100)}
+                    aria-label={brightnessLabel}
+                    className={mergeClassNames(
+                      styles['color-picker__slider'],
+                      styles['color-picker__slider--fade'],
+                    )}
+                    style={sliderStyle('bri')}
+                    onChange={(e) =>
+                      applyHsv({ ...hsv, v: Number(e.target.value) / 100 })
+                    }
+                  />
+                </>
+              )}
+              {showSwatches && (
+                <div
+                  role="group"
+                  aria-label={presetsLabel}
+                  className={styles['color-picker__presets']}
+                >
+                  {presets.map((option) => {
+                    const checked = sameColor(current, option.value);
+                    const swatch = normalizeHex(option.value) ?? option.value;
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        title={option.label}
+                        aria-label={option.label}
+                        aria-pressed={checked}
+                        disabled={option.disabled}
+                        className={mergeClassNames(
+                          styles['color-picker__preset'],
+                          styles[
+                            `color-picker__preset--tone-${contrastingTone(option.value)}`
+                          ],
+                        )}
+                        style={
+                          { '--color-picker-swatch': swatch } as CSSProperties
+                        }
+                        onClick={() => {
+                          const parsed = hexToHsv(swatch);
+                          if (parsed) applyHsv(parsed);
+                        }}
+                      >
+                        {checked && (
+                          <Icon
+                            glyph={<CheckIcon />}
+                            size="16"
+                            className={styles['color-picker__check']}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>,
+          )}
       </div>
     );
   },

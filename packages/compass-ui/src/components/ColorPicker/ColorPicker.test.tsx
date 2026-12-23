@@ -4,11 +4,18 @@ import {
   click,
   focus,
   getByRole,
+  keyDown,
+  queryAllByRole,
   render,
   type,
 } from '@/test-utils/render';
 import ColorPicker, { COLOR_PICKER_DEFAULT_COLORS } from './ColorPicker';
-import { contrastingTone, normalizeHex } from './colorUtils';
+import {
+  contrastingTone,
+  hexToHsv,
+  hsvToHex,
+  normalizeHex,
+} from './colorUtils';
 
 const colors = [
   { value: '#1C58D9', label: 'Blue' },
@@ -16,155 +23,188 @@ const colors = [
   { value: '#FFFF00', label: 'Yellow' },
 ];
 
-function radios(container: HTMLElement) {
-  return Array.from(
-    container.querySelectorAll<HTMLInputElement>('input[type="radio"]'),
-  );
+function input(container: HTMLElement) {
+  return container.querySelector('input[type="text"], input:not([type])')!;
+}
+
+function open() {
+  click(getByRole('button', 'Choose color'));
 }
 
 describe('ColorPicker', () => {
-  it('renders a named radiogroup with one named radio per swatch', () => {
+  it('renders a hex field and a swatch button that opens a dialog', () => {
     const { container } = render(
-      <ColorPicker aria-label="Label color" colors={colors} />,
+      <ColorPicker label="Color" defaultValue="#1c58d9" />,
     );
-    expect(getByRole('radiogroup', 'Label color')).toBeTruthy();
-    expect(radios(container).map((r) => r.getAttribute('aria-label'))).toEqual([
-      'Blue',
-      'Red',
-      'Yellow',
-    ]);
-    const names = new Set(radios(container).map((r) => r.name));
-    expect(names.size).toBe(1);
+    expect((input(container) as HTMLInputElement).value).toBe('#1C58D9');
+    const trigger = getByRole('button', 'Choose color');
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+    expect(queryAllByRole('dialog')).toHaveLength(0);
+    open();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    expect(getByRole('dialog', 'Color picker')).toBeTruthy();
   });
 
-  it('ships a nine-color default palette', () => {
-    const { container } = render(<ColorPicker aria-label="C" />);
-    expect(radios(container)).toHaveLength(COLOR_PICKER_DEFAULT_COLORS.length);
+  it('ships a nine-color default palette shown as presets', () => {
+    render(<ColorPicker aria-label="C" />);
+    open();
+    const dialog = getByRole('dialog', 'Color picker');
+    expect(dialog.querySelectorAll('button')).toHaveLength(
+      COLOR_PICKER_DEFAULT_COLORS.length,
+    );
     expect(COLOR_PICKER_DEFAULT_COLORS).toHaveLength(9);
   });
 
-  it('selects uncontrolled and calls onChange with the swatch value', () => {
+  it('picks a preset and calls onChange with its value', () => {
     const onChange = vi.fn();
     const { container } = render(
-      <ColorPicker aria-label="C" colors={colors} onChange={onChange} />,
+      <ColorPicker colors={colors} onChange={onChange} />,
     );
-    click(radios(container)[2]!);
+    open();
+    click(getByRole('button', 'Yellow'));
     expect(onChange).toHaveBeenCalledWith('#FFFF00');
-    expect(radios(container)[2]!.checked).toBe(true);
+    expect((input(container) as HTMLInputElement).value).toBe('#FFFF00');
   });
 
-  it('is controlled by value (case-insensitive, shorthand-aware)', () => {
-    const { container } = render(
-      <ColorPicker aria-label="C" colors={colors} value="#1c58d9" />,
+  it('disables a single preset', () => {
+    render(<ColorPicker colors={colors} />);
+    open();
+    expect((getByRole('button', 'Red') as HTMLButtonElement).disabled).toBe(
+      true,
     );
-    expect(radios(container)[0]!.checked).toBe(true);
-    click(radios(container)[2]!);
-    expect(radios(container)[2]!.checked).toBe(false);
   });
 
-  it('disables a single swatch or the whole group', () => {
+  it('marks the preset that matches the value (case-insensitive)', () => {
+    render(<ColorPicker colors={colors} value="#1c58d9" />);
+    open();
+    expect(getByRole('button', 'Blue').getAttribute('aria-pressed')).toBe(
+      'true',
+    );
+    expect(getByRole('button', 'Yellow').getAttribute('aria-pressed')).toBe(
+      'false',
+    );
+  });
+
+  it('adjusts brightness and saturation with arrow keys on the area', () => {
     const onChange = vi.fn();
-    const { container, rerender } = render(
-      <ColorPicker aria-label="C" colors={colors} onChange={onChange} />,
-    );
-    expect(radios(container)[1]!.disabled).toBe(true);
-    click(radios(container)[1]!);
-    expect(onChange).not.toHaveBeenCalled();
-    rerender(<ColorPicker aria-label="C" colors={colors} disabled />);
-    expect(radios(container).every((r) => r.disabled)).toBe(true);
+    render(<ColorPicker defaultValue="#FF0000" onChange={onChange} />);
+    open();
+    const area = getByRole('slider', 'Saturation and brightness');
+    keyDown(area, 'ArrowDown');
+    expect(onChange).toHaveBeenLastCalledWith('#FC0000');
+    keyDown(area, 'ArrowLeft');
+    expect(onChange).toHaveBeenLastCalledWith('#FC0303');
   });
 
-  it('shows the selection mark only on the selected swatch', () => {
-    const { container } = render(
-      <ColorPicker aria-label="C" colors={colors} defaultValue="#FFFF00" />,
+  it('changes hue with the slider', () => {
+    const onChange = vi.fn();
+    render(<ColorPicker defaultValue="#FF0000" onChange={onChange} />);
+    open();
+    type(
+      document.querySelector('input[type="range"]') as HTMLInputElement,
+      '120',
     );
-    const marks = container.querySelectorAll('svg');
-    expect(marks).toHaveLength(1);
-    expect(marks[0]!.closest('label')!.className).toContain('tone-dark');
+    expect(onChange).toHaveBeenLastCalledWith('#00FF00');
   });
 
-  describe('hex input', () => {
-    function setup(props = {}) {
-      const onChange = vi.fn();
-      const view = render(
-        <ColorPicker
-          aria-label="C"
-          colors={colors}
-          showHexInput
-          onChange={onChange}
-          {...props}
-        />,
-      );
-      const input = view.container.querySelector<HTMLInputElement>(
-        'input:not([type="radio"])',
-      )!;
-      return { onChange, input, ...view };
-    }
+  it('closes on Escape and returns focus to the swatch', () => {
+    render(<ColorPicker />);
+    open();
+    keyDown(document.body, 'Escape');
+    expect(
+      getByRole('button', 'Choose color').getAttribute('aria-expanded'),
+    ).toBe('false');
+    expect(document.activeElement).toBe(getByRole('button', 'Choose color'));
+  });
 
-    it('labels the field with the English default', () => {
-      const { container } = setup();
-      expect(container.textContent).toContain('Hex color');
-    });
+  it('commits a typed 6-digit hex and normalizes shorthand on blur', () => {
+    const onChange = vi.fn();
+    const { container } = render(<ColorPicker onChange={onChange} />);
+    const field = input(container) as HTMLInputElement;
+    type(field, '#1c58d9');
+    expect(onChange).toHaveBeenLastCalledWith('#1C58D9');
+    type(field, 'abc');
+    expect(onChange).toHaveBeenCalledTimes(1);
+    focus(field);
+    blur(field);
+    expect(onChange).toHaveBeenLastCalledWith('#AABBCC');
+  });
 
-    it('is hidden by default', () => {
-      const { container } = render(<ColorPicker aria-label="C" />);
-      expect(container.querySelector('input:not([type="radio"])')).toBeNull();
-    });
+  it('shows an error for invalid hex and keeps the text', () => {
+    const { container } = render(<ColorPicker label="Color" />);
+    const field = input(container) as HTMLInputElement;
+    type(field, '#12');
+    focus(field);
+    blur(field);
+    expect(field.getAttribute('aria-invalid')).toBe('true');
+    expect(container.textContent).toContain('Enter a valid hex color');
+    expect(field.value).toBe('#12');
+  });
 
-    it('commits a complete 6-digit hex while typing, normalized', () => {
-      const { onChange, input } = setup();
-      type(input, '#12ab');
-      expect(onChange).not.toHaveBeenCalled();
-      type(input, '#12abef');
-      expect(onChange).toHaveBeenCalledWith('#12ABEF');
-    });
+  it('disables the field and swatch', () => {
+    const { container } = render(<ColorPicker disabled />);
+    expect((input(container) as HTMLInputElement).disabled).toBe(true);
+    expect(
+      (getByRole('button', 'Choose color') as HTMLButtonElement).disabled,
+    ).toBe(true);
+  });
 
-    it('commits 3-digit shorthand on blur, expanded', () => {
-      const { onChange, input } = setup();
-      type(input, 'fa0');
-      expect(onChange).not.toHaveBeenCalled();
-      focus(input);
-      blur(input);
-      expect(onChange).toHaveBeenCalledWith('#FFAA00');
-    });
+  it('forwards the ref and root attributes to the root div', () => {
+    const ref = { current: null as HTMLDivElement | null };
+    render(<ColorPicker ref={ref} data-testid="cp" />);
+    expect(ref.current?.getAttribute('data-testid')).toBe('cp');
+  });
+});
 
-    it('shows an error on blur for an invalid value and does not commit', () => {
-      const { onChange, input, container } = setup();
-      type(input, '#zzz');
-      focus(input);
-      blur(input);
-      expect(onChange).not.toHaveBeenCalled();
-      expect(input.getAttribute('aria-invalid')).toBe('true');
-      expect(container.textContent).toContain('valid hex color');
-    });
+describe('ColorPicker modes', () => {
+  const ranges = () => document.querySelectorAll('input[type="range"]');
+  const hasArea = () => queryAllByRole('slider', 'Saturation and brightness');
 
-    it('accepts translated labels and messages', () => {
-      const { container } = setup({
-        hexInputLabel: <span data-testid="msg">Couleur</span>,
-        invalidHexMessage: <span data-testid="msg2">Invalide</span>,
-      });
-      expect(container.querySelector('[data-testid="msg"]')).toBeTruthy();
-      const input = container.querySelector<HTMLInputElement>(
-        'input:not([type="radio"])',
-      )!;
-      type(input, 'x');
-      focus(input);
-      blur(input);
-      expect(container.querySelector('[data-testid="msg2"]')).toBeTruthy();
-    });
+  it('offers area, hue and presets by default', () => {
+    render(<ColorPicker />);
+    open();
+    expect(hasArea()).toHaveLength(1);
+    expect(ranges()).toHaveLength(1);
+    expect(getByRole('group', 'Preset colors')).toBeTruthy();
+  });
 
-    it('mirrors a custom controlled value that is not in the palette', () => {
-      const { input, container } = setup({ value: '#123456' });
-      expect(input.value).toBe('#123456');
-      expect(radios(container).some((r) => r.checked)).toBe(false);
-    });
+  it('swatches only: no area or sliders', () => {
+    render(<ColorPicker modes={['swatches']} />);
+    open();
+    expect(hasArea()).toHaveLength(0);
+    expect(ranges()).toHaveLength(0);
+    expect(getByRole('group', 'Preset colors')).toBeTruthy();
+  });
 
-    it('selecting a swatch clears an in-progress draft', () => {
-      const { input, container } = setup();
-      type(input, '#12');
-      click(radios(container)[0]!);
-      expect(input.value).toBe('#1C58D9');
-    });
+  it('sliders only: hue, saturation and brightness', () => {
+    const onChange = vi.fn();
+    render(
+      <ColorPicker
+        modes={['sliders']}
+        defaultValue="#FF0000"
+        onChange={onChange}
+      />,
+    );
+    open();
+    expect(hasArea()).toHaveLength(0);
+    expect(ranges()).toHaveLength(3);
+    type(ranges()[2] as HTMLInputElement, '50');
+    expect(onChange).toHaveBeenLastCalledWith('#800000');
+  });
+
+  it('area plus sliders shows only the hue slider', () => {
+    render(<ColorPicker modes={['area', 'sliders']} />);
+    open();
+    expect(hasArea()).toHaveLength(1);
+    expect(ranges()).toHaveLength(1);
+  });
+
+  it('applies the swatch size to presets', () => {
+    render(<ColorPicker swatchSize="large" />);
+    open();
+    expect(getByRole('dialog', 'Color picker').className).toContain(
+      'swatch-large',
+    );
   });
 });
 
@@ -182,12 +222,11 @@ describe('colorUtils', () => {
     expect(contrastingTone('#000000')).toBe('light');
     expect(contrastingTone('#1C58D9')).toBe('light');
   });
-});
 
-describe('ColorPicker ref', () => {
-  it('forwards the ref to the radiogroup root', () => {
-    const ref = { current: null as HTMLDivElement | null };
-    render(<ColorPicker ref={ref} aria-label="C" />);
-    expect(ref.current?.getAttribute('role')).toBe('radiogroup');
+  it('round-trips hex through HSV', () => {
+    for (const hex of ['#FF0000', '#1C58D9', '#2F9E5B', '#FFFFFF', '#000000']) {
+      expect(hsvToHex(hexToHsv(hex)!)).toBe(hex);
+    }
+    expect(hexToHsv('nope')).toBeNull();
   });
 });

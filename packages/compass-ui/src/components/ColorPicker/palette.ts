@@ -25,3 +25,15 @@ export const COLOR_PICKER_DEFAULT_COLORS: ColorPickerOption[] = [
   { value: '#1A9CA6', label: 'Teal' },
   { value: '#6B7280', label: 'Gray' },
 ];
+
+/**
+ * Ways to choose a color in the popover. `area`: 2D saturation/brightness
+ * area (with a hue slider). `sliders`: hue, saturation and brightness sliders
+ * (with `area` also on, only the hue slider shows). `swatches`: preset colors.
+ */
+export type ColorPickerMode = 'area' | 'sliders' | 'swatches';
+
+export const COLOR_PICKER_DEFAULT_MODES: ColorPickerMode[] = [
+  'area',
+  'swatches',
+];
