@@ -6,11 +6,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+### Added
+
+- **`MentionBadge` `location="sidebar-plain"`, `urgent`, `leadingIcon`, `ref` forwarding, and `HTMLAttributes<HTMLSpanElement>` pass-through:** added `location="sidebar-plain"` (transparent background with `--sidebar-text` for Drafts and secondary sidebar counts), optional `urgent` boolean for urgent mention styling (`--dnd-indicator` background with `--button-color` text), optional `leadingIcon` slot (sized via `IconSlotContext` at `10` for `small` and `12` for `medium`/`large`; always renders without a background fill), `forwardRef` to the root `<span>`, and `...rest` HTML attribute pass-through (`id`, `data-testid`, event handlers).
+
+### Changed
+
+- **`MentionBadge` default `size`, weight, and vertical centering:** default `size` is now `'medium'` (was `'small'`, matching its guideline), font weight uses `--font-weight-bold` (was `--font-weight-semibold`), and pill sizing uses fixed heights with `line-height: 1` and `text-box-trim` so digits sit vertically centered. Default markup changes only in the default size modifier class (`mention-badge--size-medium`).
+
 ## [0.1.0-alpha.39] - 2026-12-23
 
 ### Added
 
-- **`MentionBadge` `location="sidebar-plain"`, `urgent`, `leadingIcon`, `ref` forwarding, and `HTMLAttributes<HTMLSpanElement>` pass-through:** added `location="sidebar-plain"` (transparent background with `--sidebar-text` for Drafts and secondary sidebar counts), optional `urgent` boolean for urgent mention styling (`--dnd-indicator` background with `--button-color` text), optional `leadingIcon` slot (sized via `IconSlotContext` at `10` for `small` and `12` for `medium`/`large`; always renders without a background fill), `forwardRef` to the root `<span>`, and `...rest` HTML attribute pass-through (`id`, `data-testid`, event handlers).
 - **`ShortcutTag` and `ShortcutTagGroup` `location="inverted"`, `ref` forwarding, and HTML attribute pass-through:** added the `'inverted'` location variant (solid `--center-channel-color` background with `--center-channel-bg` text for high-contrast keycaps such as shortcut modals), `forwardRef` to the `<kbd>` / `<span>` root, and `HTMLAttributes` (`...rest`) pass-through. Default markup is unchanged.
 - **`Tag` `danger-dim` type, `ref` forwarding, and label truncation:** added `'danger-dim'` to `TagType` (tinted danger surface using `--error-text-color-rgb` / `--error-text` with `--color-danger-rgb` / `--color-danger` fallbacks); wrapped `Tag` with `forwardRef<HTMLSpanElement, TagProps>` so tooltip hosts and DOM refs attach to the root `<span>`; added ellipsis truncation (`min-width: 0; overflow: hidden; text-overflow: ellipsis;`) to `.tag__label`.
 - **`TypingIndicator` ([#265](https://github.com/mattermost/compass-design/issues/265)):** new presentational primitive, three dots in a rising wave (matching the agent thinking indicator) at 64% opacity, with a `size` prop (`'small'` or `'medium'`, default `'medium'`), an `appearance` prop (`'default'` or `'inverted'`, default `'default'`), an optional visible `label` (e.g. "Alice is typing") and a `typingLabel` screen-reader fallback (default "Typing"), exported from the root barrel and `@mattermost/compass-ui/components/typing-indicator`. Renders `role="status"`, passes root attributes through, and stops animating under `prefers-reduced-motion`. Passing `aria-hidden` drops `role="status"` and the hidden `typingLabel` for indicators whose parent already announces the state. The host decides who is typing and when to show it. No existing markup changes.
@@ -23,7 +30,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ### Changed
 
-- **`MentionBadge` default `size`, weight, and vertical centering:** default `size` is now `'medium'` (was `'small'`, matching its guideline), font weight uses `--font-weight-bold` (was `--font-weight-semibold`), and pill sizing uses fixed heights with `line-height: 1` and `text-box-trim` so digits sit vertically centered. Default markup changes only in the default size modifier class (`mention-badge--size-medium`).
 - **Breaking: `ShortcutTag` and `ShortcutTagGroup` no longer accept `size="large"`:** the `'large'` size is removed from `ShortcutTagSize` (and its `--size-large` style). It had no consumers; use `'medium'` instead. Default markup (`size="small"`) is unchanged.
 - **`ShortcutTag` `tooltips` location text contrast:** the key text is now 75% `--neutral-0` (was 72%) to meet the text opacity floor, and `Tooltip` shortcuts match. Fill and markup are unchanged.
 - **`ShortcutTag` `label` and `ShortcutTagGroup` `labels`:** widened from `string` / `string[]` to `ReactNode` / `ReactNode[]` so translated nodes (such as `<FormattedMessage />`) can be passed directly. Default markup is unchanged.
