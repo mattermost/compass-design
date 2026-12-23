@@ -18,8 +18,7 @@ const LOCATIONS: MentionBadgeLocation[] = [
   'sidebar',
   'sidebar-plain',
   'menu-item',
-  'icon-button',
-  'channel',
+  'content',
 ];
 const SIZES: MentionBadgeSize[] = ['small', 'medium', 'large'];
 const COUNTS = [1, 22, 100];
@@ -136,7 +135,7 @@ export const Sizes: Story = {
 export const Overflow: Story = {
   args: {
     count: 100,
-    location: 'channel',
+    location: 'content',
     size: 'medium',
   },
 };
@@ -174,6 +173,20 @@ export const Urgent: Story = {
     size: 'medium',
     urgent: true,
   },
+  decorators: [
+    (Story) => (
+      <div
+        style={{
+          display: 'inline-flex',
+          padding: 12,
+          borderRadius: 8,
+          background: 'var(--sidebar-header-bg)',
+        }}
+      >
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 export const WithLeadingIcon: Story = {

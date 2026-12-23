@@ -2,7 +2,6 @@ import { forwardRef } from 'react';
 import type { HTMLAttributes, ReactNode } from 'react';
 import type { IconSize } from '@/components/Icon/Icon';
 import { IconSlotContext } from '@/components/Icon/iconSlot';
-import { toKebab } from '@/utils/string';
 import styles from './MentionBadge.module.scss';
 
 /** Figma Mention Badge location context — controls color scheme. */
@@ -10,11 +9,31 @@ export type MentionBadgeLocation =
   | 'sidebar'
   | 'sidebar-plain'
   | 'menu-item'
+  | 'content'
+  /** @deprecated Use `'content'`. Renders identically. */
   | 'icon-button'
+  /** @deprecated Use `'content'`. Renders identically. */
   | 'channel';
 
 /** Figma Mention Badge size. */
 export type MentionBadgeSize = 'small' | 'medium' | 'large';
+
+const SIZE_CLASS: Record<MentionBadgeSize, string> = {
+  small: styles['mention-badge--size-small'],
+  medium: styles['mention-badge--size-medium'],
+  large: styles['mention-badge--size-large'],
+};
+
+/** `sidebar` is the base style and has no modifier class. */
+const LOCATION_CLASS: Record<MentionBadgeLocation, string> = {
+  sidebar: '',
+  'sidebar-plain': styles['mention-badge--location-sidebar-plain'],
+  'menu-item': styles['mention-badge--location-menu-item'],
+  content: styles['mention-badge--location-content'],
+  // Deprecated aliases of `content`.
+  'icon-button': styles['mention-badge--location-content'],
+  channel: styles['mention-badge--location-content'],
+};
 
 const MENTION_BADGE_ICON_SIZE: Record<MentionBadgeSize, IconSize> = {
   small: '10',
@@ -27,7 +46,7 @@ export interface MentionBadgeProps extends HTMLAttributes<HTMLSpanElement> {
   className?: string;
   /** Mention count. Displays as-is up to 99; shows "99+" above that. */
   count: number;
-  /** Color context. Figma: Location. Default: Sidebar. Use `'sidebar-plain'` for counts with no background and sidebar text color. */
+  /** Color context. Figma: Location. Default: Sidebar. Use `'content'` for normal content surfaces (thread rows, toolbar and app-bar icons) and `'sidebar-plain'` for counts with no background and sidebar text color. `'icon-button'` and `'channel'` are deprecated aliases of `'content'`. */
   location?: MentionBadgeLocation;
   /** Size variant. Figma: Size. Default: Medium. */
   size?: MentionBadgeSize;
@@ -73,11 +92,9 @@ const MentionBadge = forwardRef<HTMLSpanElement, MentionBadgeProps>(
 
     const rootClass = [
       styles['mention-badge'],
-      styles[`mention-badge--size-${toKebab(size)}`],
+      SIZE_CLASS[size],
       styles[`mention-badge--digits-${digitCount}`],
-      effectiveLocation !== 'sidebar'
-        ? styles[`mention-badge--location-${toKebab(effectiveLocation)}`]
-        : '',
+      LOCATION_CLASS[effectiveLocation],
       isUrgent ? styles['mention-badge--urgent'] : '',
       className,
     ]

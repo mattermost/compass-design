@@ -20,16 +20,18 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Context modifiers — affect colour
+  // Location modifiers — affect colour. Locations set the private `--unread-badge-location-bg`;
+  // a surface can retheme every dot inside it by setting `--unread-badge-bg`.
   // ---------------------------------------------------------------------------
+  background-color: var(--unread-badge-bg, var(--unread-badge-location-bg));
 
-  // Team Icon context: matches MentionBadge fill in sidebar
-  &--context-team-icon {
-    background-color: var(--mention-bg);
+  // Sidebar: matches the sidebar MentionBadge fill
+  &--location-sidebar {
+    --unread-badge-location-bg: var(--mention-bg);
   }
 
-  // Icon Button context: uses the link/button colour
-  &--context-icon-button {
-    background-color: var(--button-bg);
+  // Content: normal content surfaces, uses the button colour
+  &--location-content {
+    --unread-badge-location-bg: var(--button-bg);
   }
 }

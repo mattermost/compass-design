@@ -143,7 +143,7 @@ Messaging and sidebar **row composites** (`ChannelSidebarItem`, `ThreadListItem`
 
 - **Decorative badges** (unread dot, mention pill) use `aria-hidden`. Announce state with a **`__status-hint`** element styled via `@include visually-hidden`.
   - `ChannelSidebarItem` / `ThreadListItem` / `ThreadFooter`: hint copy for mentions uses `` `${count} mention(s)` ``; unread: `unread` or `Unread replies` (footer).
-  - `ThreadFooter` renders [MentionBadge](/components/mention-badge) (`location="channel"`, `size="medium"`).
+  - `ThreadFooter` renders [MentionBadge](/components/mention-badge) (`location="content"`, `size="medium"`).
 - **Overflow menus** are a **sibling** of the primary control (never nested inside the row button). Reveal on `:hover` and `:focus-within` with **opacity** (and `pointer-events`), not `display: none`, so keyboard users can Tab to the menu button.
 - **Row hover chrome** uses `:hover` and `:focus-within` together so keyboard focus gets the same background and revealed actions as pointer hover.
 - **Focus rings** use `--focus-ring-color` (theme token, aliases `--button-bg`). Set it on a composite root to retarget child controls; use local `--focus-ring-color` overrides only for contrast (destructive, sidebar, on-primary surfaces).

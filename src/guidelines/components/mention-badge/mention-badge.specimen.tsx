@@ -44,52 +44,10 @@ export default function MentionBadgeLibrary() {
           <MentionBadge count={100} location="menu-item" size="large" />
         </div>
         <div className={styles['components__button-row']}>
-          <span className={styles['components__instance-label']}>
-            Channel Small
-          </span>
-          <MentionBadge count={1} location="channel" size="small" />
-          <MentionBadge count={22} location="channel" size="small" />
-          <MentionBadge count={100} location="channel" size="small" />
-        </div>
-        <div className={styles['components__button-row']}>
-          <span className={styles['components__instance-label']}>
-            Channel Medium
-          </span>
-          <MentionBadge count={1} location="channel" size="medium" />
-          <MentionBadge count={22} location="channel" size="medium" />
-          <MentionBadge count={100} location="channel" size="medium" />
-        </div>
-        <div className={styles['components__button-row']}>
-          <span className={styles['components__instance-label']}>
-            Channel Large
-          </span>
-          <MentionBadge count={1} location="channel" size="large" />
-          <MentionBadge count={22} location="channel" size="large" />
-          <MentionBadge count={100} location="channel" size="large" />
-        </div>
-        <div className={styles['components__button-row']}>
-          <span className={styles['components__instance-label']}>
-            Icon Button
-          </span>
-          <MentionBadge count={1} location="icon-button" size="small" />
-          <MentionBadge count={22} location="icon-button" size="small" />
-          <MentionBadge count={100} location="icon-button" size="small" />
-        </div>
-        <div className={styles['components__button-row']}>
-          <span className={styles['components__instance-label']}>
-            Icon Button Medium
-          </span>
-          <MentionBadge count={1} location="icon-button" size="medium" />
-          <MentionBadge count={22} location="icon-button" size="medium" />
-          <MentionBadge count={100} location="icon-button" size="medium" />
-        </div>
-        <div className={styles['components__button-row']}>
-          <span className={styles['components__instance-label']}>
-            Icon Button Large
-          </span>
-          <MentionBadge count={1} location="icon-button" size="large" />
-          <MentionBadge count={22} location="icon-button" size="large" />
-          <MentionBadge count={100} location="icon-button" size="large" />
+          <span className={styles['components__instance-label']}>Content</span>
+          <MentionBadge count={1} location="content" size="small" />
+          <MentionBadge count={22} location="content" size="medium" />
+          <MentionBadge count={100} location="content" size="large" />
         </div>
         <div
           className={`${styles['components__button-row']} ${styles['components__button-row--inverted-bg']}`}

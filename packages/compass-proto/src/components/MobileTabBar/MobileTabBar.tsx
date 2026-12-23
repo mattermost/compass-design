@@ -110,7 +110,7 @@ export default function MobileTabBar({
                         className={styles['mobile-tab-bar__badge-pill']}
                         count={mentionsBadge}
                         size="large"
-                        location="channel"
+                        location="content"
                       />
                     </span>
                   )}

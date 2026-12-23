@@ -76,7 +76,7 @@ describe('MentionBadge', () => {
     const { container } = render(
       <MentionBadge
         count={2}
-        location="channel"
+        location="content"
         urgent
         leadingIcon={<Icon glyph={<svg data-testid="glyph" />} />}
       />,
@@ -88,7 +88,7 @@ describe('MentionBadge', () => {
       ),
     ).toBe(true);
     expect(
-      badge?.classList.contains(styles['mention-badge--location-channel']),
+      badge?.classList.contains(styles['mention-badge--location-content']),
     ).toBe(false);
     expect(badge?.classList.contains(styles['mention-badge--urgent'])).toBe(
       false,
@@ -160,4 +160,18 @@ describe('MentionBadge', () => {
   it('sets displayName', () => {
     expect(MentionBadge.displayName).toBe('MentionBadge');
   });
+
+  it.each(['icon-button', 'channel'] as const)(
+    'treats deprecated location "%s" as content',
+    (location) => {
+      const { container } = render(
+        <MentionBadge count={2} location={location} />,
+      );
+      expect(
+        container
+          .querySelector('span')
+          ?.classList.contains(styles['mention-badge--location-content']),
+      ).toBe(true);
+    },
+  );
 });

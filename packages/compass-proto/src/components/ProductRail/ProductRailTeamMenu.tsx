@@ -242,7 +242,7 @@ export function ProductRailTeamMenu({
                   // Centred in a check-sized box so the dot lines up with the check above it.
                   <span className={styles['product-rail-team-menu__unread']}>
                     <UnreadBadge
-                      context="icon-button"
+                      location="content"
                       aria-label={unreadLabel}
                     />
                   </span>
