@@ -1,0 +1,99 @@
+import { ColorPicker } from '@mattermost/compass-ui/components/color-picker';
+
+A ColorPicker is a hex field with a swatch that opens a picker: a color area,
+a hue slider and preset swatches. Use it where a person labels or themes
+something: a channel label color, a board option color, an accent.
+
+Two good fits for a ColorPicker:
+
+1. **A named palette** — presets the product has vetted for contrast, such as
+   label or category colors.
+2. **A palette plus a custom color** — people can drag the area or type a hex
+   when the presets can't cover a brand color.
+
+If the choice is one of a few labeled options rather than colors, use a
+[Radio](/components/radio) group or [Select](/components/select) instead.
+
+<Divider />
+
+## Anatomy
+
+<AnatomyStage>
+  <ColorPicker label="Label color" defaultValue="#7F57D6" />
+</AnatomyStage>
+
+- <Num>1</Num> **Swatch** — shows the current color; opens the picker.
+- <Num>2</Num> **Hex field** — accepts `#RRGGBB` or `#RGB`. Same field as [Text
+  Input](/components/text-input), with the same label, message and error.
+- <Num>3</Num> **Color area** — drag for saturation (across) and brightness
+  (up).
+- <Num>4</Num> **Hue slider** — and saturation and brightness sliders in
+  `sliders` mode.
+- <Num>5</Num> **Presets** — a check marks the matching color, drawn in the
+  button text color.
+
+<Divider />
+
+## Sizes
+
+<div style={{ display: 'grid', gap: '1rem', padding: '1rem 0' }}>
+  <ColorPicker label="Small" size="small" defaultValue="#1C58D9" />
+  <ColorPicker label="Medium" size="medium" defaultValue="#1C58D9" />
+  <ColorPicker label="Large" size="large" defaultValue="#1C58D9" />
+</div>
+
+<Divider />
+
+## Swatch picker
+
+Set `variant="swatch-picker"` for a closed palette that needs no field or
+popover: just the preset swatches, always visible, as a radio group. Arrow
+keys move between swatches and select. Name the group with `aria-label`.
+`modes`, `size`, `label` and `message` don't apply.
+
+<ColorPicker
+  variant="swatch-picker"
+  aria-label="Label color"
+  defaultValue="#1C58D9"
+/>
+
+<Divider />
+
+## Modes
+
+Choose what the picker offers with `modes`, in any combination: `area` (a 2D
+saturation and brightness area with a hue slider), `sliders` (hue, saturation
+and brightness sliders; with `area` on, only hue shows) and `swatches` (preset
+colors). The default is area and swatches. Use `swatches` alone when the
+palette is closed; add `area` or `sliders` when people may need any color.
+
+Preset swatches come in small (20px), medium (24px) and large (32px) with
+`swatchSize`.
+
+<Divider />
+
+## Sizes match Text Input
+
+Small, medium and large use the same heights as Text Input (32, 40 and 48px).
+
+<Divider />
+
+## Behavior
+
+- **Keyboard.** The swatch opens the picker and focus moves to the color area.
+  Arrow keys move the area (Shift for 10 steps); the hue slider is a native
+  range. Escape closes and returns focus to the swatch.
+- **Naming.** Give the field a `label`, or `aria-label` when none shows.
+  Every preset needs a `label`; color alone never carries the meaning.
+- **Typing.** A 6-digit hex applies as you type; a 3-digit shorthand applies
+  when the field loses focus. Invalid input shows a message and keeps what you
+  typed.
+- **Disabled.** Disables the swatch and field; a single preset takes
+  `disabled` on its option.
+
+<Divider />
+
+## Implementation
+
+For props, variants, and copy-ready examples, see the
+[ColorPicker specimen page](/components/color-picker/specimen).

@@ -285,7 +285,8 @@
     &.text-input--size-medium,
     &.text-input--size-large {
       .text-input__label {
-        left: 36px; // 16px padding + 16px icon + 8px gap − 4px label-padding
+        // 16px padding + icon (16px unless a host sets the var) + 8px gap − 4px label-padding
+        left: calc(20px + var(--text-input-leading-icon-size, 16px));
       }
 
       &.text-input--label-floated .text-input__label {

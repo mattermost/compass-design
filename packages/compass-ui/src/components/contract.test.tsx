@@ -6,6 +6,7 @@ import { click, render } from '@/test-utils/render';
 import type { BuiltInButtonProps } from '@/utils/props';
 import AdminPanel from './AdminPanel/AdminPanel';
 import AdminPanelFooter from './AdminPanelFooter/AdminPanelFooter';
+import ColorPicker from './ColorPicker/ColorPicker';
 import Button from './Button/Button';
 import DateRangePicker from './DateRangePicker/DateRangePicker';
 import Combobox from './Combobox/Combobox';
@@ -83,6 +84,7 @@ const ROOT_CASES: Record<string, (attrs: RootAttrs) => ReactElement> = {
       {...a}
     />
   ),
+  ColorPicker: (a) => <ColorPicker aria-label="Color" {...a} />,
   AdminPanel: (a) => <AdminPanel title="Panel" {...a} />,
   AdminPanelFooter: (a) => (
     <AdminPanelFooter leftActions={<span>Action</span>} {...a} />
