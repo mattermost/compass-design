@@ -166,6 +166,10 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
       setHsv((prev) =>
         hsvToHex(prev) === normalized ? prev : (hexToHsv(normalized) ?? prev),
       );
+      // A value that arrives from outside (parent update, preset) replaces
+      // in-progress text; text that already means this color is kept.
+      setDraft((d) => (d != null && normalizeHex(d) !== normalized ? null : d));
+      setHexError(false);
     }, [normalized]);
 
     const rootRef = useRef<HTMLDivElement | null>(null);

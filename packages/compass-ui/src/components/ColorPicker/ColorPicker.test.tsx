@@ -156,6 +156,17 @@ describe('ColorPicker', () => {
   });
 });
 
+describe('ColorPicker controlled value', () => {
+  it('replaces in-progress hex text when the parent value changes', () => {
+    const { container, rerender } = render(<ColorPicker value="#1C58D9" />);
+    const field = input(container) as HTMLInputElement;
+    type(field, '#12');
+    expect(field.value).toBe('#12');
+    rerender(<ColorPicker value="#D24B4E" />);
+    expect(field.value).toBe('#D24B4E');
+  });
+});
+
 describe('ColorPicker modes', () => {
   const ranges = () => document.querySelectorAll('input[type="range"]');
   const hasArea = () => queryAllByRole('slider', 'Saturation and brightness');

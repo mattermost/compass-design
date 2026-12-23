@@ -1,3 +1,5 @@
+import PencilOutlineIcon from '@mattermost/compass-icons/components/pencil-outline';
+import { Icon } from '@mattermost/compass-ui/components/icon';
 import { MentionBadge } from '@mattermost/compass-ui/components/mention-badge';
 
 Mention Badges show a numerical count of pending mentions. They appear next
@@ -17,7 +19,7 @@ A Mention Badge is a single pill with a numeric label.
 
 <AnatomyStage style={{ gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
   <MentionBadge count={3} />
-  <MentionBadge count={3} location="channel" />
+  <MentionBadge count={3} location="content" />
   <MentionBadge count={3} location="menu-item" />
 </AnatomyStage>
 
@@ -71,19 +73,104 @@ Same count across each location:
 >
   <MentionBadge count={3} location="sidebar" />
   <MentionBadge count={3} location="menu-item" />
-  <MentionBadge count={3} location="channel" />
-  <MentionBadge count={3} location="icon-button" />
+  <MentionBadge count={3} location="content" />
 </div>
 
-| Location    | Use when                                                                  |
-| ----------- | ------------------------------------------------------------------------- |
-| Sidebar     | Default. Pinned next to a channel name in the channel sidebar.            |
-| Menu Item   | Inline at the end of a [Menu Item](/components/menu-item).                |
-| Channel     | Center-channel lists such as thread rows on neutral list backgrounds.     |
-| Icon Button | Anchored to an app-bar or toolbar [Icon Button](/components/icon-button). |
+| Location      | Use when                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Sidebar       | Default. Pinned next to a channel name in the channel sidebar.                                                      |
+| Sidebar Plain | Secondary sidebar item counts (such as Drafts) with no pill background.                                             |
+| Menu Item     | Inline at the end of a [Menu Item](/components/menu-item).                                                          |
+| Content       | Normal content surfaces: thread rows, and anchored to an app-bar or toolbar [Icon Button](/components/icon-button). |
 
 Don't pair more than one mention badge with the same row — the count is the
 summary.
+
+<Divider />
+
+## Plain
+
+`location="sidebar-plain"` drops the pill and shows the count as sidebar text
+at 75% opacity with no background. Use it for secondary sidebar counts, such as Drafts, where
+a filled badge would compete with real mentions. It only reads on the sidebar
+surface.
+
+<div
+  style={{
+    display: 'flex',
+    gap: '1rem',
+    alignItems: 'center',
+    padding: '0.75rem 1rem',
+    background: 'var(--sidebar-bg)',
+    borderRadius: 'var(--radius-m)',
+    width: 'fit-content',
+  }}
+>
+  <MentionBadge count={3} location="sidebar" />
+  <MentionBadge count={3} location="sidebar-plain" />
+</div>
+
+<Divider />
+
+## Leading icon
+
+Pass `leadingIcon` to put an icon before the count, such as a Drafts or
+scheduled post indicator. A badge with a leading icon always renders as
+`sidebar-plain` (75% opacity, no background fill), whatever `location` is set to. Never
+combine `leadingIcon` with a filled badge background. The icon sits at the
+badge's size, so pass `<Icon glyph={...} />` without a `size`.
+
+<div
+  style={{
+    display: 'flex',
+    gap: '1rem',
+    alignItems: 'center',
+    padding: '0.75rem 1rem',
+    background: 'var(--sidebar-bg)',
+    borderRadius: 'var(--radius-m)',
+    width: 'fit-content',
+  }}
+>
+  <MentionBadge
+    count={3}
+    size="small"
+    leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
+  />
+  <MentionBadge
+    count={3}
+    leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
+  />
+  <MentionBadge
+    count={3}
+    size="large"
+    leadingIcon={<Icon glyph={<PencilOutlineIcon />} />}
+  />
+</div>
+
+<Divider />
+
+## Urgent
+
+Set `urgent` to swap the badge fill for the high-priority (danger) colour, so
+urgent mentions stand out from regular ones. It works at every size and with any
+filled location.
+
+<div
+  style={{
+    display: 'flex',
+    gap: '1rem',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    padding: '0.75rem 0',
+  }}
+>
+  <MentionBadge count={3} />
+  <MentionBadge count={3} urgent />
+  <MentionBadge count={3} location="content" urgent />
+</div>
+
+Use it sparingly: if every badge in a list is urgent, none of them are. A badge
+with a `leadingIcon` ignores `urgent`, because it has no fill to recolour.
 
 <Divider />
 
