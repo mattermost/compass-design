@@ -27,6 +27,7 @@ const meta = {
   argTypes: {
     size: { control: 'select', options: SIZES },
     swatchSize: { control: 'select', options: SIZES },
+    variant: { control: 'select', options: ['field', 'swatch-picker'] },
     modes: { control: 'check', options: MODES },
     disabled: { control: 'boolean' },
   },
@@ -66,6 +67,14 @@ export const AllModes: Story = {
 
 export const LargeSwatches: Story = {
   args: { modes: ['swatches'], swatchSize: 'large', defaultValue: '#1C58D9' },
+};
+
+export const SwatchPicker: Story = {
+  args: {
+    variant: 'swatch-picker',
+    'aria-label': 'Label color',
+    defaultValue: '#1C58D9',
+  },
 };
 
 export const NoPresets: Story = {

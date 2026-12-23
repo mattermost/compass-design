@@ -24,6 +24,25 @@ export default function ColorPickerLibrary() {
         </section>
 
         <section className={styles['components__settings-group']}>
+          <h3 className={styles['components__settings-group-label']}>
+            Swatch picker (no field)
+          </h3>
+          <div className={styles['components__settings-stack']}>
+            {(['small', 'medium', 'large'] as const).map((swatchSize) => (
+              <ColorPicker
+                key={swatchSize}
+                variant="swatch-picker"
+                aria-label={`${swatchSize} swatch picker`}
+                swatchSize={swatchSize}
+                defaultValue="#1C58D9"
+              />
+            ))}
+          </div>
+        </section>
+
+        <Divider />
+
+        <section className={styles['components__settings-group']}>
           <h3 className={styles['components__settings-group-label']}>Modes</h3>
           <div className={styles['components__settings-stack']}>
             <ColorPicker

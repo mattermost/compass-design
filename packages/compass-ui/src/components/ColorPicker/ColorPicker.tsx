@@ -23,12 +23,7 @@ import { useOutsideClose } from '@/hooks/useOutsideClose';
 import { usePopoverTransition } from '@/hooks/usePopoverTransition';
 import { mergeClassNames } from '@/utils/props';
 import { toKebab } from '@/utils/string';
-import {
-  contrastingTone,
-  hexToHsv,
-  hsvToHex,
-  normalizeHex,
-} from './colorUtils';
+import { hexToHsv, hsvToHex, normalizeHex } from './colorUtils';
 import type { Hsv } from './colorUtils';
 import {
   COLOR_PICKER_DEFAULT_COLORS,
@@ -43,6 +38,13 @@ export {
   COLOR_PICKER_DEFAULT_MODES,
 } from './palette';
 
+/**
+ * `field`: a hex field with a swatch that opens a picker. `swatch-picker`: just
+ * the preset swatches, always visible, as a radio group (no field, no popover;
+ * `modes`, `size`, `label` and `message` don't apply).
+ */
+export type ColorPickerVariant = 'field' | 'swatch-picker';
+
 export type ColorPickerSize = 'small' | 'medium' | 'large';
 
 const PANEL_PREFERRED_HEIGHT = 320;
@@ -54,6 +56,8 @@ export interface ColorPickerProps extends Omit<
 > {
   /** Which pickers the popover offers, in a fixed order (area, sliders, swatches). Default: area and swatches. */
   modes?: ColorPickerMode[];
+  /** `field` (default) or `swatch-picker`: only the preset swatches, inline, with no field or popover. */
+  variant?: ColorPickerVariant;
   /** Preset swatch size: 20, 24 or 32px. Independent of the field `size`. Default: `medium`. */
   swatchSize?: ColorPickerSize;
   /** Accessible name of the saturation slider. Default: "Saturation". */
@@ -118,6 +122,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
   function ColorPicker(
     {
       modes = COLOR_PICKER_DEFAULT_MODES,
+      variant = 'field',
       swatchSize = 'medium',
       saturationLabel = 'Saturation',
       brightnessLabel = 'Brightness',
@@ -176,6 +181,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
     const triggerRef = useRef<HTMLButtonElement | null>(null);
     const areaRef = useRef<HTMLDivElement | null>(null);
     const panelId = useId();
+    const generatedName = useId();
 
     const setRoot = useCallback(
       (node: HTMLDivElement | null) => {
@@ -292,12 +298,66 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
             ? hsvToHex({ ...hsv, s: 1 })
             : hsvToHex({ ...hsv, v: 1 }),
       }) as CSSProperties;
-    const iconSize = size === 'small' ? 12 : 16;
+    const iconSize = size === 'small' ? 12 : size === 'large' ? 20 : 16;
 
     const swatchStyle = {
       '--color-picker-swatch': normalized ?? 'transparent',
       '--color-picker-swatch-size': `${iconSize}px`,
     } as CSSProperties;
+
+    if (variant === 'swatch-picker') {
+      return (
+        <div
+          {...rest}
+          ref={setRoot}
+          role="radiogroup"
+          aria-label={ariaLabel}
+          aria-disabled={disabled || undefined}
+          className={mergeClassNames(
+            styles['color-picker'],
+            styles['color-picker__swatches'],
+            styles[`color-picker--swatch-${toKebab(swatchSize)}`],
+            className,
+          )}
+        >
+          {presets.map((option) => {
+            const checked = sameColor(current, option.value);
+            const swatch = normalizeHex(option.value) ?? option.value;
+            return (
+              <label
+                key={option.value}
+                className={styles['color-picker__radio']}
+                style={{ '--color-picker-swatch': swatch } as CSSProperties}
+                title={option.label}
+              >
+                <input
+                  type="radio"
+                  className={styles['color-picker__radio-input']}
+                  name={name ?? generatedName}
+                  value={option.value}
+                  checked={checked}
+                  disabled={disabled || option.disabled}
+                  aria-label={option.label}
+                  onChange={() => commit(option.value)}
+                />
+                <span
+                  className={styles['color-picker__radio-chip']}
+                  aria-hidden
+                >
+                  {checked && (
+                    <Icon
+                      glyph={<CheckIcon />}
+                      size="16"
+                      className={styles['color-picker__check']}
+                    />
+                  )}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      );
+    }
 
     return (
       <div
@@ -499,12 +559,7 @@ const ColorPicker = forwardRef<HTMLDivElement, ColorPickerProps>(
                         aria-label={option.label}
                         aria-pressed={checked}
                         disabled={option.disabled}
-                        className={mergeClassNames(
-                          styles['color-picker__preset'],
-                          styles[
-                            `color-picker__preset--tone-${contrastingTone(option.value)}`
-                          ],
-                        )}
+                        className={styles['color-picker__preset']}
                         style={
                           { '--color-picker-swatch': swatch } as CSSProperties
                         }

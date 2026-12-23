@@ -8,4 +8,5 @@ export type {
   ColorPickerOption,
   ColorPickerSize,
   ColorPickerMode,
+  ColorPickerVariant,
 } from './ColorPicker';

@@ -219,6 +219,64 @@ describe('ColorPicker modes', () => {
   });
 });
 
+describe('ColorPicker swatch-picker variant', () => {
+  const colors = [
+    { value: '#1C58D9', label: 'Blue' },
+    { value: '#D24B4E', label: 'Red', disabled: true },
+    { value: '#FFFF00', label: 'Yellow' },
+  ];
+  const radios = (c: HTMLElement) =>
+    Array.from(c.querySelectorAll<HTMLInputElement>('input[type="radio"]'));
+
+  it('renders a named radiogroup with no field or popover trigger', () => {
+    const { container } = render(
+      <ColorPicker
+        variant="swatch-picker"
+        aria-label="Label color"
+        colors={colors}
+      />,
+    );
+    expect(getByRole('radiogroup', 'Label color')).toBeTruthy();
+    expect(radios(container).map((r) => r.getAttribute('aria-label'))).toEqual([
+      'Blue',
+      'Red',
+      'Yellow',
+    ]);
+    expect(
+      container.querySelector('input[type="text"], input:not([type])'),
+    ).toBeNull();
+    expect(queryAllByRole('button', 'Choose color')).toHaveLength(0);
+  });
+
+  it('selects, reports onChange and disables a single swatch', () => {
+    const onChange = vi.fn();
+    const { container } = render(
+      <ColorPicker
+        variant="swatch-picker"
+        aria-label="C"
+        colors={colors}
+        onChange={onChange}
+      />,
+    );
+    click(radios(container)[2]!);
+    expect(onChange).toHaveBeenCalledWith('#FFFF00');
+    expect(radios(container)[2]!.checked).toBe(true);
+    expect(radios(container)[1]!.disabled).toBe(true);
+  });
+
+  it('is controlled by value, case-insensitively', () => {
+    const { container } = render(
+      <ColorPicker
+        variant="swatch-picker"
+        aria-label="C"
+        colors={colors}
+        value="#1c58d9"
+      />,
+    );
+    expect(radios(container)[0]!.checked).toBe(true);
+  });
+});
+
 describe('colorUtils', () => {
   it('normalizes hex', () => {
     expect(normalizeHex('abc')).toBe('#AABBCC');

@@ -29,8 +29,8 @@ If the choice is one of a few labeled options rather than colors, use a
   (up).
 - <Num>4</Num> **Hue slider** — and saturation and brightness sliders in
   `sliders` mode.
-- <Num>5</Num> **Presets** — a check marks the matching color, drawn in white or
-  dark by WCAG contrast.
+- <Num>5</Num> **Presets** — a check marks the matching color, drawn in the
+  button text color.
 
 <Divider />
 
@@ -41,6 +41,21 @@ If the choice is one of a few labeled options rather than colors, use a
   <ColorPicker label="Medium" size="medium" defaultValue="#1C58D9" />
   <ColorPicker label="Large" size="large" defaultValue="#1C58D9" />
 </div>
+
+<Divider />
+
+## Swatch picker
+
+Set `variant="swatch-picker"` for a closed palette that needs no field or
+popover: just the preset swatches, always visible, as a radio group. Arrow
+keys move between swatches and select. Name the group with `aria-label`.
+`modes`, `size`, `label` and `message` don't apply.
+
+<ColorPicker
+  variant="swatch-picker"
+  aria-label="Label color"
+  defaultValue="#1C58D9"
+/>
 
 <Divider />
 
