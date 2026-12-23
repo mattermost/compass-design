@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 
 ## [Unreleased]
 
+## [0.1.0-alpha.39] - 2026-12-23
+
 ### Added
 
 - **`ShortcutTag` and `ShortcutTagGroup` `location="inverted"`, `ref` forwarding, and HTML attribute pass-through:** added the `'inverted'` location variant (solid `--center-channel-color` background with `--center-channel-bg` text for high-contrast keycaps such as shortcut modals), `forwardRef` to the `<kbd>` / `<span>` root, and `HTMLAttributes` (`...rest`) pass-through. Default markup is unchanged.
@@ -705,7 +707,8 @@ First alpha on npm (`@alpha` dist-tag). Extracted from `mattermost-proto-playgro
 - **Peer dependencies:** `react`, `react-dom`, `@mattermost/compass-icons`, `simplebar-react` (optional meta for simplebar).
 - **Webapp integration** (webpack) validated separately; switch from `file:` to `@mattermost/compass-ui@alpha` for mergeable PRs.
 
-[Unreleased]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.38...HEAD
+[Unreleased]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.39...HEAD
+[0.1.0-alpha.39]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.38...0.1.0-alpha.39
 [0.1.0-alpha.38]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.37...0.1.0-alpha.38
 [0.1.0-alpha.37]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.36...0.1.0-alpha.37
 [0.1.0-alpha.36]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.35...0.1.0-alpha.36
