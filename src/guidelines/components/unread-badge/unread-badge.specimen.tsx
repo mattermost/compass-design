@@ -5,15 +5,21 @@ export default function UnreadBadgeLibrary() {
   return (
     <>
       <div className={styles['components__button-block']}>
-        <div className={styles['components__button-row']}>
-          <span className={styles['components__instance-label']}>Sizes</span>
-          <UnreadBadge size="6" context="team-icon" />
-          <UnreadBadge size="8" context="team-icon" />
+        <div
+          className={`${styles['components__button-row']} ${styles['components__button-row--inverted-bg']}`}
+        >
+          <span className={styles['components__instance-label']}>
+            Sidebar sizes
+          </span>
+          <UnreadBadge size="6" location="sidebar" />
+          <UnreadBadge size="8" location="sidebar" />
         </div>
         <div className={styles['components__button-row']}>
-          <span className={styles['components__instance-label']}>Contexts</span>
-          <UnreadBadge size="8" context="team-icon" />
-          <UnreadBadge size="8" context="icon-button" />
+          <span className={styles['components__instance-label']}>
+            Content sizes
+          </span>
+          <UnreadBadge size="6" location="content" />
+          <UnreadBadge size="8" location="content" />
         </div>
       </div>
     </>

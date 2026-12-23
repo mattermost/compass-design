@@ -117,7 +117,7 @@ export default function ThreadFooter({
                 <span className={styles['thread-footer__mention-badge']}>
                   <MentionBadge
                     count={mentionCount}
-                    location="channel"
+                    location="content"
                     size="medium"
                   />
                 </span>
