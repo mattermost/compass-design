@@ -5,40 +5,55 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
+  gap: var(--spacing-xxxxs);
   border-radius: var(--radius-m);
   font-family: var(--font-family-body);
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
   white-space: nowrap;
 
-  // Default location: Sidebar
-  background-color: var(--mention-bg);
-  color: var(--mention-color);
+  // Default location: Sidebar. Locations set the private `--mention-badge-location-*` variables;
+  // a surface can retheme every badge inside it by setting `--mention-badge-bg` / `--mention-badge-color`
+  // (custom properties inherit). Without them, the `location` defaults apply.
+  --mention-badge-location-bg: var(--mention-bg);
+  --mention-badge-location-color: var(--mention-color);
+  background-color: var(--mention-badge-bg, var(--mention-badge-location-bg));
+  color: var(--mention-badge-color, var(--mention-badge-location-color));
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
 
   // ---------------------------------------------------------------------------
   // Size modifiers (Figma: Small, Medium, Large)
   // ---------------------------------------------------------------------------
   &--size-small {
+    height: var(--spacing-m); // 12px
     font-size: var(--font-size-25); // 10px
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 11px line-height is off the --line-height-* scale; no token matches
-    line-height: 11px;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel offset pairs with the off-scale line-height
-    padding: 0.5px 4.5px; // same for all digit counts
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel horizontal padding matches Figma small pill width
+    padding: 0 4.5px; // same for all digit counts
   }
 
   &--size-medium {
+    height: var(--spacing-l); // 16px
     font-size: var(--font-size-50); // 11px
-    line-height: var(--line-height-50); // 16px
     letter-spacing: 0.22px;
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel offset, no spacing token
-    padding: 0 var(--_mb-px-m, 5.5px); // no vertical padding; fallback = digits-2
+    padding: 0 var(--_mb-px-m, 5.5px); // fallback = digits-2
   }
 
   &--size-large {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 18px pill height is off the --spacing-* scale
+    height: 18px;
     font-size: var(--font-size-75); // 12px
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 15px line-height is off the --line-height-* scale; no token matches
-    line-height: 15px;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel offset pairs with the off-scale line-height
-    padding: 1.5px var(--_mb-px-l, 5.5px); // fallback = digits-2
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- half-pixel offset, no spacing token
+    padding: 0 var(--_mb-px-l, 5.5px); // fallback = digits-2
     border-radius: var(--radius-pill);
   }
 
@@ -53,20 +68,30 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Location modifiers (Figma: Sidebar default, Menu Item, Icon Button, Channel)
+  // Location modifiers (Sidebar default, Menu Item, Content; Icon Button and Channel are aliases of Content)
   // ---------------------------------------------------------------------------
   &--location-menu-item {
-    background-color: rgba(var(--center-channel-color-rgb), 0.48);
-    color: var(--center-channel-bg);
+    --mention-badge-location-bg: rgba(var(--center-channel-color-rgb), 0.48);
+    --mention-badge-location-color: var(--center-channel-bg);
   }
 
-  &--location-icon-button {
-    background-color: var(--sidebar-text-active-border);
-    color: var(--button-color);
+  &--location-content {
+    --mention-badge-location-bg: var(--button-bg);
+    --mention-badge-location-color: var(--button-color);
   }
 
-  &--location-channel {
-    background-color: var(--button-bg);
-    color: var(--button-color);
+  &--location-sidebar-plain {
+    --mention-badge-location-bg: transparent;
+    // 75% so the plain count sits back from filled badges; color-mix because the -rgb variant isn't guaranteed.
+    --mention-badge-location-color: color-mix(
+      in srgb,
+      var(--sidebar-text) 75%,
+      transparent
+    );
+  }
+
+  &--urgent {
+    --mention-badge-location-bg: var(--dnd-indicator, var(--color-danger));
+    --mention-badge-location-color: var(--button-color);
   }
 }

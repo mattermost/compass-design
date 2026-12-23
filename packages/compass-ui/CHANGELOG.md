@@ -9,6 +9,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versioning follo
 ### Added
 
 - **`Chip` pressable mode (`as="button"`) with `disabled` and `ref`:** optional. `as="button"` renders the root as a native `<button type="button">` so a chip can be an action: tab stop, Enter/Space activation, pointer cursor, focus ring, and a native `disabled` that blocks clicks and leaves the tab order. `ref` is now accepted in `ChipProps` and forwarded to the root element: an `HTMLButtonElement` in pressable mode, but an `HTMLDivElement` when `onRemove` is set. With `onRemove` it stays one control (`div role="button"`, like removable chips, since a button can't nest one): click and Enter/Space run `onClick`, Delete/Backspace or the × remove. There `disabled` is not native: it sets `aria-disabled`, drops `onClick`, blocks removal and leaves the tab order, so don't rely on button-only APIs (`form`, `.disabled`) for removable chips. Default `as="div"` keeps the current markup and behavior, including `ChipGroup` roving tabindex.
+- **`MentionBadge` `location="sidebar-plain"`, `urgent`, `leadingIcon`, `ref` forwarding, and `HTMLAttributes<HTMLSpanElement>` pass-through:** added `location="sidebar-plain"` (transparent background with `--sidebar-text` at 75% opacity for Drafts and secondary sidebar counts), optional `urgent` boolean for urgent mention styling (`--dnd-indicator` background with `--button-color` text), optional `leadingIcon` slot (sized via `IconSlotContext` at `10` for `small` and `12` for `medium`/`large`; always renders without a background fill), `forwardRef` to the root `<span>`, and `...rest` HTML attribute pass-through (`id`, `data-testid`, event handlers).
+- **`MentionBadge` theming custom properties (`--mention-badge-bg`, `--mention-badge-color`):** a surface can set these to recolor every `MentionBadge` inside it; when unset, the `location` (and `urgent`) defaults apply. Default colors and markup are unchanged.
+- **`MentionBadge` `location="content"`:** one location for normal content surfaces (thread rows, app-bar and toolbar icons), using `--button-bg` fill with `--button-color` text. `'channel'` and `'icon-button'` are now deprecated aliases of `'content'` and render identically; `'icon-button'` badges change from the `--sidebar-text-active-border` fill to `--button-bg`. Migrate to `location="content"`.
+- **`UnreadBadge` `location` (`'sidebar'` | `'content'`):** replaces `context` to match `MentionBadge`; `'team-icon'` is `'sidebar'` and `'icon-button'` is `'content'`. `context` and `UnreadBadgeContext` remain as deprecated aliases (ignored when `location` is set) and colours are unchanged. Also adds the `--unread-badge-bg` theming custom property.
+
+### Changed
+
+- **`MentionBadge` default `size`, weight, and vertical centering:** default `size` is now `'medium'` (was `'small'`, matching its guideline), font weight uses `--font-weight-bold` (was `--font-weight-semibold`), and pill sizing uses fixed heights with `line-height: 1` and `text-box-trim` so digits sit vertically centered. Default markup changes only in the default size modifier class (`mention-badge--size-medium`).
+
+## [0.1.0-alpha.39] - 2026-12-23
+
+### Added
+
 - **`ShortcutTag` and `ShortcutTagGroup` `location="inverted"`, `ref` forwarding, and HTML attribute pass-through:** added the `'inverted'` location variant (solid `--center-channel-color` background with `--center-channel-bg` text for high-contrast keycaps such as shortcut modals), `forwardRef` to the `<kbd>` / `<span>` root, and `HTMLAttributes` (`...rest`) pass-through. Default markup is unchanged.
 - **`Tag` `danger-dim` type, `ref` forwarding, and label truncation:** added `'danger-dim'` to `TagType` (tinted danger surface using `--error-text-color-rgb` / `--error-text` with `--color-danger-rgb` / `--color-danger` fallbacks); wrapped `Tag` with `forwardRef<HTMLSpanElement, TagProps>` so tooltip hosts and DOM refs attach to the root `<span>`; added ellipsis truncation (`min-width: 0; overflow: hidden; text-overflow: ellipsis;`) to `.tag__label`.
 - **`TypingIndicator` ([#265](https://github.com/mattermost/compass-design/issues/265)):** new presentational primitive, three dots in a rising wave (matching the agent thinking indicator) at 64% opacity, with a `size` prop (`'small'` or `'medium'`, default `'medium'`), an `appearance` prop (`'default'` or `'inverted'`, default `'default'`), an optional visible `label` (e.g. "Alice is typing") and a `typingLabel` screen-reader fallback (default "Typing"), exported from the root barrel and `@mattermost/compass-ui/components/typing-indicator`. Renders `role="status"`, passes root attributes through, and stops animating under `prefers-reduced-motion`. Passing `aria-hidden` drops `role="status"` and the hidden `typingLabel` for indicators whose parent already announces the state. The host decides who is typing and when to show it. No existing markup changes.
@@ -706,7 +719,8 @@ First alpha on npm (`@alpha` dist-tag). Extracted from `mattermost-proto-playgro
 - **Peer dependencies:** `react`, `react-dom`, `@mattermost/compass-icons`, `simplebar-react` (optional meta for simplebar).
 - **Webapp integration** (webpack) validated separately; switch from `file:` to `@mattermost/compass-ui@alpha` for mergeable PRs.
 
-[Unreleased]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.38...HEAD
+[Unreleased]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.39...HEAD
+[0.1.0-alpha.39]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.38...0.1.0-alpha.39
 [0.1.0-alpha.38]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.37...0.1.0-alpha.38
 [0.1.0-alpha.37]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.36...0.1.0-alpha.37
 [0.1.0-alpha.36]: https://github.com/mattermost/compass-design/compare/0.1.0-alpha.35...0.1.0-alpha.36

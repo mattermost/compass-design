@@ -14,6 +14,7 @@ import ErrorMessage from './ErrorMessage/ErrorMessage';
 import FieldMessage from './FieldMessage/FieldMessage';
 import GlobalBanner from './GlobalBanner/GlobalBanner';
 import IconButton from './IconButton/IconButton';
+import MentionBadge from './MentionBadge/MentionBadge';
 import MessageActions from './MessageActions/MessageActions';
 import Modal from './Modal/Modal';
 import ModalOverlay from './Modal/ModalOverlay';
@@ -51,6 +52,7 @@ const ROOT_CASES: Record<string, (attrs: RootAttrs) => ReactElement> = {
     </TourPoint>
   ),
   EmptyState: (a) => <EmptyState title="Nothing here" {...a} />,
+  MentionBadge: (a) => <MentionBadge count={3} {...a} />,
   Tag: (a) => <Tag label="Beta" {...a} />,
   ShortcutTag: (a) => <ShortcutTag label="K" {...a} />,
   ShortcutTagGroup: (a) => <ShortcutTagGroup labels={['⌘', 'K']} {...a} />,

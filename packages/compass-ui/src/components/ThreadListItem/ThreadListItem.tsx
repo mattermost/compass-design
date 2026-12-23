@@ -149,7 +149,7 @@ export default function ThreadListItem({
                   >
                     <UnreadBadge
                       className={styles['thread-list-item__unread-badge']}
-                      context="icon-button"
+                      location="content"
                     />
                   </span>
                 )}
@@ -161,7 +161,7 @@ export default function ThreadListItem({
                     <MentionBadge
                       className={styles['thread-list-item__mention-badge']}
                       count={mentionCount}
-                      location="channel"
+                      location="content"
                       size="small"
                     />
                   </span>

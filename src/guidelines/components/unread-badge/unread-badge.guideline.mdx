@@ -36,18 +36,28 @@ new state, a tab has activity behind it.
 
 <Divider />
 
-## Contexts
+## Locations
 
-The badge picks up its colour from the surface it sits on, so an unread dot
-on a Team Avatar reads as a sidebar accent, while one on an Icon Button reads
-as a foreground notification.
+The badge picks up its colour from where it sits, matching the
+[Mention Badge](/components/mention-badge) locations: `sidebar` for the sidebar,
+and `content` for normal content surfaces such as thread rows and Icon Buttons.
 
 <div style={{ display: 'flex', gap: '1.5rem', alignItems: 'center' }}>
-  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-    <UnreadBadge context="team-icon" /> <span>Team Icon</span>
+  <div
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: '0.5rem',
+      padding: '0.5rem 0.75rem',
+      background: 'var(--sidebar-header-bg)',
+      color: 'var(--sidebar-text)',
+      borderRadius: 'var(--radius-m)',
+    }}
+  >
+    <UnreadBadge location="sidebar" /> <span>Sidebar</span>
   </div>
   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-    <UnreadBadge context="icon-button" /> <span>Icon Button</span>
+    <UnreadBadge location="content" /> <span>Content</span>
   </div>
 </div>
 
