@@ -556,6 +556,16 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/image-preview/image-preview.specimen'),
   },
   {
+    slug: 'shortcut-tag',
+    name: 'Shortcut Tag',
+    category: 'components',
+    status: 'stable',
+    guidelinePage: () =>
+      import('@/guidelines/components/shortcut-tag/shortcut-tag.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/shortcut-tag/shortcut-tag.specimen'),
+  },
+  {
     slug: 'tag',
     name: 'Tag',
     category: 'components',
@@ -643,6 +653,30 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/mobile-menu-item/mobile-menu-item.specimen'),
   },
   {
+    slug: 'mobile-nav-stack',
+    name: 'Mobile Nav Stack',
+    category: 'components',
+    description:
+      'iOS push/pop slide transitions between screens inside a modal container.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/mobile-nav-stack/mobile-nav-stack.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/mobile-nav-stack/mobile-nav-stack.specimen'),
+  },
+  {
+    slug: 'mobile-time-picker',
+    name: 'Mobile Time Picker',
+    category: 'components',
+    description:
+      'iOS-style start/end time pills with an inline animated scroll-wheel picker.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/mobile-time-picker/mobile-time-picker.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/mobile-time-picker/mobile-time-picker.specimen'),
+  },
+  {
     slug: 'mobile-search-field',
     name: 'Mobile Search Field',
     category: 'components',
@@ -653,6 +687,41 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/mobile-search-field/mobile-search-field.guideline.mdx'),
     specimenPage: () =>
       import('@/guidelines/components/mobile-search-field/mobile-search-field.specimen'),
+  },
+  {
+    slug: 'settings-section',
+    name: 'Settings Section',
+    category: 'components',
+    description:
+      'Collapsible settings row: summary with Edit, expanding to a panel with Save/Cancel.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/settings-section/settings-section.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/settings-section/settings-section.specimen'),
+  },
+  {
+    slug: 'settings-sidebar',
+    name: 'Settings Sidebar',
+    category: 'components',
+    description: 'Grouped settings navigation rail with optional NEW badges.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/settings-sidebar/settings-sidebar.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/settings-sidebar/settings-sidebar.specimen'),
+  },
+  {
+    slug: 'user-settings-modal',
+    name: 'User Settings Modal',
+    category: 'components',
+    description:
+      'Mattermost user settings dialog shell: sidebar rail plus independently scrolling pane.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/user-settings-modal/user-settings-modal.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/user-settings-modal/user-settings-modal.specimen'),
   },
   {
     slug: 'message-actions',
@@ -1272,6 +1341,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/mobile-bottom-sheet/mobile-bottom-sheet.guideline.mdx'),
     specimenPage: () =>
       import('@/guidelines/patterns/mobile-bottom-sheet/mobile-bottom-sheet.specimen'),
+  },
+  {
+    slug: 'mobile-emoji-picker',
+    name: 'Mobile Emoji Picker',
+    category: 'patterns',
+    description:
+      'Mobile emoji picker presented in a bottom sheet with search, skin-tone selector, 7-column grid, and category bar.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/mobile-emoji-picker/mobile-emoji-picker.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/mobile-emoji-picker/mobile-emoji-picker.specimen'),
   },
   {
     slug: 'mobile-message',

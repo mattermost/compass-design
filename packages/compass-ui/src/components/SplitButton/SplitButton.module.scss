@@ -167,27 +167,24 @@
       pointer-events: none;
     }
 
-    &:disabled {
+    &:is(:disabled, [aria-disabled='true']) {
+      --button-fg: var(--button-fg-disabled);
+
       background-color: var(--button-bg-disabled);
+      cursor: not-allowed;
     }
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
       --button-fg: var(--button-fg-hover);
 
       background-color: var(--button-bg-hover);
     }
 
-    &:active:not(:disabled),
-    &--active:not(:disabled) {
+    &:active:not(:disabled, [aria-disabled='true']),
+    &--active:not(:disabled, [aria-disabled='true']) {
       --button-fg: var(--button-fg-active);
 
       background-color: var(--button-bg-active);
-    }
-
-    &:disabled {
-      --button-fg: var(--button-fg-disabled);
-
-      cursor: not-allowed;
     }
   }
 
@@ -204,9 +201,9 @@
   &--emphasis-quaternary,
   &--emphasis-dim {
     .split-button__trigger {
-      &:focus-visible:not(:disabled):not(.split-button__trigger--active):not(
-          :active
-        ) {
+      &:focus-visible:not(:disabled, [aria-disabled='true']):not(
+          .split-button__trigger--active
+        ):not(:active) {
         --button-fg: var(--button-fg-hover);
 
         background-color: var(--button-bg-hover);
@@ -236,7 +233,7 @@
     &:not(.split-button--disabled):is(
         :hover,
         :has(.split-button__trigger--active),
-        :has(:is(button, a):active:not(:disabled))
+        :has(:is(button, a):active:not(:disabled, [aria-disabled='true']))
       ) {
       background-color: var(--button-bg-hover);
     }

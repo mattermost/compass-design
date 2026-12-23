@@ -4,6 +4,46 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from '@/test-utils/render';
 import IconButton from './IconButton';
 
+describe('IconButton', () => {
+  it('keeps focus, sets aria-disabled and aria-busy, and suppresses clicks when loading', () => {
+    const onClick = vi.fn();
+    const { container, rerender } = render(
+      <IconButton aria-label="Start call" icon={null} onClick={onClick} />,
+    );
+    const button = container.querySelector('button')!;
+    button.focus();
+    expect(document.activeElement).toBe(button);
+
+    rerender(
+      <IconButton
+        aria-label="Start call"
+        icon={null}
+        loading
+        onClick={onClick}
+      />,
+    );
+    expect(button.disabled).toBe(false);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(document.activeElement).toBe(button);
+
+    const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+    button.dispatchEvent(event);
+    expect(event.defaultPrevented).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('sets native disabled only when disabled is explicitly true', () => {
+    const { container } = render(
+      <IconButton aria-label="Start call" icon={null} disabled loading />,
+    );
+    const button = container.querySelector('button')!;
+    expect(button.disabled).toBe(true);
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.hasAttribute('aria-disabled')).toBe(false);
+  });
+});
+
 describe('IconButton asChild', () => {
   it('renders a single <a> with icon anatomy and no nested <button>', () => {
     const { container } = render(
@@ -192,12 +232,13 @@ describe('IconButton menu variant', () => {
     expect(button.getAttribute('aria-haspopup')).toBe('false');
   });
 
-  it('keeps the trailing chevron and disables the button when menu is combined with loading', () => {
+  it('keeps the trailing chevron and soft-disables the button when menu is combined with loading', () => {
     const { container } = render(
       <IconButton menu loading aria-label="Loading options" icon={null} />,
     );
     const button = container.querySelector('button')!;
-    expect(button.disabled).toBe(true);
+    expect(button.disabled).toBe(false);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
     expect(button.className).toMatch(/icon-button--menu/);
     expect(
       button.querySelector('[class*="icon-button__chevron"]'),

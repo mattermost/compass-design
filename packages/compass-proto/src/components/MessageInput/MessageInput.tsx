@@ -957,7 +957,7 @@ export default function MessageInput({
                     type={
                       shownPriority?.priority === 'urgent' ? 'danger' : 'info'
                     }
-                    size="x-small"
+                    size="small"
                     casing="all-caps"
                     leadingIcon={
                       <Icon glyph={<AlertCircleOutlineIcon />} size="10" />
@@ -977,7 +977,7 @@ export default function MessageInput({
                       </span>
                     }
                     type="danger"
-                    size="x-small"
+                    size="small"
                     casing="all-caps"
                     leadingIcon={<Icon glyph={<FireIcon />} size="10" />}
                   />

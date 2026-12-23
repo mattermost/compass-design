@@ -26,6 +26,7 @@ import RightSidebarHeader from './RightSidebarHeader/RightSidebarHeader';
 import SearchInput from './SearchInput/SearchInput';
 import SectionNotice from './SectionNotice/SectionNotice';
 import SegmentedControl from './SegmentedControl/SegmentedControl';
+import ShortcutTag, { ShortcutTagGroup } from './ShortcutTag/ShortcutTag';
 import SplitButton from './SplitButton/SplitButton';
 import SplitButtonTrigger from './SplitButton/SplitButtonTrigger';
 import SplitIconButton from './SplitButton/SplitIconButton';
@@ -53,6 +54,8 @@ const ROOT_CASES: Record<string, (attrs: RootAttrs) => ReactElement> = {
   EmptyState: (a) => <EmptyState title="Nothing here" {...a} />,
   MentionBadge: (a) => <MentionBadge count={3} {...a} />,
   Tag: (a) => <Tag label="Beta" {...a} />,
+  ShortcutTag: (a) => <ShortcutTag label="K" {...a} />,
+  ShortcutTagGroup: (a) => <ShortcutTagGroup labels={['⌘', 'K']} {...a} />,
   RightSidebarHeader: (a) => <RightSidebarHeader title="Thread" {...a} />,
   Modal: (a) => (
     <Modal title="Settings" {...a}>

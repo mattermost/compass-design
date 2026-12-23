@@ -2,6 +2,7 @@ import {
   forwardRef,
   type ButtonHTMLAttributes,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
 } from 'react';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
@@ -14,6 +15,11 @@ import { mergeClassNames } from '@/utils/props';
 import splitButtonStyles from './SplitButton.module.scss';
 import splitIconButtonStyles from './SplitIconButton.module.scss';
 import { useSplitButtonContext } from './splitButtonContext';
+
+function blockAriaDisabledClick(event: MouseEvent<HTMLButtonElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
 
 export interface SplitButtonTriggerProps extends Omit<
   ButtonHTMLAttributes<HTMLButtonElement>,
@@ -54,6 +60,7 @@ const SplitButtonTrigger = forwardRef<
     type = 'button',
     'aria-label': ariaLabel = 'More options',
     'aria-haspopup': ariaHaspopup = 'menu',
+    onClick,
     onKeyDown,
     className,
     ...rest
@@ -62,6 +69,8 @@ const SplitButtonTrigger = forwardRef<
 ) {
   const splitCtx = useSplitButtonContext();
   const isDisabled = Boolean(disabled || splitCtx?.triggerDisabled);
+  const isAriaDisabled =
+    rest['aria-disabled'] === true || rest['aria-disabled'] === 'true';
   const resolvedIcon = icon ?? <Icon glyph={<ChevronDownIcon />} />;
 
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
@@ -70,7 +79,8 @@ const SplitButtonTrigger = forwardRef<
       !event.defaultPrevented &&
       event.key === 'ArrowDown' &&
       !open &&
-      !isDisabled
+      !isDisabled &&
+      !isAriaDisabled
     ) {
       event.preventDefault();
       event.currentTarget.click();
@@ -90,6 +100,7 @@ const SplitButtonTrigger = forwardRef<
         aria-label={ariaLabel}
         aria-haspopup={ariaHaspopup}
         aria-expanded={open}
+        onClick={isAriaDisabled ? blockAriaDisabledClick : onClick}
         onKeyDown={handleKeyDown}
         icon={
           <IconSlotContext.Provider value={{ size: iconButtonChevronSize }}>
@@ -117,6 +128,7 @@ const SplitButtonTrigger = forwardRef<
       aria-haspopup={ariaHaspopup}
       aria-expanded={open}
       data-active={open ? 'true' : undefined}
+      onClick={isAriaDisabled ? blockAriaDisabledClick : onClick}
       onKeyDown={handleKeyDown}
       className={mergeClassNames(
         splitButtonStyles['split-button__trigger'],

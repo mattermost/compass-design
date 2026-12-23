@@ -103,7 +103,7 @@ describe('SplitButton', () => {
     expect(buttons[1].disabled).toBe(true);
   });
 
-  it('disables the trigger when the primary Button is loading', () => {
+  it('keeps the trigger enabled by default when the primary Button is loading', () => {
     const { container } = render(
       <SplitButton>
         <Button loading>Sending</Button>
@@ -111,12 +111,27 @@ describe('SplitButton', () => {
       </SplitButton>,
     );
     const [primary, trigger] = container.querySelectorAll('button');
-    expect(primary.disabled).toBe(true);
-    expect(trigger.disabled).toBe(true);
+    expect(primary.disabled).toBe(false);
+    expect(primary.getAttribute('aria-disabled')).toBe('true');
+    expect(primary.getAttribute('aria-busy')).toBe('true');
+    expect(trigger.disabled).toBe(false);
     expect(primary.querySelector('[class*="spinner"]')).not.toBeNull();
   });
 
-  it('propagates loading from SplitButton to the primary Button and disables the trigger', () => {
+  it('disables the trigger when disableTriggerWhileLoading is true and primary is loading', () => {
+    const { container } = render(
+      <SplitButton disableTriggerWhileLoading>
+        <Button loading>Sending</Button>
+        <SplitButtonTrigger aria-label="More send options" />
+      </SplitButton>,
+    );
+    const [primary, trigger] = container.querySelectorAll('button');
+    expect(primary.disabled).toBe(false);
+    expect(primary.getAttribute('aria-disabled')).toBe('true');
+    expect(trigger.disabled).toBe(true);
+  });
+
+  it('propagates loading from SplitButton to the primary Button without disabling the trigger by default', () => {
     const { container } = render(
       <SplitButton loading>
         <Button>Sending</Button>
@@ -124,12 +139,14 @@ describe('SplitButton', () => {
       </SplitButton>,
     );
     const [primary, trigger] = container.querySelectorAll('button');
-    expect(primary.disabled).toBe(true);
-    expect(trigger.disabled).toBe(true);
+    expect(primary.disabled).toBe(false);
+    expect(primary.getAttribute('aria-disabled')).toBe('true');
+    expect(primary.getAttribute('aria-busy')).toBe('true');
+    expect(trigger.disabled).toBe(false);
     expect(primary.querySelector('[class*="spinner"]')).not.toBeNull();
   });
 
-  it('disables the trigger when SplitIconButton or its primary IconButton is loading', () => {
+  it('keeps the trigger enabled by default when SplitIconButton primary IconButton is loading', () => {
     const { container } = render(
       <SplitIconButton aria-label="Send actions">
         <IconButton
@@ -141,7 +158,25 @@ describe('SplitButton', () => {
       </SplitIconButton>,
     );
     const [primary, trigger] = container.querySelectorAll('button');
-    expect(primary.disabled).toBe(true);
+    expect(primary.disabled).toBe(false);
+    expect(primary.getAttribute('aria-disabled')).toBe('true');
+    expect(trigger.disabled).toBe(false);
+  });
+
+  it('disables the trigger in SplitIconButton when disableTriggerWhileLoading is true', () => {
+    const { container } = render(
+      <SplitIconButton aria-label="Send actions" disableTriggerWhileLoading>
+        <IconButton
+          loading
+          aria-label="Send message"
+          icon={<Icon glyph={<SendIcon />} />}
+        />
+        <SplitButtonTrigger aria-label="Send options" />
+      </SplitIconButton>,
+    );
+    const [primary, trigger] = container.querySelectorAll('button');
+    expect(primary.disabled).toBe(false);
+    expect(primary.getAttribute('aria-disabled')).toBe('true');
     expect(trigger.disabled).toBe(true);
   });
 
@@ -229,6 +264,31 @@ describe('SplitButtonTrigger', () => {
     );
     const trigger = container.querySelectorAll('button')[1];
     keyDown(trigger, 'ArrowDown');
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('blocks onClick and ArrowDown when aria-disabled="true"', () => {
+    const onClick = vi.fn();
+    const { container } = render(
+      <SplitButton>
+        <Button>Send</Button>
+        <SplitButtonTrigger aria-disabled="true" onClick={onClick} />
+      </SplitButton>,
+    );
+    const trigger = container.querySelectorAll('button')[1];
+    trigger.click();
+    keyDown(trigger, 'ArrowDown');
+    expect(onClick).not.toHaveBeenCalled();
+
+    const { container: iconContainer } = render(
+      <SplitIconButton>
+        <IconButton icon={<Icon glyph={<PlusIcon />} />} aria-label="Add" />
+        <SplitButtonTrigger aria-disabled="true" onClick={onClick} />
+      </SplitIconButton>,
+    );
+    const iconTrigger = iconContainer.querySelectorAll('button')[1];
+    iconTrigger.click();
+    keyDown(iconTrigger, 'ArrowDown');
     expect(onClick).not.toHaveBeenCalled();
   });
 
@@ -399,7 +459,7 @@ describe('SplitIconButton', () => {
     },
   );
 
-  it('shows loading spinner only on the primary IconButton and disables the trigger', () => {
+  it('shows loading spinner only on the primary IconButton and keeps the trigger enabled by default', () => {
     const { container } = render(
       <SplitIconButton aria-label="Call actions" loading>
         <IconButton
@@ -410,21 +470,26 @@ describe('SplitIconButton', () => {
       </SplitIconButton>,
     );
     const [primary, trigger] = Array.from(container.querySelectorAll('button'));
-    expect(primary.disabled).toBe(true);
-    expect(trigger.disabled).toBe(true);
+    expect(primary.disabled).toBe(false);
+    expect(primary.getAttribute('aria-disabled')).toBe('true');
+    expect(primary.getAttribute('aria-busy')).toBe('true');
+    expect(trigger.disabled).toBe(false);
+    expect(trigger.hasAttribute('aria-disabled')).toBe(false);
     expect(primary.querySelector('[class*="spinner"]')).not.toBeNull();
     expect(trigger.querySelector('[class*="spinner"]')).toBeNull();
     expect(trigger.querySelector('[class*="icon--size-"]')).not.toBeNull();
   });
 
-  it('keeps primary disabled while group is loading even if child passes loading={false}', () => {
+  it('lets an explicit loading={false} on the child override group loading', () => {
     const { container: btnContainer } = render(
       <SplitButton loading>
         <Button loading={false}>Send</Button>
         <SplitButtonTrigger />
       </SplitButton>,
     );
-    expect(btnContainer.querySelectorAll('button')[0].disabled).toBe(true);
+    const primaryBtn = btnContainer.querySelectorAll('button')[0];
+    expect(primaryBtn.disabled).toBe(false);
+    expect(primaryBtn.hasAttribute('aria-disabled')).toBe(false);
 
     const { container: iconContainer } = render(
       <SplitIconButton loading>
@@ -436,7 +501,9 @@ describe('SplitIconButton', () => {
         <SplitButtonTrigger />
       </SplitIconButton>,
     );
-    expect(iconContainer.querySelectorAll('button')[0].disabled).toBe(true);
+    const primaryIconBtn = iconContainer.querySelectorAll('button')[0];
+    expect(primaryIconBtn.disabled).toBe(false);
+    expect(primaryIconBtn.hasAttribute('aria-disabled')).toBe(false);
   });
 
   it('forwards refs on SplitButton and SplitIconButton group containers', () => {

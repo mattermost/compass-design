@@ -3,6 +3,7 @@ import {
   useEffect,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
+  type MouseEvent,
   type ReactElement,
   type ReactNode,
   type Ref,
@@ -28,6 +29,11 @@ export type ButtonEmphasis =
 export type ButtonSize = 'x-small' | 'small' | 'medium' | 'large';
 
 export type ButtonAppearance = 'default' | 'inverted';
+
+function blockLoadingClick(event: MouseEvent<HTMLButtonElement>) {
+  event.preventDefault();
+  event.stopPropagation();
+}
 
 /** True when the slot should render (icons, badges, or other JSX). */
 function hasSlotContent(node: ReactNode): boolean {
@@ -61,7 +67,11 @@ interface ButtonOwnProps {
    * when an Icon is used; no `size` prop needed on the Icon.
    */
   leadingIcon?: ReactNode;
-  /** When true, shows a Spinner in the leading slot and disables the button (or blocks navigation when `asChild`). */
+  /**
+   * When true, shows a Spinner in the leading slot, marks the button
+   * `aria-disabled` and `aria-busy`, and suppresses clicks while keeping keyboard
+   * focus (on both `<button>` and `asChild`).
+   */
   loading?: boolean;
   /** Size variant. Default: medium. */
   size?: ButtonSize;
@@ -188,9 +198,7 @@ const Button = forwardRef(function Button(
     });
     const iconSize = BUTTON_ICON_SIZES[size];
     const showLeadingSlot = loading || hasSlotContent(leadingIcon);
-    const isDisabled = Boolean(
-      disabled || buttonSplit?.disabled || buttonSplit?.loading || loading,
-    );
+    const isDisabled = Boolean(disabled || buttonSplit?.disabled || loading);
     const child = children as ReactElement<{ children?: ReactNode }>;
 
     const leading = showLeadingSlot ? (
@@ -256,6 +264,9 @@ const Button = forwardRef(function Button(
     disabled,
     type = 'button',
     asChild,
+    onClick,
+    'aria-disabled': ariaDisabled,
+    'aria-busy': ariaBusy,
     ...rest
   } = props;
   void asChild;
@@ -270,16 +281,18 @@ const Button = forwardRef(function Button(
   });
   const iconSize = BUTTON_ICON_SIZES[size];
   const showLeadingSlot = loading || hasSlotContent(leadingIcon);
-  const isDisabled = Boolean(
-    disabled || buttonSplit?.disabled || buttonSplit?.loading || loading,
-  );
+  const isNativelyDisabled = Boolean(disabled || buttonSplit?.disabled);
+  const isLoading = Boolean(loading);
 
   return (
     <button
       ref={ref as Ref<HTMLButtonElement>}
       className={rootClass}
       type={type}
-      disabled={isDisabled}
+      disabled={isNativelyDisabled}
+      aria-disabled={isLoading && !isNativelyDisabled ? true : ariaDisabled}
+      aria-busy={isLoading ? true : ariaBusy}
+      onClick={isLoading ? blockLoadingClick : onClick}
       {...rest}
     >
       {showLeadingSlot ? (

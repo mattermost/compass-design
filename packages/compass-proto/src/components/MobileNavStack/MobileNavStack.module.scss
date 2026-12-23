@@ -1,0 +1,69 @@
+.mobile-nav-stack {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+
+  // Push: the next screen slides in from the right while the current one
+  // shifts left. Back reverses the same motion.
+  &__layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    // No background: it would show behind a screen's rounded corners.
+    > * {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    &--above {
+      z-index: 1;
+    }
+
+    &--from-right {
+      transform: translateX(100%);
+    }
+
+    &--from-left {
+      transform: translateX(-30%);
+    }
+
+    &--to-left,
+    &--to-right,
+    &--entered {
+      transition: transform
+        var(--mobile-nav-stack-duration, var(--duration-moderate))
+        var(--ease-transition);
+    }
+
+    &--to-left {
+      transform: translateX(-30%);
+    }
+
+    &--to-right {
+      transform: translateX(100%);
+    }
+
+    &--entered {
+      transform: translateX(0);
+    }
+
+    &--from-right,
+    &--from-left,
+    &--to-left,
+    &--to-right {
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &--to-left,
+      &--to-right,
+      &--entered {
+        transition: none;
+      }
+    }
+  }
+}

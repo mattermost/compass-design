@@ -40,9 +40,11 @@ that signals the tag's intent.
 
 ## Sizes
 
-Two sizes. Reach for **X-Small** by default — tags are meant to sit
-quietly inside a row of text. Use **Small** when the tag stands alone or
-sits in a target where the smaller form would be hard to hit.
+Two sizes, matching compact `Chip` heights. Reach for **Small** (18px tall,
+10px text) by default — tags are inherently compact and sit cleanly inline next
+to names and post attribute chips. Use **Medium** (22px tall, 12px text) when
+the tag stands alone or sits in a target where the smaller form would be hard
+to hit.
 
 <div
   style={{
@@ -54,20 +56,20 @@ sits in a target where the smaller form would be hard to hit.
     borderRadius: '8px',
   }}
 >
-  <Tag label="X-Small" type="default" size="x-small" />
   <Tag label="Small" type="default" size="small" />
+  <Tag label="Medium" type="default" size="medium" />
 </div>
 
-| Size    | Use when                                                      |
-| ------- | ------------------------------------------------------------- |
-| X-Small | Inline next to a name or title (Bot tag in a Message Header). |
-| Small   | Standalone in cards, lists, and Feature Discovery surfaces.   |
+| Size   | Use when                                                                  |
+| ------ | ------------------------------------------------------------------------- |
+| Small  | Inline next to a name, title, or post attribute chips (18px height).      |
+| Medium | Standalone in cards, lists, and Feature Discovery surfaces (22px height). |
 
 <Divider />
 
 ## Types
 
-Six type variants, each with a distinct colour treatment. Pick the type
+Seven type variants, each with a distinct colour treatment. Pick the type
 that matches the tag's semantic intent — don't choose a colour because it
 looks nice.
 
@@ -86,18 +88,20 @@ looks nice.
   <Tag label="Info" type="info" />
   <Tag label="Info Dim" type="info-dim" />
   <Tag label="Danger" type="danger" />
+  <Tag label="Danger Dim" type="danger-dim" />
   <Tag label="Success" type="success" />
   <Tag label="Warning" type="warning" />
 </div>
 
-| Type     | Use when                                                        |
-| -------- | --------------------------------------------------------------- |
-| Default  | Neutral identifiers — _Guest_, _Bot_, generic categories.       |
-| Info     | A high-emphasis informational badge — _New_, _Beta_, _Updated_. |
-| Info Dim | A subtle informational badge for SKU labels and meta callouts.  |
-| Danger   | Failure or restricted state — _Failed_, _Suspended_.            |
-| Success  | Positive state — _Active_, _Verified_, _Connected_.             |
-| Warning  | Cautionary state — _Expiring_, _Read-only_.                     |
+| Type       | Use when                                                        |
+| ---------- | --------------------------------------------------------------- |
+| Default    | Neutral identifiers — _Guest_, _Bot_, generic categories.       |
+| Info       | A high-emphasis informational badge — _New_, _Beta_, _Updated_. |
+| Info Dim   | A subtle informational badge for SKU labels and meta callouts.  |
+| Danger     | Failure or restricted state — _Failed_, _Suspended_.            |
+| Danger Dim | A subtle danger callout — _Blocked_, _Permission denied_.       |
+| Success    | Positive state — _Active_, _Verified_, _Connected_.             |
+| Warning    | Cautionary state — _Expiring_, _Read-only_.                     |
 
 <Divider />
 

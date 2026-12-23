@@ -41,7 +41,7 @@ export default function AdminConsoleHeader({
   const enterpriseChip = enterpriseBadge ? (
     <Tag
       label={enterpriseBadgeLabel}
-      size="x-small"
+      size="small"
       leadingIcon={<Icon size="12" glyph={<MattermostIcon />} />}
     />
   ) : null;
