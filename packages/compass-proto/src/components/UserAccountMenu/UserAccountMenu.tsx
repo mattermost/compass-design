@@ -49,7 +49,10 @@ function TruncatedText({ text }: { text: string }) {
 }
 
 export type UserAccountMenuStatus =
-  'online' | 'away' | 'do-not-disturb' | 'offline';
+  | 'online'
+  | 'away'
+  | 'do-not-disturb'
+  | 'offline';
 
 /** Statuses a person can pick directly (Do Not Disturb has its own submenu). */
 export type UserAccountMenuPickableStatus = Exclude<
