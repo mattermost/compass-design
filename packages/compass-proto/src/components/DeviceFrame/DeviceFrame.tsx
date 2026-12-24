@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
+import { OverlayRootProvider } from '../OverlayRoot';
 import styles from './DeviceFrame.module.scss';
 
 /** iPhone logical display size (points). */
@@ -120,6 +121,9 @@ export default function DeviceFrame({
     '--device-status-bar-height': `${DEVICE_STATUS_BAR_HEIGHT}px`,
   } as CSSProperties;
 
+  // The screen is the visible frame: overlays inside it stage and clip here.
+  const [screen, setScreen] = useState<HTMLDivElement | null>(null);
+
   return (
     <div className={rootClass} data-device="iphone-17" style={rootStyle}>
       <div className={styles['device-frame__chassis']}>
@@ -133,40 +137,43 @@ export default function DeviceFrame({
         <div className={styles['device-frame__bezel']}>
           <div
             className={styles['device-frame__screen']}
+            ref={setScreen}
             style={{
               width: DEVICE_FRAME_WIDTH,
               height: DEVICE_FRAME_HEIGHT,
             }}
           >
-            <div className={styles['device-frame__status-bar']}>
-              <span className={styles['device-frame__time']}>{time}</span>
-              <div className={styles['device-frame__status-trailing']}>
-                <SignalIcon />
-                <WifiIcon />
-                <BatteryIcon />
+            <OverlayRootProvider root={screen}>
+              <div className={styles['device-frame__status-bar']}>
+                <span className={styles['device-frame__time']}>{time}</span>
+                <div className={styles['device-frame__status-trailing']}>
+                  <SignalIcon />
+                  <WifiIcon />
+                  <BatteryIcon />
+                </div>
               </div>
-            </div>
 
-            <div
-              className={styles['device-frame__dynamic-island']}
-              aria-hidden
-            />
+              <div
+                className={styles['device-frame__dynamic-island']}
+                aria-hidden
+              />
 
-            <div
-              className={[
-                styles['device-frame__content'],
-                insetContent && styles['device-frame__content--inset'],
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            >
-              {children}
-            </div>
+              <div
+                className={[
+                  styles['device-frame__content'],
+                  insetContent && styles['device-frame__content--inset'],
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+              >
+                {children}
+              </div>
 
-            <div
-              className={styles['device-frame__home-indicator']}
-              aria-hidden
-            />
+              <div
+                className={styles['device-frame__home-indicator']}
+                aria-hidden
+              />
+            </OverlayRootProvider>
           </div>
         </div>
       </div>

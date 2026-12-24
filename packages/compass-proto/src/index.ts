@@ -16,6 +16,8 @@ export * from './components/CollapsibleChecklist/index';
 export * from './components/DeviceFrame/index';
 export * from './components/EmojiPopover/index';
 export * from './components/GlobalHeader/index';
+export * from './components/OverlayRoot/index';
+export * from './components/PortalMenu/index';
 export * from './components/SearchModal/index';
 export * from './components/SuggestionList/index';
 export * from './components/HelpMenu/index';

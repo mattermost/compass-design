@@ -8,6 +8,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+
+- **2026-12-23 · Overlay root (`OverlayRootProvider`, `useOverlayRoot`, `useOverlayStage`):** `ChannelShell` (its root) and `DeviceFrame` (its screen) now provide their visible frame, so modals and menus stage inside it and clip to its edges. `UserSettingsModal` and `SearchModal` default their scrim to the frame (`absolute`, no page scroll lock) when no `container` is passed. Outside a shell nothing changes.
+- **2026-12-23 · `PortalMenu`:** promoted from the private `SearchPortalMenu`. A popover menu portaled out of a modal or popover, anchored to its trigger, flipped and clamped; with a `container` (default: the shell frame, else `document.body`) it stays inside the frame.
+
 ### Changed
 
 - **2026-12-17 · `MobileNavigationBar` call button:** replaced the Search icon button and `onSearchClick` prop with a Start call icon button (`aria-label="Start call"`, filled `phone` icon) and `onCallClick`.

@@ -11,9 +11,10 @@ import {
 import { createPortal } from 'react-dom';
 import { PopoverMenu } from '@mattermost/compass-ui/components/popover-menu';
 import { useOutsideClose } from '@mattermost/compass-ui/hooks/use-outside-close';
-import styles from './SearchModal.module.scss';
+import { useOverlayRoot } from '../OverlayRoot';
+import styles from './PortalMenu.module.scss';
 
-export interface SearchPortalMenuProps {
+export interface PortalMenuProps {
   open: boolean;
   /** The trigger the menu hangs from. */
   anchorRef: RefObject<HTMLElement | null>;
@@ -21,26 +22,36 @@ export interface SearchPortalMenuProps {
   align?: 'start' | 'end';
   /** Open above the trigger when true (footer controls). Default: below. */
   above?: boolean;
+  /**
+   * Node to portal into. Defaults to the nearest shell frame (`useOverlayRoot`),
+   * else `document.body`. In a frame the menu is positioned `absolute` inside it
+   * and kept within its edges, so it can leave a modal or popover but not the app.
+   */
+  container?: HTMLElement | null;
   label: string;
   onClose: () => void;
   children: ReactNode;
 }
 
 /**
- * A popover menu portaled to `document.body` and positioned against its trigger
- * (viewport-fixed, above the dialog's layer), so the dialog never clips it or
+ * A popover menu portaled out of its surroundings and positioned against its trigger
+ * (above the dialog's layer), so the dialog never clips it or
  * grows to hold it. Escape and Tab close it and return focus to the trigger;
  * Arrow keys move between rows; an outside press closes it.
  */
-export default function SearchPortalMenu({
+export default function PortalMenu({
   open,
   anchorRef,
   align = 'start',
   above = false,
+  container,
   label,
   onClose,
   children,
-}: SearchPortalMenuProps) {
+}: PortalMenuProps) {
+  const root = useOverlayRoot();
+  // `null` (frame still mounting) waits; `undefined` falls back to the body.
+  const stage = container !== undefined ? container : root;
   const layerRef = useRef<HTMLDivElement>(null);
   const [style, setStyle] = useState<CSSProperties>({ visibility: 'hidden' });
   // Stays mounted through the close motion, so the menu can fade out.
@@ -68,15 +79,24 @@ export default function SearchPortalMenu({
       const { offsetWidth: width, offsetHeight: height } = layer;
       const margin = 8;
       const gap = 4;
+      // Staged in a frame: measure from the frame, not the viewport.
+      const frame = stage?.getBoundingClientRect();
+      const originX = frame?.left ?? 0;
+      const originY = frame?.top ?? 0;
+      const boundsW = frame?.width ?? window.innerWidth;
+      const boundsH = frame?.height ?? window.innerHeight;
       const top = above
-        ? Math.max(margin, rect.top - gap - height)
-        : rect.bottom + gap;
-      const edge = align === 'end' ? rect.right - width : rect.left;
+        ? Math.max(margin, rect.top - originY - gap - height)
+        : Math.min(
+            rect.bottom - originY + gap,
+            Math.max(margin, boundsH - height - margin),
+          );
+      const edge = (align === 'end' ? rect.right - width : rect.left) - originX;
       const left = Math.min(
         Math.max(margin, edge),
-        Math.max(margin, window.innerWidth - width - margin),
+        Math.max(margin, boundsW - width - margin),
       );
-      setStyle({ top, left });
+      setStyle(frame ? { position: 'absolute', top, left } : { top, left });
     };
     place();
     const ro = new ResizeObserver(place);
@@ -88,7 +108,7 @@ export default function SearchPortalMenu({
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
     };
-  }, [present, anchorRef, align, above]);
+  }, [present, anchorRef, align, above, stage]);
 
   // Portaled out of the dialog: move focus into the menu on open, and hand it
   // back to the trigger if it closes with focus still inside.
@@ -106,7 +126,7 @@ export default function SearchPortalMenu({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, anchorRef]);
 
-  if (!present) return null;
+  if (!present || stage === null) return null;
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === 'Escape' || e.key === 'Tab') {
@@ -135,7 +155,7 @@ export default function SearchPortalMenu({
     // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- keyboard handler for the role="menu" surface inside this layer
     <div
       ref={layerRef}
-      className={styles['search-modal__menu-layer']}
+      className={styles['portal-menu__layer']}
       style={style}
       onKeyDown={onKeyDown}
     >
@@ -148,6 +168,6 @@ export default function SearchPortalMenu({
         {children}
       </PopoverMenu>
     </div>,
-    document.body,
+    stage ?? document.body,
   );
 }
