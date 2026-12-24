@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- **2026-12-23 · `UserAccountMenu` schedule row:** the On / Off state is the row's trailing item (`trailingVisual`) instead of an inline secondary label.
 - **2026-12-17 · `MobileNavigationBar` call button:** replaced the Search icon button and `onSearchClick` prop with a Start call icon button (`aria-label="Start call"`, filled `phone` icon) and `onCallClick`.
 - **2026-12-14 · `ChannelHeader` Start call:** the call control is a compact quaternary `SplitButton` (small) with a `Button` that has a phone `leadingIcon` and the "Start call" label, plus the "More call options" trigger. It replaces the icon-only `SplitIconButton`.
 - **2026-12-08 · Internal module split:** `STANDARD_PRIORITY` moved from `MessagePriorityPopover` to `MessageInput/messagePriority.ts`, and `DEFAULT_PRODUCT_SWITCHER_PRODUCTS` to `ProductSwitcherMenu/productSwitcherProducts.tsx` (still exported from the `ProductSwitcherMenu` index), so component files export only components. No behavior change.

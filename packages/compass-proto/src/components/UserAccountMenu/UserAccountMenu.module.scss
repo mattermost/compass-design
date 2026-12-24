@@ -52,6 +52,12 @@
     }
   }
 
+  // On / Off state in the schedule row's trailing slot.
+  &__schedule-state {
+    font-size: var(--font-size-75);
+    color: var(--center-channel-color-muted);
+  }
+
   &__identity {
     display: flex;
     flex-direction: column;
