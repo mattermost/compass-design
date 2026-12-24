@@ -49,10 +49,7 @@ function TruncatedText({ text }: { text: string }) {
 }
 
 export type UserAccountMenuStatus =
-  | 'online'
-  | 'away'
-  | 'do-not-disturb'
-  | 'offline';
+  'online' | 'away' | 'do-not-disturb' | 'offline';
 
 /** Statuses a person can pick directly (Do Not Disturb has its own submenu). */
 export type UserAccountMenuPickableStatus = Exclude<
@@ -88,7 +85,7 @@ export interface UserAccountMenuProps extends Omit<
   customStatusExpiry?: string;
   /** Label of the schedule row in the Do Not Disturb submenu. Default: "Notification Schedule". */
   scheduleLabel?: string;
-  /** Shows "On" / "Off" next to the schedule row in the DND submenu. */
+  /** Shows "On" / "Off" as the schedule row's trailing item in the DND submenu. */
   scheduleOn?: boolean;
   /** Open the Do Not Disturb submenu on first render. */
   submenuInitiallyOpen?: boolean;
@@ -318,8 +315,16 @@ export default function UserAccountMenu({
                     <MenuItem
                       label={scheduleLabel}
                       leadingElement={false}
-                      secondaryLabel={scheduleOn ? 'On' : 'Off'}
-                      secondaryLabelPosition="inline"
+                      trailingElement
+                      trailingVisual={
+                        <span
+                          className={
+                            styles['user-account-menu__schedule-state']
+                          }
+                        >
+                          {scheduleOn ? 'On' : 'Off'}
+                        </span>
+                      }
                       onClick={() => {
                         onOpenSchedule?.();
                         onClose?.();
