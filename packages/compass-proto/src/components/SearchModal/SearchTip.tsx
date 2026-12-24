@@ -6,7 +6,7 @@ import { Button } from '@mattermost/compass-ui/components/button';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { MenuItem } from '@mattermost/compass-ui/components/menu-item';
 import { UserAvatar } from '@mattermost/compass-ui/components/user-avatar';
-import SearchPortalMenu from './SearchPortalMenu';
+import { PortalMenu } from '../PortalMenu';
 import type { SearchAgent, SearchModalLabels } from './searchTypes';
 import styles from './SearchModal.module.scss';
 
@@ -168,7 +168,7 @@ export default function SearchTip({
                 </span>
                 <Icon glyph={<ChevronDownIcon />} size="16" />
               </button>
-              <SearchPortalMenu
+              <PortalMenu
                 open={pickerOpen}
                 anchorRef={pickerRef}
                 align="end"
@@ -198,7 +198,7 @@ export default function SearchTip({
                     }}
                   />
                 ))}
-              </SearchPortalMenu>
+              </PortalMenu>
             </div>
           )}
         </div>

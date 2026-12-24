@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Modal, ModalOverlay } from '@mattermost/compass-ui/components/modal';
 import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
+import { useOverlayStage } from '../OverlayRoot';
 import SettingsSidebar, {
   type SettingsNavGroup,
 } from '../SettingsSidebar/SettingsSidebar';
@@ -9,7 +10,7 @@ import styles from './UserSettingsModal.module.scss';
 export interface UserSettingsModalProps {
   open: boolean;
   onClose: () => void;
-  /** Element the scrim is staged in (e.g. a device frame or prototype shell). */
+  /** Element the scrim is staged in. Defaults to the enclosing shell frame (`useOverlayRoot`), else `document.body`. */
   container?: HTMLElement | null;
   title?: ReactNode;
   navGroups: SettingsNavGroup[];
@@ -41,14 +42,15 @@ export default function UserSettingsModal({
   className = '',
   children,
 }: UserSettingsModalProps) {
+  const stage = useOverlayStage(container);
   return (
     <ModalOverlay
       open={open}
       onClose={onClose}
-      container={container}
-      lockScroll={lockScroll}
+      container={stage.container}
+      lockScroll={lockScroll ?? stage.lockScroll}
       zIndex={zIndex}
-      style={overlayStyle}
+      style={{ ...stage.style, ...overlayStyle }}
     >
       <Modal
         open={open}

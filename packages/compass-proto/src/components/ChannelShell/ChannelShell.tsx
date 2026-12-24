@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { OverlayRootProvider } from '../OverlayRoot';
 import { ChannelsSidebar } from '../ChannelsSidebar';
 import type { ChannelsSidebarModel } from '../ChannelsSidebar';
 import { GlobalHeader } from '../GlobalHeader';
@@ -109,6 +110,9 @@ export default function ChannelShell({
   globalHeaderProps,
   className = '',
 }: ChannelShellProps) {
+  // The shell root is the visible frame (relative, clipped, rounded): overlays
+  // rendered inside it, or reading `useOverlayRoot`, stage here.
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null);
   const rootClass = [styles['channel-shell'], className]
     .filter(Boolean)
     .join(' ');
@@ -133,55 +137,57 @@ export default function ChannelShell({
     ));
 
   return (
-    <div className={rootClass}>
-      <div className={styles['channel-shell__global-header']}>
-        <GlobalHeader
-          product={product}
-          userAvatarSrc={userAvatarSrc}
-          userAvatarAlt={userAvatarAlt}
-          status={status}
-          customStatus={customStatus}
-          onRecentMentionsClick={onRecentMentionsClick}
-          recentMentionsActive={recentMentionsActive}
-          {...globalHeaderProps}
-        />
-        {accountMenu}
-      </div>
-
-      <div className={styles['channel-shell__body']}>
-        <div className={styles['channel-shell__team-sidebar']}>
-          <TeamSidebar
-            activeTeamId={activeTeamId}
-            teams={teams}
-            onSelectTeam={onSelectTeam}
+    <div className={rootClass} ref={setFrame}>
+      <OverlayRootProvider root={frame}>
+        <div className={styles['channel-shell__global-header']}>
+          <GlobalHeader
+            product={product}
+            userAvatarSrc={userAvatarSrc}
+            userAvatarAlt={userAvatarAlt}
+            status={status}
+            customStatus={customStatus}
+            onRecentMentionsClick={onRecentMentionsClick}
+            recentMentionsActive={recentMentionsActive}
+            {...globalHeaderProps}
           />
+          {accountMenu}
         </div>
 
-        <div className={styles['channel-shell__outer-panel']}>
-          <div className={styles['channel-shell__channels-sidebar']}>
-            {sidebarContent}
+        <div className={styles['channel-shell__body']}>
+          <div className={styles['channel-shell__team-sidebar']}>
+            <TeamSidebar
+              activeTeamId={activeTeamId}
+              teams={teams}
+              onSelectTeam={onSelectTeam}
+            />
           </div>
 
-          {useInnerOnly ? (
-            <div className={styles['channel-shell__inner-panel']}>
-              {innerContent}
+          <div className={styles['channel-shell__outer-panel']}>
+            <div className={styles['channel-shell__channels-sidebar']}>
+              {sidebarContent}
             </div>
-          ) : (
-            <div className={styles['channel-shell__inner-panel']}>
-              <div className={styles['channel-shell__center']}>
-                {channelHeader}
-                {children}
-              </div>
-              {trailing}
-            </div>
-          )}
-        </div>
-      </div>
 
-      {overlay}
-      {floating != null && (
-        <div className={styles['channel-shell__floating']}>{floating}</div>
-      )}
+            {useInnerOnly ? (
+              <div className={styles['channel-shell__inner-panel']}>
+                {innerContent}
+              </div>
+            ) : (
+              <div className={styles['channel-shell__inner-panel']}>
+                <div className={styles['channel-shell__center']}>
+                  {channelHeader}
+                  {children}
+                </div>
+                {trailing}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {overlay}
+        {floating != null && (
+          <div className={styles['channel-shell__floating']}>{floating}</div>
+        )}
+      </OverlayRootProvider>
     </div>
   );
 }

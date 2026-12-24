@@ -1,0 +1,6 @@
+.portal-menu {
+  &__layer {
+    position: fixed;
+    z-index: var(--z-menu);
+  }
+}

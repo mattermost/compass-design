@@ -10,7 +10,8 @@ import type { ModalOverlayProps } from '@mattermost/compass-ui/components/modal'
 import { SearchInput } from '@mattermost/compass-ui/components/search-input';
 import { SegmentedControl } from '@mattermost/compass-ui/components/segmented-control';
 import SearchIllustration from '@mattermost/compass-ui/illustrations/search';
-import SearchPortalMenu from './SearchPortalMenu';
+import { PortalMenu } from '../PortalMenu';
+import { useOverlayStage } from '../OverlayRoot';
 import SearchResultsList from './SearchResultsList';
 import SearchTip, { type SearchTipConfig } from './SearchTip';
 import { buildModeContent } from './searchSections';
@@ -120,7 +121,8 @@ export default function SearchModal({
   overlayProps,
   ...rest
 }: SearchModalProps) {
-  const container = overlayProps?.container;
+  const stage = useOverlayStage(overlayProps?.container);
+  const container = stage.container;
   // Measured when `open` changes, not on every keystroke. It also applies while
   // closing, so the exit fade plays over the field instead of snapping back.
   const placement = useMemo(() => {
@@ -161,8 +163,10 @@ export default function SearchModal({
 
   return (
     <ModalOverlay
+      {...stage}
       {...overlayProps}
-      style={{ ...placement, ...overlayProps?.style }}
+      container={stage.container}
+      style={{ ...stage.style, ...placement, ...overlayProps?.style }}
       open={open}
       onClose={onClose}
       onExited={onExited}
@@ -385,7 +389,7 @@ function SearchModalPanel({
             >
               {activeTeamName}
             </Dropdown>
-            <SearchPortalMenu
+            <PortalMenu
               open={teamMenuOpen}
               anchorRef={teamRef}
               align="end"
@@ -411,7 +415,7 @@ function SearchModalPanel({
                   onClick={() => chooseTeam(team.id)}
                 />
               ))}
-            </SearchPortalMenu>
+            </PortalMenu>
           </span>
         ) : undefined
       }

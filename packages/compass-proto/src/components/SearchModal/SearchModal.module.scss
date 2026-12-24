@@ -248,11 +248,6 @@
     display: inline-flex;
   }
 
-  &__menu-layer {
-    position: fixed;
-    z-index: var(--z-menu);
-  }
-
   &__tip--spread {
     justify-content: space-between;
   }
