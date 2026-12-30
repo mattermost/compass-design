@@ -84,7 +84,13 @@ function Block({
     case 'ordered-list': {
       const List = block.type === 'bullet-list' ? 'ul' : 'ol';
       return (
-        <List className={styles['conflux-document__list']}>
+        <List
+          className={cx(
+            styles['conflux-document__list'],
+            block.type === 'ordered-list' &&
+              styles['conflux-document__list--ordered'],
+          )}
+        >
           {block.items.map((item, i) => (
             <li key={i} className={styles['conflux-document__list-item']}>
               <RichText content={item} />

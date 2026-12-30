@@ -18,12 +18,19 @@ export interface ConfluxSpaceHomeProps extends Pick<
 > {
   /** The space: name, purpose and member count for the hero. */
   space: ConfluxSpace;
-  /** Pages in "Recently updated" order (most recent first). */
+  /**
+   * Every page, in "Recently updated" order (most recent first). The Pages
+   * metric counts them all; the list shows the first `limit`.
+   */
   pages: readonly ConfluxPage[];
   /** A recently updated page was clicked: open it. */
   onOpen?: (id: string) => void;
   /** "Write an overview" was pressed: start the space's overview page. */
   onWriteOverview?: () => void;
+  /**
+   * Most rows in "Recently updated" (the plugin's `RECENT_LIMIT`). Default: 8.
+   */
+  limit?: number;
   /** `href` of a page link, for open-in-new-tab. Default: `#{id}`. */
   getHref?: (id: string) => string;
   className?: string;
@@ -43,9 +50,11 @@ export default function ConfluxSpaceHome({
   onQuickFind,
   onShare,
   onWriteOverview,
+  limit = 8,
   getHref = (id) => `#${id}`,
   className,
 }: ConfluxSpaceHomeProps) {
+  const recent = pages.slice(0, limit);
   const metrics = [
     { value: pages.length, label: 'Pages' },
     {
@@ -66,22 +75,27 @@ export default function ConfluxSpaceHome({
           aria-labelledby={`conflux-space-${space.id}`}
         >
           <div className={styles['conflux-space-home__hero-inner']}>
-            <div className={styles['conflux-space-home__head']}>
-              <span className={styles['conflux-space-home__tile']} aria-hidden>
-                <Icon size="24" glyph={<BookOutlineIcon />} />
-              </span>
-              <h1
-                id={`conflux-space-${space.id}`}
-                className={styles['conflux-space-home__name']}
-              >
-                {space.name}
-              </h1>
+            <div className={styles['conflux-space-home__intro']}>
+              <div className={styles['conflux-space-home__head']}>
+                <span
+                  className={styles['conflux-space-home__tile']}
+                  aria-hidden
+                >
+                  <Icon size="24" glyph={<BookOutlineIcon />} />
+                </span>
+                <h1
+                  id={`conflux-space-${space.id}`}
+                  className={styles['conflux-space-home__name']}
+                >
+                  {space.name}
+                </h1>
+              </div>
+              {space.purpose && (
+                <p className={styles['conflux-space-home__purpose']}>
+                  {space.purpose}
+                </p>
+              )}
             </div>
-            {space.purpose && (
-              <p className={styles['conflux-space-home__purpose']}>
-                {space.purpose}
-              </p>
-            )}
             <dl className={styles['conflux-space-home__metrics']}>
               {metrics.map((metric) => (
                 <div
@@ -114,8 +128,11 @@ export default function ConfluxSpaceHome({
               Write an overview
             </Button>
           </div>
-          {pages.length > 0 && (
-            <section aria-labelledby={`conflux-recent-${space.id}`}>
+          {recent.length > 0 && (
+            <section
+              className={styles['conflux-space-home__recent-section']}
+              aria-labelledby={`conflux-recent-${space.id}`}
+            >
               <h2
                 id={`conflux-recent-${space.id}`}
                 className={styles['conflux-space-home__section-title']}
@@ -123,7 +140,7 @@ export default function ConfluxSpaceHome({
                 Recently updated
               </h2>
               <ul className={styles['conflux-space-home__recent']}>
-                {pages.map((page) => (
+                {recent.map((page) => (
                   <li key={page.id}>
                     <a
                       className={styles['conflux-space-home__recent-row']}
@@ -141,7 +158,7 @@ export default function ConfluxSpaceHome({
                         aria-hidden
                       >
                         {page.icon ?? (
-                          <Icon size="16" glyph={<FileTextOutlineIcon />} />
+                          <Icon size="20" glyph={<FileTextOutlineIcon />} />
                         )}
                       </span>
                       <span

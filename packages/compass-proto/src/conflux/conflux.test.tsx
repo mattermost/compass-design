@@ -3,8 +3,13 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from '@/test-utils/render';
 import ChannelsSidebar from '../components/ChannelsSidebar/ChannelsSidebar';
 import { ConfluxPageTree } from './components/ConfluxPageTree';
+import { ConfluxSpaceHome } from './components/ConfluxSpaceHome';
 import { ConfluxStatusTag } from './components/ConfluxStatusTag';
-import { CONFLUX_PAGES, CONFLUX_RECENT_PAGES } from './fixtures/handbook';
+import {
+  CONFLUX_PAGES,
+  CONFLUX_RECENT_PAGES,
+  CONFLUX_SPACE,
+} from './fixtures/handbook';
 import {
   confluxAncestorIds,
   confluxChildPages,
@@ -101,8 +106,11 @@ describe('ConfluxPageTree', () => {
       items.find((item) =>
         item.querySelector('a')?.textContent?.endsWith(title),
       );
+    // Every page stays mounted; collapsed groups are hidden and inert.
+    expect(items).toHaveLength(CONFLUX_PAGES.length);
+    const shown = items.filter((item) => !item.closest('[aria-hidden="true"]'));
     // 5 top-level pages + Engineering's 3 children.
-    expect(items).toHaveLength(8);
+    expect(shown).toHaveLength(8);
 
     const engineering = byTitle('Engineering');
     expect(engineering?.getAttribute('aria-level')).toBe('1');
@@ -119,7 +127,17 @@ describe('ConfluxPageTree', () => {
 
     const design = byTitle('Design');
     expect(design?.getAttribute('aria-expanded')).toBe('false');
-    expect(design?.querySelector('[role="group"]')).toBeNull();
+    const collapsed = design
+      ?.querySelector('[role="group"]')
+      ?.closest('[aria-hidden="true"]');
+    expect(collapsed).not.toBeNull();
+    expect(collapsed?.hasAttribute('inert')).toBe(true);
+    expect(
+      engineering
+        ?.querySelector('[role="group"]')
+        ?.closest('[aria-hidden]')
+        ?.getAttribute('aria-hidden'),
+    ).toBe('false');
   });
 
   it('toggles and opens pages', () => {
@@ -145,6 +163,20 @@ describe('ConfluxPageTree', () => {
     );
     act(() => link?.click());
     expect(onOpen).toHaveBeenCalledWith('meetings');
+  });
+});
+
+describe('ConfluxSpaceHome', () => {
+  it('lists at most 8 recent pages but counts them all', () => {
+    const { container } = render(
+      <ConfluxSpaceHome space={CONFLUX_SPACE} pages={CONFLUX_RECENT_PAGES} />,
+    );
+    const rows = container.querySelectorAll('section ul a');
+    expect(rows).toHaveLength(8);
+    expect(rows[0].textContent).toContain('Release process');
+    expect(container.querySelector('dd')?.textContent).toBe(
+      String(CONFLUX_PAGES.length),
+    );
   });
 });
 

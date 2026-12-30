@@ -137,6 +137,40 @@
     );
   }
 
+  // One chevron-right that turns to point down while expanded.
+  &__chevron svg {
+    transition: transform var(--duration-quick) var(--ease-transition);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__chevron--expanded svg {
+    transform: rotate(90deg);
+  }
+
+  // Children open and shut in place (grid 0fr ↔ 1fr).
+  &__collapse {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--duration-moderate)
+      var(--ease-transition);
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__collapse--expanded {
+    grid-template-rows: 1fr;
+  }
+
+  &__collapse-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
   &__menu-button {
     right: var(--spacing-xxxs);
     opacity: 0;

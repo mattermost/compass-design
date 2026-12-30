@@ -1,5 +1,4 @@
 import type { CSSProperties, MouseEvent } from 'react';
-import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import ChevronRightIcon from '@mattermost/compass-icons/components/chevron-right';
 import DotsVerticalIcon from '@mattermost/compass-icons/components/dots-vertical';
 import type { ConfluxPage } from '../../types';
@@ -35,8 +34,8 @@ export interface ConfluxPageTreeProps {
  * The Conflux page tree: a space's pages, nested under its channel row in
  * the channel sidebar (the plugin's `space_sidebar_tree.tsx`, rendered
  * through core's sidebar channel children slot). Rows indent 16px per level;
- * a page with children gets a chevron in the gutter, every row a kebab that
- * shows on hover or focus. A collapsed ancestor of the open page stays
+ * a page with children gets a chevron in the gutter (its children open and
+ * close in place, animated), every row a kebab that shows on hover or focus. A collapsed ancestor of the open page stays
  * tinted so the open page can be found.
  */
 export default function ConfluxPageTree({
@@ -111,17 +110,17 @@ export default function ConfluxPageTree({
                 {hasChildren && (
                   <button
                     type="button"
-                    className={styles['conflux-page-tree__chevron']}
+                    className={cx(
+                      styles['conflux-page-tree__chevron'],
+                      isExpanded &&
+                        styles['conflux-page-tree__chevron--expanded'],
+                    )}
                     aria-expanded={isExpanded}
                     aria-controls={`conflux-page-tree-${page.id}`}
                     aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${page.title}`}
                     onClick={() => onToggle(page.id)}
                   >
-                    {isExpanded ? (
-                      <ChevronDownIcon size={16} />
-                    ) : (
-                      <ChevronRightIcon size={16} />
-                    )}
+                    <ChevronRightIcon size={16} />
                   </button>
                 )}
                 <a
@@ -155,7 +154,23 @@ export default function ConfluxPageTree({
                   <DotsVerticalIcon size={16} />
                 </button>
               </div>
-              {isExpanded && renderList(page.id, depth + 1)}
+              {hasChildren && (
+                // Children stay mounted so the group can animate open and
+                // shut; collapsed, it is hidden and inert.
+                <div
+                  className={cx(
+                    styles['conflux-page-tree__collapse'],
+                    isExpanded &&
+                      styles['conflux-page-tree__collapse--expanded'],
+                  )}
+                  aria-hidden={!isExpanded}
+                  inert={!isExpanded}
+                >
+                  <div className={styles['conflux-page-tree__collapse-inner']}>
+                    {renderList(page.id, depth + 1)}
+                  </div>
+                </div>
+              )}
             </li>
           );
         })}

@@ -39,9 +39,15 @@
     line-height: var(--line-height-300);
   }
 
+  // Markers come back over host resets (the plugin shows • and 1.).
   &__list {
     margin: var(--spacing-xs) 0;
     padding-left: var(--spacing-xxl);
+    list-style: disc;
+  }
+
+  &__list--ordered {
+    list-style: decimal;
   }
 
   &__list-item + &__list-item {

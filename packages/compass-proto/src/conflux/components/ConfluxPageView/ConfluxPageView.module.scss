@@ -3,7 +3,9 @@
   --conflux-column: calc(700px + 2 * var(--spacing-xxl));
 
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  min-width: 0;
   height: 100%;
   min-height: 0;
   background: var(--center-channel-bg);
@@ -81,7 +83,7 @@
     padding: 0 var(--spacing-xxl) var(--spacing-l);
     color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
     font-size: var(--font-size-75);
-    line-height: var(--line-height-75);
+    line-height: var(--line-height-100);
     text-align: right;
   }
 
@@ -192,7 +194,9 @@
   }
 
   // The gauge needs the right margin; hide it where it would cover the text.
-  @container conflux-page-view (max-width: 1000px) {
+  // The plugin hides it at a 1180px viewport, about 840px of page width
+  // beside the sidebars.
+  @container conflux-page-view (max-width: 840px) {
     .conflux-page-view__minimap {
       display: none;
     }
