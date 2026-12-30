@@ -27,6 +27,11 @@
         var(--sidebar-header-bg) 70%,
         var(--sidebar-text)
       );
+      // The webapp's `ProductRail__teamAvatar--lg` initials: 14px, semibold, uppercase
+      // (Team Avatar 40 would scale them to 18.67px).
+      font-size: var(--font-size-100);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
     }
   }
 
@@ -50,8 +55,9 @@
     display: block;
     width: 40px;
     height: 40px;
-    // Sets the team apart from the items below.
-    margin-bottom: var(--spacing-l);
+    // Sets the team apart from the items below: 8px, so the button is 48px tall
+    // (webapp `ProductRail__teamStack`).
+    margin-bottom: var(--spacing-xs);
   }
 
   &__card {
@@ -67,7 +73,9 @@
       var(--sidebar-header-bg) 80%,
       var(--sidebar-text)
     );
-    box-shadow: var(--elevation-1);
+    // The webapp's card shadow (`ProductRail__teamStackCard`); no elevation token this tight.
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp card shadow
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 
     &--back {
       top: var(--spacing-xs);

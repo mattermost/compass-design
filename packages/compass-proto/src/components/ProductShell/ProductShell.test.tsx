@@ -75,4 +75,30 @@ describe('ProductShell', () => {
     expect(seen).toBe(shell);
     expect(shell.contains(c.querySelector('[data-testid="probe"]'))).toBe(true);
   });
+
+  it('follows the web app header: no navigator, 44px, overridable', () => {
+    const c = render(
+      <ProductShell
+        productRail={rail}
+        globalHeaderProps={{ siteName: 'Mattermost' }}
+      />,
+    );
+    expect(c.querySelector('button[aria-label="Back"]')).toBeNull();
+    expect(c.querySelector('header')!.className).toContain(
+      'global-header--tall',
+    );
+    expect(
+      c.querySelector('button[aria-label="Open product menu"]')!.textContent,
+    ).toBe('Mattermost');
+    act(() => root?.unmount());
+    const withNavigator = render(
+      <ProductShell
+        productRail={rail}
+        globalHeaderProps={{ showNavigator: true }}
+      />,
+    );
+    expect(
+      withNavigator.querySelector('button[aria-label="Back"]'),
+    ).not.toBeNull();
+  });
 });

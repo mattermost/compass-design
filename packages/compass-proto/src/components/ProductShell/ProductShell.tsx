@@ -39,8 +39,10 @@ export interface ProductShellProps {
 /**
  * Product layout: the desktop shell with the Product Rail in place of the Team
  * Sidebar. Product-agnostic — pass the rail, the product's own sidebar, and its
- * main content. The Global Header hides its product name (the rail shows it);
- * pass `globalHeaderProps={{ showProductBranding: true }}` to bring it back.
+ * main content. The Global Header follows the web app: no product name (the
+ * rail shows it), no Back / Forward, 44px tall. Override any of these through
+ * `globalHeaderProps` (`showProductBranding`, `showNavigator`, `tall`), and
+ * pass `siteName` there for the "Mattermost" product menu button.
  * Shares its frame styling with `ChannelShell`.
  */
 export default function ProductShell({
@@ -73,6 +75,9 @@ export default function ProductShell({
             userAvatarAlt={userAvatarAlt}
             // The Product Rail already shows the active product, so the header drops its name.
             showProductBranding={false}
+            // The web app's header has no Back / Forward and is 44px tall.
+            showNavigator={false}
+            tall
             {...globalHeaderProps}
           />
         </div>

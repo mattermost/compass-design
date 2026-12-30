@@ -18,6 +18,49 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
 
+  // The web app's header height (`global_header.scss`).
+  &--tall {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp global header height
+    height: 44px;
+  }
+
+  // The web app's "Open product menu" button: products glyph, 8px, site name.
+  // Measured live: padding 3 6 3 5, radius 4, everything at 0.64.
+  &__switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- measured on the webapp
+    padding: 3px var(--spacing-xxs) 3px 5px;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: rgba(var(--sidebar-text-rgb), var(--opacity-64));
+    cursor: pointer;
+
+    @include focus-ring;
+
+    &:hover,
+    &:active {
+      background: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+      transition: background-color var(--duration-quick) var(--ease-transition);
+    }
+
+    &--active {
+      background: rgba(var(--sidebar-text-rgb), var(--opacity-16));
+    }
+  }
+
+  &__site-name {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-semibold);
+    // 29px button less its 3px padding (measured).
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- measured on the webapp
+    line-height: 23px;
+    white-space: nowrap;
+  }
+
   &__left {
     grid-column: 1;
     grid-row: 1;
@@ -26,6 +69,12 @@
     gap: var(--spacing-xs);
     padding: var(--spacing-xxxs) var(--spacing-xs);
     flex-shrink: 0;
+  }
+
+  // The product menu button sits 4px from the header's edge (measured): the
+  // header's 2px padding plus 2px here.
+  &__left--site-name {
+    padding-left: var(--spacing-xxxxs);
   }
 
   &__product {

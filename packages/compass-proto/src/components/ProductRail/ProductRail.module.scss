@@ -29,7 +29,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--spacing-xs);
+    // 4px between tiles, as live (the webapp spaces its items with a 4px margin).
+    gap: var(--spacing-xxxs);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -49,13 +50,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0;
+  // 36px icon box, 4px, 14px label: a 62px tile with the 4px padding (webapp `ProductRail__item`).
+  gap: var(--spacing-xxxs);
   width: 64px;
   padding: var(--spacing-xxxs) 0;
   border: none;
   border-radius: var(--radius-m);
   background: none;
-  color: rgba(var(--sidebar-text-rgb), var(--opacity-72));
+  color: rgba(var(--sidebar-text-rgb), var(--opacity-75));
   font-family: inherit;
   text-decoration: none;
   cursor: pointer;
@@ -96,9 +98,10 @@
       fill: currentColor;
     }
 
+    // 20px glyphs centred in the 36px box, as the webapp's rail.
     img {
-      width: var(--icon-size-24);
-      height: var(--icon-size-24);
+      width: var(--icon-size-20);
+      height: var(--icon-size-20);
     }
   }
 
@@ -106,7 +109,9 @@
     max-width: 100%;
     overflow: hidden;
     padding: 0 var(--spacing-xxxxs);
-    font-weight: var(--font-weight-regular);
+    // The webapp's rail label is 11px at weight 500; Compass has no 500 token.
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp rail label weight (500), no token
+    font-weight: 500;
     font-size: var(--font-size-50);
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- 14px line-height is off the --line-height-* scale (matches the webapp rail)
     line-height: 14px;
