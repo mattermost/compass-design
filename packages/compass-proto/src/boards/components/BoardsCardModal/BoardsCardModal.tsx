@@ -137,7 +137,9 @@ function ValueTrigger({
       className={cx(
         styles['boards-card-modal__value'],
         field.type === 'date' && styles['boards-card-modal__value--date'],
-        (field.type === 'number' || field.type === 'text') &&
+        (field.type === 'number' ||
+          field.type === 'text' ||
+          field.type === 'date') &&
           styles['boards-card-modal__value--fill'],
       )}
     >
@@ -390,13 +392,14 @@ export function BoardsCardModal({
               <div className={styles['boards-card-modal__reactions']}>
                 <ReactionsRow />
                 {!readOnly && (
-                  <WithTooltip label="Add reaction">
-                    <IconButton
-                      size="x-small"
+                  <WithTooltip label="Add a reaction">
+                    <button
+                      type="button"
                       className={styles['boards-card-modal__add-reaction']}
-                      icon={<Icon glyph={<EmoticonPlusOutlineIcon />} />}
                       onClick={onAddReaction}
-                    />
+                    >
+                      <EmoticonPlusOutlineIcon size={16} />
+                    </button>
                   </WithTooltip>
                 )}
               </div>
@@ -455,6 +458,7 @@ export function BoardsCardModal({
                       <MessageInput
                         placeholder="Reply to this thread..."
                         defaultFormattingOpen
+                        basicTools
                         value={reply}
                         onChange={setReply}
                         onSend={(text) => {
@@ -462,11 +466,13 @@ export function BoardsCardModal({
                           setReply('');
                         }}
                       />
-                      <span className={styles['boards-card-modal__help']}>
-                        <Button emphasis="link" size="x-small">
-                          Help
-                        </Button>
-                      </span>
+                      <button
+                        type="button"
+                        className={styles['boards-card-modal__help']}
+                        aria-label="Messaging help"
+                      >
+                        Help
+                      </button>
                     </div>
                   )}
                 </div>
@@ -529,6 +535,7 @@ export function BoardsCardModal({
                     size="small"
                     compact
                     aria-label="Manage attributes"
+                    className={styles['boards-card-modal__manage']}
                     disabled={readOnly}
                     leadingIcon={<Icon glyph={<TuneIcon />} />}
                     onClick={onManageAttributes}

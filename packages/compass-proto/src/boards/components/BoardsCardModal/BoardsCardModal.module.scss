@@ -1,5 +1,6 @@
 // The card modal (.boards-modal-overlay--card, .boards-modal.boards-card-modal, .boards-card-modal__*,
 // .boards-attribute*, .boards-value* and .boards-card-history in the plugin's styles/boards.scss).
+@use '../../styles/dim-button' as *;
 
 // Centred, at most 90% of the window high; the plugin's scrim is black at 64%.
 .boards-card-modal-overlay {
@@ -246,11 +247,29 @@
     margin-top: var(--spacing-l);
   }
 
-  // Shown at rest, a 28px rounded square (the plugin's add-reaction button).
-  &__add-reaction#{&}__add-reaction {
+  // Core's add-reaction chip (.Reaction.Reaction__add), shown at rest: 28 × 24 on an 8% fill.
+  &__add-reaction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     width: 28px;
-    height: 28px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid transparent;
     border-radius: var(--radius-s);
+    background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    color: var(--center-channel-color-muted);
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(var(--center-channel-color-rgb), var(--opacity-16));
+      color: var(--center-channel-color);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: 1px;
+    }
   }
 
   &__composer {
@@ -259,8 +278,31 @@
     gap: var(--spacing-xxxs);
   }
 
+  // Core's "Messaging help" link under the reply box: plain muted text.
   &__help {
     align-self: flex-end;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--center-channel-color-muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-75);
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus-ring-color);
+      outline-offset: 1px;
+    }
+  }
+
+  &__manage#{&}__manage {
+    @include boards-dim-button;
   }
 
   &__tabs {

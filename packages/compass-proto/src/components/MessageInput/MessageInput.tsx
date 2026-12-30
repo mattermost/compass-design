@@ -134,6 +134,12 @@ export interface MessageInputProps extends Omit<
   /** Starts with the formatting bar open (the Boards card's reply box). Default closed. */
   defaultFormattingOpen?: boolean;
   /**
+   * Leaves out Message priority, Burn-on-read, Add attributes and AI actions,
+   * keeping formatting, emoji and Send with its schedule menu (a plugin's
+   * comment box, such as the Boards card's).
+   */
+  basicTools?: boolean;
+  /**
    * Agent chat only. While set, the 32 × 32 Stop button replaces Send, and Enter
    * no longer sends (Shift+Enter still adds a new line). The host owns what
    * stopping does and when to clear it.
@@ -374,6 +380,7 @@ export default function MessageInput({
   width = 'wide',
   agentMode = false,
   defaultFormattingOpen = false,
+  basicTools = false,
   onStop,
   onMenuAction,
   onSchedule,
@@ -535,7 +542,8 @@ export default function MessageInput({
 
   // Priority, burn-on-read and attributes are for channel posts: not in agent
   // chat, and not in replies (the narrow, right-sidebar layout).
-  const channelControls = !agentMode && width === 'wide';
+  const channelControls = !agentMode && !basicTools && width === 'wide';
+  const aiActions = !agentMode && !basicTools;
   const isNarrow = width === 'narrow';
   const expanded = formattingOpen || wrapped || showAttachments;
 
@@ -820,7 +828,7 @@ export default function MessageInput({
                 />
               </>
             )}
-            {!agentMode && !toolsInBar && (
+            {aiActions && !toolsInBar && (
               <MenuItem
                 role="menuitem"
                 label="AI actions"
@@ -1124,7 +1132,7 @@ export default function MessageInput({
                           burnOnRead,
                           true,
                         )}
-                      {!agentMode &&
+                      {aiActions &&
                         barButton(
                           'AI actions',
                           <CreationOutlineIcon />,
