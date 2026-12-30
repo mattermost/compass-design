@@ -23,6 +23,7 @@ export interface ConfluxPageViewProps extends Pick<
   | 'onQuickFind'
   | 'onNewPage'
   | 'onComments'
+  | 'commentCount'
   | 'onShare'
   | 'onMoreActions'
   | 'onWideWidth'

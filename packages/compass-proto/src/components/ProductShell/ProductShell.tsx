@@ -1,5 +1,6 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { GlobalHeader } from '../GlobalHeader';
+import { OverlayRootProvider } from '../OverlayRoot';
 import type { GlobalHeaderProduct, GlobalHeaderProps } from '../GlobalHeader';
 import shellStyles from '../ChannelShell/ChannelShell.module.scss';
 
@@ -21,7 +22,11 @@ export interface ProductShellProps {
   userAvatarAlt?: string;
   /** Floating UI over the shell (e.g. call widget). */
   floating?: ReactNode;
-  /** Layered surface over the shell (e.g. call popout). */
+  /**
+   * Layered surface over the shell (e.g. call popout, a modal). The shell
+   * root is the overlay root (`useOverlayRoot`), so modals that stage with
+   * `useOverlayStage` stay inside the frame.
+   */
   overlay?: ReactNode;
   /** Global Header click handlers and `*Active` flags, forwarded as-is. */
   globalHeaderProps?: Omit<
@@ -51,47 +56,54 @@ export default function ProductShell({
   globalHeaderProps,
   className = '',
 }: ProductShellProps) {
+  // The shell root is the visible frame (relative, clipped, rounded): overlays
+  // rendered inside it, or reading `useOverlayRoot`, stage here.
+  const [frame, setFrame] = useState<HTMLDivElement | null>(null);
   const rootClass = [shellStyles['channel-shell'], className]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <div className={rootClass}>
-      <div className={shellStyles['channel-shell__global-header']}>
-        <GlobalHeader
-          product={product}
-          userAvatarSrc={userAvatarSrc}
-          userAvatarAlt={userAvatarAlt}
-          // The Product Rail already shows the active product, so the header drops its name.
-          showProductBranding={false}
-          {...globalHeaderProps}
-        />
-      </div>
-
-      <div className={shellStyles['channel-shell__body']}>
-        <div className={shellStyles['channel-shell__team-sidebar']}>
-          {productRail}
+    <div className={rootClass} ref={setFrame}>
+      <OverlayRootProvider root={frame}>
+        <div className={shellStyles['channel-shell__global-header']}>
+          <GlobalHeader
+            product={product}
+            userAvatarSrc={userAvatarSrc}
+            userAvatarAlt={userAvatarAlt}
+            // The Product Rail already shows the active product, so the header drops its name.
+            showProductBranding={false}
+            {...globalHeaderProps}
+          />
         </div>
 
-        <div className={shellStyles['channel-shell__outer-panel']}>
-          {sidebar != null && (
-            <div className={shellStyles['channel-shell__channels-sidebar']}>
-              {sidebar}
+        <div className={shellStyles['channel-shell__body']}>
+          <div className={shellStyles['channel-shell__team-sidebar']}>
+            {productRail}
+          </div>
+
+          <div className={shellStyles['channel-shell__outer-panel']}>
+            {sidebar != null && (
+              <div className={shellStyles['channel-shell__channels-sidebar']}>
+                {sidebar}
+              </div>
+            )}
+            <div className={shellStyles['channel-shell__inner-panel']}>
+              <div className={shellStyles['channel-shell__center']}>
+                {children}
+              </div>
+              {trailing}
             </div>
-          )}
-          <div className={shellStyles['channel-shell__inner-panel']}>
-            <div className={shellStyles['channel-shell__center']}>
-              {children}
-            </div>
-            {trailing}
           </div>
         </div>
-      </div>
 
-      {overlay}
-      {floating != null && (
-        <div className={shellStyles['channel-shell__floating']}>{floating}</div>
-      )}
+        {overlay}
+        {floating != null && (
+          <div className={shellStyles['channel-shell__floating']}>
+            {floating}
+          </div>
+        )}
+      </OverlayRootProvider>
     </div>
   );
 }

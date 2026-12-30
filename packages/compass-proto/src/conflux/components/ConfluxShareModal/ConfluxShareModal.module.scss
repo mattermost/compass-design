@@ -1,0 +1,163 @@
+// The plugin's `.conflux-share` (webapp/src/styles.scss). The modal itself
+// (704 wide, 12 radius, elevation-6, 22/28 title) is Compass `Modal` medium.
+.conflux-share-modal {
+  &__header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+
+  &__anchor {
+    display: inline-flex;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-l);
+  }
+
+  // The search box with its chips, and the role for the people picked beside it.
+  &__add {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-l);
+  }
+
+  // The plugin grows the medium Combobox to 48px with 14px text and hides
+  // its chevron (Figma's search box), keeping medium's 24px chips.
+  &__add-input {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    [class*='combobox__inner'] {
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- measured live: the search box is 48px tall
+      min-height: 48px;
+    }
+
+    [class*='combobox__control'],
+    &:not([class*='label-floated']) [class*='combobox__label'] {
+      font-size: var(--font-size-200);
+      line-height: var(--line-height-200);
+    }
+
+    [class*='combobox__trailing-icon'] {
+      display: none;
+    }
+  }
+
+  &__row-main {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-width: 0;
+  }
+
+  &__muted {
+    min-width: 0;
+    color: var(--center-channel-color-muted);
+    font-size: var(--font-size-100);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-100);
+  }
+
+  &__grants {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__grant {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-l);
+    padding-block: var(--spacing-m);
+  }
+
+  // Name and @handle on one line; the name keeps priority when space runs out.
+  &__grant-names {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: baseline;
+    gap: var(--spacing-xs);
+    min-width: 0;
+    padding-inline: var(--spacing-xxxs);
+    overflow: hidden;
+    white-space: nowrap;
+
+    > * {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__grant-name {
+    flex: 0 1 auto;
+    color: var(--center-channel-color);
+    font-size: var(--font-size-100);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-100);
+  }
+
+  // General access, in the footer's leading slot (which sets a small caption
+  // style): the mode on the left, the role Open gives on the right.
+  &__general {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-l);
+    width: 100%;
+    color: var(--center-channel-color);
+    font-size: var(--font-size-100);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-100);
+  }
+
+  // The mode's icon, the mode and its chevron, as one button.
+  &__general-trigger {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: var(--spacing-xxxxs);
+    padding: 0 var(--spacing-xxxs) 0 0;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    color: var(--center-channel-color);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--font-size-100);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-100);
+
+    &:hover,
+    &[aria-expanded='true'] {
+      background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+      transition: background-color var(--duration-quick) var(--ease-transition);
+    }
+
+    @include focus-ring;
+  }
+
+  &__general-value {
+    padding-left: var(--spacing-xxxs);
+  }
+
+  // The globe (or lock) in a 32px box beside the mode.
+  &__general-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-size-32);
+    height: var(--icon-size-32);
+    margin-right: var(--spacing-xs);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+
+    &--restricted {
+      color: var(--error-text, var(--color-danger));
+    }
+  }
+}

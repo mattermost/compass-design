@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
+import { useOverlayRoot } from '../OverlayRoot';
 import { ProductRail } from '../ProductRail';
 import ProductShell from './ProductShell';
 
@@ -61,5 +62,17 @@ describe('ProductShell', () => {
       />,
     );
     expect(shown.querySelector('header')!.textContent).toContain('Boards');
+  });
+
+  it('provides its root as the overlay root, so overlays stage in the frame', () => {
+    let seen: HTMLElement | null | undefined;
+    function Probe() {
+      seen = useOverlayRoot();
+      return <div data-testid="probe" />;
+    }
+    const c = render(<ProductShell productRail={rail} overlay={<Probe />} />);
+    const shell = c.firstElementChild as HTMLElement;
+    expect(seen).toBe(shell);
+    expect(shell.contains(c.querySelector('[data-testid="probe"]'))).toBe(true);
   });
 });

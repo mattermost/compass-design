@@ -112,6 +112,35 @@
     text-overflow: ellipsis;
   }
 
+  // Core's `.header-placeholder`: shown while the header is hovered or holds
+  // focus, 12px at 0.75 alpha, the pencil 4px after the text. Transparent
+  // rather than `display: none` at rest, so Tab can still reach it.
+  &__placeholder {
+    display: inline-flex;
+    opacity: 0;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-xs);
+    background: none;
+    color: var(--center-channel-color-muted);
+    cursor: pointer;
+    font: inherit;
+
+    @include focus-ring;
+  }
+
+  &:hover &__placeholder,
+  &:focus-within &__placeholder {
+    opacity: 1;
+  }
+
+  &__placeholder-text {
+    @include truncate;
+  }
+
   &__right {
     display: flex;
     align-items: center;

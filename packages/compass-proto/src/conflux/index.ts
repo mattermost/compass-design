@@ -7,6 +7,7 @@
 // Model
 export * from './types';
 export * from './utils/pageTree';
+export * from './utils/toolbarFold';
 
 // Sidebar (with ChannelsSidebar's row `actions`, `children` and group `footer`)
 export * from './components/ConfluxPageTree';
@@ -18,6 +19,7 @@ export * from './components/ConfluxPageBar';
 export * from './components/ConfluxBreadcrumbs';
 export * from './components/ConfluxStatusTag';
 export * from './components/ConfluxDocument';
+export * from './components/ConfluxShareModal';
 
 // Space home
 export * from './components/ConfluxSpaceHome';
@@ -25,3 +27,4 @@ export * from './components/ConfluxSpaceTopBar';
 
 // Demo data
 export * from './fixtures/handbook';
+export * from './fixtures/people';

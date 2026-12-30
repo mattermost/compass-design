@@ -115,11 +115,20 @@ Import everything from the package root, `@mattermost/compass-proto`.
 | `ConfluxPageStatus` | `''` (none), `draft`, `in-review`, `approved`, `changes-requested`.                                                                                                       |
 | `ConfluxBlock`      | `paragraph`, `heading` (level 2 or 3), `bullet-list`, `ordered-list`, `task-list`, `callout` (tone `info`, `note`, `success`, `warning`), `code` (`language`), `divider`. |
 | `ConfluxRichText`   | A string, or a list of strings and runs `{ text, bold?, italic?, code?, href? }`.                                                                                         |
+| `ConfluxPerson`     | Someone to share with: `id` (a fixture user id, so `createAvatarRegistry` finds the photo), `username`, `name`, `avatarSrc`.                                              |
+| `ConfluxShareRole`  | `edit`, `comment`, `view` ("Can edit", "Can comment", "Can view").                                                                                                        |
+| `ConfluxShareMode`  | General access: `open` (anyone in this space, at a role) or `restricted`.                                                                                                 |
+| `ConfluxShareGrant` | Specific access: `{ personId, role }`.                                                                                                                                    |
 
 Helpers (`utils/pageTree.ts`): `confluxChildPages`, `confluxHasChildren`,
 `confluxAncestorIds`, `confluxPageById`, `confluxTextCounts` /
 `formatConfluxTextCounts` (counted like the editor: "62 words · 395
 characters"), `confluxPlainText`, `confluxHeadingSlug`.
+
+Toolbar fold (`utils/toolbarFold.ts`, the plugin's `toolbar_fold.tsx`):
+`confluxFoldToolbar(width)` returns the buttons that fold for a toolbar slot
+that wide, in `CONFLUX_FOLD_ORDER` (link, checklist, align, numbered, bullet,
+italic, underline). `ConfluxPageBar` measures its slot and drops them.
 
 ## Components
 
@@ -134,7 +143,8 @@ All components have typed props with JSDoc; hover them in the editor.
 **Page**
 
 - `ConfluxPageView`: the whole open page: page bar, breadcrumbs, icon and title, body, word count, and the outline minimap.
-- `ConfluxPageBar`: the page's header bar: static formatting toolbar, updated label, status chip and page actions.
+- `ConfluxPageBar`: the page's header bar: static formatting toolbar (17 buttons that fold from the right as the slot narrows, as the plugin's do; Color, Emoji and Insert never fold), updated label, status chip and page actions (`commentCount` on Comments).
+- `ConfluxShareModal`: the page Share modal. "Add people" searches `people` and turns picks into chips with a role and Cancel / Share; the footer is general access (Open / Restricted, and the role Open gives). Keeps its own state, so `open`, `pageTitle`, `people` and `onClose` are enough; callbacks report each change. Stages in the shell frame like `UserSettingsModal`.
 - `ConfluxBreadcrumbs`: Space home, ancestors, current page.
 - `ConfluxStatusTag`: a status as a Compass `Tag`; with `onClick`, the status chip.
 - `ConfluxDocument`: the static body renderer.
@@ -150,8 +160,12 @@ All components have typed props with JSDoc; hover them in the editor.
 (eleven pages in sidebar order, matching the live test space),
 `CONFLUX_RECENT_PAGE_IDS` and `CONFLUX_RECENT_PAGES` ("Recently updated" order).
 
+`fixtures/people.ts`: `CONFLUX_PEOPLE`, six people for the share modal's
+search, on the shared fixture user ids. Pass `avatars={createAvatarRegistry(files)}`
+to the modal for their photos; without them it shows initials.
+
 ## Styling
 
 - Compass tokens and theme variables only (`--spacing-*`, `--font-size-*`, `--opacity-*`, `--sidebar-text-rgb`, `--center-channel-color-rgb`, `--button-bg`, …). Raw px only for measured sizes with no token, each with a comment.
 - One BEM block per module; text alpha ≥ 0.72, icons ≥ 0.56.
-- The page bar and page view use container queries (`conflux-page-bar`, `conflux-page-view`), so they respond to their own width, not the window's.
+- The page view uses a container query (`conflux-page-view`), so it responds to its own width, not the window's. The page bar's toolbar folds from a ResizeObserver on its slot; like the plugin, the bar drops its updated label under a 720px window.

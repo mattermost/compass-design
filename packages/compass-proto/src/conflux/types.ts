@@ -97,3 +97,32 @@ export interface ConfluxSpace {
   /** Private channel: the sidebar row uses `book-lock-outline`. */
   private?: boolean;
 }
+
+/**
+ * Someone a page can be shared with. `id` is a fixture user id, so a host's
+ * avatar registry (`createAvatarRegistry`) gives them their photo.
+ */
+export interface ConfluxPerson {
+  /** Stable id; also the avatar registry key. */
+  id: string;
+  /** Username, shown as `@username`. */
+  username: string;
+  /** Display name. */
+  name: string;
+  /** Photo URL. Omit to use the `avatars` registry, else initials. */
+  avatarSrc?: string;
+}
+
+/** A sharing role (the plugin's `ShareRole` on a page). */
+export type ConfluxShareRole = 'edit' | 'comment' | 'view';
+
+/** General access: everyone in the space at a role, or only specific people. */
+export type ConfluxShareMode = 'open' | 'restricted';
+
+/** Specific access: one person and the role they have on the page. */
+export interface ConfluxShareGrant {
+  /** The person's id (`ConfluxPerson.id`). */
+  personId: string;
+  /** The role they have. */
+  role: ConfluxShareRole;
+}

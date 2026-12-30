@@ -8,6 +8,8 @@ import PinOutlineIcon from '@mattermost/compass-icons/components/pin-outline';
 import FileTextOutlineIcon from '@mattermost/compass-icons/components/file-text-outline';
 import PhoneIcon from '@mattermost/compass-icons/components/phone';
 import InformationOutlineIcon from '@mattermost/compass-icons/components/information-outline';
+import DockWindowIcon from '@mattermost/compass-icons/components/dock-window';
+import PencilOutlineIcon from '@mattermost/compass-icons/components/pencil-outline';
 import { Button } from '@mattermost/compass-ui/components/button';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
@@ -65,6 +67,19 @@ export interface ChannelHeaderProps {
   onMembersClick?: () => void;
   /** Whether the members button is in a toggled (active) state. */
   membersToggled?: boolean;
+  /**
+   * Shows the "Open in new window" button (`dock-window`) just left of the
+   * info button, as core does when the channel can pop out. Omit to hide it.
+   */
+  onPopoutClick?: () => void;
+  /**
+   * When there is no description, show core's "Add a channel header"
+   * placeholder (text and `pencil-outline`) in its place. Like core, it
+   * appears while the header is hovered or has focus.
+   */
+  headerPlaceholder?: boolean;
+  /** Called when the "Add a channel header" placeholder is clicked. */
+  onAddHeaderClick?: () => void;
   className?: string;
 }
 
@@ -87,6 +102,9 @@ export default function ChannelHeader({
   infoToggled = false,
   onMembersClick,
   membersToggled = false,
+  onPopoutClick,
+  headerPlaceholder = false,
+  onAddHeaderClick,
   className = '',
 }: ChannelHeaderProps) {
   const isSimple = type === 'threads' || type === 'drafts';
@@ -237,9 +255,21 @@ export default function ChannelHeader({
                 {customStatus.text}
               </span>
             </span>
-          ) : (
-            (description ?? null)
-          )}
+          ) : description ? (
+            description
+          ) : headerPlaceholder ? (
+            // Core's `channel_header_text.tsx`: the text, then a pencil.
+            <button
+              type="button"
+              className={styles['channel-header__placeholder']}
+              onClick={onAddHeaderClick}
+            >
+              <span className={styles['channel-header__placeholder-text']}>
+                Add a channel header
+              </span>
+              <Icon size="12" glyph={<PencilOutlineIcon />} />
+            </button>
+          ) : null}
         </div>
       </div>
 
@@ -263,6 +293,15 @@ export default function ChannelHeader({
               </WithTooltip>
             </SplitButton>
           ))}
+        {onPopoutClick && (
+          <WithTooltip label="Open in new window">
+            <IconButton
+              size="small"
+              icon={<Icon glyph={<DockWindowIcon />} />}
+              onClick={onPopoutClick}
+            />
+          </WithTooltip>
+        )}
         <IconButton
           size="small"
           aria-label="Channel info"

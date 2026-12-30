@@ -1,5 +1,6 @@
-import type { ReactElement, ReactNode } from 'react';
+import { useEffect, useState, type ReactElement, type ReactNode } from 'react';
 import ArrowExpandIcon from '@mattermost/compass-icons/components/arrow-expand';
+import CheckboxMarkedCircleOutlineIcon from '@mattermost/compass-icons/components/checkbox-marked-circle-outline';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
 import EmoticonHappyOutlineIcon from '@mattermost/compass-icons/components/emoticon-happy-outline';
@@ -8,6 +9,7 @@ import FormatItalicIcon from '@mattermost/compass-icons/components/format-italic
 import FormatListBulletedIcon from '@mattermost/compass-icons/components/format-list-bulleted';
 import FormatListNumberedIcon from '@mattermost/compass-icons/components/format-list-numbered';
 import GlobeIcon from '@mattermost/compass-icons/components/globe';
+import LinkVariantIcon from '@mattermost/compass-icons/components/link-variant';
 import MagnifyIcon from '@mattermost/compass-icons/components/magnify';
 import MessageTextOutlineIcon from '@mattermost/compass-icons/components/message-text-outline';
 import PlusIcon from '@mattermost/compass-icons/components/plus';
@@ -16,6 +18,7 @@ import { IconButton } from '@mattermost/compass-ui/components/icon-button';
 import WithTooltip from '../../../components/WithTooltip/WithTooltip';
 import type { ConfluxPageStatus } from '../../types';
 import { cx } from '../../utils/cx';
+import { confluxFoldToolbar } from '../../utils/toolbarFold';
 import { ConfluxStatusTag } from '../ConfluxStatusTag';
 import styles from './ConfluxPageBar.module.scss';
 
@@ -73,10 +76,10 @@ function ToolbarButton({ label, glyph }: { label: string; glyph: ReactNode }) {
   );
 }
 
-function ToolbarSeparator({ className }: { className?: string }) {
+function ToolbarSeparator() {
   return (
     <span
-      className={cx(styles['conflux-page-bar__separator'], className)}
+      className={styles['conflux-page-bar__separator']}
       role="separator"
       aria-orientation="vertical"
     />
@@ -86,10 +89,12 @@ function ToolbarSeparator({ className }: { className?: string }) {
 function ActionButton({
   label,
   glyph,
+  count,
   onClick,
 }: {
   label: string;
   glyph: ReactElement;
+  count?: number;
   onClick?: () => void;
 }) {
   return (
@@ -99,10 +104,28 @@ function ActionButton({
         padding="compact"
         icon={<Icon glyph={glyph} />}
         aria-label={label}
+        count={count}
         onClick={onClick}
       />
     </WithTooltip>
   );
+}
+
+/**
+ * The toolbar slot's content width, from a ResizeObserver (the plugin's
+ * `barWidth` in `editor.tsx`). Infinite until measured, so nothing folds.
+ */
+function useSlotWidth(slot: HTMLElement | null): number {
+  const [width, setWidth] = useState(Number.POSITIVE_INFINITY);
+  useEffect(() => {
+    if (!slot || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(entry.contentRect.width),
+    );
+    observer.observe(slot);
+    return () => observer.disconnect();
+  }, [slot]);
+  return width;
 }
 
 export interface ConfluxPageBarProps {
@@ -120,6 +143,8 @@ export interface ConfluxPageBarProps {
   onNewPage?: () => void;
   /** Comments (`message-text-outline`): open the comments panel. */
   onComments?: () => void;
+  /** How many comments the page has; shown on the Comments button when above 0. */
+  commentCount?: number;
   /** Share (`globe`): open the share dialog. */
   onShare?: () => void;
   /** More actions (`dots-horizontal`): open the page menu. */
@@ -131,9 +156,11 @@ export interface ConfluxPageBarProps {
 
 /**
  * The open page's single header bar (the plugin's page bar in
- * `page_view.tsx`): the editor's formatting toolbar on the left (static here;
- * the list, align and colour group folds away as the bar narrows), then the
- * updated label, the status chip and the page actions on the right.
+ * `page_view.tsx`): the editor's formatting toolbar on the left, then the
+ * updated label, the status chip and the page actions on the right. The
+ * toolbar is static; it folds its buttons as the bar narrows exactly as the
+ * plugin does (`confluxFoldToolbar`), dropping them instead of moving them
+ * into the Insert menu. Color, Emoji and Insert never fold.
  */
 export default function ConfluxPageBar({
   updatedLabel,
@@ -143,44 +170,73 @@ export default function ConfluxPageBar({
   onQuickFind,
   onNewPage,
   onComments,
+  commentCount,
   onShare,
   onMoreActions,
   onWideWidth,
   className,
 }: ConfluxPageBarProps) {
-  const fold = styles['conflux-page-bar__foldable'];
+  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
+  const folded = confluxFoldToolbar(useSlotWidth(slot));
+  const shown = (item: Parameters<typeof folded.has>[0]) => !folded.has(item);
   return (
     <div className={cx(styles['conflux-page-bar'], className)}>
-      <div
-        className={styles['conflux-page-bar__toolbar']}
-        role="toolbar"
-        aria-label="Formatting"
-      >
-        <ToolbarButton label="Text style" glyph={<LetterGlyph letter="T" />} />
-        <ToolbarSeparator />
-        <ToolbarButton label="Bold" glyph={<FormatBoldIcon />} />
-        <ToolbarButton label="Underline" glyph={<FormatUnderlineGlyph />} />
-        <ToolbarButton label="Italic" glyph={<FormatItalicIcon />} />
-        <ToolbarButton label="More formatting" glyph={<ChevronDownIcon />} />
-        <ToolbarSeparator className={fold} />
-        <span className={cx(styles['conflux-page-bar__group'], fold)}>
+      {/* The plugin's `.conflux-pagebar__tools`: the slot the fold measures. */}
+      <div ref={setSlot} className={styles['conflux-page-bar__tools']}>
+        <div
+          className={styles['conflux-page-bar__toolbar']}
+          role="toolbar"
+          aria-label="Formatting"
+        >
           <ToolbarButton
-            label="Bulleted list"
-            glyph={<FormatListBulletedIcon />}
+            label="Text style"
+            glyph={<LetterGlyph letter="T" />}
           />
-          <ToolbarButton
-            label="Numbered list"
-            glyph={<FormatListNumberedIcon />}
-          />
-          <ToolbarButton label="Align" glyph={<FormatAlignGlyph />} />
-          <ToolbarButton
-            label="Text colour"
-            glyph={<LetterGlyph letter="A" />}
-          />
-        </span>
-        <ToolbarSeparator />
-        <ToolbarButton label="Emoji" glyph={<EmoticonHappyOutlineIcon />} />
-        <ToolbarButton label="Insert" glyph={<PlusIcon />} />
+          <ToolbarSeparator />
+          <ToolbarButton label="Bold" glyph={<FormatBoldIcon />} />
+          {shown('underline') && (
+            <ToolbarButton label="Underline" glyph={<FormatUnderlineGlyph />} />
+          )}
+          {shown('italic') && (
+            <ToolbarButton label="Italic" glyph={<FormatItalicIcon />} />
+          )}
+          <ToolbarButton label="More formatting" glyph={<ChevronDownIcon />} />
+          <ToolbarSeparator />
+          {shown('bullet') && (
+            <ToolbarButton
+              label="Bullet list"
+              glyph={<FormatListBulletedIcon />}
+            />
+          )}
+          {shown('numbered') && (
+            <ToolbarButton
+              label="Numbered list"
+              glyph={<FormatListNumberedIcon />}
+            />
+          )}
+          {shown('align') && (
+            <ToolbarButton
+              label="Text alignment"
+              glyph={<FormatAlignGlyph />}
+            />
+          )}
+          <ToolbarButton label="Color" glyph={<LetterGlyph letter="A" />} />
+          <ToolbarSeparator />
+          {shown('checklist') && (
+            <ToolbarButton
+              label="Checklist"
+              glyph={<CheckboxMarkedCircleOutlineIcon />}
+            />
+          )}
+          <ToolbarButton label="Emoji" glyph={<EmoticonHappyOutlineIcon />} />
+          <ToolbarButton label="Insert" glyph={<PlusIcon />} />
+          {shown('link') && (
+            <>
+              <ToolbarSeparator />
+              <ToolbarButton label="Link" glyph={<LinkVariantIcon />} />
+            </>
+          )}
+        </div>
       </div>
       <div className={styles['conflux-page-bar__end']}>
         {updatedLabel && (
@@ -211,6 +267,7 @@ export default function ConfluxPageBar({
           <ActionButton
             label="Comments"
             glyph={<MessageTextOutlineIcon />}
+            count={commentCount ? commentCount : undefined}
             onClick={onComments}
           />
           <ActionButton label="Share" glyph={<GlobeIcon />} onClick={onShare} />

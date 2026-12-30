@@ -13,30 +13,31 @@
   background: var(--center-channel-bg);
   // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's page bar shadow, no elevation token this light
   box-shadow: 0 1px 1px 0 rgba(0, 0, 0, var(--opacity-16));
-  container-type: inline-size;
-  container-name: conflux-page-bar;
+
+  // The plugin's `.conflux-pagebar__tools`: gives way to the actions on the
+  // right; its width decides which buttons fold (`confluxFoldToolbar`).
+  &__tools {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 0;
+  }
 
   &__toolbar {
     display: flex;
-    flex: 1 1 auto;
     flex-wrap: nowrap;
     align-items: center;
     gap: var(--spacing-xxxs);
     min-width: 0;
-    overflow: hidden;
   }
 
-  &__group {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-xxxs);
-  }
-
-  // 1px rules between groups of controls.
+  // The plugin's `.conflux-toolbar__sep`: a 24px hairline between groups.
+  // With the gaps either side it takes the fold's 21px.
   &__separator {
     flex-shrink: 0;
     width: 1px;
     height: var(--spacing-xxl);
+    margin: 0 var(--spacing-xxs);
     background: rgba(var(--center-channel-color-rgb), var(--opacity-16));
   }
 
@@ -76,15 +77,10 @@
     gap: var(--spacing-xxs);
   }
 
-  // The toolbar folds its list, align and colour group first as the bar
-  // narrows (the plugin folds them into its insert menu).
-  @container conflux-page-bar (max-width: 1100px) {
-    .conflux-page-bar__foldable {
-      display: none;
-    }
-  }
+  // The plugin's page bar on a narrow window: a tighter gap, no updated label.
+  @media (max-width: 720px) {
+    gap: var(--spacing-xs);
 
-  @container conflux-page-bar (max-width: 720px) {
     .conflux-page-bar__updated {
       display: none;
     }
