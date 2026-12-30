@@ -1,0 +1,76 @@
+// Card values (the plugin's .boards-card__footer, .boards-chip, .boards-avatar and
+// .boards-user-label in styles/boards.scss).
+.boards-field-value {
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-xs);
+    margin-top: var(--spacing-xs);
+  }
+
+  &__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xxxs);
+    min-width: 0;
+  }
+
+  // Compass's chip showing a value: it keeps its colour on hover.
+  &__chip {
+    max-width: 100%;
+
+    &:hover {
+      background-color: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    }
+
+    // The option's colours come inline (boardsOptionChipStyle) and stay on hover.
+    &--option {
+      font-weight: var(--font-weight-semibold);
+    }
+
+    &--number {
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__avatars {
+    display: inline-flex;
+    flex: 0 0 auto;
+
+    .boards-field-value__avatar + .boards-field-value__avatar {
+      margin-left: calc(-1 * var(--spacing-xxs));
+    }
+
+    // In a table cell people show with their names, side by side.
+    &--named {
+      overflow: hidden;
+      flex: 0 1 auto;
+      gap: var(--spacing-m);
+      min-width: 0;
+    }
+  }
+
+  &__avatar {
+    display: inline-flex;
+    flex: 0 0 auto;
+    border-radius: 50%;
+
+    &--ring {
+      box-shadow: 0 0 0 2px var(--center-channel-bg);
+    }
+  }
+
+  &__person {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xxs);
+    min-width: 0;
+  }
+
+  &__person-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

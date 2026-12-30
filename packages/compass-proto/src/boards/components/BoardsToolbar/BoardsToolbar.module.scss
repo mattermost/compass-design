@@ -1,0 +1,47 @@
+// The view toolbar (.boards-toolbar in the plugin's styles/boards.scss).
+.boards-toolbar {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xxs) var(--spacing-xl);
+
+  &__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+  }
+
+  // Compass dim buttons; one whose menu is open, or whose setting is in use, keeps the pressed look.
+  &__button[aria-expanded='true'],
+  &__button--active {
+    --button-fg: var(--button-bg);
+
+    background-color: rgba(var(--button-bg-rgb), var(--opacity-8));
+  }
+
+  // Inside the Button's label, after the text.
+  &__badge {
+    display: inline-block;
+    min-width: 16px;
+    margin-left: var(--spacing-xs);
+    padding: 0 var(--spacing-xxs);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- A pill: half the badge's 16px line.
+    border-radius: 8px;
+    background: rgba(var(--button-bg-rgb), var(--opacity-16));
+    color: var(--button-bg);
+    font-size: var(--font-size-50);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-75);
+    text-align: center;
+  }
+
+  // As wide as the plugin's search box.
+  &__search {
+    width: 240px;
+    max-width: 100%;
+  }
+}

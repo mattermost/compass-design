@@ -1,0 +1,47 @@
+// .boards-calendar__nav / __scale and their timeline twins in the plugin's styles/boards.scss.
+.boards-date-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xxxs);
+
+  &__scale {
+    display: inline-flex;
+    overflow: hidden;
+    border-radius: var(--radius-s);
+    box-shadow: inset 0 0 0 1px
+      rgba(var(--center-channel-color-rgb), var(--opacity-16));
+  }
+
+  &__scale-button {
+    // The plugin's 28px buttons.
+    height: 28px;
+    padding: 0 var(--spacing-m);
+    border: 0;
+    background: none;
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    cursor: pointer;
+    font-family: inherit;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 13px; no font-size token is 13px.
+    font-size: 13px;
+
+    &:hover:not(:disabled) {
+      background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    }
+
+    &[aria-pressed='true'] {
+      background: rgba(var(--button-bg-rgb), var(--opacity-8));
+      color: var(--button-bg);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--button-bg);
+      outline-offset: -2px;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: var(--opacity-48);
+    }
+  }
+}

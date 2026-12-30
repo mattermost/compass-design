@@ -1,0 +1,163 @@
+// The gallery (.boards-gallery__* in the plugin's styles/boards.scss).
+.boards-gallery {
+  position: relative;
+  overflow: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--spacing-l) var(--spacing-xl);
+
+  // Rows share one height (the plugin's 176px) so tiles line up.
+  &__grid {
+    display: grid;
+    grid-auto-rows: 176px;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: var(--spacing-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // The plugin's 6px tile radius, 12px 14px padding and tile shadows.
+  &__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xxs);
+    min-height: 0;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    padding: var(--spacing-m) 14px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    border-radius: 6px;
+    background: var(--center-channel-bg);
+    // stylelint-disable declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.08),
+      inset 0 0 0 1px rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    // stylelint-enable declaration-property-value-disallowed-list
+
+    &:hover {
+      // stylelint-disable declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.12),
+        inset 0 0 0 1px rgba(var(--center-channel-color-rgb), var(--opacity-16));
+      // stylelint-enable declaration-property-value-disallowed-list
+    }
+
+    &:hover .boards-gallery__grip,
+    &:focus-within .boards-gallery__grip {
+      opacity: 1;
+    }
+  }
+
+  &__open {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--button-bg);
+      outline-offset: 1px;
+    }
+  }
+
+  // Title and excerpt leave room for the menu in the corner (and the handle beside it).
+  &__title {
+    display: -webkit-box;
+    overflow: hidden;
+    flex: 0 0 auto;
+    padding-right: var(--spacing-xxl);
+    color: var(--center-channel-color);
+    font-size: var(--font-size-100);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-100);
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  // Four 18px lines, cut between lines whether or not the clamp applies.
+  &__excerpt {
+    display: -webkit-box;
+    overflow: hidden;
+    flex: 0 1 auto;
+    max-height: 72px;
+    margin: 0;
+    padding-right: var(--spacing-xxl);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 13px / 18px; no token matches.
+    font-size: 13px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    line-height: 18px;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+  }
+
+  &__card--reorderable &__title,
+  &__card--reorderable &__excerpt {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- Room for the menu and the drag handle.
+    padding-right: 52px;
+  }
+
+  &__fields {
+    overflow: hidden;
+    flex: 0 0 auto;
+    max-height: 48px;
+    margin-top: auto;
+  }
+
+  // The plugin's .boards-icon-button handle, left of the menu.
+  &__grip {
+    position: absolute;
+    z-index: 2;
+    top: var(--spacing-xxs);
+    right: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-xxs);
+    border-radius: var(--radius-s);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+    cursor: grab;
+    opacity: 0;
+
+    &:hover {
+      background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-80));
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
+  }
+
+  // A Compass IconButton, visible at rest as on the live plugin.
+  &__menu {
+    position: absolute;
+    z-index: 2;
+    top: var(--spacing-xxs);
+    right: var(--spacing-xxs);
+  }
+
+  &__new {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: var(--spacing-m);
+    border: 1px dashed rgba(var(--center-channel-color-rgb), var(--opacity-24));
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    border-radius: 6px;
+  }
+
+  &__new-button {
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+}

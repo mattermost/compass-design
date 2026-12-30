@@ -1,0 +1,270 @@
+// The calendar (.boards-calendar__* in the plugin's styles/boards.scss).
+.boards-calendar {
+  display: flex;
+  overflow: auto;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-height: 0;
+  padding: var(--spacing-xs) var(--spacing-xl) var(--spacing-l);
+
+  &__header {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-m);
+  }
+
+  &__heading {
+    flex: 1 1 auto;
+    margin: 0;
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  // The weeks are separate grids in a column, so they share the height.
+  &__grid {
+    // The plugin's row heights: day numbers, a bar lane, the days' foot.
+    --boards-calendar-head: 30px;
+    --boards-calendar-lane: 24px;
+    --boards-calendar-foot: 22px;
+
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 280px;
+    border-top: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-16));
+    border-left: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-16));
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    min-height: 0;
+
+    &--week {
+      position: relative;
+      flex: 1 1 0;
+      row-gap: var(--spacing-xxxxs);
+      min-height: auto;
+    }
+
+    &--expanded {
+      flex: 0 0 auto;
+    }
+
+    &--head {
+      position: sticky;
+      z-index: 3;
+      top: 0;
+      flex: 0 0 auto;
+      background: var(--center-channel-bg);
+    }
+  }
+
+  &__weekday {
+    padding: var(--spacing-xxs) var(--spacing-xs);
+    border-right: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-16));
+    border-bottom: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-16));
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+  }
+
+  // No box of its own: its parts sit in the week's grid so bars can cross days.
+  &__day {
+    display: contents;
+
+    &:hover .boards-calendar__add,
+    &:focus-within .boards-calendar__add {
+      opacity: 1;
+    }
+
+    &--outside {
+      .boards-calendar__day-bg {
+        background: rgba(var(--center-channel-color-rgb), var(--opacity-4));
+      }
+
+      .boards-calendar__day-number {
+        color: rgba(var(--center-channel-color-rgb), var(--opacity-48));
+      }
+
+      .boards-calendar__event {
+        opacity: var(--opacity-72);
+      }
+    }
+
+    &--today .boards-calendar__day-number {
+      background: var(--button-bg);
+      color: var(--button-color);
+    }
+  }
+
+  &__day-bg {
+    min-width: 0;
+    border-right: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-16));
+    border-bottom: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-16));
+    background: var(--center-channel-bg);
+  }
+
+  &__day-head,
+  &__day-foot {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  &__day-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-xxxs) var(--spacing-xxs) 0;
+  }
+
+  &__day-foot {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--spacing-xxxxs);
+    padding: 0 var(--spacing-xxs) var(--spacing-xxs);
+  }
+
+  &__day-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 var(--spacing-xxxs);
+    border-radius: var(--radius-l);
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__add {
+    display: inline-flex;
+    opacity: 0;
+
+    &:has(:focus-visible) {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
+  }
+
+  // A card tile scaled to a day, one line high (the plugin's 6px radius and shadows).
+  &__event {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    overflow: hidden;
+    align-items: center;
+    gap: var(--spacing-xxs);
+    min-width: 0;
+    height: var(--boards-calendar-lane);
+    margin: 0 var(--spacing-xxxs);
+    padding: 0 var(--spacing-xs);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    border-radius: 6px;
+    background: var(--center-channel-bg);
+    // stylelint-disable declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.16),
+      inset 0 0 0 1px rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    // stylelint-enable declaration-property-value-disallowed-list
+    color: var(--center-channel-color);
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+      // stylelint-disable declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+      box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.16),
+        inset 0 0 0 1px rgba(var(--center-channel-color-rgb), var(--opacity-16));
+      // stylelint-enable declaration-property-value-disallowed-list
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--button-bg);
+      outline-offset: 1px;
+    }
+
+    // Cut square at the week's edge, so it reads as continuing.
+    &--continues-before {
+      margin-left: 0;
+      border-top-left-radius: 0;
+      border-bottom-left-radius: 0;
+    }
+
+    &--continues-after {
+      margin-right: 0;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+
+  &__event-title {
+    overflow: hidden;
+    flex: 0 1 auto;
+    min-width: 24px;
+    color: inherit;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 13px / 18px; no token matches.
+    font-size: 13px;
+    font-weight: var(--font-weight-semibold);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    line-height: 18px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Chips that don't fit the one line are cut off, never wrapped.
+  &__fields {
+    overflow: hidden;
+    flex: 1 1 0;
+    gap: var(--spacing-xxxs);
+    min-width: 0;
+    margin-top: 0;
+
+    > :first-child {
+      overflow: hidden;
+      flex-wrap: nowrap;
+
+      > * {
+        flex: 0 0 auto;
+      }
+    }
+  }
+
+  &__more {
+    align-self: flex-start;
+    padding: 0 var(--spacing-xxxxs);
+    border: 0;
+    background: none;
+    color: var(--button-bg);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--font-size-75);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    line-height: 18px;
+    text-align: left;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--button-bg);
+      outline-offset: 1px;
+    }
+  }
+}

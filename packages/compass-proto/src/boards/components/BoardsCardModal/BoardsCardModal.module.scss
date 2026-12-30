@@ -1,0 +1,458 @@
+// The card modal (.boards-modal-overlay--card, .boards-modal.boards-card-modal, .boards-card-modal__*,
+// .boards-attribute*, .boards-value* and .boards-card-history in the plugin's styles/boards.scss).
+
+// Centred, at most 90% of the window high; the plugin's scrim is black at 64%.
+.boards-card-modal-overlay {
+  align-items: center;
+  overflow: hidden;
+  padding: 5vh var(--spacing-l);
+  background-color: rgba(0, 0, 0, 0.64);
+}
+
+.boards-card-modal {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  width: 100%;
+  // The plugin's 1100px card dialog.
+  max-width: 1100px;
+  max-height: 90vh;
+  border-radius: var(--radius-l);
+  background: var(--center-channel-bg);
+  // The plugin's dialog shadow (no elevation token matches).
+  // stylelint-disable declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+  box-shadow:
+    0 20px 32px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(var(--center-channel-color-rgb), var(--opacity-16));
+  // stylelint-enable declaration-property-value-disallowed-list
+  color: var(--center-channel-color);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-100);
+
+  &:focus {
+    outline: none;
+  }
+
+  &__topbar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-m) var(--spacing-l) 0 var(--spacing-xxxl);
+  }
+
+  &__board {
+    display: inline-flex;
+    overflow: hidden;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--font-size-75);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-88));
+    }
+  }
+
+  &__board-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+  }
+
+  &__mirrored {
+    transform: scaleX(-1);
+  }
+
+  // Title, description and comments on the left; attributes in a panel on the right. Each scrolls.
+  &__body {
+    display: grid;
+    overflow: hidden;
+    flex: 1 1 auto;
+    // The plugin's 360px attributes panel.
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  &__main {
+    display: flex;
+    overflow-y: auto;
+    flex-direction: column;
+    gap: var(--spacing-xxxs);
+    min-height: 0;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 28px bottom.
+    padding: var(--spacing-xxxs) var(--spacing-xxxl) 28px;
+  }
+
+  &__aside {
+    overflow-y: auto;
+    align-self: start;
+    min-height: 0;
+    max-height: 100%;
+    margin: var(--spacing-l) var(--spacing-xxl) var(--spacing-xxl) 0;
+    padding: 0 var(--spacing-l) var(--spacing-l) var(--spacing-xxl);
+    border: 1px solid rgba(var(--center-channel-color-rgb), var(--opacity-12));
+    border-radius: var(--radius-m);
+  }
+
+  &__title-row {
+    margin-bottom: var(--spacing-xxxxs);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: var(--font-size-500);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-600);
+  }
+
+  &__title-button {
+    display: block;
+    width: 100%;
+    margin-left: calc(-1 * var(--spacing-xxs));
+    padding: var(--spacing-xxxxs) var(--spacing-xxs);
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    color: inherit;
+    cursor: text;
+    font: inherit;
+    overflow-wrap: anywhere;
+    text-align: left;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &__section {
+    position: relative;
+    margin-top: var(--spacing-l);
+    padding-top: var(--spacing-l);
+    border-top: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-8));
+
+    // The tab strip's own underline is divider enough.
+    &--activity {
+      padding-top: var(--spacing-xs);
+      border-top: 0;
+    }
+  }
+
+  &__section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xs);
+  }
+
+  // The attributes section keeps a section's 16px top margin, without its divider.
+  &__attributes-section {
+    margin-top: var(--spacing-l);
+  }
+
+  &__section-title {
+    margin: 0;
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-semibold);
+    // The plugin's 0.02em.
+    letter-spacing: 0.02em;
+    line-height: var(--line-height-75);
+    text-transform: uppercase;
+  }
+
+  &__muted {
+    margin: 0;
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+  }
+
+  &__description {
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+    overflow-wrap: anywhere;
+
+    p {
+      margin: 0 0 var(--spacing-xs);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  // The description's box reaches 16px past the column on both sides.
+  &__description-view {
+    display: block;
+    box-sizing: border-box;
+    width: calc(100% + 2 * var(--spacing-l));
+    margin: 0 calc(-1 * var(--spacing-l));
+    padding: var(--spacing-s) var(--spacing-l);
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    color: var(--center-channel-color);
+    cursor: text;
+    font-family: inherit;
+    text-align: left;
+
+    &:hover {
+      background: rgba(var(--center-channel-color-rgb), var(--opacity-4));
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--sidebar-text-active-border) inset;
+    }
+
+    &--empty {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+      font-size: var(--font-size-100);
+      line-height: var(--line-height-100);
+    }
+  }
+
+  &__reactions {
+    margin-top: var(--spacing-l);
+  }
+
+  &__tabs {
+    margin-bottom: var(--spacing-m);
+    margin-left: calc(-1 * var(--spacing-xs));
+  }
+
+  &__tabpanel {
+    border-radius: var(--radius-s);
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      box-shadow: 0 0 0 2px var(--sidebar-text-active-border);
+    }
+  }
+
+  &__thread {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  &__history {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__history-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    min-width: 0;
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+
+    strong {
+      color: var(--center-channel-color);
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  &__history-avatar {
+    display: flex;
+    flex: none;
+  }
+
+  &__history-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__history-time {
+    flex: none;
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+    font-size: var(--font-size-75);
+  }
+
+  // Attributes: name and value columns.
+  &__attributes {
+    --boards-attribute-columns: minmax(96px, 128px) minmax(0, 1fr);
+    --boards-attribute-gap: var(--spacing-m);
+
+    display: grid;
+    grid-template-columns: var(--boards-attribute-columns);
+    align-items: start;
+    column-gap: var(--boards-attribute-gap);
+    row-gap: var(--spacing-xxxs);
+  }
+
+  &__attribute {
+    position: relative;
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: var(--boards-attribute-columns);
+    align-items: start;
+    column-gap: var(--boards-attribute-gap);
+    min-width: 0;
+  }
+
+  &__attribute-heading {
+    display: flex;
+    grid-column: 1;
+    align-items: center;
+    gap: var(--spacing-xxs);
+    min-width: 0;
+    min-height: 32px;
+    // The plugin's 0.75; no opacity token is 75%.
+    color: rgba(var(--center-channel-color-rgb), 0.75);
+
+    svg {
+      flex: 0 0 auto;
+    }
+  }
+
+  // Long names wrap in this narrow column.
+  &__attribute-name {
+    font-weight: var(--font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  &__attribute-value {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  &__value {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+    width: 100%;
+  }
+
+  // Fills the value column, so the whole row is the target.
+  &__value-trigger {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+    min-width: 0;
+    min-height: 32px;
+    padding: var(--spacing-xxxs) var(--spacing-xxs);
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    color: var(--center-channel-color);
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+
+    &:hover:not(:disabled) {
+      background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    }
+
+    &:focus {
+      outline: none;
+    }
+
+    &:focus-visible {
+      box-shadow: inset 0 0 0 2px var(--sidebar-text-active-border);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  &__value--date &__value-trigger {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__option {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  &__empty {
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-48));
+  }
+
+  &__set-to-me {
+    flex: none;
+    margin-left: var(--spacing-xxs);
+  }
+
+  &__readonly {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+    min-height: 32px;
+    padding: var(--spacing-xxxs) var(--spacing-xxs);
+  }
+
+  &__add-attribute {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: var(--spacing-xxxs);
+  }
+
+  // Too narrow for two columns: one, the attributes right under the title.
+  @media (max-width: 900px) {
+    &__body {
+      display: flex;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: var(--spacing-xxxs);
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+      padding: var(--spacing-xxxs) var(--spacing-xxxl) 28px;
+
+      > * {
+        flex-shrink: 0;
+      }
+    }
+
+    &__main {
+      display: contents;
+    }
+
+    &__aside {
+      overflow: visible;
+      align-self: stretch;
+      order: 0;
+      min-height: auto;
+      max-height: none;
+      margin: var(--spacing-l) 0 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+}
