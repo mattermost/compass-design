@@ -1,6 +1,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
+import { useOverlayRoot } from '../OverlayRoot';
 import { ProductRail } from '../ProductRail';
 import ProductShell from './ProductShell';
 
@@ -61,5 +62,43 @@ describe('ProductShell', () => {
       />,
     );
     expect(shown.querySelector('header')!.textContent).toContain('Boards');
+  });
+
+  it('provides its root as the overlay root, so overlays stage in the frame', () => {
+    let seen: HTMLElement | null | undefined;
+    function Probe() {
+      seen = useOverlayRoot();
+      return <div data-testid="probe" />;
+    }
+    const c = render(<ProductShell productRail={rail} overlay={<Probe />} />);
+    const shell = c.firstElementChild as HTMLElement;
+    expect(seen).toBe(shell);
+    expect(shell.contains(c.querySelector('[data-testid="probe"]'))).toBe(true);
+  });
+
+  it('follows the web app header: no navigator, 44px, overridable', () => {
+    const c = render(
+      <ProductShell
+        productRail={rail}
+        globalHeaderProps={{ siteName: 'Mattermost' }}
+      />,
+    );
+    expect(c.querySelector('button[aria-label="Back"]')).toBeNull();
+    expect(c.querySelector('header')!.className).toContain(
+      'global-header--tall',
+    );
+    expect(
+      c.querySelector('button[aria-label="Open product menu"]')!.textContent,
+    ).toBe('Mattermost');
+    act(() => root?.unmount());
+    const withNavigator = render(
+      <ProductShell
+        productRail={rail}
+        globalHeaderProps={{ showNavigator: true }}
+      />,
+    );
+    expect(
+      withNavigator.querySelector('button[aria-label="Back"]'),
+    ).not.toBeNull();
   });
 });

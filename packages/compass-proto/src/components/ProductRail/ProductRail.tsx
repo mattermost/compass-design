@@ -9,7 +9,10 @@ export interface ProductRailItemData {
   label: ReactNode;
   /** Plain-text accessible name. Required when `label` is not a string. */
   ariaLabel?: string;
-  /** Icon node, e.g. `<Icon glyph={<ProductChannelsIcon />} size="24" />`. */
+  /**
+   * Icon node: a 20px glyph, centred in the 36px box, as the webapp's rail,
+   * e.g. `<ProductChannelsIcon size={20} />` or `<Icon glyph={<ProductChannelsIcon />} size="20" />`.
+   */
   icon: ReactNode;
   /** Mention count badge. */
   mentionBadge?: number;

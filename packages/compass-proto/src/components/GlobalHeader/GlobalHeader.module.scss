@@ -18,6 +18,80 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
 
+  // The web app's header (`global_header.scss`), measured live at 1280×800:
+  // 44px tall, Help 8px after the search field, 8px between the session
+  // controls, a 40×32 account button ending 4px from the edge, and an 18px
+  // magnifier 4px into the field with a 12px / 500 placeholder at x+29.
+  // ChannelShell's Figma-based header doesn't set `tall`, so keeps its own.
+  &--tall {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp global header height
+    height: 44px;
+
+    .global-header__center {
+      gap: var(--spacing-xs);
+    }
+
+    .global-header__search {
+      // 4px to the glyph, then 7px to the placeholder: 4 + 18 + 7 = x+29 (measured).
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- measured on the webapp
+      gap: 7px;
+      padding-left: var(--spacing-xxxs);
+    }
+
+    .global-header__search-input {
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- webapp placeholder weight; no 500 token
+      font-weight: 500;
+    }
+
+    .global-header__right {
+      gap: var(--spacing-xs);
+      // With the header's 2px, the account button ends 4px from the edge.
+      padding-right: var(--spacing-xxxxs);
+    }
+
+    .global-header__account {
+      // 24px avatar + 4px / 8px: 40×32.
+      padding: var(--spacing-xxxs) var(--spacing-xs);
+    }
+  }
+
+  // The web app's "Open product menu" button: products glyph, 8px, site name.
+  // Measured live: padding 3 6 3 5, radius 4, everything at 0.64.
+  &__switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- measured on the webapp
+    padding: 3px var(--spacing-xxs) 3px 5px;
+    border: 0;
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: rgba(var(--sidebar-text-rgb), var(--opacity-64));
+    cursor: pointer;
+
+    @include focus-ring;
+
+    &:hover,
+    &:active {
+      background: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+      transition: background-color var(--duration-quick) var(--ease-transition);
+    }
+
+    &--active {
+      background: rgba(var(--sidebar-text-rgb), var(--opacity-16));
+    }
+  }
+
+  &__site-name {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-semibold);
+    // 29px button less its 3px padding (measured).
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- measured on the webapp
+    line-height: 23px;
+    white-space: nowrap;
+  }
+
   &__left {
     grid-column: 1;
     grid-row: 1;
@@ -26,6 +100,12 @@
     gap: var(--spacing-xs);
     padding: var(--spacing-xxxs) var(--spacing-xs);
     flex-shrink: 0;
+  }
+
+  // The product menu button sits 4px from the header's edge (measured): the
+  // header's 2px padding plus 2px here.
+  &__left--site-name {
+    padding-left: var(--spacing-xxxxs);
   }
 
   &__product {

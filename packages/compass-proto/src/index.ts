@@ -102,3 +102,6 @@ export type {
 
 // Oxide kit: Android Compose and iOS SwiftUI chrome of the Oxide mobile client.
 export * from './oxide/index';
+
+// Conflux kit: spaces and pages of the Conflux documentation plugin.
+export * from './conflux/index';

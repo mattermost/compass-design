@@ -1,0 +1,20 @@
+.conflux-space-top-bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-l);
+  box-sizing: border-box;
+  // Measured on the live plugin: 52px including the 1px border.
+  height: 52px;
+  padding: 0 var(--spacing-m);
+  border-bottom: 1px solid
+    rgba(var(--center-channel-color-rgb), var(--opacity-8));
+  background: var(--center-channel-bg);
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+}

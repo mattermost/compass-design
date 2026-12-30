@@ -1,0 +1,168 @@
+// The document column: 700px of text plus 24px gutters (748), centred.
+.conflux-document {
+  box-sizing: border-box;
+  width: 100%;
+  // Text measure of the plugin's document column; no token.
+  max-width: calc(700px + 2 * var(--spacing-xxl));
+  margin: 0 auto;
+  padding: var(--spacing-l) var(--spacing-xxl) var(--spacing-xxxxl);
+  color: var(--center-channel-color);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-100);
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  &__paragraph {
+    margin: var(--spacing-xs) 0;
+  }
+
+  &__heading {
+    // 28px above a section heading (measured); between spacing tokens.
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- measured 28px, no spacing token
+    margin: 28px 0 var(--spacing-xs);
+    color: var(--center-channel-color);
+    font-family: var(--font-family-heading);
+    font-weight: var(--font-weight-semibold);
+    scroll-margin-top: var(--spacing-l);
+  }
+
+  &__heading--level-2 {
+    font-size: var(--font-size-500);
+    line-height: var(--line-height-500);
+  }
+
+  &__heading--level-3 {
+    font-size: var(--font-size-300);
+    line-height: var(--line-height-300);
+  }
+
+  // Markers come back over host resets (the plugin shows • and 1.).
+  &__list {
+    margin: var(--spacing-xs) 0;
+    padding-left: var(--spacing-xxl);
+    list-style: disc;
+  }
+
+  &__list--ordered {
+    list-style: decimal;
+  }
+
+  &__list-item + &__list-item {
+    margin-top: var(--spacing-xxs);
+  }
+
+  &__tasks {
+    margin: var(--spacing-xs) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__task {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+  }
+
+  &__task + &__task {
+    margin-top: var(--spacing-xxs);
+  }
+
+  // 16px box, vertically centred on the first 20px line.
+  &__checkbox {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--spacing-l);
+    height: var(--spacing-l);
+    margin-top: var(--spacing-xxxxs);
+    border: 1px solid rgba(var(--center-channel-color-rgb), var(--opacity-32));
+    border-radius: var(--radius-xs);
+    background: var(--center-channel-bg);
+  }
+
+  &__task--checked {
+    .conflux-document__checkbox {
+      border-color: var(--button-bg);
+      background: var(--button-bg);
+      color: var(--button-color);
+    }
+
+    .conflux-document__task-text {
+      color: var(--center-channel-color-muted);
+    }
+  }
+
+  &__task-text {
+    min-width: 0;
+  }
+
+  &__visually-hidden {
+    @include visually-hidden;
+  }
+
+  &__callout {
+    margin: var(--spacing-m) 0;
+
+    // Live, a callout is a node view inside a wrapper, so the editor's
+    // first-child rule misses it and it keeps its 12px top margin.
+    &:first-child {
+      margin-top: var(--spacing-m);
+    }
+  }
+
+  // The callout's text sits in the notice's title slot: body weight, so
+  // only bold runs read bold.
+  &__callout-text {
+    font-weight: var(--font-weight-regular);
+
+    strong {
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  &__code-block {
+    margin: var(--spacing-s) 0;
+    padding: var(--spacing-s) var(--spacing-m);
+    overflow-x: auto;
+    border: 1px solid rgba(var(--center-channel-color-rgb), var(--opacity-16));
+    border-radius: var(--radius-s);
+    // 5% fill (measured); no opacity token at 5.
+    background: rgba(var(--center-channel-color-rgb), 0.05);
+    color: var(--center-channel-color);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-75);
+    line-height: var(--line-height-100);
+    white-space: pre;
+
+    code {
+      font: inherit;
+    }
+  }
+
+  // Inline code: 12.25px (0.875em of the 14px body), measured.
+  &__code {
+    // 1px top and bottom keeps the chip inside the 20px line.
+    padding: 1px var(--spacing-xxxs);
+    border-radius: var(--radius-xs);
+    background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    font-family: var(--font-family-mono);
+    font-size: calc(var(--font-size-100) * 0.875);
+  }
+
+  &__link {
+    color: var(--link-color);
+  }
+
+  &__divider {
+    height: 0;
+    margin: var(--spacing-l) 0;
+    border: none;
+    border-top: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-16));
+  }
+}

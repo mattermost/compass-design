@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type {
   ChannelSidebarItemLeadingVisual,
   ChannelSidebarItemProps,
@@ -24,6 +25,9 @@ export type ChannelsSidebarItemModel = Omit<
     | 'showAvatarStatus'
     | 'customStatusEmoji'
     | 'onClick'
+    | 'actions'
+    | 'actionsReveal'
+    | 'hideMenu'
   >,
   'name' | 'customStatusEmoji' | 'leadingVisual'
 > & {
@@ -41,6 +45,18 @@ export type ChannelsSidebarItemModel = Omit<
    * this text) to the emoji; mobile shows the emoji alone, with no tooltip.
    */
   customStatusText?: string;
+  /**
+   * Desktop only: a custom leading node (e.g. `<Icon glyph={<BookOutlineIcon />} />`)
+   * in place of the built-in glyph or `leadingEmoji`. Mobile ignores it and
+   * keeps `leadingVisual` / `leadingEmoji`.
+   */
+  customLeadingVisual?: ReactNode;
+  /**
+   * Desktop only: content rendered right after the row, inside its group
+   * (core's `registerSidebarChannelChildrenComponent` slot, e.g. a Conflux
+   * page tree under a space's channel row).
+   */
+  children?: ReactNode;
 };
 
 export interface ChannelsSidebarCategoryModel {
@@ -53,6 +69,11 @@ export interface ChannelsSidebarGroupModel {
   key: string;
   category: ChannelsSidebarCategoryModel;
   items: ChannelsSidebarItemModel[];
+  /**
+   * Desktop only: content after the group's last row (e.g. an
+   * `ChannelsSidebarAddButton` such as "Add Spaces").
+   */
+  footer?: ReactNode;
 }
 
 export interface ChannelsSidebarModel {

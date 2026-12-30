@@ -16,6 +16,7 @@ Unpublished prototyping surface (root barrel only — no component subpaths):
 - Playbooks prototypes: `CollapsibleChecklist`, `ChecklistItem`
 - `WithTooltip` (prototype tooltip host)
 - Oxide kit (`src/oxide/`): chrome of the Oxide mobile client; see [Oxide kit](#oxide-kit)
+- Conflux kit (`src/conflux/`): spaces and pages of the Conflux documentation plugin; see [Conflux kit](#conflux-kit)
 
 Published chrome that pairs with these (import from `@mattermost/compass-ui` subpaths): `RightSidebarHeader`, Message leaves, `Modal`, `ChannelSidebarItem`, `TourPoint`, `PopoverMenu` / `MenuItem`, etc.
 
@@ -75,3 +76,15 @@ import BellOutlineIcon from '@mattermost/compass-icons/components/bell-outline';
 - Check against the real apps, not only the source: run the Oxide Android and iOS builds and measure. Check every change on Android and iOS, the three network postures, and a light and a dark theme.
 - Fixtures carry no images; hosts pass them to `registerOxideMedia`. Keep the fixture world consistent: one current user (`OXIDE_ME`), the existing people and channels.
 - Do not add non-Oxide components to `src/oxide/`.
+
+## Conflux kit
+
+`src/conflux/` recreates Conflux, the Mattermost documentation plugin ("Docs"), for prototypes: the page tree under a space's channel row, the page view (page bar with the plugin's toolbar fold, breadcrumbs, title, status, static body, minimap), the page Share modal and the space home. It mirrors the plugin (`mattermost/mattermost-plugin-conflux`), not Compass patterns: when the plugin changes, the kit follows it. Component list and model: [src/conflux/README.md](src/conflux/README.md).
+
+- One folder per component under `src/conflux/components/`: `Name/Name.tsx`, `Name/Name.module.scss`, `Name/index.ts`. Export it from `src/conflux/index.ts` in the right section and list it in the README.
+- Every component and prop gets JSDoc that says what it is in Conflux terms; name the plugin source file when useful.
+- Pure props and `on*` callbacks; no store or platform code. Hosts own the open page and expanded state. Pages are static: the body renders from `ConfluxBlock`s, with no editor. Modals (`ConfluxShareModal`) keep their own form state so `open` + `onClose` is enough, and stage with `useOverlayStage` like `UserSettingsModal`; their menus use `PortalMenu`.
+- Sidebar pieces plug into the shared `ChannelsSidebar` (row `customLeadingVisual`, `actions`, `children`; group `footer`; `ChannelsSidebarAddButton`) rather than forking it.
+- Measure against the live plugin (desktop, default theme) and use Compass tokens; raw values only for measured sizes with no token, with a comment.
+- Keep the fixture space consistent with the live test space (`CONFLUX_SPACE`, `CONFLUX_PAGES`, readable ids).
+- Do not add non-Conflux components to `src/conflux/`.

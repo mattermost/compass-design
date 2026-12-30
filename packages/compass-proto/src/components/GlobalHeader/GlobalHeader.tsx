@@ -82,6 +82,24 @@ export interface GlobalHeaderProps extends Omit<
    * shows the active product). Default: true.
    */
   showProductBranding?: boolean;
+  /**
+   * When false, hides the Back / Forward navigator. The web app has none (only
+   * the desktop app does). Default: true.
+   */
+  showNavigator?: boolean;
+  /**
+   * The site name (the webapp's `SiteName`, e.g. "Mattermost"). When set, the
+   * product switcher becomes the web app's "Open product menu" button: the
+   * products glyph, then the name as a wordmark. Omit for the icon-only button.
+   */
+  siteName?: string;
+  /**
+   * The web app's global header metrics instead of the Figma ones: 44px tall
+   * (not 40), Help 8px after the search field, an 18px search glyph, 8px
+   * between the session controls, and a 40×32 account button 4px from the
+   * edge. `ProductShell` sets it; `ChannelShell` doesn't. Default: false.
+   */
+  tall?: boolean;
   /** When true, shows the Upgrade button in the right controls. */
   showUpgradeButton?: boolean;
   /** URL for the signed-in user avatar. Omit for initials fallback. */
@@ -247,6 +265,9 @@ export default function GlobalHeader({
   product = 'channels',
   showChannelsBranding = true,
   showProductBranding = true,
+  showNavigator = true,
+  siteName,
+  tall = false,
   showUpgradeButton = false,
   userAvatarSrc,
   userAvatarAlt = 'User',
@@ -282,6 +303,7 @@ export default function GlobalHeader({
     isChannels
       ? styles['global-header--channels']
       : styles['global-header--product-only'],
+    tall && styles['global-header--tall'],
     className,
   ]
     .filter(Boolean)
@@ -289,23 +311,67 @@ export default function GlobalHeader({
 
   return (
     <header {...rest} className={rootClass}>
-      <div className={styles['global-header__left']}>
-        <InvertedIconButton
-          ariaLabel="Product switcher"
-          glyph={<ProductsIcon />}
-          onClick={onProductSwitcherClick}
-          toggled={productSwitcherActive}
-          expanded={onProductSwitcherClick ? productSwitcherActive : undefined}
-        />
+      <div
+        className={[
+          styles['global-header__left'],
+          siteName ? styles['global-header__left--site-name'] : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
+        {siteName ? (
+          // The web app's product menu button (`switch_product_menu.tsx`).
+          <button
+            type="button"
+            className={[
+              styles['global-header__switcher'],
+              productSwitcherActive
+                ? styles['global-header__switcher--active']
+                : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
+            aria-label="Open product menu"
+            aria-expanded={
+              onProductSwitcherClick ? productSwitcherActive : undefined
+            }
+            onClick={onProductSwitcherClick}
+          >
+            <Icon size="20" glyph={<ProductsIcon />} />
+            <span className={styles['global-header__site-name']}>
+              {siteName}
+            </span>
+          </button>
+        ) : (
+          <InvertedIconButton
+            ariaLabel="Product switcher"
+            glyph={<ProductsIcon />}
+            onClick={onProductSwitcherClick}
+            toggled={productSwitcherActive}
+            expanded={
+              onProductSwitcherClick ? productSwitcherActive : undefined
+            }
+          />
+        )}
         {showBrand && <ProductBrand product={product} />}
-        <Navigator onBackClick={onBackClick} onForwardClick={onForwardClick} />
+        {showNavigator && (
+          <Navigator
+            onBackClick={onBackClick}
+            onForwardClick={onForwardClick}
+          />
+        )}
       </div>
 
       {isChannels && (
         <div className={styles['global-header__center']}>
           <div className={styles['global-header__search']}>
             <span className={styles['global-header__search-icon']} aria-hidden>
-              <Icon size="12" glyph={<MagnifyIcon />} />
+              {/* The web app's 18px magnifier when `tall`; Icon has no 18 size. */}
+              {tall ? (
+                <MagnifyIcon size={18} />
+              ) : (
+                <Icon size="12" glyph={<MagnifyIcon />} />
+              )}
             </span>
             <input
               type="search"

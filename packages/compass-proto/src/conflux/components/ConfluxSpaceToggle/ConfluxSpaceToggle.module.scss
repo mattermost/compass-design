@@ -1,0 +1,22 @@
+.conflux-space-toggle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-xxl);
+  height: var(--spacing-xxl);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: rgba(var(--sidebar-text-rgb), var(--opacity-64));
+  cursor: pointer;
+
+  @include focus-ring(var(--sidebar-text-active-border), -2px);
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+    color: var(--sidebar-text);
+  }
+}

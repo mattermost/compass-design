@@ -3,12 +3,14 @@ export {
   ChannelsSidebarHeader,
   ChannelsSidebarNavigator,
   ChannelsSidebarCategory,
+  ChannelsSidebarAddButton,
 } from './ChannelsSidebar';
 export type {
   ChannelsSidebarProps,
   ChannelsSidebarHeaderProps,
   ChannelsSidebarNavigatorProps,
   ChannelsSidebarCategoryProps,
+  ChannelsSidebarAddButtonProps,
   ChannelsSidebarModel,
 } from './ChannelsSidebar';
 export * from './channelsSidebarModel';

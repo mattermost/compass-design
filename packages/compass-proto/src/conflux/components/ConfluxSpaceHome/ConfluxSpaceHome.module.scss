@@ -1,0 +1,107 @@
+.conflux-space-home {
+  --conflux-column: calc(700px + 2 * var(--spacing-xxl));
+
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  background: var(--center-channel-bg);
+  color: var(--center-channel-color);
+
+  &__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--conflux-column);
+    margin: 0 auto;
+    gap: var(--spacing-xxl);
+    // 80px of room under the list (measured); no token.
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- measured 80px, no spacing token
+    padding: var(--spacing-xxxl) var(--spacing-xxl) 80px;
+  }
+
+  &__prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-s);
+  }
+
+  &__prompt-text {
+    margin: 0;
+    color: var(--center-channel-color-muted);
+    font-size: var(--font-size-200);
+    line-height: var(--line-height-200);
+  }
+
+  &__recent-section {
+    margin: var(--spacing-xl) 0;
+  }
+
+  &__section-title {
+    margin: 0 0 var(--spacing-xs);
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-200);
+  }
+
+  &__recent {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__recent-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-s);
+    padding: var(--spacing-xs) var(--spacing-s);
+    border-radius: var(--radius-s);
+    color: var(--button-bg);
+    text-decoration: none;
+
+    @include focus-ring;
+
+    &:hover {
+      // 6% hover fill (measured); no opacity token at 6.
+      background: rgba(var(--center-channel-color-rgb), 0.06);
+      text-decoration: none;
+    }
+  }
+
+  &__recent-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-xl);
+    height: var(--spacing-xl);
+    color: var(--button-bg);
+    font-size: var(--font-size-100);
+    line-height: 1;
+  }
+
+  &__recent-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+    @include truncate;
+  }
+
+  &__recent-date {
+    flex-shrink: 0;
+    color: var(--center-channel-color-muted);
+    font-size: var(--font-size-75);
+    line-height: var(--line-height-100);
+  }
+}
