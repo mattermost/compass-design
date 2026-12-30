@@ -131,6 +131,8 @@ export interface MessageInputProps extends Omit<
    * `agentMode`.
    */
   agentMode?: boolean;
+  /** Starts with the formatting bar open (the Boards card's reply box). Default closed. */
+  defaultFormattingOpen?: boolean;
   /**
    * Agent chat only. While set, the 32 × 32 Stop button replaces Send, and Enter
    * no longer sends (Shift+Enter still adds a new line). The host owns what
@@ -371,6 +373,7 @@ export default function MessageInput({
   inputRef,
   width = 'wide',
   agentMode = false,
+  defaultFormattingOpen = false,
   onStop,
   onMenuAction,
   onSchedule,
@@ -391,7 +394,7 @@ export default function MessageInput({
     if (isControlled) onChange?.(next);
     else setInternalText(next);
   };
-  const [formattingOpen, setFormattingOpen] = useState(false);
+  const [formattingOpen, setFormattingOpen] = useState(defaultFormattingOpen);
   const [openMenu, setOpenMenu] = useState<OpenMenu>(null);
   const menuOpen = openMenu === 'plus';
   const setMenuOpen = (open: boolean) => setOpenMenu(open ? 'plus' : null);

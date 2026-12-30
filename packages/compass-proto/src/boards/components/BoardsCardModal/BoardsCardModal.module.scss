@@ -56,6 +56,7 @@
     cursor: pointer;
     font-family: inherit;
     font-size: var(--font-size-75);
+    line-height: var(--line-height-100);
     text-overflow: ellipsis;
     white-space: nowrap;
 
@@ -85,8 +86,8 @@
     display: grid;
     overflow: hidden;
     flex: 1 1 auto;
-    // The plugin's 360px attributes panel.
-    grid-template-columns: minmax(0, 1fr) 360px;
+    // The live plugin's attributes panel: 386px wide plus its 24px right margin.
+    grid-template-columns: minmax(0, 1fr) 410px;
     grid-template-rows: minmax(0, 1fr);
     min-height: 0;
   }
@@ -238,12 +239,38 @@
   }
 
   &__reactions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-xxxs);
     margin-top: var(--spacing-l);
+  }
+
+  // Shown at rest, a 28px rounded square (the plugin's add-reaction button).
+  &__add-reaction#{&}__add-reaction {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-s);
+  }
+
+  &__composer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xxxs);
+  }
+
+  &__help {
+    align-self: flex-end;
   }
 
   &__tabs {
     margin-bottom: var(--spacing-m);
     margin-left: calc(-1 * var(--spacing-xs));
+
+    // An inactive tab at 72% (live is 64%; 72% keeps to the Compass text floor).
+    [role='tab']:not([aria-selected='true']) [class*='tab-label'] {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    }
   }
 
   &__tabpanel {
@@ -341,9 +368,11 @@
     }
   }
 
-  // Long names wrap in this narrow column.
+  // The plugin's 12px / 600 names; long ones wrap in this narrow column.
   &__attribute-name {
+    font-size: var(--font-size-75);
     font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-100);
     overflow-wrap: anywhere;
   }
 
@@ -359,10 +388,10 @@
     width: 100%;
   }
 
-  // Fills the value column, so the whole row is the target.
+  // Hugs its value, as the plugin's inline-flex trigger does; text and number values fill the row.
   &__value-trigger {
-    display: flex;
-    flex: 1 1 auto;
+    display: inline-flex;
+    flex: 0 1 auto;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-xxxs);
@@ -392,6 +421,10 @@
     &:disabled {
       cursor: default;
     }
+  }
+
+  &__value--fill &__value-trigger {
+    flex: 1 1 auto;
   }
 
   &__value--date &__value-trigger {

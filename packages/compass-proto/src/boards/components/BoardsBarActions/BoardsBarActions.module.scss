@@ -1,0 +1,9 @@
+// BoardViewBarActions in the plugin. The component renders a fragment, so this
+// block only names its buttons.
+@use '../../styles/dim-button' as *;
+
+.boards-bar-actions {
+  &__manage#{&}__manage {
+    @include boards-dim-button;
+  }
+}

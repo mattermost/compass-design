@@ -35,7 +35,13 @@ export function BoardsDateNav({ unit, onStep, onToday }: BoardsDateNavProps) {
           onClick={() => onStep?.(-1)}
         />
       </WithTooltip>
-      <Button emphasis="dim" size="small" compact onClick={onToday}>
+      <Button
+        emphasis="dim"
+        size="small"
+        compact
+        className={styles['boards-date-nav__today']}
+        onClick={onToday}
+      >
         Today
       </Button>
       <WithTooltip label={`Next ${unit}`}>

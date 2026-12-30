@@ -1,4 +1,5 @@
 // .boards-quick-add__button in the plugin's styles/boards.scss.
+@use '../../styles/type' as *;
 .boards-quick-add {
   display: flex;
   align-items: center;
@@ -13,6 +14,7 @@
   // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 13px; no font-size token is 13px.
   font-size: 13px;
   font-weight: var(--font-weight-semibold);
+  line-height: $boards-line-height;
 
   &:hover,
   &:focus-visible {

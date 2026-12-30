@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import CloseIcon from '@mattermost/compass-icons/components/close';
 import DockLeftIcon from '@mattermost/compass-icons/components/dock-left';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
+import EmoticonPlusOutlineIcon from '@mattermost/compass-icons/components/emoticon-plus-outline';
 import PaperclipIcon from '@mattermost/compass-icons/components/paperclip';
 import PlusIcon from '@mattermost/compass-icons/components/plus';
 import ProductBoardsIcon from '@mattermost/compass-icons/components/product-boards';
@@ -64,8 +65,12 @@ export interface BoardsCardModalProps {
   onClose: () => void;
   /** The board link in the topbar was pressed (the plugin closes the card over the board). */
   onOpenBoard?: () => void;
-  /** "Open in sidebar"; omit to leave the button out. */
+  /** "Open in sidebar" was pressed. */
   onOpenInSidebar?: () => void;
+  /** Shows "Open in sidebar" (the plugin hides it where the server has no plugin sidebar). Default true. */
+  canOpenInSidebar?: boolean;
+  /** The add-reaction button under the description was pressed. */
+  onAddReaction?: () => void;
   /** "Card actions" (Copy link, Open thread, Duplicate, Delete in the plugin). */
   onCardMenu?: () => void;
   /** "Manage" over the attributes. */
@@ -132,6 +137,8 @@ function ValueTrigger({
       className={cx(
         styles['boards-card-modal__value'],
         field.type === 'date' && styles['boards-card-modal__value--date'],
+        (field.type === 'number' || field.type === 'text') &&
+          styles['boards-card-modal__value--fill'],
       )}
     >
       <button
@@ -191,6 +198,8 @@ export function BoardsCardModal({
   onClose,
   onOpenBoard,
   onOpenInSidebar,
+  canOpenInSidebar = true,
+  onAddReaction,
   onCardMenu,
   onManageAttributes,
   onEditValue,
@@ -292,7 +301,7 @@ export function BoardsCardModal({
                 onClick={onCardMenu}
               />
             </WithTooltip>
-            {onOpenInSidebar && (
+            {canOpenInSidebar && (
               <WithTooltip label="Open in sidebar">
                 <IconButton
                   size="small"
@@ -379,7 +388,17 @@ export function BoardsCardModal({
                 </button>
               )}
               <div className={styles['boards-card-modal__reactions']}>
-                <ReactionsRow showAddReaction={!readOnly} />
+                <ReactionsRow />
+                {!readOnly && (
+                  <WithTooltip label="Add reaction">
+                    <IconButton
+                      size="x-small"
+                      className={styles['boards-card-modal__add-reaction']}
+                      icon={<Icon glyph={<EmoticonPlusOutlineIcon />} />}
+                      onClick={onAddReaction}
+                    />
+                  </WithTooltip>
+                )}
               </div>
             </section>
             <section
@@ -432,16 +451,23 @@ export function BoardsCardModal({
                     );
                   })}
                   {!readOnly && (
-                    <MessageInput
-                      width="narrow"
-                      placeholder="Reply to this thread..."
-                      value={reply}
-                      onChange={setReply}
-                      onSend={(text) => {
-                        onComment?.(text);
-                        setReply('');
-                      }}
-                    />
+                    <div className={styles['boards-card-modal__composer']}>
+                      <MessageInput
+                        placeholder="Reply to this thread..."
+                        defaultFormattingOpen
+                        value={reply}
+                        onChange={setReply}
+                        onSend={(text) => {
+                          onComment?.(text);
+                          setReply('');
+                        }}
+                      />
+                      <span className={styles['boards-card-modal__help']}>
+                        <Button emphasis="link" size="x-small">
+                          Help
+                        </Button>
+                      </span>
+                    </div>
                   )}
                 </div>
               </div>

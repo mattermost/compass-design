@@ -171,11 +171,14 @@ export function ChannelsSidebarHeader({
 
 export interface ChannelsSidebarNavigatorProps {
   showFilter?: boolean;
+  /** Text in the find row. Default "Find channels"; Boards shows "Find board". */
+  filterPlaceholder?: ReactNode;
 }
 
 /** Find channels row + optional unread filter control; same markup as `ChannelsSidebar`. */
 export function ChannelsSidebarNavigator({
   showFilter = false,
+  filterPlaceholder = 'Find channels',
 }: ChannelsSidebarNavigatorProps) {
   return (
     <div className={styles['channels-sidebar__navigator']}>
@@ -195,7 +198,7 @@ export function ChannelsSidebarNavigator({
           <MagnifyIcon size={16} />
         </span>
         <span className={styles['channels-sidebar__find-channels-label']}>
-          Find channels
+          {filterPlaceholder}
         </span>
       </div>
     </div>
@@ -274,6 +277,8 @@ export interface ChannelsSidebarProps {
   teamName?: string;
   showUnreadsCategory?: boolean;
   showFilter?: boolean;
+  /** Text in the find row. Default "Find channels"; Boards shows "Find board". */
+  filterPlaceholder?: ReactNode;
   showDialPad?: boolean;
   moreUnreadsAbove?: boolean;
   moreUnreadsBelow?: boolean;
@@ -305,6 +310,7 @@ export interface ChannelsSidebarProps {
 export default function ChannelsSidebar({
   teamName = 'Contributors',
   showFilter = false,
+  filterPlaceholder,
   moreUnreadsAbove = false,
   moreUnreadsBelow = false,
   channelNameOverrides,
@@ -328,7 +334,10 @@ export default function ChannelsSidebar({
   return (
     <div className={styles['channels-sidebar']}>
       <ChannelsSidebarHeader teamName={teamName} />
-      <ChannelsSidebarNavigator showFilter={showFilter} />
+      <ChannelsSidebarNavigator
+        showFilter={showFilter}
+        filterPlaceholder={filterPlaceholder}
+      />
 
       <div className={styles['channels-sidebar__top-group']}>
         {model.topGroupItems.map((row, i) => (

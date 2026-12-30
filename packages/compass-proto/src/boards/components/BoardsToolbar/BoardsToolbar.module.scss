@@ -1,4 +1,6 @@
 // The view toolbar (.boards-toolbar in the plugin's styles/boards.scss).
+@use '../../styles/dim-button' as *;
+
 .boards-toolbar {
   display: flex;
   flex: 0 0 auto;
@@ -13,6 +15,10 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--spacing-xxxs);
+  }
+
+  &__button#{&}__button {
+    @include boards-dim-button;
   }
 
   // Compass dim buttons; one whose menu is open, or whose setting is in use, keeps the pressed look.

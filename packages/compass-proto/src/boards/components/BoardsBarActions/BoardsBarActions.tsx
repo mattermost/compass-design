@@ -5,6 +5,7 @@ import { Button } from '@mattermost/compass-ui/components/button';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
 import WithTooltip from '../../../components/WithTooltip/WithTooltip';
+import styles from './BoardsBarActions.module.scss';
 
 export interface BoardsBarActionsProps {
   /** "Manage attributes" was pressed. Omit (with `readOnly`) to leave it out. */
@@ -36,6 +37,7 @@ export function BoardsBarActions({
           size="small"
           compact
           leadingIcon={<Icon glyph={<TuneIcon />} />}
+          className={styles['boards-bar-actions__manage']}
           onClick={onManageAttributes}
         >
           Manage attributes

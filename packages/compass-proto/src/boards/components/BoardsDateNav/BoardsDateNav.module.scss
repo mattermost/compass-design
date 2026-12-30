@@ -1,5 +1,11 @@
+@use '../../styles/dim-button' as *;
+
 // .boards-calendar__nav / __scale and their timeline twins in the plugin's styles/boards.scss.
 .boards-date-nav {
+  &__today#{&}__today {
+    @include boards-dim-button;
+  }
+
   display: flex;
   align-items: center;
   gap: var(--spacing-xxxs);
