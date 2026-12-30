@@ -92,7 +92,9 @@ export default function SearchHeader({
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
             onKeyDown={(event) => {
-              if (event.key === 'Enter') onSubmit?.(value);
+              if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+                onSubmit?.(value);
+              }
             }}
           />
           {value ? (
