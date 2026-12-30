@@ -1,17 +1,19 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
-import type { ConfluxPage } from '../../types';
+import type { ConfluxPage, ConfluxSpace } from '../../types';
 import { cx } from '../../utils/cx';
 import {
   confluxAncestorIds,
   confluxHeadingSlug,
   confluxPageById,
+  confluxSpacePages,
   confluxTextCounts,
   formatConfluxTextCounts,
 } from '../../utils/pageTree';
 import { ConfluxBreadcrumbs } from '../ConfluxBreadcrumbs';
 import { ConfluxDocument } from '../ConfluxDocument';
 import { ConfluxPageBar, type ConfluxPageBarProps } from '../ConfluxPageBar';
+import { ConfluxSpaceHero } from '../ConfluxSpaceHero';
 import styles from './ConfluxPageView.module.scss';
 
 const HEADING_ID_PREFIX = 'conflux-heading-';
@@ -27,11 +29,24 @@ export interface ConfluxPageViewProps extends Pick<
   | 'onShare'
   | 'onMoreActions'
   | 'onWideWidth'
+  | 'canEdit'
+  | 'canSetStatus'
 > {
   /** The open page. */
   page: ConfluxPage;
-  /** Every page of the space, for the breadcrumb trail. */
+  /**
+   * Every page of the space, for the breadcrumb trail and the hero's Pages
+   * count. The space's home page is left out of both (`confluxSpacePages`).
+   */
   pages: readonly ConfluxPage[];
+  /** The page's space: its home page id, and the hero when `home`. */
+  space?: ConfluxSpace;
+  /**
+   * The page is the space's home page (the plugin's `isHome`): the
+   * `ConfluxSpaceHero` replaces the breadcrumbs, icon and title, and there is
+   * no word count. Needs `space`. Default: false.
+   */
+  home?: boolean;
   /** The breadcrumb home button was pressed: open the space home. */
   onHome?: () => void;
   /** A breadcrumb was pressed: open that page. */
@@ -42,18 +57,27 @@ export interface ConfluxPageViewProps extends Pick<
 /**
  * An open Conflux page under the channel header (the plugin's
  * `page_view.tsx`): the page bar, then the scrolling page: breadcrumbs, the
- * icon and title, the static body, and the word count. Section headings
+ * icon and title, the static body, and the word count. With `home` it is the
+ * space's home page, which opening the space shows: the space hero instead of
+ * the breadcrumbs and title, and no word count. Section headings
  * (h2) get an outline minimap at the right edge that widens into an "On this
  * page" card on hover or focus; it hides when the view is narrow.
  */
 export default function ConfluxPageView({
   page,
   pages,
+  space,
+  home = false,
   onHome,
   onOpen,
   className,
   ...barActions
 }: ConfluxPageViewProps) {
+  const spacePages = useMemo(
+    () => confluxSpacePages(pages, space?.homePageId),
+    [pages, space?.homePageId],
+  );
+  const isHome = home && space != null;
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const sections = useMemo(
     () =>
@@ -73,11 +97,11 @@ export default function ConfluxPageView({
 
   const ancestors = useMemo(
     () =>
-      confluxAncestorIds(pages, page.id).flatMap((id) => {
-        const ancestor = confluxPageById(pages, id);
+      confluxAncestorIds(spacePages, page.id).flatMap((id) => {
+        const ancestor = confluxPageById(spacePages, id);
         return ancestor ? [{ id, title: ancestor.title }] : [];
       }),
-    [pages, page.id],
+    [spacePages, page.id],
   );
   const counts = useMemo(() => confluxTextCounts(page.blocks), [page.blocks]);
 
@@ -116,31 +140,43 @@ export default function ConfluxPageView({
           className={styles['conflux-page-view__scroll']}
         >
           <article className={styles['conflux-page-view__page']}>
-            <div className={styles['conflux-page-view__breadcrumbs']}>
-              <ConfluxBreadcrumbs
-                ancestors={ancestors}
-                current={page.title}
-                onHome={onHome}
-                onOpen={onOpen}
-              />
-            </div>
-            <div className={styles['conflux-page-view__heading']}>
-              {page.icon && (
-                <span className={styles['conflux-page-view__icon']} aria-hidden>
-                  {page.icon}
-                </span>
-              )}
-              <h1 className={styles['conflux-page-view__title']}>
-                {page.title}
-              </h1>
-            </div>
+            {/* The plugin's `titleBlock`: the space's hero on its home page. */}
+            {isHome ? (
+              <ConfluxSpaceHero space={space} pageCount={spacePages.length} />
+            ) : (
+              <>
+                <div className={styles['conflux-page-view__breadcrumbs']}>
+                  <ConfluxBreadcrumbs
+                    ancestors={ancestors}
+                    current={page.title}
+                    onHome={onHome}
+                    onOpen={onOpen}
+                  />
+                </div>
+                <div className={styles['conflux-page-view__heading']}>
+                  {page.icon && (
+                    <span
+                      className={styles['conflux-page-view__icon']}
+                      aria-hidden
+                    >
+                      {page.icon}
+                    </span>
+                  )}
+                  <h1 className={styles['conflux-page-view__title']}>
+                    {page.title}
+                  </h1>
+                </div>
+              </>
+            )}
             <ConfluxDocument
               blocks={page.blocks}
               headingIdPrefix={HEADING_ID_PREFIX}
             />
-            <p className={styles['conflux-page-view__count']}>
-              {formatConfluxTextCounts(counts)}
-            </p>
+            {!isHome && (
+              <p className={styles['conflux-page-view__count']}>
+                {formatConfluxTextCounts(counts)}
+              </p>
+            )}
           </article>
         </Scrollbar>
         {sections.length > 0 && (

@@ -72,7 +72,7 @@ export interface ConfluxPage {
   parentId?: string;
   /** Page title. */
   title: string;
-  /** Page icon: a native emoji. Omit for none. */
+  /** Page icon: a native emoji. Omit for none (the tree then shows `file-text-outline`). */
   icon?: string;
   /** Review status. Omit or `''` for none. */
   status?: ConfluxPageStatus;
@@ -96,6 +96,12 @@ export interface ConfluxSpace {
   memberCount: number;
   /** Private channel: the sidebar row uses `book-lock-outline`. */
   private?: boolean;
+  /**
+   * The space's home page (the plugin's `home_page_id`). Opening the space
+   * shows it as `ConfluxPageView` with `home`, and it leaves the tree and the
+   * counts (`confluxSpacePages`). Omit for the space home.
+   */
+  homePageId?: string;
 }
 
 /**

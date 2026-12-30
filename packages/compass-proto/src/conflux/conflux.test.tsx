@@ -4,6 +4,7 @@ import { click, render } from '@/test-utils/render';
 import ChannelsSidebar from '../components/ChannelsSidebar/ChannelsSidebar';
 import { ConfluxPageBar } from './components/ConfluxPageBar';
 import { ConfluxPageTree } from './components/ConfluxPageTree';
+import { ConfluxPageView } from './components/ConfluxPageView';
 import { ConfluxShareModal } from './components/ConfluxShareModal';
 import { ConfluxSpaceHome } from './components/ConfluxSpaceHome';
 import { ConfluxStatusTag } from './components/ConfluxStatusTag';
@@ -18,12 +19,13 @@ import {
   confluxChildPages,
   confluxHasChildren,
   confluxHeadingSlug,
+  confluxSpacePages,
   confluxTextCounts,
   formatConfluxTextCounts,
 } from './utils/pageTree';
 import { CONFLUX_FOLD_ORDER, confluxFoldToolbar } from './utils/toolbarFold';
 
-const ids = (pages: { id: string }[]) => pages.map((page) => page.id);
+const ids = (pages: readonly { id: string }[]) => pages.map((page) => page.id);
 
 describe('page tree helpers', () => {
   it('lists the top-level pages and a page’s children in order', () => {
@@ -434,5 +436,160 @@ describe('ConfluxShareModal', () => {
       'Only people with specific access can view or edit',
     );
     expect(buttonNamed('General access role')).toBeUndefined();
+  });
+});
+
+describe('confluxSpacePages', () => {
+  it('returns the pages as they are when the space has no home page', () => {
+    expect(confluxSpacePages(CONFLUX_PAGES, undefined)).toBe(CONFLUX_PAGES);
+    expect(confluxSpacePages(CONFLUX_PAGES, 'missing')).toBe(CONFLUX_PAGES);
+  });
+
+  it('leaves the home page out and moves its children to the top level', () => {
+    const pages = confluxSpacePages(CONFLUX_PAGES, 'engineering');
+    expect(pages).toHaveLength(CONFLUX_PAGES.length - 1);
+    expect(ids(pages)).not.toContain('engineering');
+    expect(ids(confluxChildPages(pages))).toEqual([
+      'welcome',
+      'onboarding',
+      'release',
+      'on-call',
+      'code-review',
+      'design',
+      'meetings',
+    ]);
+    expect(confluxAncestorIds(pages, 'release')).toEqual([]);
+    // The fixture itself is untouched.
+    expect(CONFLUX_PAGES.find((p) => p.id === 'release')!.parentId).toBe(
+      'engineering',
+    );
+  });
+});
+
+const pageById = (id: string) => CONFLUX_PAGES.find((p) => p.id === id)!;
+
+describe('ConfluxPageView', () => {
+  it('shows breadcrumbs, title and word count on an ordinary page', () => {
+    const { container } = render(
+      <ConfluxPageView page={pageById('release')} pages={CONFLUX_PAGES} />,
+    );
+    expect(
+      container.querySelector('nav[aria-label="Breadcrumb"]'),
+    ).not.toBeNull();
+    expect(container.querySelector('h1')!.textContent).toBe('Release process');
+    expect(container.textContent).toContain('62 words');
+  });
+
+  it('on the home page, shows the space hero instead, without a word count', () => {
+    const space = { ...CONFLUX_SPACE, homePageId: 'welcome' };
+    const { container } = render(
+      <ConfluxPageView
+        page={pageById('welcome')}
+        pages={CONFLUX_PAGES}
+        space={space}
+        home
+      />,
+    );
+    expect(container.querySelector('nav[aria-label="Breadcrumb"]')).toBeNull();
+    expect(container.querySelector('h1')!.textContent).toBe(CONFLUX_SPACE.name);
+    expect(container.textContent).not.toMatch(/\d+ words/);
+    // The hero counts the pages without the home page.
+    const pagesMetric = Array.from(container.querySelectorAll('dt')).find(
+      (dt) => dt.textContent === 'Pages',
+    )!;
+    expect(pagesMetric.nextElementSibling!.textContent).toBe(
+      String(CONFLUX_PAGES.length - 1),
+    );
+    // The page bar and the minimap stay.
+    expect(
+      container.querySelector('button[aria-label="Share"]'),
+    ).not.toBeNull();
+    expect(
+      container.querySelector('nav[aria-label="On this page"]'),
+    ).not.toBeNull();
+  });
+
+  it('leaves the home page out of the breadcrumbs', () => {
+    const { container } = render(
+      <ConfluxPageView
+        page={pageById('release')}
+        pages={CONFLUX_PAGES}
+        space={{ ...CONFLUX_SPACE, homePageId: 'engineering' }}
+      />,
+    );
+    const crumbs = container.querySelector('nav[aria-label="Breadcrumb"]')!;
+    expect(crumbs.textContent).not.toContain('Engineering');
+    expect(crumbs.textContent).toContain('Release process');
+  });
+});
+
+describe('ConfluxPageBar permissions and status', () => {
+  it('renders no formatting toolbar when the page can’t be edited, keeping the slot', () => {
+    const { container } = render(<ConfluxPageBar canEdit={false} />);
+    expect(container.querySelector('[role="toolbar"]')).toBeNull();
+    expect(
+      container.querySelector('[class*="conflux-page-bar__tools"]'),
+    ).not.toBeNull();
+  });
+
+  it('offers Set status for a page with no status, unless setting it isn’t allowed', () => {
+    const onStatusClick = vi.fn();
+    const { container, rerender } = render(
+      <ConfluxPageBar status="" onStatusClick={onStatusClick} />,
+    );
+    const setStatus = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.textContent?.trim() === 'Set status',
+    )!;
+    expect(setStatus.getAttribute('aria-haspopup')).toBe('dialog');
+    expect(setStatus.getAttribute('aria-expanded')).toBe('false');
+    click(setStatus);
+    expect(onStatusClick).toHaveBeenCalledTimes(1);
+
+    rerender(<ConfluxPageBar status="" canSetStatus={false} />);
+    expect(container.textContent).not.toContain('Set status');
+    rerender(<ConfluxPageBar status="draft" />);
+    expect(container.textContent).not.toContain('Set status');
+    expect(container.textContent).toContain('Draft');
+  });
+});
+
+describe('ConfluxPageTree page icons', () => {
+  it('shows file-text-outline in the emoji slot for a page without an emoji', () => {
+    const { container } = render(
+      <ConfluxPageTree
+        label="Space"
+        pages={[
+          { ...pageById('welcome'), icon: undefined, title: 'Untitled' },
+          pageById('onboarding'),
+        ]}
+        expandedIds={[]}
+        onToggle={() => {}}
+        onOpen={() => {}}
+      />,
+    );
+    const slots = container.querySelectorAll(
+      '[class*="conflux-page-tree__emoji"]',
+    );
+    expect(slots).toHaveLength(2);
+    expect(slots[0].querySelector('svg')).not.toBeNull();
+    expect(slots[1].textContent).toBe('👋');
+  });
+});
+
+describe('ConfluxSpaceHome with a home page id', () => {
+  it('leaves the home page out of Recently updated and the Pages count', () => {
+    const { container } = render(
+      <ConfluxSpaceHome
+        space={{ ...CONFLUX_SPACE, homePageId: 'release' }}
+        pages={CONFLUX_RECENT_PAGES}
+      />,
+    );
+    expect(container.textContent).not.toContain('Release process');
+    const pagesMetric = Array.from(container.querySelectorAll('dt')).find(
+      (dt) => dt.textContent === 'Pages',
+    )!;
+    expect(pagesMetric.nextElementSibling!.textContent).toBe(
+      String(CONFLUX_RECENT_PAGES.length - 1),
+    );
   });
 });

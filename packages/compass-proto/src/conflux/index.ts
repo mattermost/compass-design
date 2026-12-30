@@ -23,6 +23,7 @@ export * from './components/ConfluxShareModal';
 
 // Space home
 export * from './components/ConfluxSpaceHome';
+export * from './components/ConfluxSpaceHero';
 export * from './components/ConfluxSpaceTopBar';
 
 // Demo data

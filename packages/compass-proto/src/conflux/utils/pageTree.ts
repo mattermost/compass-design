@@ -128,3 +128,24 @@ export function confluxHeadingSlug(text: string): string {
     .replace(/[^\p{L}\p{N}]+/gu, '-')
     .replace(/^-+|-+$/g, '');
 }
+
+/**
+ * The space's pages as people see them (the plugin's `spacePages` in
+ * `utils/space_tree.ts`). The home page holds the space's front page, so it
+ * isn't one of the pages: it's left out, and the pages under it move to the
+ * top level. Use it for the sidebar tree, the hero's Pages count, "Recently
+ * updated" and breadcrumbs. Returns `pages` itself when there is no home page.
+ */
+export function confluxSpacePages<T extends ConfluxPage>(
+  pages: readonly T[],
+  homePageId: string | undefined,
+): readonly T[] {
+  if (!homePageId || !pages.some((page) => page.id === homePageId)) {
+    return pages;
+  }
+  return pages
+    .filter((page) => page.id !== homePageId)
+    .map((page) =>
+      page.parentId === homePageId ? { ...page, parentId: undefined } : page,
+    );
+}

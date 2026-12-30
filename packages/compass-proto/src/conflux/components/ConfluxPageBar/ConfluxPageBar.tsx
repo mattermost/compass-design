@@ -3,6 +3,7 @@ import ArrowExpandIcon from '@mattermost/compass-icons/components/arrow-expand';
 import CheckboxMarkedCircleOutlineIcon from '@mattermost/compass-icons/components/checkbox-marked-circle-outline';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
+import FlagOutlineIcon from '@mattermost/compass-icons/components/flag-outline';
 import EmoticonHappyOutlineIcon from '@mattermost/compass-icons/components/emoticon-happy-outline';
 import FormatBoldIcon from '@mattermost/compass-icons/components/format-bold';
 import FormatItalicIcon from '@mattermost/compass-icons/components/format-italic';
@@ -13,6 +14,7 @@ import LinkVariantIcon from '@mattermost/compass-icons/components/link-variant';
 import MagnifyIcon from '@mattermost/compass-icons/components/magnify';
 import MessageTextOutlineIcon from '@mattermost/compass-icons/components/message-text-outline';
 import PlusIcon from '@mattermost/compass-icons/components/plus';
+import { Button } from '@mattermost/compass-ui/components/button';
 import { Icon } from '@mattermost/compass-ui/components/icon';
 import { IconButton } from '@mattermost/compass-ui/components/icon-button';
 import WithTooltip from '../../../components/WithTooltip/WithTooltip';
@@ -131,12 +133,24 @@ function useSlotWidth(slot: HTMLElement | null): number {
 export interface ConfluxPageBarProps {
   /** When the page was last saved, e.g. "Updated just now". */
   updatedLabel?: string;
-  /** The page's review status; `''` hides the status chip. */
+  /** The page's review status; `''` shows "Set status" (see `canSetStatus`). */
   status?: ConfluxPageStatus;
-  /** The status chip was pressed (opens the status menu). */
+  /** The status chip or "Set status" was pressed (opens the status menu). */
   onStatusClick?: () => void;
-  /** Keeps the status chip pressed while its menu is open. */
+  /** Marks the status trigger expanded while its menu is open. */
   statusMenuOpen?: boolean;
+  /**
+   * Whether the user may set the status (the plugin's `canEdit || canApprove`
+   * in `page_status.tsx`). A page without a status then shows the "Set
+   * status" button; without it, nothing. Default: true.
+   */
+  canSetStatus?: boolean;
+  /**
+   * Whether the user may edit the page (the plugin's `editable`). When false
+   * the editor is read-only and renders no formatting toolbar; the toolbar's
+   * slot stays and still fills the bar. Default: true.
+   */
+  canEdit?: boolean;
   /** Quick find (`magnify`): search the space's pages. */
   onQuickFind?: () => void;
   /** New page (`plus`): add a child page. */
@@ -167,6 +181,8 @@ export default function ConfluxPageBar({
   status = '',
   onStatusClick,
   statusMenuOpen,
+  canSetStatus = true,
+  canEdit = true,
   onQuickFind,
   onNewPage,
   onComments,
@@ -183,60 +199,68 @@ export default function ConfluxPageBar({
     <div className={cx(styles['conflux-page-bar'], className)}>
       {/* The plugin's `.conflux-pagebar__tools`: the slot the fold measures. */}
       <div ref={setSlot} className={styles['conflux-page-bar__tools']}>
-        <div
-          className={styles['conflux-page-bar__toolbar']}
-          role="toolbar"
-          aria-label="Formatting"
-        >
-          <ToolbarButton
-            label="Text style"
-            glyph={<LetterGlyph letter="T" />}
-          />
-          <ToolbarSeparator />
-          <ToolbarButton label="Bold" glyph={<FormatBoldIcon />} />
-          {shown('underline') && (
-            <ToolbarButton label="Underline" glyph={<FormatUnderlineGlyph />} />
-          )}
-          {shown('italic') && (
-            <ToolbarButton label="Italic" glyph={<FormatItalicIcon />} />
-          )}
-          <ToolbarButton label="More formatting" glyph={<ChevronDownIcon />} />
-          <ToolbarSeparator />
-          {shown('bullet') && (
+        {canEdit && (
+          <div
+            className={styles['conflux-page-bar__toolbar']}
+            role="toolbar"
+            aria-label="Formatting"
+          >
             <ToolbarButton
-              label="Bullet list"
-              glyph={<FormatListBulletedIcon />}
+              label="Text style"
+              glyph={<LetterGlyph letter="T" />}
             />
-          )}
-          {shown('numbered') && (
+            <ToolbarSeparator />
+            <ToolbarButton label="Bold" glyph={<FormatBoldIcon />} />
+            {shown('underline') && (
+              <ToolbarButton
+                label="Underline"
+                glyph={<FormatUnderlineGlyph />}
+              />
+            )}
+            {shown('italic') && (
+              <ToolbarButton label="Italic" glyph={<FormatItalicIcon />} />
+            )}
             <ToolbarButton
-              label="Numbered list"
-              glyph={<FormatListNumberedIcon />}
+              label="More formatting"
+              glyph={<ChevronDownIcon />}
             />
-          )}
-          {shown('align') && (
-            <ToolbarButton
-              label="Text alignment"
-              glyph={<FormatAlignGlyph />}
-            />
-          )}
-          <ToolbarButton label="Color" glyph={<LetterGlyph letter="A" />} />
-          <ToolbarSeparator />
-          {shown('checklist') && (
-            <ToolbarButton
-              label="Checklist"
-              glyph={<CheckboxMarkedCircleOutlineIcon />}
-            />
-          )}
-          <ToolbarButton label="Emoji" glyph={<EmoticonHappyOutlineIcon />} />
-          <ToolbarButton label="Insert" glyph={<PlusIcon />} />
-          {shown('link') && (
-            <>
-              <ToolbarSeparator />
-              <ToolbarButton label="Link" glyph={<LinkVariantIcon />} />
-            </>
-          )}
-        </div>
+            <ToolbarSeparator />
+            {shown('bullet') && (
+              <ToolbarButton
+                label="Bullet list"
+                glyph={<FormatListBulletedIcon />}
+              />
+            )}
+            {shown('numbered') && (
+              <ToolbarButton
+                label="Numbered list"
+                glyph={<FormatListNumberedIcon />}
+              />
+            )}
+            {shown('align') && (
+              <ToolbarButton
+                label="Text alignment"
+                glyph={<FormatAlignGlyph />}
+              />
+            )}
+            <ToolbarButton label="Color" glyph={<LetterGlyph letter="A" />} />
+            <ToolbarSeparator />
+            {shown('checklist') && (
+              <ToolbarButton
+                label="Checklist"
+                glyph={<CheckboxMarkedCircleOutlineIcon />}
+              />
+            )}
+            <ToolbarButton label="Emoji" glyph={<EmoticonHappyOutlineIcon />} />
+            <ToolbarButton label="Insert" glyph={<PlusIcon />} />
+            {shown('link') && (
+              <>
+                <ToolbarSeparator />
+                <ToolbarButton label="Link" glyph={<LinkVariantIcon />} />
+              </>
+            )}
+          </div>
+        )}
       </div>
       <div className={styles['conflux-page-bar__end']}>
         {updatedLabel && (
@@ -244,7 +268,7 @@ export default function ConfluxPageBar({
             {updatedLabel}
           </span>
         )}
-        {status && (
+        {status ? (
           <ConfluxStatusTag
             status={status}
             onClick={onStatusClick}
@@ -252,6 +276,23 @@ export default function ConfluxPageBar({
             open={statusMenuOpen}
             className={styles['conflux-page-bar__status']}
           />
+        ) : (
+          canSetStatus && (
+            // The plugin's `page_status.tsx` trigger for a page with no status.
+            <Button
+              type="button"
+              emphasis="dim"
+              size="small"
+              compact
+              leadingIcon={<Icon glyph={<FlagOutlineIcon />} />}
+              trailingIcon={<Icon glyph={<ChevronDownIcon />} />}
+              aria-haspopup="dialog"
+              aria-expanded={statusMenuOpen ?? false}
+              onClick={onStatusClick}
+            >
+              Set status
+            </Button>
+          )
         )}
         <div className={styles['conflux-page-bar__actions']}>
           <ActionButton

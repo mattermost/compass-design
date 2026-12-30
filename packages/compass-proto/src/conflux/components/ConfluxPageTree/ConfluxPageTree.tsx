@@ -1,4 +1,5 @@
 import type { CSSProperties, MouseEvent } from 'react';
+import FileTextOutlineIcon from '@mattermost/compass-icons/components/file-text-outline';
 import ChevronRightIcon from '@mattermost/compass-icons/components/chevron-right';
 import DotsVerticalIcon from '@mattermost/compass-icons/components/dots-vertical';
 import type { ConfluxPage } from '../../types';
@@ -129,14 +130,13 @@ export default function ConfluxPageTree({
                   aria-current={isActive ? 'page' : undefined}
                   onClick={(event) => onLinkClick(event, page.id)}
                 >
-                  {page.icon && (
-                    <span
-                      className={styles['conflux-page-tree__emoji']}
-                      aria-hidden
-                    >
-                      {page.icon}
-                    </span>
-                  )}
+                  {/* The plugin's `PAGE_ICON` (`sidebar_items.ts`) when a page has no emoji, in the same 16px box. */}
+                  <span
+                    className={styles['conflux-page-tree__emoji']}
+                    aria-hidden
+                  >
+                    {page.icon ?? <FileTextOutlineIcon size={16} />}
+                  </span>
                   <span className={styles['conflux-page-tree__label']}>
                     {page.title}
                   </span>

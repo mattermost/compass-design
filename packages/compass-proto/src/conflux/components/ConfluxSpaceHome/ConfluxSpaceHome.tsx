@@ -1,4 +1,3 @@
-import BookOutlineIcon from '@mattermost/compass-icons/components/book-outline';
 import FileTextOutlineIcon from '@mattermost/compass-icons/components/file-text-outline';
 import PencilOutlineIcon from '@mattermost/compass-icons/components/pencil-outline';
 import { Button } from '@mattermost/compass-ui/components/button';
@@ -6,6 +5,7 @@ import { Icon } from '@mattermost/compass-ui/components/icon';
 import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
 import type { ConfluxPage, ConfluxSpace } from '../../types';
 import { cx } from '../../utils/cx';
+import { ConfluxSpaceHero } from '../ConfluxSpaceHero';
 import {
   ConfluxSpaceTopBar,
   type ConfluxSpaceTopBarProps,
@@ -20,7 +20,8 @@ export interface ConfluxSpaceHomeProps extends Pick<
   space: ConfluxSpace;
   /**
    * Every page, in "Recently updated" order (most recent first). The Pages
-   * metric counts them all; the list shows the first `limit`.
+   * metric counts them all; the list shows the first `limit`. The space's
+   * home page (`space.homePageId`), if listed, is left out of both.
    */
   pages: readonly ConfluxPage[];
   /** A recently updated page was clicked: open it. */
@@ -37,9 +38,9 @@ export interface ConfluxSpaceHomeProps extends Pick<
 }
 
 /**
- * A space's home page (the plugin's `space_home.tsx`), shown when the space
- * channel opens without a page: the top bar, a hero card with the space's
- * icon, name, purpose and metrics, the prompt to write an overview, and the
+ * A space's home (the plugin's `space_home.tsx`), shown when the space
+ * channel opens without a page and the space has no home page: the top bar,
+ * the `ConfluxSpaceHero`, the prompt to write an overview, and the
  * "Recently updated" list.
  */
 export default function ConfluxSpaceHome({
@@ -54,14 +55,9 @@ export default function ConfluxSpaceHome({
   getHref = (id) => `#${id}`,
   className,
 }: ConfluxSpaceHomeProps) {
-  const recent = pages.slice(0, limit);
-  const metrics = [
-    { value: pages.length, label: 'Pages' },
-    {
-      value: space.memberCount,
-      label: space.memberCount === 1 ? 'Member' : 'Members',
-    },
-  ];
+  // The plugin's `excludeId`: the home page isn't one of the space's pages.
+  const listed = pages.filter((page) => page.id !== space.homePageId);
+  const recent = listed.slice(0, limit);
   return (
     <div className={cx(styles['conflux-space-home'], className)}>
       <ConfluxSpaceTopBar
@@ -70,49 +66,7 @@ export default function ConfluxSpaceHome({
         onShare={onShare}
       />
       <Scrollbar className={styles['conflux-space-home__scroll']}>
-        <section
-          className={styles['conflux-space-home__hero']}
-          aria-labelledby={`conflux-space-${space.id}`}
-        >
-          <div className={styles['conflux-space-home__hero-inner']}>
-            <div className={styles['conflux-space-home__intro']}>
-              <div className={styles['conflux-space-home__head']}>
-                <span
-                  className={styles['conflux-space-home__tile']}
-                  aria-hidden
-                >
-                  <Icon size="24" glyph={<BookOutlineIcon />} />
-                </span>
-                <h1
-                  id={`conflux-space-${space.id}`}
-                  className={styles['conflux-space-home__name']}
-                >
-                  {space.name}
-                </h1>
-              </div>
-              {space.purpose && (
-                <p className={styles['conflux-space-home__purpose']}>
-                  {space.purpose}
-                </p>
-              )}
-            </div>
-            <dl className={styles['conflux-space-home__metrics']}>
-              {metrics.map((metric) => (
-                <div
-                  key={metric.label}
-                  className={styles['conflux-space-home__metric']}
-                >
-                  <dt className={styles['conflux-space-home__metric-label']}>
-                    {metric.label}
-                  </dt>
-                  <dd className={styles['conflux-space-home__metric-value']}>
-                    {metric.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
+        <ConfluxSpaceHero space={space} pageCount={listed.length} />
         <div className={styles['conflux-space-home__body']}>
           <div className={styles['conflux-space-home__prompt']}>
             <p className={styles['conflux-space-home__prompt-text']}>

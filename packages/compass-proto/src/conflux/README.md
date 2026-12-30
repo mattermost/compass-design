@@ -110,7 +110,7 @@ Import everything from the package root, `@mattermost/compass-proto`.
 
 | Type                | What it is                                                                                                                                                                |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ConfluxSpace`      | A channel turned into a space: `id`, `name`, `purpose`, `memberCount`, `private` (the sidebar icon becomes `book-lock-outline`).                                          |
+| `ConfluxSpace`      | A channel turned into a space: `id`, `name`, `purpose`, `memberCount`, `private` (the sidebar icon becomes `book-lock-outline`), `homePageId` (the space's home page).    |
 | `ConfluxPage`       | `id`, `parentId` (omit for top level), `title`, `icon` (a native emoji), `status`, `updatedDate` ("Dec 30, 2026"), `updatedLabel` ("Updated just now"), `blocks`.         |
 | `ConfluxPageStatus` | `''` (none), `draft`, `in-review`, `approved`, `changes-requested`.                                                                                                       |
 | `ConfluxBlock`      | `paragraph`, `heading` (level 2 or 3), `bullet-list`, `ordered-list`, `task-list`, `callout` (tone `info`, `note`, `success`, `warning`), `code` (`language`), `divider`. |
@@ -123,7 +123,16 @@ Import everything from the package root, `@mattermost/compass-proto`.
 Helpers (`utils/pageTree.ts`): `confluxChildPages`, `confluxHasChildren`,
 `confluxAncestorIds`, `confluxPageById`, `confluxTextCounts` /
 `formatConfluxTextCounts` (counted like the editor: "62 words · 395
-characters"), `confluxPlainText`, `confluxHeadingSlug`.
+characters"), `confluxPlainText`, `confluxHeadingSlug`, and
+`confluxSpacePages(pages, homePageId)`: the pages without the space's home
+page, its children moved to the top level (the plugin's `spacePages`). Pass
+its result to the tree; `ConfluxPageView` and `ConfluxSpaceHome` apply it
+themselves for breadcrumbs, counts and "Recently updated".
+
+**A space with a home page.** When `space.homePageId` is set, opening the
+space shows that page, not the space home: `<ConfluxPageView page={home}
+pages={pages} space={space} home />` puts the `ConfluxSpaceHero` where the
+breadcrumbs and title go and drops the word count.
 
 Toolbar fold (`utils/toolbarFold.ts`, the plugin's `toolbar_fold.tsx`):
 `confluxFoldToolbar(width)` returns the buttons that fold for a toolbar slot
@@ -136,14 +145,14 @@ All components have typed props with JSDoc; hover them in the editor.
 
 **Sidebar**
 
-- `ConfluxPageTree`: the space's pages under its channel row (`role="tree"`), with chevrons, a hover kebab, the active bar and the tinted collapsed ancestor of the open page.
+- `ConfluxPageTree`: the space's pages under its channel row (`role="tree"`), with chevrons, a hover kebab, the active bar and the tinted collapsed ancestor of the open page. A page without an emoji shows `file-text-outline`.
 - `ConfluxSpaceToggle`: the chevron after the space's name that shows or hides the tree. Pass it to the row's `actions` with `actionsReveal: 'always'`.
 - From the shared `ChannelsSidebar`: a model row's `customLeadingVisual` (the `book-outline` / `book-lock-outline` space icon), `actions`, `actionsReveal`, `hideMenu` and `children` (core's sidebar channel children slot, where the tree goes); a group's `footer`; and `ChannelsSidebarAddButton` ("Add Spaces").
 
 **Page**
 
-- `ConfluxPageView`: the whole open page: page bar, breadcrumbs, icon and title, body, word count, and the outline minimap.
-- `ConfluxPageBar`: the page's header bar: static formatting toolbar (17 buttons that fold from the right as the slot narrows, as the plugin's do; Color, Emoji and Insert never fold), updated label, status chip and page actions (`commentCount` on Comments).
+- `ConfluxPageView`: the whole open page: page bar, breadcrumbs, icon and title, body, word count, and the outline minimap. With `home` (and `space`), the space's home page: the hero instead of breadcrumbs and title, no word count. `canEdit={false}` drops the formatting toolbar.
+- `ConfluxPageBar`: the page's header bar: static formatting toolbar (17 buttons that fold from the right as the slot narrows, as the plugin's do; Color, Emoji and Insert never fold), updated label, status chip ("Set status" when the page has none and `canSetStatus`) and page actions (`commentCount` on Comments). `canEdit={false}` renders no toolbar; its slot still fills.
 - `ConfluxShareModal`: the page Share modal. "Add people" searches `people` and turns picks into chips with a role and Cancel / Share; the footer is general access (Open / Restricted, and the role Open gives). Keeps its own state, so `open`, `pageTitle`, `people` and `onClose` are enough; callbacks report each change. Stages in the shell frame like `UserSettingsModal`.
 - `ConfluxBreadcrumbs`: Space home, ancestors, current page.
 - `ConfluxStatusTag`: a status as a Compass `Tag`; with `onClick`, the status chip.
@@ -151,7 +160,8 @@ All components have typed props with JSDoc; hover them in the editor.
 
 **Space home**
 
-- `ConfluxSpaceHome`: top bar, hero (icon, name, purpose, metrics), the overview prompt and "Recently updated".
+- `ConfluxSpaceHome`: top bar, hero, the overview prompt and "Recently updated", for a space without a home page.
+- `ConfluxSpaceHero`: the space's icon, name, purpose and Pages / Members metrics, on the space home and on the space's home page.
 - `ConfluxSpaceTopBar`: home, Quick find, New page, Share.
 
 ## Fixtures

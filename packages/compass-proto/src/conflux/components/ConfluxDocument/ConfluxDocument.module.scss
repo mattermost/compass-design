@@ -107,6 +107,12 @@
 
   &__callout {
     margin: var(--spacing-m) 0;
+
+    // Live, a callout is a node view inside a wrapper, so the editor's
+    // first-child rule misses it and it keeps its 12px top margin.
+    &:first-child {
+      margin-top: var(--spacing-m);
+    }
   }
 
   // The callout's text sits in the notice's title slot: body weight, so
