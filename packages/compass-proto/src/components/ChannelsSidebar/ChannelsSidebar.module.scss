@@ -232,6 +232,48 @@
   }
 
   // A channel's emoji, in the leading visual slot (16px, like the glyphs).
+  // ── Add row ("+ Add Channels") ──────────────────────────────
+  // Lines up with `ChannelSidebarItem`: 18px inset, a 24px icon column.
+  &__add-button {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--spacing-xxxxs);
+    width: 100%;
+    // Channel sidebar row height; no token.
+    height: 32px;
+    margin: 0;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- 18px inset of ChannelSidebarItem, off the spacing scale
+    padding: 0 var(--spacing-l) 0 18px;
+    border: none;
+    background: transparent;
+    color: var(--sidebar-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    @include focus-ring(var(--sidebar-text-active-border), -2px);
+
+    &:hover {
+      background: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+    }
+  }
+
+  &__add-button-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    padding: var(--spacing-xxxs);
+    color: var(--sidebar-text);
+  }
+
+  &__add-button-label {
+    font-size: var(--font-size-100);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-100);
+    @include truncate;
+  }
+
   &__leading-emoji {
     display: inline-flex;
     align-items: center;

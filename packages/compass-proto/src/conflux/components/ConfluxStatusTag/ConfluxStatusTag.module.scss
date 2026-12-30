@@ -1,0 +1,25 @@
+// The chip button around the tag: no chrome of its own.
+.conflux-status-tag {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s);
+  background: none;
+  font: inherit;
+  cursor: pointer;
+
+  @include focus-ring;
+
+  &:hover {
+    filter: brightness(0.94);
+  }
+
+  &__chevron {
+    display: inline-flex;
+    align-items: center;
+    margin-inline-start: var(--spacing-xxxs);
+    vertical-align: middle;
+  }
+}

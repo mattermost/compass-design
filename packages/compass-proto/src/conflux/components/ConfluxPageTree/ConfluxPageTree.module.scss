@@ -1,0 +1,149 @@
+// Measured on the live plugin (desktop, default theme): 32px rows, labels
+// start 48px in (past the channel row's icon column) plus 16px per level.
+.conflux-page-tree {
+  --conflux-tree-inset: var(--spacing-xxxxxl);
+  --conflux-tree-indent: var(--spacing-l);
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    list-style: none;
+  }
+
+  &__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    // Channel sidebar row height; no token.
+    height: 32px;
+
+    &:hover,
+    &:focus-within {
+      background: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+    }
+  }
+
+  &__row--active {
+    background: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+
+    // The sidebar's active bar: 4px, rounded, half hidden past the left edge.
+    &::before {
+      position: absolute;
+      top: 0;
+      left: calc(-1 * var(--spacing-xxxxs));
+      width: var(--spacing-xxxs);
+      height: 100%;
+      border-radius: var(--radius-s);
+      background: var(--sidebar-text-active-border);
+      content: '';
+    }
+
+    .conflux-page-tree__link {
+      color: var(--sidebar-text);
+    }
+  }
+
+  &__row--contains-active {
+    background: rgba(var(--sidebar-text-rgb), var(--opacity-4));
+
+    .conflux-page-tree__link {
+      color: var(--sidebar-text);
+    }
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-width: 0;
+    height: 100%;
+    padding: 0 var(--spacing-l) 0
+      calc(
+        var(--conflux-tree-inset) + var(--conflux-depth, 0) *
+          var(--conflux-tree-indent)
+      );
+    color: rgba(var(--sidebar-text-rgb), var(--opacity-72));
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+    text-decoration: none;
+
+    @include focus-ring(var(--sidebar-text-active-border), -2px);
+
+    &:hover {
+      color: var(--sidebar-text);
+      text-decoration: none;
+    }
+  }
+
+  // Room for the kebab while it shows.
+  &__row:hover &__link,
+  &__row:focus-within &__link {
+    padding-right: var(--spacing-xxxl);
+  }
+
+  &__emoji {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-l);
+    height: var(--spacing-l);
+    margin-right: var(--spacing-xxxs);
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-25);
+  }
+
+  &__label {
+    @include truncate;
+  }
+
+  &__chevron,
+  &__menu-button {
+    position: absolute;
+    z-index: 1;
+    top: var(--spacing-xxxs);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--spacing-xxl);
+    height: var(--spacing-xxl);
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-s);
+    background: transparent;
+    color: rgba(var(--sidebar-text-rgb), var(--opacity-64));
+    cursor: pointer;
+
+    @include focus-ring(var(--sidebar-text-active-border), -2px);
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(var(--sidebar-text-rgb), var(--opacity-8));
+      color: var(--sidebar-text);
+    }
+  }
+
+  // Sits in the gutter just left of the label: 22px back from the label's
+  // inset (measured), following the depth.
+  &__chevron {
+    left: calc(
+      var(--conflux-tree-inset) - 22px + var(--conflux-depth, 0) *
+        var(--conflux-tree-indent)
+    );
+  }
+
+  &__menu-button {
+    right: var(--spacing-xxxs);
+    opacity: 0;
+  }
+
+  &__row:hover &__menu-button,
+  &__row:focus-within &__menu-button {
+    opacity: 1;
+  }
+}

@@ -1,6 +1,7 @@
 import { useMemo, type ReactNode } from 'react';
 import ChevronDownIcon from '@mattermost/compass-icons/components/chevron-down';
 import PlusIcon from '@mattermost/compass-icons/components/plus';
+import PlusBoxIcon from '@mattermost/compass-icons/components/plus-box';
 import MagnifyIcon from '@mattermost/compass-icons/components/magnify';
 import FilterVariantIcon from '@mattermost/compass-icons/components/filter-variant';
 import { ChannelSidebarItem } from '@mattermost/compass-ui/components/channel-sidebar-item';
@@ -23,18 +24,30 @@ import styles from './ChannelsSidebar.module.scss';
  * the row is the single tab stop.
  */
 function toDesktopItem(row: ChannelsSidebarItemModel) {
-  const { customStatusEmoji, customStatusText, leadingEmoji, ...base } = row;
-  // An emoji replaces the built-in glyph as a custom leading visual.
-  const rest = leadingEmoji
-    ? {
-        ...base,
-        leadingVisual: (
-          <span className={styles['channels-sidebar__leading-emoji']}>
-            {leadingEmoji}
-          </span>
-        ),
-      }
-    : base;
+  const {
+    customStatusEmoji,
+    customStatusText,
+    leadingEmoji,
+    customLeadingVisual,
+    // Rendered after the row by `ChannelsSidebarRow`, not by the item.
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- rendered by ChannelsSidebarRow
+    children: _children,
+    ...base
+  } = row;
+  // A custom node, else an emoji, replaces the built-in glyph.
+  const rest =
+    customLeadingVisual != null
+      ? { ...base, leadingVisual: customLeadingVisual }
+      : leadingEmoji
+        ? {
+            ...base,
+            leadingVisual: (
+              <span className={styles['channels-sidebar__leading-emoji']}>
+                {leadingEmoji}
+              </span>
+            ),
+          }
+        : base;
   if (!customStatusEmoji || !customStatusText) {
     return { ...rest, customStatusEmoji };
   }
@@ -74,6 +87,54 @@ function applyChannelSidebarInteractivity(
       items: g.items.map(mapRow),
     })),
   };
+}
+
+/** One model row on desktop, followed by its `children` (if any). */
+function ChannelsSidebarRow({ row }: { row: ChannelsSidebarItemModel }) {
+  return (
+    <>
+      <ChannelSidebarItem {...toDesktopItem(row)} />
+      {row.children}
+    </>
+  );
+}
+
+export interface ChannelsSidebarAddButtonProps {
+  /** Row label, e.g. "Add Channels" or "Add Spaces". */
+  label: string;
+  /** Leading glyph. Default: `plus-box`. */
+  icon?: ReactNode;
+  onClick?: () => void;
+  className?: string;
+}
+
+/**
+ * The "+ Add Channels" row at the foot of a sidebar group (core's
+ * `AddChannelsCtaButton`): a 32px row with a `plus-box` glyph in the channel
+ * icon column and a bold label. Pass it as a group's `footer`.
+ */
+export function ChannelsSidebarAddButton({
+  label,
+  icon,
+  onClick,
+  className,
+}: ChannelsSidebarAddButtonProps) {
+  return (
+    <button
+      type="button"
+      className={[styles['channels-sidebar__add-button'], className]
+        .filter(Boolean)
+        .join(' ')}
+      onClick={onClick}
+    >
+      <span className={styles['channels-sidebar__add-button-icon']} aria-hidden>
+        {icon ?? <Icon size="16" glyph={<PlusBoxIcon />} />}
+      </span>
+      <span className={styles['channels-sidebar__add-button-label']}>
+        {label}
+      </span>
+    </button>
+  );
 }
 
 export interface ChannelsSidebarHeaderProps {
@@ -271,10 +332,7 @@ export default function ChannelsSidebar({
 
       <div className={styles['channels-sidebar__top-group']}>
         {model.topGroupItems.map((row, i) => (
-          <ChannelSidebarItem
-            key={`top-${i}-${row.name}`}
-            {...toDesktopItem(row)}
-          />
+          <ChannelsSidebarRow key={`top-${i}-${row.name}`} row={row} />
         ))}
       </div>
 
@@ -292,11 +350,12 @@ export default function ChannelsSidebar({
                   showPlusButton={group.category.showPlusButton}
                 />
                 {group.items.map((row, index) => (
-                  <ChannelSidebarItem
+                  <ChannelsSidebarRow
                     key={`${group.key}-${index}-${row.name}`}
-                    {...toDesktopItem(row)}
+                    row={row}
                   />
                 ))}
+                {group.footer}
               </div>
             ))}
           </div>

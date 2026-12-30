@@ -14,10 +14,22 @@ import {
 import { buildDefaultChannelsSidebarModel } from '@/fixtures/buildDefaultChannelsSidebarModel';
 import styles from './MobileChannelsSidebar.module.scss';
 
-/** Mobile has no hover, so the emoji shows without its tooltip text. */
+/**
+ * Mobile has no hover, so the emoji shows without its tooltip text. Desktop
+ * only fields (row actions, custom leading node, children) are dropped.
+ */
 function toMobileItem(row: ChannelsSidebarItemModel) {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars -- desktop tooltip text only
-  const { customStatusText: _customStatusText, ...rest } = row;
+  /* eslint-disable @typescript-eslint/no-unused-vars -- desktop-only fields */
+  const {
+    customStatusText: _customStatusText,
+    customLeadingVisual: _customLeadingVisual,
+    actions: _actions,
+    actionsReveal: _actionsReveal,
+    hideMenu: _hideMenu,
+    children: _children,
+    ...rest
+  } = row;
+  /* eslint-enable @typescript-eslint/no-unused-vars */
   return rest;
 }
 

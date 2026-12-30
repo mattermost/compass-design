@@ -1,0 +1,92 @@
+// Measured on the live plugin: 41px tall including its 1px bottom border.
+.conflux-page-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-l);
+  height: 41px;
+  padding: 0 var(--spacing-m);
+  border-bottom: 1px solid
+    rgba(var(--center-channel-color-rgb), var(--opacity-8));
+  background: var(--center-channel-bg);
+  // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's page bar shadow, no elevation token this light
+  box-shadow: 0 1px 1px 0 rgba(0, 0, 0, var(--opacity-16));
+  container-type: inline-size;
+  container-name: conflux-page-bar;
+
+  &__toolbar {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  &__group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+  }
+
+  // 1px rules between groups of controls.
+  &__separator {
+    flex-shrink: 0;
+    width: 1px;
+    height: var(--spacing-xxl);
+    background: rgba(var(--center-channel-color-rgb), var(--opacity-16));
+  }
+
+  &__letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1;
+  }
+
+  &__end {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+  }
+
+  &__updated {
+    padding: var(--spacing-xxs) var(--spacing-xxxs);
+    color: var(--center-channel-color-muted);
+    font-size: var(--font-size-75);
+    line-height: var(--line-height-75);
+    white-space: nowrap;
+  }
+
+  &__status {
+    margin-inline: var(--spacing-xs);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxs);
+  }
+
+  // The toolbar folds its list, align and colour group first as the bar
+  // narrows (the plugin folds them into its insert menu).
+  @container conflux-page-bar (max-width: 1100px) {
+    .conflux-page-bar__foldable {
+      display: none;
+    }
+  }
+
+  @container conflux-page-bar (max-width: 720px) {
+    .conflux-page-bar__updated {
+      display: none;
+    }
+  }
+}
