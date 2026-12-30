@@ -23,6 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Changed
 
+- **2026-12-30 · Conflux kit review fixes:** `ConfluxPageTree` is nested lists of links with disclosure chevrons, without the `tree` / `treeitem` roles it had no arrow-key model for; collapsed groups set `inert` as a DOM property, so they can't take focus on React 18. Repeated headings get unique anchors (new `confluxHeadingIds`, shared by `ConfluxDocument` and the minimap). `ConfluxPageView` recomputes the minimap's current section when the page changes. `ConfluxSpaceHome` links navigate to their `href` when there is no `onOpen`. Muted page text (word count, completed tasks, overview prompt, recent dates) uses `--center-channel-color-muted`.
 - **2026-12-30 · `ProductRail` matches the web app:** items and their icon / label gap are 4px, labels 11/14 at weight 500, inactive items at 75% of the sidebar text colour, icons 20px (the docs fixture uses `product-channels`, `product-boards`, `product-playbooks` and `file-text-outline` for Docs). The team button is 40×48 (8px under the stack, was 16px), its initials 14px semibold uppercase, and the stacked cards use the web app's shadow.
 - **2026-12-30 · `ProductShell` header:** passes `showNavigator={false}` and `tall` to `GlobalHeader`, like the web app; both can be overridden through `globalHeaderProps`.
 - **2026-12-23 · `UserAccountMenu` schedule row:** the On / Off state is the row's trailing item (`trailingVisual`) instead of an inline secondary label.

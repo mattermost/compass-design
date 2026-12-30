@@ -37,7 +37,7 @@
 
   &__prompt-text {
     margin: 0;
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    color: var(--center-channel-color-muted);
     font-size: var(--font-size-200);
     line-height: var(--line-height-200);
   }
@@ -100,7 +100,7 @@
 
   &__recent-date {
     flex-shrink: 0;
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    color: var(--center-channel-color-muted);
     font-size: var(--font-size-75);
     line-height: var(--line-height-100);
   }

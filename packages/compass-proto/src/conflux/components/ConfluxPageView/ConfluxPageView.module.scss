@@ -81,7 +81,7 @@
   &__count {
     margin: 0 auto;
     padding: 0 var(--spacing-xxl) var(--spacing-l);
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    color: var(--center-channel-color-muted);
     font-size: var(--font-size-75);
     line-height: var(--line-height-100);
     text-align: right;

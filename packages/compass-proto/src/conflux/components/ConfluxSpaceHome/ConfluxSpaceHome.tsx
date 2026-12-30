@@ -24,7 +24,10 @@ export interface ConfluxSpaceHomeProps extends Pick<
    * home page (`space.homePageId`), if listed, is left out of both.
    */
   pages: readonly ConfluxPage[];
-  /** A recently updated page was clicked: open it. */
+  /**
+   * A recently updated page was clicked: open it. Omit to let the links
+   * navigate to their `href`.
+   */
   onOpen?: (id: string) => void;
   /** "Write an overview" was pressed: start the space's overview page. */
   onWriteOverview?: () => void;
@@ -100,11 +103,18 @@ export default function ConfluxSpaceHome({
                       className={styles['conflux-space-home__recent-row']}
                       href={getHref(page.id)}
                       onClick={(event) => {
-                        if (event.metaKey || event.ctrlKey || event.shiftKey) {
+                        // Without `onOpen`, or on a modified click, the link
+                        // navigates to its `href` as usual.
+                        if (
+                          !onOpen ||
+                          event.metaKey ||
+                          event.ctrlKey ||
+                          event.shiftKey
+                        ) {
                           return;
                         }
                         event.preventDefault();
-                        onOpen?.(page.id);
+                        onOpen(page.id);
                       }}
                     >
                       <span

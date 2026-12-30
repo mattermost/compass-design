@@ -18,6 +18,7 @@ import {
   confluxAncestorIds,
   confluxChildPages,
   confluxHasChildren,
+  confluxHeadingIds,
   confluxHeadingSlug,
   confluxSpacePages,
   confluxTextCounts,
@@ -28,6 +29,17 @@ import { CONFLUX_FOLD_ORDER, confluxFoldToolbar } from './utils/toolbarFold';
 const ids = (pages: readonly { id: string }[]) => pages.map((page) => page.id);
 
 describe('page tree helpers', () => {
+  it('makes heading anchors unique on a page', () => {
+    expect(
+      confluxHeadingIds([
+        { type: 'heading', level: 2, text: 'Notes' },
+        { type: 'divider' },
+        { type: 'heading', level: 3, text: 'Notes' },
+        { type: 'heading', level: 2, text: '!!!' },
+      ]),
+    ).toEqual(['notes', undefined, 'notes-2', 'section']);
+  });
+
   it('lists the top-level pages and a page’s children in order', () => {
     expect(ids(confluxChildPages(CONFLUX_PAGES))).toEqual([
       'welcome',
@@ -93,7 +105,7 @@ describe('page tree helpers', () => {
 });
 
 describe('ConfluxPageTree', () => {
-  it('renders nested rows with tree semantics', () => {
+  it('renders nested lists of links with disclosure chevrons', () => {
     const { container } = render(
       <ConfluxPageTree
         pages={CONFLUX_PAGES}
@@ -104,46 +116,53 @@ describe('ConfluxPageTree', () => {
         label="Product Handbook"
       />,
     );
-    const tree = container.querySelector('[role="tree"]');
-    expect(tree?.getAttribute('aria-label')).toBe('Product Handbook');
+    const root = container.querySelector('ul');
+    expect(root?.getAttribute('aria-label')).toBe('Product Handbook');
+    // No tree roles: the plugin has no arrow-key model to back them.
+    expect(container.querySelector('[role="tree"], [role="treeitem"]')).toBe(
+      null,
+    );
 
-    const items = Array.from(container.querySelectorAll('[role="treeitem"]'));
+    const items = Array.from(container.querySelectorAll('li'));
     const byTitle = (title: string) =>
       items.find((item) =>
         item.querySelector('a')?.textContent?.endsWith(title),
       );
+    const chevron = (title: string) =>
+      byTitle(title)?.querySelector<HTMLButtonElement>('button[aria-controls]');
     // Every page stays mounted; collapsed groups are hidden and inert.
     expect(items).toHaveLength(CONFLUX_PAGES.length);
     const shown = items.filter((item) => !item.closest('[aria-hidden="true"]'));
     // 5 top-level pages + Engineering's 3 children.
     expect(shown).toHaveLength(8);
 
-    const engineering = byTitle('Engineering');
-    expect(engineering?.getAttribute('aria-level')).toBe('1');
+    const engineering = chevron('Engineering');
     expect(engineering?.getAttribute('aria-expanded')).toBe('true');
-    const group = engineering?.querySelector('[role="group"]');
-    expect(group?.querySelectorAll('[role="treeitem"]')).toHaveLength(3);
+    const group = container.querySelector(
+      `#${engineering?.getAttribute('aria-controls')}`,
+    );
+    expect(
+      Array.from(group?.children ?? []).filter((el) => el.tagName === 'LI'),
+    ).toHaveLength(3);
+    expect(group?.closest('[aria-hidden]')?.getAttribute('aria-hidden')).toBe(
+      'false',
+    );
+    expect((group?.closest('[aria-hidden]') as HTMLElement).inert).toBe(false);
 
     const release = byTitle('Release process');
-    expect(release?.getAttribute('aria-level')).toBe('2');
-    expect(release?.hasAttribute('aria-expanded')).toBe(false);
+    expect(chevron('Release process')).toBeNull();
     expect(release?.querySelector('a')?.getAttribute('aria-current')).toBe(
       'page',
     );
 
-    const design = byTitle('Design');
+    const design = chevron('Design');
     expect(design?.getAttribute('aria-expanded')).toBe('false');
-    const collapsed = design
-      ?.querySelector('[role="group"]')
-      ?.closest('[aria-hidden="true"]');
+    const collapsed = container
+      .querySelector(`#${design?.getAttribute('aria-controls')}`)
+      ?.closest<HTMLElement>('[aria-hidden="true"]');
     expect(collapsed).not.toBeNull();
-    expect(collapsed?.hasAttribute('inert')).toBe(true);
-    expect(
-      engineering
-        ?.querySelector('[role="group"]')
-        ?.closest('[aria-hidden]')
-        ?.getAttribute('aria-hidden'),
-    ).toBe('false');
+    // Set as a DOM property, so it holds on React 18 too.
+    expect(collapsed?.inert).toBe(true);
   });
 
   it('toggles and opens pages', () => {
@@ -183,6 +202,34 @@ describe('ConfluxSpaceHome', () => {
     expect(container.querySelector('dd')?.textContent).toBe(
       String(CONFLUX_PAGES.length),
     );
+  });
+
+  it('lets a recent page link navigate when there is no onOpen', () => {
+    const clickRow = (container: HTMLElement) => {
+      const event = new MouseEvent('click', {
+        bubbles: true,
+        cancelable: true,
+      });
+      act(() => {
+        container.querySelector('section ul a')!.dispatchEvent(event);
+      });
+      return event;
+    };
+    const { container, rerender } = render(
+      <ConfluxSpaceHome space={CONFLUX_SPACE} pages={CONFLUX_RECENT_PAGES} />,
+    );
+    expect(clickRow(container).defaultPrevented).toBe(false);
+
+    const onOpen = vi.fn();
+    rerender(
+      <ConfluxSpaceHome
+        space={CONFLUX_SPACE}
+        pages={CONFLUX_RECENT_PAGES}
+        onOpen={onOpen}
+      />,
+    );
+    expect(clickRow(container).defaultPrevented).toBe(true);
+    expect(onOpen).toHaveBeenCalledWith(CONFLUX_RECENT_PAGES[0].id);
   });
 });
 
@@ -469,6 +516,75 @@ describe('confluxSpacePages', () => {
 const pageById = (id: string) => CONFLUX_PAGES.find((p) => p.id === id)!;
 
 describe('ConfluxPageView', () => {
+  const h2 = (text: string) => ({ type: 'heading', level: 2, text }) as const;
+  const withHeadings = (id: string, ...texts: string[]) => ({
+    ...pageById('release'),
+    id,
+    blocks: texts.map(h2),
+  });
+  const minimapItems = (container: HTMLElement) =>
+    Array.from(
+      container.querySelectorAll<HTMLButtonElement>(
+        'nav[aria-label="On this page"] button',
+      ),
+    );
+
+  it('gives repeated headings their own ids and minimap entries', () => {
+    const { container } = render(
+      <ConfluxPageView
+        page={withHeadings('dupes', 'Notes', 'Notes', 'Next steps')}
+        pages={CONFLUX_PAGES}
+      />,
+    );
+    expect(Array.from(container.querySelectorAll('h2'), (h) => h.id)).toEqual([
+      'conflux-heading-notes',
+      'conflux-heading-notes-2',
+      'conflux-heading-next-steps',
+    ]);
+    expect(minimapItems(container)).toHaveLength(3);
+  });
+
+  it('recomputes the current section when the page changes', () => {
+    // Headings sit below the top third, so the first section is current.
+    const rect = vi
+      .spyOn(Element.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: Element) {
+        const top = this.id.startsWith('conflux-heading-') ? 1000 : 0;
+        return {
+          top,
+          bottom: top,
+          left: 0,
+          right: 0,
+          width: 0,
+          height: 0,
+          x: 0,
+          y: top,
+          toJSON: () => ({}),
+        };
+      });
+    const current = (container: HTMLElement) =>
+      minimapItems(container).findIndex(
+        (item) => item.getAttribute('aria-current') === 'location',
+      );
+    const { container, rerender } = render(
+      <ConfluxPageView
+        page={withHeadings('three', 'One', 'Two', 'Three')}
+        pages={CONFLUX_PAGES}
+      />,
+    );
+    click(minimapItems(container)[2]);
+    expect(current(container)).toBe(2);
+
+    rerender(
+      <ConfluxPageView
+        page={withHeadings('two', 'Alpha', 'Beta')}
+        pages={CONFLUX_PAGES}
+      />,
+    );
+    expect(current(container)).toBe(0);
+    rect.mockRestore();
+  });
+
   it('shows breadcrumbs, title and word count on an ordinary page', () => {
     const { container } = render(
       <ConfluxPageView page={pageById('release')} pages={CONFLUX_PAGES} />,

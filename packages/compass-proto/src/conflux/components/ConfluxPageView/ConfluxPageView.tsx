@@ -1,10 +1,10 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Scrollbar } from '@mattermost/compass-ui/components/scrollbar';
 import type { ConfluxPage, ConfluxSpace } from '../../types';
 import { cx } from '../../utils/cx';
 import {
   confluxAncestorIds,
-  confluxHeadingSlug,
+  confluxHeadingIds,
   confluxPageById,
   confluxSpacePages,
   confluxTextCounts,
@@ -79,20 +79,16 @@ export default function ConfluxPageView({
   );
   const isHome = home && space != null;
   const scrollRef = useRef<HTMLDivElement | null>(null);
-  const sections = useMemo(
-    () =>
-      page.blocks.flatMap((block) =>
-        block.type === 'heading' && block.level === 2
-          ? [
-              {
-                id: `${HEADING_ID_PREFIX}${confluxHeadingSlug(block.text)}`,
-                text: block.text,
-              },
-            ]
-          : [],
-      ),
-    [page.blocks],
-  );
+  // The same unique ids `ConfluxDocument` gives the headings, so repeated
+  // headings each get their own entry.
+  const sections = useMemo(() => {
+    const ids = confluxHeadingIds(page.blocks);
+    return page.blocks.flatMap((block, i) =>
+      block.type === 'heading' && block.level === 2
+        ? [{ id: `${HEADING_ID_PREFIX}${ids[i]}`, text: block.text }]
+        : [],
+    );
+  }, [page.blocks]);
   const [currentSection, setCurrentSection] = useState(0);
 
   const ancestors = useMemo(
@@ -118,6 +114,12 @@ export default function ConfluxPageView({
     });
     setCurrentSection(index);
   }, [sections]);
+
+  // A new page (or new headings) doesn't fire a scroll event: recompute the
+  // current section once its headings have rendered.
+  useEffect(() => {
+    onScroll();
+  }, [onScroll]);
 
   const goTo = (index: number) => {
     setCurrentSection(index);

@@ -123,7 +123,8 @@ Import everything from the package root, `@mattermost/compass-proto`.
 Helpers (`utils/pageTree.ts`): `confluxChildPages`, `confluxHasChildren`,
 `confluxAncestorIds`, `confluxPageById`, `confluxTextCounts` /
 `formatConfluxTextCounts` (counted like the editor: "62 words · 395
-characters"), `confluxPlainText`, `confluxHeadingSlug`, and
+characters"), `confluxPlainText`, `confluxHeadingSlug`, `confluxHeadingIds` (unique
+heading anchors, shared by `ConfluxDocument` and the minimap), and
 `confluxSpacePages(pages, homePageId)`: the pages without the space's home
 page, its children moved to the top level (the plugin's `spacePages`). Pass
 its result to the tree; `ConfluxPageView` and `ConfluxSpaceHome` apply it
@@ -145,7 +146,7 @@ All components have typed props with JSDoc; hover them in the editor.
 
 **Sidebar**
 
-- `ConfluxPageTree`: the space's pages under its channel row (`role="tree"`), with chevrons, a hover kebab, the active bar and the tinted collapsed ancestor of the open page. A page without an emoji shows `file-text-outline`.
+- `ConfluxPageTree`: the space's pages under its channel row (nested lists of links with disclosure chevrons), with chevrons, a hover kebab, the active bar and the tinted collapsed ancestor of the open page. A page without an emoji shows `file-text-outline`.
 - `ConfluxSpaceToggle`: the chevron after the space's name that shows or hides the tree. Pass it to the row's `actions` with `actionsReveal: 'always'`.
 - From the shared `ChannelsSidebar`: a model row's `customLeadingVisual` (the `book-outline` / `book-lock-outline` space icon), `actions`, `actionsReveal`, `hideMenu` and `children` (core's sidebar channel children slot, where the tree goes); a group's `footer`; and `ChannelsSidebarAddButton` ("Add Spaces").
 

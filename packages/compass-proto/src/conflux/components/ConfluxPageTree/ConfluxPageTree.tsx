@@ -24,7 +24,7 @@ export interface ConfluxPageTreeProps {
   onOpen: (id: string) => void;
   /** The row's kebab (page actions) was pressed. Omit to keep it inert. */
   onMenuClick?: (id: string, event: MouseEvent<HTMLButtonElement>) => void;
-  /** Accessible name of the tree; the space name (e.g. "Product Handbook"). */
+  /** Accessible name of the page list; the space name (e.g. "Product Handbook"). */
   label: string;
   /** `href` of a page link, for open-in-new-tab. Default: `#{id}`. */
   getHref?: (id: string) => string;
@@ -38,6 +38,12 @@ export interface ConfluxPageTreeProps {
  * a page with children gets a chevron in the gutter (its children open and
  * close in place, animated), every row a kebab that shows on hover or focus. A collapsed ancestor of the open page stays
  * tinted so the open page can be found.
+ *
+ * Semantics: nested lists of links with disclosure buttons (the chevron has
+ * `aria-expanded` and `aria-controls`; the open page's link has
+ * `aria-current`). The plugin declares `tree` / `treeitem` roles but has no
+ * arrow-key model, so the kit leaves those roles out rather than announce a
+ * widget whose keys do nothing.
  */
 export default function ConfluxPageTree({
   pages,
@@ -75,7 +81,6 @@ export default function ConfluxPageTree({
     const isRoot = depth === 0;
     return (
       <ul
-        role={isRoot ? 'tree' : 'group'}
         aria-label={isRoot ? label : undefined}
         id={isRoot ? undefined : `conflux-page-tree-${parentId}`}
         className={cx(
@@ -91,14 +96,7 @@ export default function ConfluxPageTree({
           const containsActive =
             hasChildren && !isExpanded && activeAncestors.has(page.id);
           return (
-            <li
-              key={page.id}
-              role="treeitem"
-              aria-level={depth + 1}
-              aria-expanded={hasChildren ? isExpanded : undefined}
-              aria-selected={isActive}
-              className={styles['conflux-page-tree__item']}
-            >
+            <li key={page.id} className={styles['conflux-page-tree__item']}>
               <div
                 className={cx(
                   styles['conflux-page-tree__row'],
@@ -158,13 +156,17 @@ export default function ConfluxPageTree({
                 // Children stay mounted so the group can animate open and
                 // shut; collapsed, it is hidden and inert.
                 <div
+                  // React 18 (a supported peer) drops a boolean `inert` prop,
+                  // so set the DOM property; collapsed links can't take focus.
+                  ref={(node) => {
+                    if (node) node.inert = !isExpanded;
+                  }}
                   className={cx(
                     styles['conflux-page-tree__collapse'],
                     isExpanded &&
                       styles['conflux-page-tree__collapse--expanded'],
                   )}
                   aria-hidden={!isExpanded}
-                  inert={!isExpanded}
                 >
                   <div className={styles['conflux-page-tree__collapse-inner']}>
                     {renderList(page.id, depth + 1)}

@@ -130,6 +130,25 @@ export function confluxHeadingSlug(text: string): string {
 }
 
 /**
+ * Anchor slug of each block, by block index: a heading's `confluxHeadingSlug`,
+ * made unique on the page with `-2`, `-3`… for repeated headings, or
+ * `undefined` for other blocks. `ConfluxDocument` renders these ids and an
+ * outline navigates by them, so both agree.
+ */
+export function confluxHeadingIds(
+  blocks: readonly ConfluxBlock[],
+): (string | undefined)[] {
+  const seen = new Map<string, number>();
+  return blocks.map((block) => {
+    if (block.type !== 'heading') return undefined;
+    const slug = confluxHeadingSlug(block.text) || 'section';
+    const count = (seen.get(slug) ?? 0) + 1;
+    seen.set(slug, count);
+    return count === 1 ? slug : `${slug}-${count}`;
+  });
+}
+
+/**
  * The space's pages as people see them (the plugin's `spacePages` in
  * `utils/space_tree.ts`). The home page holds the space's front page, so it
  * isn't one of the pages: it's left out, and the pages under it move to the

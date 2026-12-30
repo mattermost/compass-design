@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, useMemo, type ReactNode } from 'react';
 import CheckIcon from '@mattermost/compass-icons/components/check';
 import {
   SectionNotice,
@@ -10,7 +10,7 @@ import type {
   ConfluxRichText,
 } from '../../types';
 import { cx } from '../../utils/cx';
-import { confluxHeadingSlug } from '../../utils/pageTree';
+import { confluxHeadingIds } from '../../utils/pageTree';
 import styles from './ConfluxDocument.module.scss';
 
 const CALLOUT_TYPE: Record<
@@ -54,10 +54,11 @@ function RichText({ content }: { content: ConfluxRichText }) {
 
 function Block({
   block,
-  headingIdPrefix,
+  headingId,
 }: {
   block: ConfluxBlock;
-  headingIdPrefix: string;
+  /** The heading's anchor id; set for heading blocks only. */
+  headingId?: string;
 }) {
   switch (block.type) {
     case 'paragraph':
@@ -70,7 +71,7 @@ function Block({
       const Tag = block.level === 2 ? 'h2' : 'h3';
       return (
         <Tag
-          id={`${headingIdPrefix}${confluxHeadingSlug(block.text)}`}
+          id={headingId}
           className={cx(
             styles['conflux-document__heading'],
             styles[`conflux-document__heading--level-${block.level}`],
@@ -156,8 +157,9 @@ export interface ConfluxDocumentProps {
   /** The page body. */
   blocks: readonly ConfluxBlock[];
   /**
-   * Prefix of each heading's `id` (then the heading's slug), so a page
-   * outline can scroll to it. Default: `conflux-heading-`.
+   * Prefix of each heading's `id` (then its slug from `confluxHeadingIds`,
+   * unique on the page), so a page outline can scroll to it. Default:
+   * `conflux-heading-`.
    */
   headingIdPrefix?: string;
   className?: string;
@@ -174,10 +176,19 @@ export default function ConfluxDocument({
   headingIdPrefix = 'conflux-heading-',
   className,
 }: ConfluxDocumentProps) {
+  const headingIds = useMemo(() => confluxHeadingIds(blocks), [blocks]);
   return (
     <div className={cx(styles['conflux-document'], className)}>
       {blocks.map((block, i) => (
-        <Block key={i} block={block} headingIdPrefix={headingIdPrefix} />
+        <Block
+          key={i}
+          block={block}
+          headingId={
+            headingIds[i] === undefined
+              ? undefined
+              : `${headingIdPrefix}${headingIds[i]}`
+          }
+        />
       ))}
     </div>
   );
