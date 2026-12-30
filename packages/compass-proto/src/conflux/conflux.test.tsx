@@ -38,6 +38,14 @@ describe('page tree helpers', () => {
         { type: 'heading', level: 2, text: '!!!' },
       ]),
     ).toEqual(['notes', undefined, 'notes-2', 'section']);
+    // A heading whose own slug matches a generated id still gets its own.
+    expect(
+      confluxHeadingIds(
+        ['Notes', 'Notes', 'Notes 2', 'Notes-2'].map(
+          (text) => ({ type: 'heading', level: 2, text }) as const,
+        ),
+      ),
+    ).toEqual(['notes', 'notes-2', 'notes-2-2', 'notes-2-3']);
   });
 
   it('lists the top-level pages and a page’s children in order', () => {

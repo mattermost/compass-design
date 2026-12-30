@@ -135,6 +135,11 @@
     &:hover,
     &[aria-expanded='true'] {
       background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    }
+
+    // Fade on hover / press only; opening the menu snaps.
+    &:hover,
+    &:active {
       transition: background-color var(--duration-quick) var(--ease-transition);
     }
 

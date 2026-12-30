@@ -131,20 +131,22 @@ export function confluxHeadingSlug(text: string): string {
 
 /**
  * Anchor slug of each block, by block index: a heading's `confluxHeadingSlug`,
- * made unique on the page with `-2`, `-3`… for repeated headings, or
- * `undefined` for other blocks. `ConfluxDocument` renders these ids and an
- * outline navigates by them, so both agree.
+ * or `undefined` for other blocks. A slug already used on the page gets the
+ * first free `-2`, `-3`… suffix, so every id is unique, even when a heading's
+ * own text matches a generated id ("Notes", "Notes", "Notes 2"). `ConfluxDocument`
+ * renders these ids and an outline navigates by them, so both agree.
  */
 export function confluxHeadingIds(
   blocks: readonly ConfluxBlock[],
 ): (string | undefined)[] {
-  const seen = new Map<string, number>();
+  const used = new Set<string>();
   return blocks.map((block) => {
     if (block.type !== 'heading') return undefined;
     const slug = confluxHeadingSlug(block.text) || 'section';
-    const count = (seen.get(slug) ?? 0) + 1;
-    seen.set(slug, count);
-    return count === 1 ? slug : `${slug}-${count}`;
+    let id = slug;
+    for (let n = 2; used.has(id); n++) id = `${slug}-${n}`;
+    used.add(id);
+    return id;
   });
 }
 
