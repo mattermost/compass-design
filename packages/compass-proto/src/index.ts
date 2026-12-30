@@ -99,3 +99,6 @@ export type {
   ComposerTriggerMatch,
   FindComposerTriggerOptions,
 } from './utils/composerTrigger';
+
+// Oxide kit: Android Compose and iOS SwiftUI chrome of the Oxide mobile client.
+export * from './oxide/index';

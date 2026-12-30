@@ -1,0 +1,76 @@
+.oxide-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--center-channel-bg);
+  color: var(--center-channel-color);
+
+  &__sheet {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    background: var(--center-channel-bg);
+  }
+
+  &__scroll {
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(
+      var(--oxide-tab-bar-clearance, 0px) + var(--device-safe-bottom)
+    );
+
+    &--fill {
+      flex: 1;
+      min-height: 0;
+      padding-bottom: 0;
+    }
+  }
+
+  // A footer (compose) owns the bottom inset instead.
+  &--has-footer &__body {
+    padding-bottom: 0;
+  }
+
+  &--sidebar,
+  &--sidebar &__sheet {
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+  }
+
+  // Grouped page (You): the page canvas behind cards or flat sections.
+  &--page,
+  &--page &__sheet {
+    background: var(--oxide-page-bg);
+  }
+
+  // Activity: Android lists it on the page canvas (centerColorScheme's
+  // background); iOS keeps the plain surface.
+  &--feed,
+  &--feed &__sheet {
+    :global([data-oxide-platform='android']) & {
+      background: var(--oxide-page-bg);
+    }
+  }
+
+  // Search tab: denim header with the content sheet's top corners rounded.
+  &--header {
+    background: var(--sidebar-header-bg);
+  }
+
+  &--header &__sheet {
+    overflow: hidden;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+  // iOS rounds the sheet over a surface backdrop, so no corner shows.
+  :global([data-oxide-platform='ios']) &--header &__sheet {
+    border-radius: 0;
+  }
+}

@@ -1,0 +1,215 @@
+// You tab hub. Android figures from YouScreen.kt / YouTabLink.kt; iOS from
+// YouScreen.swift and an iPhone 17 simulator (iOS 27.2) capture.
+.you-hub {
+  &__identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    &--android {
+      padding: var(--spacing-m) var(--spacing-l);
+    }
+
+    // Clear list row inside the inset list (16 + 16 inset). Measured: avatar
+    // 48 under the header, first card 166 under it.
+    &--ios {
+      padding: 48px var(--spacing-xxxl) 44px;
+    }
+  }
+
+  &__who {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  // titleMedium 16/22 (Android); title3 20 (iOS). Metropolis semibold.
+  &__name {
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-200);
+    font-weight: var(--font-weight-semibold);
+    line-height: 22px;
+
+    .you-hub__identity--ios & {
+      font-size: var(--font-size-400);
+      line-height: var(--line-height-400);
+    }
+  }
+
+  // bodyMedium 14 (Android); subheadline 15 (iOS). onSurface 62% is under
+  // the 72% text floor, so it holds at the floor.
+  &__muted {
+    color: var(--oxide-on-surface-muted);
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+
+    .you-hub__identity--ios & {
+      margin-top: var(--spacing-xxxs);
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- iOS system list type size, measured; no token
+      font-size: 15px;
+    }
+  }
+
+  // YouIdentityMeta: 4 above; bodyMedium (Android), footnote 13 (iOS).
+  &__email {
+    margin-top: var(--spacing-xxxs);
+    color: var(--oxide-on-surface-muted);
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+
+    .you-hub__identity--ios & {
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- iOS system list type size, measured; no token
+      font-size: 13px;
+      line-height: 18px;
+    }
+  }
+
+  &__status {
+    margin-top: 6px;
+    font-size: var(--font-size-100);
+    line-height: var(--line-height-100);
+  }
+
+  &__section {
+    display: flex;
+    flex-direction: column;
+
+    &--android {
+      margin-top: var(--spacing-xs);
+      border-top: 1px solid var(--oxide-divider);
+    }
+
+    // Inset-grouped card: measured 16 from each edge, 24 corners, 35 apart.
+    &--ios {
+      margin: 35px var(--spacing-l) 0;
+      overflow: hidden;
+      border-radius: var(--spacing-xxl);
+      background: var(--oxide-card-bg);
+    }
+
+    &--ios + &--ios {
+      margin-top: 35px;
+    }
+  }
+
+  &__identity--ios + &__section--ios {
+    margin-top: 0;
+  }
+
+  &__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 0;
+    background: transparent;
+    color: var(--center-channel-color);
+    font-family: var(--font-family-body);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(var(--center-channel-color-rgb), 0.04);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--oxide-primary);
+      outline-offset: -2px;
+    }
+
+    // Hairline between rows; each platform sets where it starts and ends.
+    & + &::before {
+      position: absolute;
+      top: 0;
+      right: var(--you-rule-end, 0);
+      left: var(--you-rule-start, 0);
+      height: 1px;
+      background: var(--you-rule, var(--oxide-divider));
+      content: '';
+    }
+
+    // Min 48, padding 14 / 16, 22 glyph, 16 gap; bodyLarge Medium (500,
+    // no token). Hairline inset 52.
+    &--android {
+      gap: var(--spacing-l);
+      min-height: 48px;
+      padding: 14px var(--spacing-l);
+      font-size: var(--font-size-200);
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- iOS system list type size, measured; no token
+      font-weight: 500;
+      line-height: var(--line-height-200);
+
+      --you-rule-start: 52px;
+
+      .you-hub__glyph {
+        --you-glyph: 22px;
+      }
+    }
+
+    // Measured: 59 tall, glyph centred 32 in, label at 60; 17 body. Hairline
+    // from the label to 20 short of the card's end, #e4e4e4 on white.
+    &--ios {
+      gap: 18px;
+      min-height: 59px;
+      padding: 0 var(--spacing-xl) 0 22px;
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- iOS system list type size, measured; no token
+      font-size: 17px;
+      line-height: 22px;
+
+      --you-rule-start: 60px;
+      --you-rule-end: var(--spacing-xl);
+      --you-rule: rgba(var(--center-channel-color-rgb), 0.14);
+
+      .you-hub__glyph {
+        --you-glyph: 20px;
+      }
+    }
+
+    &--destructive {
+      color: var(--oxide-error);
+    }
+  }
+
+  // Compass Icon has no 20 or 22 glyph; size the svg to the font glyph.
+  &__glyph {
+    --you-glyph: 24px;
+
+    flex-shrink: 0;
+    width: var(--you-glyph);
+    height: var(--you-glyph);
+
+    svg {
+      width: var(--you-glyph);
+      height: var(--you-glyph);
+    }
+  }
+
+  &__label {
+    flex: 1;
+  }
+
+  &__chevron {
+    color: var(--oxide-on-surface-muted);
+  }
+
+  // 20 above, min 48, 8 vertical padding; labelMedium 12 semibold.
+  &__footer {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--spacing-xl);
+    padding: var(--spacing-xs) 0;
+    border: 0;
+    background: transparent;
+    color: var(--oxide-on-surface-muted);
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-75);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--oxide-primary);
+      outline-offset: -2px;
+    }
+  }
+}

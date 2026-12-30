@@ -1,0 +1,229 @@
+.oxide-tab-bar {
+  // Light scheme (center-channel canvases).
+  --tab-ink: rgba(var(--center-channel-color-rgb), 0.72);
+  --tab-ink-selected: var(--oxide-primary);
+  --tab-indicator: rgba(var(--oxide-primary-rgb), 0.14);
+  --tab-fill: var(--oxide-nav-fill);
+  --tab-glass: var(--oxide-glass-fill);
+  --tab-glass-border: var(--oxide-glass-border);
+
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-shrink: 0;
+  font-family: var(--font-family-body);
+
+  &__tabs {
+    display: flex;
+    flex: 1;
+  }
+
+  &__tab {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--tab-ink);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 2px solid var(--tab-ink-selected);
+      outline-offset: -4px;
+      border-radius: var(--radius-m);
+    }
+
+    &--selected {
+      color: var(--tab-ink-selected);
+    }
+  }
+
+  &__glyph {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--duration-quick) var(--ease-transition);
+  }
+
+  &__icon {
+    display: inline-flex;
+    transition: transform var(--duration-quick) var(--ease-transition);
+  }
+
+  &__badge {
+    position: absolute;
+  }
+
+  &__label {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-75);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__tab--selected &__label {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  // ─── Android: docked Material NavigationBar ────────────────────────────
+  &--android {
+    min-height: 80px;
+    padding-bottom: var(--device-safe-bottom);
+    border-top: 1px solid rgba(var(--center-channel-color-rgb), 0.12);
+    background: var(--tab-fill);
+
+    .oxide-tab-bar__tab {
+      gap: var(--spacing-xxs);
+      padding: var(--spacing-m) 0 var(--spacing-l);
+    }
+
+    .oxide-tab-bar__glyph {
+      width: 64px;
+      height: var(--spacing-xxxl);
+      border-radius: var(--radius-pill);
+    }
+
+    // Material indicator pill; only the glyph grows (scale 1.08 in Compose).
+    .oxide-tab-bar__tab--selected .oxide-tab-bar__glyph {
+      background: var(--tab-indicator);
+    }
+
+    .oxide-tab-bar__tab--selected .oxide-tab-bar__icon {
+      transform: scale(1.08);
+    }
+
+    // OxideHomeScaffold.kt: the badge's end sits 11dp past the 22dp glyph's
+    // end, its top 7dp above the glyph, so a wide "99+" grows leftwards and
+    // never moves the label.
+    .oxide-tab-bar__badge {
+      top: calc(50% - var(--spacing-m) - 7px);
+      right: calc(50% - var(--spacing-m) - 11px);
+    }
+
+    // On the white bar (lightBar) the jewel is primary: the sidebar's mention
+    // colour is often white (MentionBadge onLightSurface).
+    :global([data-oxide-canvas='light'])
+      &:not(.oxide-tab-bar--home)
+      .oxide-tab-bar__badge:is(span),
+    :global([data-oxide-canvas='light'][data-oxide-sidebar='light'])
+      &
+      .oxide-tab-bar__badge:is(span) {
+      background: var(--oxide-primary);
+      color: var(--oxide-on-primary);
+    }
+  }
+
+  // ─── iOS: the system floating glass capsule ──────────────────────────
+  // Measured on an iPhone 17 simulator (iOS 27.2): 20 from each side, 61
+  // tall, 17.5 off the screen edge; unselected tabs in the scheme's label
+  // colour (pure black / white), selected in the tint over a grey or navy
+  // selection pill; regular-weight labels; the badge is the system red one.
+  &--ios {
+    --tab-ink: black;
+    --tab-indicator: rgba(var(--center-channel-color-rgb), 0.12);
+    --tab-glass-border: rgba(var(--center-channel-color-rgb), 0.16);
+
+    // Measured on an iPhone 17: 21 from the sides and the bottom (13 into
+    // the 34 home-indicator inset), 62 tall.
+    position: absolute;
+    right: 21px;
+    bottom: calc(var(--device-safe-bottom) - 13px);
+    left: 21px;
+
+    .oxide-tab-bar__tabs {
+      padding: var(--spacing-xxxs);
+      border-radius: var(--radius-pill);
+      background: var(--tab-glass);
+      box-shadow:
+        inset 0 0 0 1px var(--tab-glass-border),
+        var(--elevation-3);
+      backdrop-filter: blur(var(--spacing-xl)) saturate(1.6);
+    }
+
+    .oxide-tab-bar__tab {
+      gap: var(--spacing-xxxxs);
+      height: 54px;
+      border-radius: var(--radius-pill);
+      transition: background-color var(--duration-quick) var(--ease-transition);
+    }
+
+    .oxide-tab-bar__tab--selected {
+      background: var(--tab-indicator);
+    }
+
+    .oxide-tab-bar__label,
+    .oxide-tab-bar__tab--selected .oxide-tab-bar__label {
+      font-size: var(--font-size-25);
+      font-weight: var(--font-weight-regular);
+      line-height: var(--line-height-25);
+    }
+
+    // System tab badge: 23 tall, its centre 18 right of and 6.5 above the
+    // glyph's centre; grows to the right.
+    .oxide-tab-bar__badge:is(span) {
+      top: calc(50% - 18px);
+      left: calc(50% + 6px);
+      min-width: 23px;
+      height: 23px;
+      padding: 0 7px;
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- iOS system tab badge, measured; no token
+      background: #ff383c;
+      color: white;
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- iOS system tab badge, measured; no token
+      font-size: 13px;
+      font-weight: var(--font-weight-regular);
+      line-height: 23px;
+    }
+
+    :global([data-oxide-canvas='dark']) & {
+      --tab-ink: white;
+    }
+
+    :global([data-oxide-canvas='dark']) & .oxide-tab-bar__badge:is(span),
+    &.oxide-tab-bar--home .oxide-tab-bar__badge:is(span) {
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- iOS system tab badge, measured; no token
+      background: #ff4245;
+    }
+  }
+
+  // Dark scheme over the Home sidebar (homeDark in OxideHomeScaffold.kt).
+  &--home {
+    --tab-ink: rgba(var(--sidebar-text-rgb), 0.72);
+    --tab-ink-selected: var(--sidebar-text);
+    --tab-indicator: rgba(var(--sidebar-text-rgb), 0.14);
+    --tab-fill: var(--oxide-nav-fill-home);
+    --tab-glass: var(--oxide-glass-fill-home);
+    --tab-glass-border: var(--oxide-glass-border-home);
+  }
+
+  // iOS over the Home sidebar: white tabs on a lighter glass, the selected
+  // one on a navy pill (sampled over Denim: capsule #354d80, pill #1d3664).
+  &--ios#{&}--home {
+    --tab-ink: white;
+    --tab-ink-selected: var(--sidebar-text);
+    --tab-indicator: color-mix(in srgb, var(--sidebar-bg) 82%, rgb(0 40 140));
+    --tab-glass: rgba(var(--sidebar-text-rgb), 0.12);
+    --tab-glass-border: rgba(var(--sidebar-text-rgb), 0.16);
+  }
+
+  // Quartz: the Home sidebar is light, so Home keeps the light scheme.
+  :global([data-oxide-sidebar='light']) #{&}--home {
+    --tab-ink-selected: var(--oxide-primary);
+    --tab-indicator: rgba(var(--oxide-primary-rgb), 0.14);
+  }
+
+  :global([data-oxide-sidebar='light']) #{&}--ios#{&}--home {
+    --tab-ink: black;
+    --tab-indicator: rgba(var(--center-channel-color-rgb), 0.12);
+    --tab-glass: var(--oxide-glass-fill);
+    --tab-glass-border: rgba(var(--center-channel-color-rgb), 0.16);
+  }
+}
