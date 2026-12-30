@@ -36,6 +36,17 @@ describe('GlobalHeader', () => {
     expect(button(container, 'Product switcher')).not.toBeNull();
   });
 
+  it('uses the web app’s 18px search glyph only when tall', () => {
+    const glyph = (container: HTMLElement) =>
+      container
+        .querySelector('[class*="global-header__search-icon"] svg')
+        ?.getAttribute('width');
+    const { container, rerender } = render(<GlobalHeader tall />);
+    expect(glyph(container)).toBe('18');
+    rerender(<GlobalHeader />);
+    expect(glyph(container)).not.toBe('18');
+  });
+
   it('is 44px tall only when asked', () => {
     const { container, rerender } = render(<GlobalHeader />);
     const header = () => container.querySelector('header')!;

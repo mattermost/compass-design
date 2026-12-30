@@ -93,7 +93,12 @@ export interface GlobalHeaderProps extends Omit<
    * products glyph, then the name as a wordmark. Omit for the icon-only button.
    */
   siteName?: string;
-  /** 44px tall, as the web app's global header, instead of 40px. Default: false. */
+  /**
+   * The web app's global header metrics instead of the Figma ones: 44px tall
+   * (not 40), Help 8px after the search field, an 18px search glyph, 8px
+   * between the session controls, and a 40×32 account button 4px from the
+   * edge. `ProductShell` sets it; `ChannelShell` doesn't. Default: false.
+   */
   tall?: boolean;
   /** When true, shows the Upgrade button in the right controls. */
   showUpgradeButton?: boolean;
@@ -361,7 +366,12 @@ export default function GlobalHeader({
         <div className={styles['global-header__center']}>
           <div className={styles['global-header__search']}>
             <span className={styles['global-header__search-icon']} aria-hidden>
-              <Icon size="12" glyph={<MagnifyIcon />} />
+              {/* The web app's 18px magnifier when `tall`; Icon has no 18 size. */}
+              {tall ? (
+                <MagnifyIcon size={18} />
+              ) : (
+                <Icon size="12" glyph={<MagnifyIcon />} />
+              )}
             </span>
             <input
               type="search"
