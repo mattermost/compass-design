@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/).
 
 ### Added
 
+- **2026-12-30 · Oxide kit:** the chrome of the Oxide mobile client (Android Compose and iOS SwiftUI shells), moved from the proto playground. `OxideProvider` (platform, network posture, `appearance`, `sidebarAppearance`), `OxidePhone`, `OxideTabScaffold`, `OxideScreen`, `OxideTopBar`, channel list, conversation, call, sheet and onboarding components, the `useOxideOutbox` and `useOxideCall` hooks, and `OXIDE_*` fixtures. Fixtures carry no images: the host passes avatars and the sample photo to `registerOxideMedia`. Docs: the Oxide Home layout.
 - **2026-12-23 · Overlay root (`OverlayRootProvider`, `useOverlayRoot`, `useOverlayStage`):** `ChannelShell` (its root) and `DeviceFrame` (its screen) now provide their visible frame, so modals and menus stage inside it and clip to its edges. `UserSettingsModal` and `SearchModal` default their scrim to the frame (`absolute`, no page scroll lock) when no `container` is passed. Outside a shell nothing changes.
 - **2026-12-23 · `PortalMenu`:** promoted from the private `SearchPortalMenu`. A popover menu portaled out of a modal or popover, anchored to its trigger, flipped and clamped; with a `container` (default: the shell frame, else `document.body`) it stays inside the frame.
 

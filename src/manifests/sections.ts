@@ -246,6 +246,7 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'mobile-profile',
         'mobile-channel',
         'mobile-modal',
+        'oxide-home',
       ],
     },
     {

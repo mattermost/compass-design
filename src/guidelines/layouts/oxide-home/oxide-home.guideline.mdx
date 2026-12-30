@@ -1,0 +1,49 @@
+Oxide is the new Mattermost mobile client: a shared Rust core with a native
+Android (Jetpack Compose) shell and a native iOS (SwiftUI) shell. The Oxide kit
+in `@mattermost/compass-proto` recreates that chrome for prototypes, so a flow
+can be shown the way each platform really draws it. This layout is its Home
+tab.
+
+The kit is for prototyping only. It mirrors the Oxide source, not Compass
+patterns: when the apps change, the kit follows them.
+
+<Divider />
+
+## Anatomy
+
+- <Num>1</Num> **Provider** — `OxideProvider` supplies the platform (`android`
+  or `ios`), the network posture, and the theme's appearance to every kit
+  component, and defines the `--oxide-*` colours. Kit components read the
+  platform themselves; screens never branch on it.
+- <Num>2</Num> **Phone** — `OxidePhone` draws a Pixel-class Android frame or an
+  iPhone frame, with the status bar and gesture handle.
+- <Num>3</Num> **Tab scaffold** — `OxideTabScaffold` puts the current tab above
+  the Home tab bar: docked and edge to edge on Android, a floating glass capsule
+  on iOS.
+- <Num>4</Num> **Screen** — `OxideScreen` with `ChannelListHeader`,
+  `FindChannelsRow`, `ShortcutTiles`, and `SidebarCategory` sections of
+  `ChannelRow`s on the sidebar colour.
+
+<Divider />
+
+## Platform differences
+
+- **Tab bar:** Android docks a Material navigation bar on the page canvas with
+  a hairline above it, and on Home takes the sidebar header colour. iOS floats
+  a glass capsule 21pt from the edges, with Search last inside it.
+- **Top bars:** Android left-aligns titles. iOS centres them and uses glass
+  circles for header actions.
+- **Pushed screens:** a channel or thread covers the Android tab bar. On iOS
+  the bar stays under it and hides while the composer has focus.
+
+<Divider />
+
+## Using the kit
+
+Wrap the prototype in `OxideProvider`, or in a host component that adds its
+own controls around it. Build screens from kit components first, then Compass.
+Fixture data (`OXIDE_CHANNELS`, `OXIDE_POSTS`, `OXIDE_USERS`, …) describes one
+consistent workspace; extend it rather than inventing new people or channels.
+
+compass-proto does not bundle images. Call `registerOxideMedia` once, before
+the first render, with the host's avatar files and sample photo.

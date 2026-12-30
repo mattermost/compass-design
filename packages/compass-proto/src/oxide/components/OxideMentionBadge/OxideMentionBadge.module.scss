@@ -1,0 +1,33 @@
+// `:is(span)` lifts these over Compass MentionBadge's own size rules.
+// Brand.swift / Brand.kt: mentionBadgeCompact 22 (11 bold), mentionBadge 24
+// (12 bold), horizontal padding 5 / 6. No tokens at these sizes.
+.oxide-mention-badge:is(span) {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  background: var(--mention-bg);
+  color: var(--mention-color);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-50);
+  font-weight: var(--font-weight-bold);
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+.oxide-mention-badge--regular:is(span) {
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  font-size: var(--font-size-75);
+  line-height: 14px;
+}
+
+.oxide-mention-badge--urgent:is(span) {
+  background: var(--oxide-error);
+  color: var(--oxide-white);
+}

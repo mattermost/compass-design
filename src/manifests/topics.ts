@@ -1647,6 +1647,19 @@ export const TOPICS: Topic[] = [
     fullBleedSpecimen: true,
   },
   {
+    slug: 'oxide-home',
+    name: 'Oxide Home',
+    category: 'layouts',
+    status: 'beta',
+    description:
+      'Oxide mobile client Home tab, as its Android and iOS shells draw it.',
+    guidelinePage: () =>
+      import('@/guidelines/layouts/oxide-home/oxide-home.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/layouts/oxide-home/oxide-home.specimen'),
+    fullBleedSpecimen: true,
+  },
+  {
     slug: 'mobile-search',
     name: 'Mobile Search',
     category: 'layouts',

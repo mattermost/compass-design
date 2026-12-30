@@ -15,6 +15,7 @@ Unpublished prototyping surface (root barrel only — no component subpaths):
 - Demo RHS panels (`RightSidebarThread`, `RightSidebarChannelInfo`) and sidebar fixture helpers
 - Playbooks prototypes: `CollapsibleChecklist`, `ChecklistItem`
 - `WithTooltip` (prototype tooltip host)
+- Oxide kit (`src/oxide/`): chrome of the Oxide mobile client; see [Oxide kit](#oxide-kit)
 
 Published chrome that pairs with these (import from `@mattermost/compass-ui` subpaths): `RightSidebarHeader`, Message leaves, `Modal`, `ChannelSidebarItem`, `TourPoint`, `PopoverMenu` / `MenuItem`, etc.
 
@@ -62,3 +63,15 @@ import BellOutlineIcon from '@mattermost/compass-icons/components/bell-outline';
 - **Skip on mobile-only surfaces** (`Mobile*` bars, sheets, tab bars) — no hover. Still set `aria-label` on the Icon Button.
 - **Skip** when the control already has a visible text label.
 - Do not invent a second tooltip wrapper, CSS-only hover clone, or `title=`.
+
+## Oxide kit
+
+`src/oxide/` recreates the chrome of the Oxide mobile client (Android Compose and iOS SwiftUI shells) for prototypes. It mirrors the Oxide source in `mattermost/mattermost-mobile-oxide`, not Compass patterns: when the apps change, the kit follows them. Component list and model: [src/oxide/README.md](src/oxide/README.md). Docs: the Oxide Home layout.
+
+- One folder per component under `src/oxide/components/`: `Name/Name.tsx`, `Name/Name.module.scss`, `Name/index.ts`. Export it from `src/oxide/index.ts` in the right section and list it in the README.
+- Every component and prop gets JSDoc that says what it is in Oxide terms; name the Compose / SwiftUI source when useful.
+- Props: lowercase kebab-case variant values, `on*` callbacks, no platform prop. `OxideProvider` supplies the platform; components read `useOxide().platform` and add a `--android` / `--ios` modifier. Screens never branch on platform.
+- Colours: theme variables and the `--oxide-*` aliases in `src/oxide/OxideProvider/OxideProvider.module.scss`. Add an alias there rather than repeating colour math in a component. Raw values only for device chrome and native sizes with no token, with a comment naming the source or measurement.
+- Check against the real apps, not only the source: run the Oxide Android and iOS builds and measure. Check every change on Android and iOS, the three network postures, and a light and a dark theme.
+- Fixtures carry no images; hosts pass them to `registerOxideMedia`. Keep the fixture world consistent: one current user (`OXIDE_ME`), the existing people and channels.
+- Do not add non-Oxide components to `src/oxide/`.
