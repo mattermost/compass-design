@@ -99,8 +99,8 @@
     flex-direction: column;
     gap: var(--spacing-xxxs);
     min-height: 0;
-    // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 28px bottom.
-    padding: var(--spacing-xxxs) var(--spacing-xxxl) 28px;
+    // 32px under the reply box's Help, as measured live (the plugin source has 28px).
+    padding: var(--spacing-xxxs) var(--spacing-xxxl) var(--spacing-xxxl);
   }
 
   &__aside {
@@ -275,7 +275,18 @@
   &__composer {
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-xxxs);
+  }
+
+  // Core's reply box: its formatting row is 48px inside, 2px taller than the proto composer's.
+  &__message-input#{&}__message-input {
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the live formatting row; no token
+    --message-input-row-height: 48px;
+
+    // The text keeps core's 13px top inset; the taller row would centre it at 14px.
+    [class*='message-input__body--expanded'] {
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- core's 13px inset: the default 46px row, centred
+      padding-top: calc((46px - var(--line-height-100)) / 2);
+    }
   }
 
   // Core's "Messaging help" link under the reply box: plain muted text.
@@ -289,7 +300,7 @@
     font-family: inherit;
     font-size: var(--font-size-75);
     font-weight: var(--font-weight-regular);
-    line-height: var(--line-height-75);
+    line-height: var(--line-height-100);
 
     &:hover {
       text-decoration: underline;
@@ -306,7 +317,8 @@
   }
 
   &__tabs {
-    margin-bottom: var(--spacing-m);
+    // The live gap from the tab strip to the reply box.
+    margin-bottom: var(--spacing-xl);
     margin-left: calc(-1 * var(--spacing-xs));
 
     // An inactive tab at 72% (live is 64%; 72% keeps to the Compass text floor).

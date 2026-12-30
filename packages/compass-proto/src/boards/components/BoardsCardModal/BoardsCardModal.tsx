@@ -456,6 +456,7 @@ export function BoardsCardModal({
                   {!readOnly && (
                     <div className={styles['boards-card-modal__composer']}>
                       <MessageInput
+                        className={styles['boards-card-modal__message-input']}
                         placeholder="Reply to this thread..."
                         defaultFormattingOpen
                         basicTools
