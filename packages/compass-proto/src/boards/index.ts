@@ -7,6 +7,7 @@
 
 // Model
 export * from './types';
+export * from './utils/attributes';
 export * from './utils/cards';
 export * from './utils/calculations';
 export * from './utils/dates';
@@ -14,6 +15,7 @@ export * from './utils/format';
 export * from './utils/options';
 export * from './utils/people';
 export * from './utils/views';
+export * from './utils/useBoardsAttributes';
 
 // Board chrome
 export * from './components/BoardsBoardView';
@@ -32,6 +34,9 @@ export * from './components/BoardsDateNav';
 
 // Card
 export * from './components/BoardsCardModal';
+export * from './components/BoardsCardSidebar';
+export * from './components/BoardsCardParts';
+export * from './components/BoardsAddAttribute';
 
 // Pieces shared by views
 export * from './components/BoardsFieldValue';

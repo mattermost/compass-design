@@ -41,9 +41,55 @@ export default function BoardsIdea() {
 }
 ```
 
-`BoardsBoardView` keeps the open view, open card, search, folded groups and
-full screen itself; pass `activeViewId` / `onViewChange` or `openCardId` /
-`onOpenCardChange` to control them. Every view also renders on its own.
+`BoardsBoardView` keeps the open view, open card, search, folded groups,
+full screen and added attributes itself; pass `activeViewId` / `onViewChange`
+or `openCardId` / `onOpenCardChange` to control them, and
+`canFullScreen={false}` to leave full screen out. Every view also renders on
+its own.
+
+### The card in the right-hand sidebar
+
+"Open in sidebar" in the card modal calls `onOpenCardInSidebar(cardId)`; show
+the card in `BoardsCardSidebar` in `ProductShell`'s `trailing` slot. Its Card
+actions → "Open in modal" calls `onOpenInModal`. Keep added attributes in
+`useBoardsAttributes` so the modal and the sidebar show the same ones:
+
+```tsx
+const { board, addAttribute, renameAttribute } =
+  useBoardsAttributes(BOARDS_PROJECT_TASKS);
+const [sidebarCardId, setSidebarCardId] = useState<string | null>(null);
+const [openCardId, setOpenCardId] = useState<string | null>(null);
+const sidebarCard = board.cards.find((c) => c.id === sidebarCardId);
+
+<ProductShell
+  trailing={
+    sidebarCard && (
+      <BoardsCardSidebar
+        card={sidebarCard}
+        boardName={board.name}
+        fields={board.fields}
+        onClose={() => setSidebarCardId(null)}
+        onOpenInModal={() => {
+          setSidebarCardId(null);
+          setOpenCardId(sidebarCard.id);
+        }}
+        onAddAttribute={addAttribute}
+        onRenameAttribute={renameAttribute}
+      />
+    )
+  }
+>
+  <BoardsBoardView
+    board={board}
+    openCardId={openCardId}
+    onOpenCardChange={setOpenCardId}
+    onOpenCardInSidebar={setSidebarCardId}
+    onAddAttribute={addAttribute}
+    onRenameAttribute={renameAttribute}
+    canFullScreen={false}
+  />
+</ProductShell>;
+```
 
 Import everything from the package root, `@mattermost/compass-proto`.
 
@@ -64,7 +110,9 @@ first; `groupBoardsCards`, `splitBoardsColumns`, `searchBoardsCards`),
 `utils/dates.ts` (month and week grids, `layoutBoardsWeek` lanes, timeline
 range, bands and geometry), `utils/format.ts` (en-GB, as measured: "14 Jan
 2027", "30 Dec 2026, 23:01"), `utils/options.ts` (option colours and their
-text colour).
+text colour), `utils/attributes.ts` (`BOARDS_ATTRIBUTE_TYPES`,
+`createBoardsField`, `uniqueBoardsFieldName`: "Text", then "Text 2") and
+`useBoardsAttributes` (attributes added in the prototype, in React state).
 
 ## Components
 
@@ -74,7 +122,7 @@ All components have typed props with JSDoc; hover them in the editor.
 
 - `BoardsBoardView`: the whole board: view tabs, toolbar, the view, and the card modal.
 - `BoardsViewTabs`: a tab per view (type icon and title; the selected tab underlined, its "…" on hover), "+" Add view, and the board's controls (`actions`).
-- `BoardsBarActions`: "Manage attributes" and full screen.
+- `BoardsBarActions`: "Manage attributes" and full screen (`canFullScreen`).
 - `BoardsToolbar`: Display by / Dates and Color by (calendar, timeline), Group by (kanban, table), Properties (not timeline), Filter, Sort (not calendar), with their badges; "Search cards".
 - `BoardsBanner`: a notice over a view ("No cards yet…", undated calendar cards, read-only).
 
@@ -90,6 +138,9 @@ All components have typed props with JSDoc; hover them in the editor.
 **Card**
 
 - `BoardsCardModal`: the board link, Card actions, Open in sidebar and Close; title, description (with Attach), reactions, Comments (replies and the reply box) and History tabs; the attributes panel (Manage, each value, Created by, Created at, "+ Add attribute"). Escape, Close and the backdrop close it; it stages in the shell frame like `UserSettingsModal`.
+- `BoardsCardSidebar`: the card in the right-hand sidebar, on `RightSidebar`: "Card", the board's name, Follow, Expand and Close; Card actions (Open in modal, Copy link, Duplicate, Open thread, Delete card); title, attributes, description, Comments / History; the reply box pinned at the bottom.
+- `BoardsAddAttribute`: "+ Add attribute": a type list with search, then the new attribute's name. Portaled into the shell frame; opens upward when there's no room below.
+- `BoardsCardTitle`, `BoardsCardAttributes`, `BoardsCardDescription`, `BoardsCardActivity`, `BoardsCardComposer`: the card's parts, shared by the modal and the sidebar.
 
 **Shared pieces**
 

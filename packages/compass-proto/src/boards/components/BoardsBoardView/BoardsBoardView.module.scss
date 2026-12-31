@@ -9,10 +9,12 @@
   background: var(--center-channel-bg);
   color: var(--center-channel-color);
 
-  // Full screen covers the host's frame (the plugin covers the window).
+  // Full screen covers the shell frame it's portaled into (the overlay root), or
+  // else its positioned parent; never the window, so it stays under a host's own
+  // chrome. Under the card modal, which shares the frame.
   &--full-screen {
-    position: fixed;
-    z-index: var(--z-modal);
+    position: absolute;
+    z-index: calc(var(--z-modal) - 1);
     inset: 0;
   }
 }

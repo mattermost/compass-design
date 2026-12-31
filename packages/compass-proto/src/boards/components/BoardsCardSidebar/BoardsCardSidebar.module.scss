@@ -1,0 +1,38 @@
+// .boards-card-modal.boards-card-sidebar in the plugin's styles/boards.scss: the card in core's
+// right-hand sidebar, under core's sidebar header.
+.boards-card-sidebar {
+  // Core's expanded sidebar: over the centre channel, leaving a strip of it in view.
+  &--expanded {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the strip of the centre left in view; no token
+    width: calc(100% - 64px);
+  }
+
+  // Core's 56px sidebar header.
+  &__header {
+    min-height: 56px;
+  }
+
+  // The plugin's 0 24px 24px 32px: the left 32px keep the attribute grip clear of the resize handle.
+  &__content {
+    display: flex;
+    flex-direction: column;
+    padding: 0 var(--spacing-xxl) var(--spacing-xxl) var(--spacing-xxxl);
+  }
+
+  // Card actions on the right, 12px down (the plugin's .boards-card-modal__topbar--rhs: 12px 16px 0).
+  &__topbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: calc(var(--spacing-l) - var(--spacing-xxl));
+    padding-top: var(--spacing-m);
+  }
+
+  // Core's thread reply box, pinned under the scrolling card.
+  &__composer {
+    padding: 0 var(--spacing-l) var(--spacing-xs);
+  }
+}

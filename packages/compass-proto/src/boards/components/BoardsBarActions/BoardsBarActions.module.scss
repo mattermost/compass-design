@@ -6,4 +6,15 @@
   &__manage#{&}__manage {
     @include boards-dim-button;
   }
+
+  // "Exit full screen": a filled button with a white glyph, as live.
+  &__exit#{&}__exit {
+    background: var(--button-bg);
+    color: var(--button-color);
+
+    &:hover {
+      background: color-mix(in srgb, black 8%, var(--button-bg));
+      color: var(--button-color);
+    }
+  }
 }

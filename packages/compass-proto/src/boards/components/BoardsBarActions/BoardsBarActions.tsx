@@ -14,6 +14,8 @@ export interface BoardsBarActionsProps {
   fullScreen?: boolean;
   /** The full-screen button was pressed. */
   onToggleFullScreen?: () => void;
+  /** Shows the full-screen button. Default true. */
+  canFullScreen?: boolean;
   /** No "Manage attributes": the user can't edit the board. */
   readOnly?: boolean;
 }
@@ -26,6 +28,7 @@ export function BoardsBarActions({
   onManageAttributes,
   fullScreen = false,
   onToggleFullScreen,
+  canFullScreen = true,
   readOnly = false,
 }: BoardsBarActionsProps) {
   const label = fullScreen ? 'Exit full screen' : 'Full screen';
@@ -43,19 +46,23 @@ export function BoardsBarActions({
           Manage attributes
         </Button>
       )}
-      <WithTooltip label={label} placement="bottom">
-        <IconButton
-          size="small"
-          icon={
-            <Icon
-              glyph={fullScreen ? <ArrowCollapseIcon /> : <ArrowExpandIcon />}
-            />
-          }
-          toggled={fullScreen}
-          aria-pressed={fullScreen}
-          onClick={onToggleFullScreen}
-        />
-      </WithTooltip>
+      {canFullScreen && (
+        <WithTooltip label={label} placement="bottom">
+          <IconButton
+            size="small"
+            icon={
+              <Icon
+                glyph={fullScreen ? <ArrowCollapseIcon /> : <ArrowExpandIcon />}
+              />
+            }
+            className={
+              fullScreen ? styles['boards-bar-actions__exit'] : undefined
+            }
+            aria-pressed={fullScreen}
+            onClick={onToggleFullScreen}
+          />
+        </WithTooltip>
+      )}
     </>
   );
 }

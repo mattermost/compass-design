@@ -4,6 +4,7 @@ import { click, render } from '@/test-utils/render';
 import { BoardsBoardView } from './components/BoardsBoardView';
 import { BoardsCalendar } from './components/BoardsCalendar';
 import { BoardsCardModal } from './components/BoardsCardModal';
+import { BoardsCardSidebar } from './components/BoardsCardSidebar';
 import { BoardsKanban } from './components/BoardsKanban';
 import { BoardsTable } from './components/BoardsTable';
 import { BoardsTimeline } from './components/BoardsTimeline';
@@ -18,6 +19,7 @@ import {
   BOARDS_VIEWS,
 } from './fixtures/projectTasks';
 import type { BoardsView } from './types';
+import { createBoardsField, uniqueBoardsFieldName } from './utils/attributes';
 import { calculateBoards } from './utils/calculations';
 import {
   groupBoardsCards,
@@ -393,5 +395,161 @@ describe('card modal and board', () => {
     expect(document.querySelector('[role="dialog"] h2')?.textContent).toBe(
       '🚀 Plan the launch',
     );
+  });
+});
+
+function typeInto(input: HTMLInputElement, value: string) {
+  const setter = Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    'value',
+  )!.set!;
+  act(() => {
+    setter.call(input, value);
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
+function key(el: Element, k: string) {
+  act(() => {
+    el.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true }));
+  });
+}
+
+function openFirstCard() {
+  const utils = render(
+    <BoardsBoardView
+      board={BOARDS_PROJECT_TASKS}
+      today={BOARDS_TODAY}
+      people={BOARDS_PEOPLE}
+      canFullScreen={false}
+    />,
+  );
+  click(utils.container.querySelector('[aria-roledescription="card"]')!);
+  return utils;
+}
+
+describe('attributes', () => {
+  it('names a new attribute after its type, made unique', () => {
+    expect(uniqueBoardsFieldName(BOARDS_FIELDS, 'Status')).toBe('Status 2');
+    const text = createBoardsField(BOARDS_FIELDS, 'text');
+    expect(text).toMatchObject({ name: 'Text', type: 'text' });
+    const next = createBoardsField([...BOARDS_FIELDS, text], 'text');
+    expect(next.name).toBe('Text 2');
+    expect(next.id).not.toBe(text.id);
+    expect(createBoardsField(BOARDS_FIELDS, 'select').options).toEqual([]);
+  });
+
+  it('adds an attribute from the card and keeps the typed name', () => {
+    openFirstCard();
+    const aside = () => document.querySelector('[role="dialog"] aside')!;
+    click(addAttributeButton(aside())!);
+    const popover = document.querySelector(
+      '[role="dialog"][aria-label="Add attribute"]',
+    )!;
+    expect(popover.textContent).toContain('Type');
+    const options = popover.querySelectorAll('[role="option"]');
+    expect([...options].map((o) => o.textContent)).toEqual([
+      'Text',
+      'Link',
+      'Select',
+      'Multi-select',
+      'Date',
+      'Person',
+      'People',
+      'Number',
+      'Checkbox',
+    ]);
+    // Typing filters the list.
+    const search = popover.querySelector<HTMLInputElement>('input')!;
+    typeInto(search, 'peo');
+    expect(
+      [...popover.querySelectorAll('[role="option"]')].map(
+        (o) => o.textContent,
+      ),
+    ).toEqual(['People']);
+    typeInto(search, '');
+    click(popover.querySelectorAll('[role="option"]')[0]);
+    // The attribute exists straight away, then the popover asks for its name.
+    expect(text(aside())).toContain('Text');
+    const name = document.querySelector<HTMLInputElement>(
+      'input[aria-label="Attribute name"]',
+    )!;
+    expect(name.value).toBe('Text');
+    typeInto(name, 'Reviewer notes');
+    key(name, 'Enter');
+    expect(
+      document.querySelector('input[aria-label="Attribute name"]'),
+    ).toBeNull();
+    expect(text(aside())).toContain('Reviewer notes');
+    // Escape on the name keeps the default one and leaves the modal open.
+    click(addAttributeButton(aside())!);
+    click(document.querySelectorAll('[role="option"]')[0]);
+    key(
+      document.querySelector('input[aria-label="Attribute name"]')!,
+      'Escape',
+    );
+    expect(document.querySelector('[role="dialog"] aside')).not.toBeNull();
+    expect(text(aside())).toContain('Text');
+  });
+});
+
+function addAttributeButton(root: Element) {
+  return [...root.querySelectorAll('button')].find(
+    (b) => b.textContent === 'Add attribute',
+  );
+}
+
+describe('card sidebar', () => {
+  it('moves the card from the modal to the sidebar and back', () => {
+    const onOpenCardInSidebar = vi.fn();
+    const { container } = render(
+      <BoardsBoardView
+        board={BOARDS_PROJECT_TASKS}
+        today={BOARDS_TODAY}
+        canFullScreen={false}
+        onOpenCardInSidebar={onOpenCardInSidebar}
+      />,
+    );
+    expect(container.querySelector('[aria-label="Full screen"]')).toBeNull();
+    const card = container.querySelector('[aria-roledescription="card"]')!;
+    click(card);
+    click(document.querySelector('[aria-label="Open in sidebar"]')!);
+    expect(onOpenCardInSidebar).toHaveBeenCalledTimes(1);
+
+    const onClose = vi.fn();
+    const onOpenInModal = vi.fn();
+    render(
+      <BoardsCardSidebar
+        card={BOARDS_CARDS[0]}
+        boardName="Project Tasks"
+        fields={BOARDS_FIELDS}
+        people={BOARDS_PEOPLE}
+        onClose={onClose}
+        onOpenInModal={onOpenInModal}
+        onAddAttribute={(type) => createBoardsField(BOARDS_FIELDS, type)}
+      />,
+    );
+    const sidebar = document.querySelector(
+      'aside[aria-label="Right sidebar"]',
+    )!;
+    expect(sidebar.textContent).toContain('Card');
+    expect(sidebar.textContent).toContain('Project Tasks');
+    expect(sidebar.querySelector('h2')?.textContent).toBe('🚀 Plan the launch');
+    expect(sidebar.textContent).toContain('Add attribute');
+    click(sidebar.querySelector('[aria-label="Follow"]')!);
+    expect(sidebar.querySelector('[aria-label="Following"]')).not.toBeNull();
+    click(sidebar.querySelector('[aria-label="Card actions"]')!);
+    const items = [...document.querySelectorAll('[role="menuitem"]')];
+    expect(items.map((i) => i.textContent)).toEqual([
+      'Open in modal',
+      'Copy link',
+      'Duplicate',
+      'Open thread',
+      'Delete card',
+    ]);
+    click(items[0]);
+    expect(onOpenInModal).toHaveBeenCalled();
+    click(sidebar.querySelector('[aria-label="Close"]')!);
+    expect(onClose).toHaveBeenCalled();
   });
 });

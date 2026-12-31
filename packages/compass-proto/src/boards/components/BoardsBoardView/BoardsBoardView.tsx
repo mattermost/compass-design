@@ -1,7 +1,15 @@
 import { useState } from 'react';
-import type { BoardsBoard, BoardsPerson } from '../../types';
+import { createPortal } from 'react-dom';
+import { useOverlayStage } from '../../../components/OverlayRoot';
+import type {
+  BoardsBoard,
+  BoardsField,
+  BoardsFieldType,
+  BoardsPerson,
+} from '../../types';
 import { searchBoardsCards } from '../../utils/cards';
 import { cx } from '../../utils/cx';
+import { useBoardsAttributes } from '../../utils/useBoardsAttributes';
 import { BoardsBanner } from '../BoardsBanner';
 import { BoardsBarActions } from '../BoardsBarActions';
 import { BoardsCalendar } from '../BoardsCalendar';
@@ -43,7 +51,25 @@ export interface BoardsBoardViewProps {
   onToolbarControl?: (control: BoardsToolbarControl) => void;
   /** "Manage attributes" (in the bar or the card) was pressed. */
   onManageAttributes?: () => void;
-  /** Overlay host for the card modal; default the shell frame, else the body. */
+  /**
+   * Shows the full-screen button beside "Manage attributes". Default true.
+   * Full screen covers the shell frame (the overlay root), never the window.
+   */
+  canFullScreen?: boolean;
+  /**
+   * The card modal's "Open in sidebar" was pressed: the modal closes, and the
+   * host shows the card in `BoardsCardSidebar` (in `ProductShell`'s `trailing`).
+   */
+  onOpenCardInSidebar?: (cardId: string) => void;
+  /**
+   * "+ Add attribute" in the card picked a type; return the new attribute. Pass
+   * `useBoardsAttributes(board)`'s `addAttribute` (with its `board`) to share
+   * added attributes with `BoardsCardSidebar`. Omit to keep them here.
+   */
+  onAddAttribute?: (type: BoardsFieldType) => BoardsField;
+  /** The new attribute was named; pair with `onAddAttribute`. */
+  onRenameAttribute?: (fieldId: string, name: string) => void;
+  /** Overlay host for the card modal and full screen; default the shell frame, else the body. */
   container?: HTMLElement | null;
   className?: string;
 }
@@ -56,7 +82,7 @@ export interface BoardsBoardViewProps {
  * controlled.
  */
 export function BoardsBoardView({
-  board,
+  board: boardProp,
   activeViewId,
   defaultViewId,
   onViewChange,
@@ -70,9 +96,21 @@ export function BoardsBoardView({
   readOnly = false,
   onToolbarControl,
   onManageAttributes,
+  canFullScreen = true,
+  onOpenCardInSidebar,
+  onAddAttribute,
+  onRenameAttribute,
   container,
   className,
 }: BoardsBoardViewProps) {
+  // Added attributes live here unless the host keeps them (to share with the sidebar).
+  const own = useBoardsAttributes(boardProp);
+  const board = onAddAttribute ? boardProp : own.board;
+  const addAttribute = onAddAttribute ?? own.addAttribute;
+  const renameAttribute = onAddAttribute
+    ? onRenameAttribute
+    : own.renameAttribute;
+  const stage = useOverlayStage(container);
   const [ownViewId, setOwnViewId] = useState(
     defaultViewId ?? board.views[0]?.id,
   );
@@ -80,7 +118,8 @@ export function BoardsBoardView({
   const [lastCardId, setLastCardId] = useState<string | null>(null);
   const [search, setSearch] = useState('');
   const [collapsed, setCollapsed] = useState<Record<string, string[]>>({});
-  const [fullScreen, setFullScreen] = useState(false);
+  const [fullScreenState, setFullScreen] = useState(false);
+  const fullScreen = canFullScreen && fullScreenState;
 
   const viewId = activeViewId ?? ownViewId;
   const view = board.views.find((v) => v.id === viewId) ?? board.views[0];
@@ -158,7 +197,7 @@ export function BoardsBoardView({
       break;
   }
 
-  return (
+  const page = (
     <div
       className={cx(
         styles['boards-board-view'],
@@ -179,6 +218,7 @@ export function BoardsBoardView({
         actions={
           <BoardsBarActions
             readOnly={readOnly}
+            canFullScreen={canFullScreen}
             fullScreen={fullScreen}
             onToggleFullScreen={() => setFullScreen((f) => !f)}
             onManageAttributes={onManageAttributes}
@@ -208,9 +248,21 @@ export function BoardsBoardView({
           container={container}
           onClose={() => openCard(null)}
           onOpenBoard={() => openCard(null)}
+          onOpenInSidebar={() => {
+            const id = cardId;
+            openCard(null);
+            if (id) onOpenCardInSidebar?.(id);
+          }}
           onManageAttributes={onManageAttributes}
+          onAddAttribute={addAttribute}
+          onRenameAttribute={renameAttribute}
         />
       )}
     </div>
   );
+
+  // Full screen covers the shell frame (the overlay root), not the window.
+  return fullScreen && stage.container
+    ? createPortal(page, stage.container)
+    : page;
 }
