@@ -162,6 +162,7 @@ export function BoardsCardSidebar({
             <WithTooltip label={followLabel} placement="bottom">
               <IconButton
                 size="small"
+                className={styles['boards-card-sidebar__follow']}
                 icon={
                   <Icon
                     glyph={
@@ -250,11 +251,13 @@ export function BoardsCardSidebar({
           onRenameAttribute={onRenameAttribute}
         />
         <BoardsCardDescription
+          className={styles['boards-card-sidebar__description']}
           card={card}
           readOnly={readOnly}
           onAddReaction={onAddReaction}
         />
         <BoardsCardActivity
+          className={styles['boards-card-sidebar__activity']}
           card={card}
           person={person}
           now={now}

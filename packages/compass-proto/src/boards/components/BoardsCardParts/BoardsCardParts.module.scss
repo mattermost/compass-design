@@ -69,7 +69,8 @@
   // In the sidebar the attributes come first, right under the title. Their names
   // sit on the webapp's 17.14px line and are cut with an ellipsis, not wrapped.
   &__attributes-section--sidebar {
-    margin-top: var(--spacing-xxl);
+    // Live: ATTRIBUTES 62px under the title's top.
+    margin-top: var(--spacing-xl);
 
     // The plugin's sidebar columns: a 116px name column and an 8px gap.
     .boards-card__attributes {
