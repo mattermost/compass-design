@@ -102,7 +102,7 @@ $name-width: 228px;
     &--sub {
       border-right: 1px solid
         rgba(var(--center-channel-color-rgb), var(--opacity-16));
-      color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+      color: var(--center-channel-color-muted);
     }
   }
 
@@ -166,7 +166,7 @@ $name-width: 228px;
     border: 0;
     border-radius: var(--radius-s);
     background: none;
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+    color: var(--center-channel-color-muted);
     cursor: pointer;
     font-family: inherit;
     font-size: var(--font-size-75);

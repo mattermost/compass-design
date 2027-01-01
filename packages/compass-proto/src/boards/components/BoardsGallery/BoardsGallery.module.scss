@@ -88,7 +88,7 @@
     max-height: 72px;
     margin: 0;
     padding-right: var(--spacing-xxl);
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+    color: var(--center-channel-color-muted);
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 13px / 18px; no token matches.
     font-size: 13px;
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token

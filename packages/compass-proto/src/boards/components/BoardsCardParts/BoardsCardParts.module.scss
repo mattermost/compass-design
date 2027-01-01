@@ -232,9 +232,9 @@
     margin-bottom: var(--spacing-xl);
     margin-left: calc(-1 * var(--spacing-xs));
 
-    // An inactive tab at 72% (live is 64%). Still under the Compass 75% text floor.
+    // An inactive tab at muted text (75%, the Compass text floor; live is 64%).
     [role='tab']:not([aria-selected='true']) [class*='tab-label'] {
-      color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+      color: var(--center-channel-color-muted);
     }
   }
 
@@ -325,8 +325,8 @@
     gap: var(--spacing-xxs);
     min-width: 0;
     min-height: 32px;
-    // The plugin's 0.75; no opacity token is 75%.
-    color: rgba(var(--center-channel-color-rgb), 0.75);
+    // The plugin's 0.75.
+    color: var(--center-channel-color-muted);
 
     svg {
       flex: 0 0 auto;

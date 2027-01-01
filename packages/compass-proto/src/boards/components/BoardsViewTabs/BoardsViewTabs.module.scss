@@ -71,7 +71,7 @@
     border: 0;
     border-radius: var(--radius-s) var(--radius-s) 0 0;
     background: none;
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+    color: var(--center-channel-color-muted);
     cursor: pointer;
     font-family: inherit;
     font-size: var(--font-size-75);

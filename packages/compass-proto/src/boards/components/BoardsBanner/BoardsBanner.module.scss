@@ -5,7 +5,7 @@
   flex: 0 0 auto;
   padding: var(--spacing-xs) var(--spacing-xl);
   background: rgba(var(--center-channel-color-rgb), var(--opacity-4));
-  color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
+  color: var(--center-channel-color-muted);
   // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 13px; no font-size token is 13px.
   font-size: 13px;
   line-height: $boards-line-height;

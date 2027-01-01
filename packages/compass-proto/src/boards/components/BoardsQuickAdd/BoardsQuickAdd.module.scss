@@ -8,7 +8,7 @@
   border: 0;
   border-radius: var(--radius-s);
   background: none;
-  color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+  color: var(--center-channel-color-muted);
   cursor: pointer;
   font-family: inherit;
   // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 13px; no font-size token is 13px.
@@ -24,6 +24,6 @@
 
   &:disabled {
     cursor: not-allowed;
-    opacity: var(--opacity-48);
+    opacity: var(--opacity-56);
   }
 }
