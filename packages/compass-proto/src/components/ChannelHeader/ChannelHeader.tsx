@@ -189,7 +189,12 @@ export default function ChannelHeader({
                   onClick={onNameClick}
                 >
                   <span className={styles['channel-header__name']}>{name}</span>
-                  <Icon size="16" glyph={<ChevronDownIcon />} />
+                  <span
+                    className={styles['channel-header__chevron']}
+                    aria-hidden
+                  >
+                    <ChevronDownIcon size={16} />
+                  </span>
                 </button>
               )}
             </div>
@@ -202,7 +207,11 @@ export default function ChannelHeader({
               onClick={onNameClick}
             >
               <span className={styles['channel-header__name']}>{name}</span>
-              {showChevron && <Icon size="16" glyph={<ChevronDownIcon />} />}
+              {showChevron && (
+                <span className={styles['channel-header__chevron']} aria-hidden>
+                  <ChevronDownIcon size={16} />
+                </span>
+              )}
             </button>
           )}
 

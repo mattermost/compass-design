@@ -1,4 +1,6 @@
-// .boards-banner in the plugin's styles/boards.scss.
+@use '../../styles/type' as *;
+
+// .boards-banner in the plugin's styles/boards.scss: 13px at the webapp's 1.4286, 35px tall.
 .boards-banner {
   flex: 0 0 auto;
   padding: var(--spacing-xs) var(--spacing-xl);
@@ -6,6 +8,7 @@
   color: rgba(var(--center-channel-color-rgb), var(--opacity-72));
   // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 13px; no font-size token is 13px.
   font-size: 13px;
+  line-height: $boards-line-height;
 
   &--warning {
     background: rgba(var(--away-indicator-rgb), var(--opacity-16));

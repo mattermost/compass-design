@@ -124,11 +124,14 @@
     align-self: center;
   }
 
+  // 32px tall on live because of the Full screen button; kept without it (canFullScreen false)
+  // so the toolbar and views below don't rise 4px.
   &__actions {
     display: flex;
     align-items: center;
     align-self: center;
     gap: var(--spacing-xs);
+    min-height: var(--spacing-xxxl);
     margin-left: auto;
   }
 }
