@@ -28,14 +28,14 @@ export function useBoardsAttributes(board: BoardsBoard): BoardsAttributesState {
     () => addedByBoard[board.id] ?? [],
     [addedByBoard, board.id],
   );
-  const boardIdRef = useRef(board.id);
-  boardIdRef.current = board.id;
+  // The board id is taken when the action runs, not when React applies the
+  // update, so a deferred add still lands on the board the user acted on.
   const setAdded = useCallback(
-    (update: (current: BoardsField[]) => BoardsField[]) =>
-      setAddedByBoard((all) => {
-        const id = boardIdRef.current;
-        return { ...all, [id]: update(all[id] ?? []) };
-      }),
+    (boardId: string, update: (current: BoardsField[]) => BoardsField[]) =>
+      setAddedByBoard((all) => ({
+        ...all,
+        [boardId]: update(all[boardId] ?? []),
+      })),
     [],
   );
   // The latest fields, so two adds in one tick still get unique names.
@@ -51,23 +51,23 @@ export function useBoardsAttributes(board: BoardsBoard): BoardsAttributesState {
     (type: BoardsFieldType) => {
       const field = createBoardsField(fieldsRef.current, type);
       fieldsRef.current = [...fieldsRef.current, field];
-      setAdded((current) => [...current, field]);
+      setAdded(board.id, (current) => [...current, field]);
       return field;
     },
-    [setAdded],
+    [board.id, setAdded],
   );
 
   const renameAttribute = useCallback(
     (fieldId: string, name: string) => {
       const trimmed = name.trim();
       if (!trimmed) return;
-      setAdded((current) =>
+      setAdded(board.id, (current) =>
         current.map((field) =>
           field.id === fieldId ? { ...field, name: trimmed } : field,
         ),
       );
     },
-    [setAdded],
+    [board.id, setAdded],
   );
 
   return { board: merged, addAttribute, renameAttribute };
