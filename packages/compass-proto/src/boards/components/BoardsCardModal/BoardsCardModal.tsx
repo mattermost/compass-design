@@ -42,7 +42,7 @@ export interface BoardsCardModalProps {
   /** People values and the history can name. */
   people?: BoardsPerson[];
   /** Avatar registry by person id. */
-  avatars?: Record<string, string>;
+  avatars?: Partial<Record<string, string>>;
   /** The current user: "Set to me" is offered while a person attribute doesn't name them. */
   me?: BoardsPerson;
   /** "Now", for History's relative times; default the real time. */

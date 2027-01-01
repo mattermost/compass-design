@@ -19,7 +19,7 @@ export interface BoardsPeopleProps {
   /** People user attributes name. Unknown ids show as "Unknown user". */
   people?: BoardsPerson[];
   /** Avatar registry by person id (`createAvatarRegistry`). */
-  avatars?: Record<string, string>;
+  avatars?: Partial<Record<string, string>>;
 }
 
 /**

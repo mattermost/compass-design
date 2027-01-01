@@ -40,7 +40,7 @@ export interface BoardsBoardViewProps {
   /** People user attributes name. */
   people?: BoardsPerson[];
   /** Avatar registry by person id. */
-  avatars?: Record<string, string>;
+  avatars?: Partial<Record<string, string>>;
   /** The current user, for "Set to me". */
   me?: BoardsPerson;
   /** "Now", for the card's History; default the real time. */

@@ -18,9 +18,11 @@ import {
   BOARDS_TODAY,
   BOARDS_VIEWS,
 } from './fixtures/projectTasks';
+import { createAvatarRegistry } from '../fixtures/avatars';
 import type { BoardsView } from './types';
 import { createBoardsField, uniqueBoardsFieldName } from './utils/attributes';
 import { calculateBoards } from './utils/calculations';
+import { boardsPersonLookup } from './utils/people';
 import {
   groupBoardsCards,
   searchBoardsCards,
@@ -498,6 +500,26 @@ function addAttributeButton(root: Element) {
     (b) => b.textContent === 'Add attribute',
   );
 }
+
+describe('people', () => {
+  it('takes photos from the kit avatar registry', () => {
+    // AvatarRegistry is a Partial record; the Boards props must accept it as is.
+    const avatars = createAvatarRegistry({
+      'avatars/Aiko Tan.png': 'aiko.png',
+    });
+    const person = boardsPersonLookup(BOARDS_PEOPLE, avatars);
+    expect(person('aiko-tan').src).toBe('aiko.png');
+    expect(person('nobody').src).toBeUndefined();
+    render(
+      <BoardsBoardView
+        board={BOARDS_PROJECT_TASKS}
+        today={BOARDS_TODAY}
+        people={BOARDS_PEOPLE}
+        avatars={avatars}
+      />,
+    );
+  });
+});
 
 describe('card sidebar', () => {
   it('moves the card from the modal to the sidebar and back', () => {

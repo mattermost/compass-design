@@ -15,7 +15,7 @@ export interface BoardsPersonView {
  */
 export function boardsPersonLookup(
   people: readonly BoardsPerson[] = [],
-  avatars?: Record<string, string>,
+  avatars?: Partial<Record<string, string>>,
 ): (id: string) => BoardsPersonView {
   const byId = new Map(people.map((person) => [person.id, person]));
   return (id) => {
