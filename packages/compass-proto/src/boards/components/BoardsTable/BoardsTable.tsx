@@ -46,11 +46,13 @@ export interface BoardsTableProps extends BoardsPeopleProps {
   fields: BoardsField[];
   /** The cards to show (already searched); the view orders them. */
   cards: BoardsCard[];
+  /** The board's card count before search (the plugin's `totalCards`): "No cards yet" shows only when it is 0. Default: `cards.length`. */
+  totalCards?: number;
   /** Group keys whose rows are folded away. */
   collapsedGroupKeys?: string[];
   /** A group's chevron was pressed: `collapsed` is the state it asks for. */
   onToggleGroup?: (groupKey: string, collapsed: boolean) => void;
-  /** A card's open button (or its title, when read-only) was pressed. */
+  /** A card's open button was pressed. As in the plugin, the title itself only starts an edit, and does nothing when read-only. */
   onOpenCard?: (cardId: string) => void;
   /** "+ New" was pressed: under a group (its key) or under the table (undefined). */
   onQuickAdd?: (groupKey?: string) => void;
@@ -95,6 +97,7 @@ export function BoardsTable({
   view,
   fields,
   cards,
+  totalCards,
   collapsedGroupKeys = [],
   onToggleGroup,
   onOpenCard,
@@ -265,7 +268,7 @@ export function BoardsTable({
 
   return (
     <>
-      {cards.length === 0 && (
+      {(totalCards ?? cards.length) === 0 && (
         <BoardsBanner>
           {readOnly
             ? 'No cards yet.'

@@ -128,14 +128,24 @@
       }
     }
 
+    // The main column's pieces join the body's flex: the title first, then the
+    // attributes (the aside), then the description and activity.
     &__main {
       display: contents;
+
+      > * {
+        order: 2;
+      }
+
+      > :first-child {
+        order: 0;
+      }
     }
 
     &__aside {
       overflow: visible;
       align-self: stretch;
-      order: 0;
+      order: 1;
       min-height: auto;
       max-height: none;
       margin: var(--spacing-l) 0 0;

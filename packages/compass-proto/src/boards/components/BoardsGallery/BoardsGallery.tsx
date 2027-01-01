@@ -18,6 +18,8 @@ export interface BoardsGalleryProps extends BoardsPeopleProps {
   fields: BoardsField[];
   /** The cards to show (already searched); the view orders them. */
   cards: BoardsCard[];
+  /** The board's card count before search (the plugin's `totalCards`): "No cards yet" shows only when it is 0. Default: `cards.length`. */
+  totalCards?: number;
   /** A tile was pressed. */
   onOpenCard?: (cardId: string) => void;
   /** A tile's "…" was pressed (Copy link, Open thread, Duplicate, Delete in the plugin). */
@@ -37,6 +39,7 @@ export function BoardsGallery({
   view,
   fields,
   cards,
+  totalCards,
   onOpenCard,
   onCardMenu,
   onQuickAdd,
@@ -50,7 +53,7 @@ export function BoardsGallery({
 
   return (
     <>
-      {cards.length === 0 && (
+      {(totalCards ?? cards.length) === 0 && (
         <BoardsBanner>
           {readOnly
             ? 'No cards yet.'

@@ -1,4 +1,4 @@
-import { act } from 'react';
+import { act, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { click, render } from '@/test-utils/render';
 import { BoardsBoardView } from './components/BoardsBoardView';
@@ -23,6 +23,7 @@ import type { BoardsView } from './types';
 import { createBoardsField, uniqueBoardsFieldName } from './utils/attributes';
 import { calculateBoards } from './utils/calculations';
 import { boardsPersonLookup } from './utils/people';
+import { useBoardsAttributes } from './utils/useBoardsAttributes';
 import {
   groupBoardsCards,
   searchBoardsCards,
@@ -573,5 +574,95 @@ describe('card sidebar', () => {
     expect(onOpenInModal).toHaveBeenCalled();
     click(sidebar.querySelector('[aria-label="Close"]')!);
     expect(onClose).toHaveBeenCalled();
+  });
+});
+
+describe('review fixes', () => {
+  it('tells an empty search from an empty board', () => {
+    render(
+      <BoardsBoardView
+        board={BOARDS_PROJECT_TASKS}
+        today={BOARDS_TODAY}
+        canFullScreen={false}
+      />,
+    );
+    const search = document.querySelector<HTMLInputElement>(
+      'input[aria-label="Search cards"]',
+    )!;
+    typeInto(search, 'zzzz no such card');
+    const status = document.querySelector('[role="status"]')!;
+    expect(status.textContent).toContain('No cards match "zzzz no such card".');
+    expect(document.body.textContent).not.toContain('No cards yet');
+    click(
+      [...status.querySelectorAll('button')].find(
+        (b) => b.textContent === 'Clear search',
+      )!,
+    );
+    expect(search.value).toBe('');
+    expect(document.querySelector('[role="status"]')).toBeNull();
+  });
+
+  it('leaves out Open in sidebar when the host has no sidebar', () => {
+    openFirstCard();
+    expect(document.querySelector('[aria-label="Open in sidebar"]')).toBeNull();
+  });
+
+  it('leaves out the column menu when columns are not editable', () => {
+    const { container } = render(
+      <BoardsKanban
+        view={view('progress-tracker')}
+        fields={BOARDS_FIELDS}
+        cards={BOARDS_CARDS}
+        editableColumns={false}
+      />,
+    );
+    expect(
+      container.querySelector('[aria-label^="Options for column"]'),
+    ).toBeNull();
+  });
+
+  it('names each value button by its field and value', () => {
+    openFirstCard();
+    const aside = document.querySelector('[role="dialog"] aside')!;
+    const trigger = aside.querySelector<HTMLButtonElement>(
+      'button[aria-labelledby]',
+    )!;
+    const ids = trigger.getAttribute('aria-labelledby')!.split(' ');
+    expect(document.getElementById(ids[0])?.textContent).toBe('Status:');
+    expect(ids[1]).toBe(trigger.id);
+  });
+
+  it('keeps added attributes with their board', () => {
+    const other = { ...BOARDS_PROJECT_TASKS, id: 'other-board' };
+    let api: ReturnType<typeof useBoardsAttributes> | undefined;
+    let swap: (() => void) | undefined;
+    function Host() {
+      const [board, setBoard] = useState(BOARDS_PROJECT_TASKS);
+      api = useBoardsAttributes(board);
+      swap = () => setBoard(other);
+      return null;
+    }
+    render(<Host />);
+    act(() => {
+      api!.addAttribute('text');
+    });
+    expect(api!.board.fields.at(-1)?.name).toBe('Text');
+    act(() => swap!());
+    expect(api!.board.fields).toHaveLength(BOARDS_PROJECT_TASKS.fields.length);
+  });
+
+  it('remembers Follow for each card on its own', () => {
+    const props = {
+      boardName: 'Project Tasks',
+      fields: BOARDS_FIELDS,
+      onClose: () => {},
+    };
+    const { rerender } = render(
+      <BoardsCardSidebar card={BOARDS_CARDS[0]} {...props} />,
+    );
+    click(document.querySelector('[aria-label="Follow"]')!);
+    expect(document.querySelector('[aria-label="Following"]')).not.toBeNull();
+    rerender(<BoardsCardSidebar card={BOARDS_CARDS[1]} {...props} />);
+    expect(document.querySelector('[aria-label="Follow"]')).not.toBeNull();
   });
 });

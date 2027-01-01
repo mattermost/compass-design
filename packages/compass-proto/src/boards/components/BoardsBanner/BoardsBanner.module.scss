@@ -10,6 +10,13 @@
   font-size: 13px;
   line-height: $boards-line-height;
 
+  // The plugin's .boards-banner--filtered: "No cards match …" and its Clear search button.
+  &--filtered {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-m);
+  }
+
   &--warning {
     background: rgba(var(--away-indicator-rgb), var(--opacity-16));
     color: var(--center-channel-color);

@@ -65,8 +65,9 @@ export function formatBoardsDateTime(iso: string): string {
 }
 
 /**
- * Plain text from Markdown for a gallery excerpt: lines joined, spaces
- * collapsed, cut at `max` with an ellipsis (`markdownExcerpt`).
+ * A gallery excerpt from a description: lines joined, spaces collapsed, cut at
+ * `max` with an ellipsis (`markdownExcerpt`). The Markdown source stays as it
+ * is ("## Description …"), as the live plugin's gallery tiles show it.
  */
 export function boardsExcerpt(text: string, max = 200): string {
   const plain = text.split('\n').join(' ').replace(/\s+/g, ' ').trim();

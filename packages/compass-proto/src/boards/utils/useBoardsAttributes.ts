@@ -20,7 +20,24 @@ export interface BoardsAttributesState {
  * it itself when no `onAddAttribute` is passed.
  */
 export function useBoardsAttributes(board: BoardsBoard): BoardsAttributesState {
-  const [added, setAdded] = useState<BoardsField[]>([]);
+  // Added attributes by board id, so a new `board` never shows another board's.
+  const [addedByBoard, setAddedByBoard] = useState<
+    Record<string, BoardsField[]>
+  >({});
+  const added = useMemo(
+    () => addedByBoard[board.id] ?? [],
+    [addedByBoard, board.id],
+  );
+  const boardIdRef = useRef(board.id);
+  boardIdRef.current = board.id;
+  const setAdded = useCallback(
+    (update: (current: BoardsField[]) => BoardsField[]) =>
+      setAddedByBoard((all) => {
+        const id = boardIdRef.current;
+        return { ...all, [id]: update(all[id] ?? []) };
+      }),
+    [],
+  );
   // The latest fields, so two adds in one tick still get unique names.
   const fieldsRef = useRef<BoardsField[]>([]);
 
@@ -30,22 +47,28 @@ export function useBoardsAttributes(board: BoardsBoard): BoardsAttributesState {
   );
   fieldsRef.current = merged.fields;
 
-  const addAttribute = useCallback((type: BoardsFieldType) => {
-    const field = createBoardsField(fieldsRef.current, type);
-    fieldsRef.current = [...fieldsRef.current, field];
-    setAdded((current) => [...current, field]);
-    return field;
-  }, []);
+  const addAttribute = useCallback(
+    (type: BoardsFieldType) => {
+      const field = createBoardsField(fieldsRef.current, type);
+      fieldsRef.current = [...fieldsRef.current, field];
+      setAdded((current) => [...current, field]);
+      return field;
+    },
+    [setAdded],
+  );
 
-  const renameAttribute = useCallback((fieldId: string, name: string) => {
-    const trimmed = name.trim();
-    if (!trimmed) return;
-    setAdded((current) =>
-      current.map((field) =>
-        field.id === fieldId ? { ...field, name: trimmed } : field,
-      ),
-    );
-  }, []);
+  const renameAttribute = useCallback(
+    (fieldId: string, name: string) => {
+      const trimmed = name.trim();
+      if (!trimmed) return;
+      setAdded((current) =>
+        current.map((field) =>
+          field.id === fieldId ? { ...field, name: trimmed } : field,
+        ),
+      );
+    },
+    [setAdded],
+  );
 
   return { board: merged, addAttribute, renameAttribute };
 }

@@ -194,6 +194,8 @@ export function BoardsAddAttribute({
   }, [open, step]);
 
   const onSearchKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    // Keys that confirm or cancel an IME candidate belong to the composition.
+    if (e.nativeEvent.isComposing) return;
     setKeyboard(true);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
@@ -218,6 +220,7 @@ export function BoardsAddAttribute({
   };
 
   const onLayerKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.nativeEvent.isComposing) return;
     if (e.key === 'Escape') {
       // Close only the popover, not the dialog or sidebar around it.
       e.preventDefault();
@@ -237,6 +240,13 @@ export function BoardsAddAttribute({
     active >= 0 && matches[active]
       ? `${listId}-${matches[active].type}`
       : undefined;
+
+  // The list scrolls past about eight rows: keep the highlighted one in view.
+  useEffect(() => {
+    if (activeId) {
+      document.getElementById(activeId)?.scrollIntoView?.({ block: 'nearest' });
+    }
+  }, [activeId]);
 
   const popover =
     open && stage !== null
@@ -338,7 +348,7 @@ export function BoardsAddAttribute({
                     maxLength={64}
                     onChange={(e) => setDraft(e.target.value)}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
+                      if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
                         e.preventDefault();
                         submitName(true);
                       }

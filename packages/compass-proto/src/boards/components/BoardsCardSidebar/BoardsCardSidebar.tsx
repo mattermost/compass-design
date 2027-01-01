@@ -137,8 +137,9 @@ export function BoardsCardSidebar({
 }: BoardsCardSidebarProps) {
   const titleId = useId();
   const person = boardsPersonLookup(people, avatars);
-  const [ownFollowing, setOwnFollowing] = useState(false);
-  const following = followingProp ?? ownFollowing;
+  // Uncontrolled, the bell remembers each card on its own.
+  const [ownFollowing, setOwnFollowing] = useState<Record<string, boolean>>({});
+  const following = followingProp ?? Boolean(ownFollowing[card.id]);
   const [expanded, setExpanded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLSpanElement>(null);
@@ -173,7 +174,7 @@ export function BoardsCardSidebar({
                 toggled={following}
                 aria-pressed={following}
                 onClick={() => {
-                  setOwnFollowing(!following);
+                  setOwnFollowing((all) => ({ ...all, [card.id]: !following }));
                   onFollowChange?.(!following);
                 }}
               />
@@ -187,6 +188,7 @@ export function BoardsCardSidebar({
       footer={
         readOnly ? undefined : (
           <BoardsCardComposer
+            key={card.id}
             width="narrow"
             className={styles['boards-card-sidebar__composer']}
             onComment={onComment}

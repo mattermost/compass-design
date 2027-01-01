@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import CloseIcon from '@mattermost/compass-icons/components/close';
 import DockLeftIcon from '@mattermost/compass-icons/components/dock-left';
 import DotsHorizontalIcon from '@mattermost/compass-icons/components/dots-horizontal';
@@ -109,24 +109,25 @@ export function BoardsCardModal({
   container,
 }: BoardsCardModalProps) {
   const stage = useOverlayStage(container);
-  const dialogRef = useRef<HTMLDivElement>(null);
+  // State, not a ref: inside a shell the overlay root (and so the dialog) can
+  // appear a render after `open`, and the effects below must run once it does.
+  const [dialog, setDialog] = useState<HTMLDivElement | null>(null);
   const titleId = useId();
   const person = boardsPersonLookup(people, avatars);
 
   // Focus moves into the dialog on open and back to the trigger on close.
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open || !dialog) return undefined;
     const previous = document.activeElement as HTMLElement | null;
-    dialogRef.current?.focus();
+    dialog.focus();
     return () => previous?.focus?.();
-  }, [open]);
+  }, [open, dialog]);
 
   // Escape (unless an inner widget handled it) and a Tab trap: the dialog pattern. On the
   // document, so React handlers inside the dialog run first and can claim the key.
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   useEffect(() => {
-    const dialog = dialogRef.current;
     if (!open || !dialog) return undefined;
     const onKeyDown = (e: KeyboardEvent) => {
       if (!dialog.contains(e.target as Node)) return;
@@ -154,7 +155,7 @@ export function BoardsCardModal({
     const doc = dialog.ownerDocument;
     doc.addEventListener('keydown', onKeyDown);
     return () => doc.removeEventListener('keydown', onKeyDown);
-  }, [open]);
+  }, [open, dialog]);
 
   return (
     <ModalOverlay
@@ -166,7 +167,7 @@ export function BoardsCardModal({
       className={styles['boards-card-modal-overlay']}
     >
       <div
-        ref={dialogRef}
+        ref={setDialog}
         className={styles['boards-card-modal']}
         role="dialog"
         aria-modal="true"
@@ -231,7 +232,7 @@ export function BoardsCardModal({
               defaultTab={defaultTab}
               composer={
                 readOnly ? undefined : (
-                  <BoardsCardComposer onComment={onComment} />
+                  <BoardsCardComposer key={card.id} onComment={onComment} />
                 )
               }
             />

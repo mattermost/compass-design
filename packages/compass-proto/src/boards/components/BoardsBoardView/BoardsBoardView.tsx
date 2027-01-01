@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { Button } from '@mattermost/compass-ui/components/button';
 import { createPortal } from 'react-dom';
 import { useOverlayStage } from '../../../components/OverlayRoot';
 import type {
@@ -134,9 +135,13 @@ export function BoardsBoardView({
   };
   const openCard = (id: string | null) => {
     setOwnCardId(id);
-    if (id) setLastCardId(id);
     onOpenCardChange?.(id);
   };
+  // Remember the card however it opened (here or through `openCardId`), so the
+  // modal can animate out after the host clears it.
+  useEffect(() => {
+    if (cardId) setLastCardId(cardId);
+  }, [cardId]);
 
   if (!view) {
     return (
@@ -147,10 +152,15 @@ export function BoardsBoardView({
   }
 
   const cards = searchBoardsCards(board.cards, search);
+  // As the plugin: views say "No cards yet" only for an empty board; a search
+  // that hides every card gets its own banner.
+  const searchHidesAll =
+    board.cards.length > 0 && cards.length === 0 && search.trim() !== '';
   const common = {
     view,
     fields: board.fields,
     cards,
+    totalCards: board.cards.length,
     readOnly,
     onOpenCard: (id: string) => openCard(id),
   };
@@ -233,6 +243,18 @@ export function BoardsBoardView({
         onControl={onToolbarControl}
         readOnly={readOnly}
       />
+      {searchHidesAll && (
+        <BoardsBanner filtered>
+          <span>No cards match "{search.trim()}".</span>
+          <Button
+            emphasis="quaternary"
+            size="small"
+            onClick={() => setSearch('')}
+          >
+            Clear search
+          </Button>
+        </BoardsBanner>
+      )}
       {body}
       {shownCard && (
         <BoardsCardModal
@@ -248,6 +270,7 @@ export function BoardsBoardView({
           container={container}
           onClose={() => openCard(null)}
           onOpenBoard={() => openCard(null)}
+          canOpenInSidebar={Boolean(onOpenCardInSidebar)}
           onOpenInSidebar={() => {
             const id = cardId;
             openCard(null);

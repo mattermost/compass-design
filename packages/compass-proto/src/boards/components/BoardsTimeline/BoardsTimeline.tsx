@@ -48,6 +48,8 @@ export interface BoardsTimelineProps {
   fields: BoardsField[];
   /** The cards to show (already searched); the view orders them. */
   cards: BoardsCard[];
+  /** The board's card count before search (the plugin's `totalCards`): "No cards yet" shows only when it is 0. Default: `cards.length`. */
+  totalCards?: number;
   /** Today, `YYYY-MM-DD`: the chart opens centred on it. */
   today: string;
   /** A card's name or bar was pressed. */
@@ -71,6 +73,7 @@ export function BoardsTimeline({
   view,
   fields,
   cards,
+  totalCards,
   today,
   onOpenCard,
   onAddItem,
@@ -141,7 +144,7 @@ export function BoardsTimeline({
 
   return (
     <>
-      {cards.length === 0 && (
+      {(totalCards ?? cards.length) === 0 && (
         <BoardsBanner>
           {readOnly
             ? 'No cards yet.'

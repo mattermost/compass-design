@@ -66,6 +66,8 @@ export interface BoardsCalendarProps extends BoardsPeopleProps {
   fields: BoardsField[];
   /** The cards to place (already searched). */
   cards: BoardsCard[];
+  /** The board's card count before search (the plugin's `totalCards`): "No cards yet" shows only when it is 0. Default: `cards.length`. */
+  totalCards?: number;
   /** Today, `YYYY-MM-DD`: its number is filled, and the calendar opens on it. */
   today: string;
   /** The day whose month or week to show first; default `today`. */
@@ -97,6 +99,7 @@ export function BoardsCalendar({
   view,
   fields,
   cards,
+  totalCards,
   today,
   initialAnchor,
   onOpenCard,
@@ -160,7 +163,7 @@ export function BoardsCalendar({
 
   return (
     <>
-      {cards.length === 0 && (
+      {(totalCards ?? cards.length) === 0 && (
         <BoardsBanner>
           {readOnly
             ? 'No cards yet.'
@@ -221,13 +224,17 @@ export function BoardsCalendar({
               week,
               entries.map(({ card, span }) => ({ id: card.id, ...span })),
             );
-            const weekExpanded = week.some((key) => expanded.has(key));
-            const shownLanes = weekExpanded ? lanes : Math.min(lanes, limit);
             const hiddenOn = new Array<number>(week.length).fill(0);
             for (const segment of segments)
               if (segment.lane >= limit)
                 for (let col = segment.startCol; col <= segment.endCol; col++)
                   hiddenOn[col]++;
+            // Expanded only while an expanded day still overflows: a search that
+            // empties it collapses the week, so "+N more" comes back.
+            const weekExpanded = week.some(
+              (key, col) => expanded.has(key) && hiddenOn[col] > 0,
+            );
+            const shownLanes = weekExpanded ? lanes : Math.min(lanes, limit);
             return (
               <div
                 key={week[0]}

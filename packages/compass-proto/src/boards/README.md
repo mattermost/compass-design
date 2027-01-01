@@ -12,7 +12,9 @@ published). It mirrors the plugin (`mattermost/mattermost-plugin-boards-v2`,
 `webapp/src/styles/boards.scss`), measured against a live board, and is built
 on Compass tokens, icons and components wherever they fit. Views are
 **static with light interaction**: switch views, open a card, fold table
-groups, move the calendar and timeline, search titles. Nothing edits.
+groups, move the calendar and timeline, search titles. Nothing edits the
+board's cards; "+ Add attribute" adds and names attributes in prototype state
+only (`useBoardsAttributes`), never in the plugin.
 
 Components take plain props and callbacks; no store, no platform code.
 

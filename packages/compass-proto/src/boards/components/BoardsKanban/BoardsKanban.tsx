@@ -26,6 +26,8 @@ export interface BoardsKanbanProps extends BoardsPeopleProps {
   fields: BoardsField[];
   /** The cards to show (already searched); the view orders them. */
   cards: BoardsCard[];
+  /** The board's card count before search (the plugin's `totalCards`): "No cards yet" shows only when it is 0. Default: `cards.length`. */
+  totalCards?: number;
   /** A card was opened (click, Enter or Space). */
   onOpenCard?: (cardId: string) => void;
   /** "+ New" in a column was pressed, with the column's key. */
@@ -73,6 +75,7 @@ export function BoardsKanban({
   view,
   fields,
   cards,
+  totalCards,
   onOpenCard,
   onQuickAdd,
   onColumnMenu,
@@ -86,7 +89,7 @@ export function BoardsKanban({
   const ordered = sortBoardsCards(cards, view);
   const { shown, hidden } = splitBoardsColumns(ordered, view, fields);
   const cardFields = boardsViewFields(view, fields);
-  const total = cards.length;
+  const total = totalCards ?? cards.length;
 
   return (
     <>
@@ -115,7 +118,7 @@ export function BoardsKanban({
               >
                 {group.cards.length}
               </span>
-              {!readOnly && (
+              {!readOnly && editableColumns && (
                 <span className={styles['boards-kanban__menu']}>
                   <WithTooltip label={`Options for column ${group.name}`}>
                     <IconButton

@@ -59,6 +59,8 @@ function ValueTrigger({
   onEdit?: () => void;
 }) {
   const empty = isBoardsFieldValueEmpty(field, value);
+  const nameId = useId();
+  const triggerId = useId();
   let content: ReactNode;
   if (empty) {
     content = <span className={styles['boards-card__empty']}>Empty</span>;
@@ -109,12 +111,17 @@ function ValueTrigger({
             ? 'listbox'
             : 'dialog'
         }
-        aria-label={`${field.name}: ${empty ? 'Empty' : ''}`.trim()}
+        // "Status: In Progress": the field's name, then what the button shows.
+        id={triggerId}
+        aria-labelledby={`${nameId} ${triggerId}`}
         disabled={readOnly}
         onClick={onEdit}
       >
         {content}
       </button>
+      <span id={nameId} hidden>
+        {field.name}:
+      </span>
       {field.type === 'date' && !empty && !readOnly && (
         <WithTooltip label={`Clear ${field.name}`}>
           <IconButton

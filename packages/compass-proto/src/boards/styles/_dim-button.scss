@@ -1,7 +1,7 @@
 // The plugin's quiet toolbar buttons (Group by, Filter, Today, Manage
-// attributes, …) rest at 72% text, a step under Compass `dim` (75%). 72% is
-// still at the Compass text floor. Include under a doubled class so it beats
-// `.button--emphasis-dim`.
+// attributes, …) rest at 72% text, a step under Compass `dim` (75%). That is
+// below the Compass 75% text floor: the kit mirrors the plugin's measured value.
+// Include under a doubled class so it beats `.button--emphasis-dim`.
 @mixin boards-dim-button {
   --button-fg-rest: rgba(var(--center-channel-color-rgb), var(--opacity-72));
 }
