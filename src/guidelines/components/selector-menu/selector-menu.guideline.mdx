@@ -1,0 +1,106 @@
+import {
+  MultipleExample,
+  SearchableExample,
+  SingleExample,
+} from './selector-menu.specimen';
+
+A Selector Menu is a borderless trigger that fills a table cell and opens a
+menu of options. It is the control inside each cell of an
+[attribute rule editor](/patterns/attribute-rule-editor): the attribute,
+operator and value selectors. It is part of the prototyping kit, not yet of
+core Compass.
+
+## When to use
+
+- Use a Selector Menu for a value that is edited in place inside a table
+  cell, where a bordered field would crowd the row.
+- Use a [Select](/components/select) or [Combobox](/components/combobox) for
+  a value in a form, with a visible label above it.
+- Use a [Dropdown](/components/dropdown) for a title-like trigger that opens
+  a menu of actions.
+
+<Divider />
+
+## Anatomy
+
+<Preview caption="Searchable, with groups and an unavailable option">
+  <SearchableExample />
+</Preview>
+
+- <Num>1</Num> **Trigger** — the current value as text or chips, filling the
+  cell. An optional chevron marks short menus. It keeps its open look while the
+  menu is open.
+- <Num>2</Num> **Search** — optional. Filters the options as you type and stays
+  above the list while it scrolls.
+- <Num>3</Num> **Group heading** — optional. Names a set of options, such as
+  their source.
+- <Num>4</Num> **Option** — a label and an optional description. A check marks
+  each selected option.
+- <Num>5</Num> **Unavailable option** — stays in the list, dimmed, with the
+  reason under the label in place of the description. It can be focused and read
+  but not picked.
+
+<Divider />
+
+## Selection
+
+- **Single** — picking an option sets the value and closes the menu.
+- **Multiple** — picking an option adds or removes it, and the menu stays
+  open. The trigger shows the values as chips, which wrap onto new lines; the
+  cell grows to fit them.
+
+<Preview caption="Single">
+  <SingleExample />
+</Preview>
+
+<Preview caption="Multiple">
+  <MultipleExample />
+</Preview>
+
+## States
+
+| State    | Use when                                                   |
+| -------- | ---------------------------------------------------------- |
+| Rest     | The cell shows its value, with no border.                  |
+| Hover    | A light wash shows the cell can be edited.                 |
+| Open     | A deeper wash stays on the cell while its menu is open.    |
+| Focus    | A ring inside the cell edges, so neighbours don't clip it. |
+| Disabled | The value dims and the cell can't be opened.               |
+
+## Keyboard
+
+- Enter or Space opens the menu. Focus moves to the search, or to the first
+  option when there is no search.
+- Up and Down Arrow move through the options, wrapping at the ends; Home and
+  End jump to the first and last. Down Arrow from the search enters the list,
+  and Up Arrow from the first option returns to it.
+- Enter or Space picks the focused option.
+- Escape clears the search first, then closes the menu and returns focus to
+  the trigger. Tab closes the menu.
+
+<Divider />
+
+## Implementation
+
+```tsx
+<SelectorMenu
+  aria-labelledby={`${columnHeaderId} ${triggerId}`}
+  id={triggerId}
+  menuLabel="Values"
+  selectionMode="multiple"
+  searchable
+  groups={valueGroups}
+  value={values}
+  onSelect={toggleValue}
+>
+  {values.map((v) => (
+    <Chip key={v}>{v}</Chip>
+  ))}
+</SelectorMenu>
+```
+
+The host owns the value: `onSelect` gets the picked option's value, and in
+multiple mode picking a selected value means removing it. Text labels can be
+translated nodes; give such options a `searchText` so search can find them.
+For every state, see the
+[Selector Menu specimen page](/components/selector-menu/specimen).

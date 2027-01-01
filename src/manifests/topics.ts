@@ -943,6 +943,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/components/select/select.specimen'),
   },
   {
+    slug: 'selector-menu',
+    name: 'Selector Menu',
+    category: 'components',
+    description:
+      'Borderless table-cell trigger that opens a menu of options: single or multiple, with search and unavailable options that say why.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/components/selector-menu/selector-menu.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/components/selector-menu/selector-menu.specimen'),
+  },
+  {
     slug: 'spinner',
     name: 'Spinner',
     category: 'components',
@@ -1135,6 +1147,18 @@ export const TOPICS: Topic[] = [
       import('@/guidelines/patterns/admin-panel/admin-panel.guideline.mdx'),
     specimenPage: () =>
       import('@/guidelines/patterns/admin-panel/admin-panel.specimen'),
+  },
+  {
+    slug: 'attribute-rule-editor',
+    name: 'Attribute Rule Editor',
+    category: 'patterns',
+    description:
+      'A table of attribute rules with a Match All / Any control, built from Selector Menus and Chips.',
+    status: 'beta',
+    guidelinePage: () =>
+      import('@/guidelines/patterns/attribute-rule-editor/attribute-rule-editor.guideline.mdx'),
+    specimenPage: () =>
+      import('@/guidelines/patterns/attribute-rule-editor/attribute-rule-editor.specimen'),
   },
   {
     slug: 'admin-console-sidebar',

@@ -143,6 +143,19 @@ export default function MenuItemLibrary() {
             <MenuItem label="Destructive" destructive disabled />
           </div>
         </div>
+        <div className={styles['components__button-row']}>
+          <span className={styles['components__instance-label']}>
+            Unavailable
+          </span>
+          <div className={styles['components__menu-demo']}>
+            <MenuItem
+              label="Clearance"
+              secondaryLabel="Only admins can use this attribute"
+              leadingElement={false}
+              aria-disabled
+            />
+          </div>
+        </div>
       </div>
     </>
   );

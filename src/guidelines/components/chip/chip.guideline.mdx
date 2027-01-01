@@ -1,6 +1,7 @@
 import { Chip } from '@mattermost/compass-ui/components/chip';
 import AccountOutlineIcon from '@mattermost/compass-icons/components/account-outline';
 import GlobeIcon from '@mattermost/compass-icons/components/globe';
+import CodeBracketsIcon from '@mattermost/compass-icons/components/code-brackets';
 import avatarEmmaNovak from '@/assets/avatars/Emma Novak.png';
 import avatarArjunPatel from '@/assets/avatars/Arjun Patel.png';
 import avatarSofiaBauer from '@/assets/avatars/Sofia Bauer.png';
@@ -139,6 +140,19 @@ removed — keep the remove control off.
   <Chip leadingIcon={<GlobeIcon />}>All channels</Chip>
   <Chip leadingIcon={<AccountOutlineIcon />} colored>
     Direct messages
+  </Chip>
+</div>
+
+### Accent chips
+
+Set `tone="accent"` to set one chip apart from the plain values around it,
+such as an attribute reference among literal values in an
+[attribute rule](/patterns/attribute-rule-editor). Pair it with an icon so
+the difference doesn't rest on color alone.
+
+<div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+  <Chip tone="accent" leadingIcon={<CodeBracketsIcon />}>
+    User: Program
   </Chip>
 </div>
 

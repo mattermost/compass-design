@@ -1,0 +1,89 @@
+import { RuleTableExample } from './attribute-rule-editor.specimen';
+
+An attribute rule editor lets an admin say who a policy applies to, as a
+table of rules: each row compares one attribute with one or more values, and
+a Match control above the table says whether a person must match all of the
+rules or any of them. It lives in the System Console, inside an admin panel.
+
+The editor is built from Compass pieces: a
+[Selector Menu](/components/selector-menu) in each cell, a
+[Chip](/components/chip) for each value when a cell holds several, and a
+[Segmented Control](/components/segmented-control) for Match.
+
+<Divider />
+
+## Anatomy
+
+<Preview caption="Attribute rule table">
+  <RuleTableExample />
+</Preview>
+
+- <Num>1</Num> **Match** — All rules or Any rule. A segmented control with radio
+  semantics, named by its label. All is the default.
+- <Num>2</Num> **Attribute** — the attribute the rule tests. A searchable
+  Selector Menu grouped by source. Attributes that can't be used stay in the
+  list with the reason under the label.
+- <Num>3</Num> **Operator** — how the attribute is compared. A short Selector
+  Menu with a chevron, since its few options are best scanned, not searched.
+- <Num>4</Num> **Values** — what the attribute is compared with. One value reads
+  as text; several (for operators such as "is any of") read as chips, and the
+  menu stays open while picking them.
+- <Num>5</Num> **Attribute reference** — a value that points at another
+  attribute instead of a fixed value, such as the channel's own classification.
+  It shows as an accent chip with the code brackets icon, so it can't be
+  mistaken for a literal value, even without color.
+
+<Divider />
+
+## Behavior
+
+- Each cell is its own control. The cell shows the current value at rest, a
+  light wash on hover, and a deeper wash while its menu is open.
+- Changing the attribute clears the values, since they belong to the old
+  attribute. Changing the operator from several values to one keeps the
+  first value.
+- Unavailable options stay visible and focusable, with the reason under the
+  label, so an admin learns why a choice is missing instead of wondering where
+  it went.
+- Menus open below the cell, over the page, and never grow the table.
+
+## Writing
+
+- Column headings are nouns: Attribute, Operator, Values.
+- Operators read as part of a sentence: "Program is any of Alpha, Bravo".
+  Keep them lowercase.
+- Reasons for unavailable options say what's missing, in one short sentence:
+  "Not synced from your directory yet".
+
+## Accessibility
+
+- The rules are a real table with column headers.
+- Each cell trigger is named by its column and its value, for example
+  "Attribute Program": pass `aria-labelledby` with the column header's id and
+  the trigger's own id. Give each menu a short `menuLabel` such as "Attribute".
+- Match is a radio group named by its visible label.
+- Attribute references carry an icon as well as the accent color.
+
+<Divider />
+
+## Implementation
+
+```tsx
+<td>
+  <SelectorMenu
+    id={triggerId}
+    aria-labelledby={`${attributeHeaderId} ${triggerId}`}
+    menuLabel="Attribute"
+    searchable
+    groups={attributeGroups}
+    value={[rule.attribute]}
+    onSelect={(attribute) => updateRule(rule.id, { attribute, values: [] })}
+  >
+    {attributeLabel}
+  </SelectorMenu>
+</td>
+```
+
+The table is plain markup for now; it moves onto Compass's data table once
+that ships. For the full example, see the
+[Attribute Rule Editor specimen page](/patterns/attribute-rule-editor/specimen).

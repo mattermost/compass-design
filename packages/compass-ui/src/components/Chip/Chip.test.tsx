@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { focus, getByRole, render } from '@/test-utils/render';
 import Chip from './Chip';
 import ChipGroup from './ChipGroup';
+import styles from './Chip.module.scss';
 import type { ChipGroupProps } from './ChipGroup';
 
 function setupUser() {
@@ -347,5 +348,21 @@ describe('ChipGroup focus after a chip is removed', () => {
     await user.keyboard('{Backspace}');
     await settle();
     expect(document.activeElement).toBe(chip('Bob'));
+  });
+});
+
+describe('Chip tone', () => {
+  it('adds no tone modifier by default', () => {
+    const { container } = render(<Chip>Program</Chip>);
+    const root = container.querySelector('[data-chip]');
+    expect(root?.className).not.toContain('tone');
+  });
+
+  it('adds the accent modifier for tone="accent" and keeps the markup', () => {
+    const { container } = render(<Chip tone="accent">Program</Chip>);
+    const root = container.querySelector('[data-chip]');
+    expect(root?.classList.contains(styles['chip--tone-accent'])).toBe(true);
+    expect(root?.tagName).toBe('DIV');
+    expect(root?.textContent).toBe('Program');
   });
 });

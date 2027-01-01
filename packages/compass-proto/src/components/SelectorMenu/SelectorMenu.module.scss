@@ -1,0 +1,72 @@
+// The trigger fills its table cell: no border, a light wash on hover, a deeper
+// one while the menu is open. Matches the web app's attribute rule editor.
+.selector-menu {
+  display: flex;
+  width: 100%;
+  min-height: var(--spacing-xxxxl);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xxs) var(--spacing-s);
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--center-channel-color);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-100);
+  font-weight: var(--font-weight-regular);
+  text-align: left;
+  cursor: pointer;
+
+  // Inset, so the ring isn't clipped by the cell or its neighbours.
+  @include focus-ring($offset: -2px);
+
+  // Hover skips the open trigger so the pointer resting on it after a click
+  // doesn't lighten the open wash.
+  &:hover:not(:disabled, [aria-expanded='true']) {
+    transition: background-color var(--duration-quick) var(--ease-transition);
+    background-color: rgba(var(--center-channel-color-rgb), var(--opacity-4));
+  }
+
+  &[aria-expanded='true'] {
+    background-color: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+
+    .selector-menu__value,
+    .selector-menu__chevron {
+      opacity: var(--opacity-40);
+    }
+  }
+
+  // Long text and extra chips wrap onto new lines; the trigger grows to fit.
+  &__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-xxs);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  &__chevron {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+  }
+
+  &__search {
+    padding: var(--spacing-xxs) var(--spacing-s) var(--spacing-xs);
+  }
+
+  &__empty {
+    margin: var(--spacing-xs) 0 0;
+    padding: 0 var(--spacing-xxs);
+    color: var(--center-channel-color-muted);
+    font-size: var(--font-size-75);
+    line-height: var(--line-height-75);
+  }
+}

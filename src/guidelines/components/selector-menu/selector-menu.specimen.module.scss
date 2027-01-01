@@ -1,0 +1,14 @@
+.selector-menu-specimen {
+  // Stands in for one table cell: the trigger fills it edge to edge.
+  &__cell {
+    width: 280px;
+    border: 1px solid rgba(var(--center-channel-color-rgb), var(--opacity-16));
+    border-radius: var(--radius-s);
+    overflow: hidden;
+    background-color: var(--center-channel-bg);
+  }
+
+  &__placeholder {
+    color: var(--center-channel-color-muted);
+  }
+}
