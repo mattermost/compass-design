@@ -1,0 +1,156 @@
+// The card modal (.boards-modal-overlay--card, .boards-modal.boards-card-modal, .boards-card-modal__*,
+// .boards-attribute*, .boards-value* and .boards-card-history in the plugin's styles/boards.scss).
+
+// Centred, at most 90% of the window high; the plugin's scrim is black at 64%.
+.boards-card-modal-overlay {
+  align-items: center;
+  overflow: hidden;
+  padding: 5vh var(--spacing-l);
+  background-color: rgba(0, 0, 0, 0.64);
+}
+
+.boards-card-modal {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  width: 100%;
+  // The plugin's 1100px card dialog.
+  max-width: 1100px;
+  max-height: 90vh;
+  border-radius: var(--radius-l);
+  background: var(--center-channel-bg);
+  // The plugin's dialog shadow (no elevation token matches).
+  // stylelint-disable declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+  box-shadow:
+    0 20px 32px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(var(--center-channel-color-rgb), var(--opacity-16));
+  // stylelint-enable declaration-property-value-disallowed-list
+  color: var(--center-channel-color);
+  font-size: var(--font-size-100);
+  line-height: var(--line-height-100);
+
+  &:focus {
+    outline: none;
+  }
+
+  &__topbar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-m) var(--spacing-l) 0 var(--spacing-xxxl);
+  }
+
+  &__board {
+    display: inline-flex;
+    overflow: hidden;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--center-channel-color-muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--font-size-75);
+    line-height: var(--line-height-100);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      color: rgba(var(--center-channel-color-rgb), var(--opacity-88));
+    }
+  }
+
+  &__board-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxxs);
+  }
+
+  &__mirrored {
+    transform: scaleX(-1);
+  }
+
+  // Title, description and comments on the left; attributes in a panel on the right. Each scrolls.
+  &__body {
+    display: grid;
+    overflow: hidden;
+    flex: 1 1 auto;
+    // The live plugin's attributes panel: 386px wide plus its 24px right margin.
+    grid-template-columns: minmax(0, 1fr) 410px;
+    grid-template-rows: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  &__main {
+    display: flex;
+    overflow-y: auto;
+    flex-direction: column;
+    gap: var(--spacing-xxxs);
+    min-height: 0;
+    // 32px under the reply box's Help, as measured live (the plugin source has 28px).
+    padding: var(--spacing-xxxs) var(--spacing-xxxl) var(--spacing-xxxl);
+  }
+
+  &__aside {
+    overflow-y: auto;
+    align-self: start;
+    min-height: 0;
+    max-height: 100%;
+    margin: var(--spacing-l) var(--spacing-xxl) var(--spacing-xxl) 0;
+    padding: 0 var(--spacing-l) var(--spacing-l) var(--spacing-xxl);
+    border: 1px solid rgba(var(--center-channel-color-rgb), var(--opacity-12));
+    border-radius: var(--radius-m);
+  }
+
+  // Too narrow for two columns: one, the attributes right under the title.
+  @media (max-width: 900px) {
+    &__body {
+      display: flex;
+      overflow-y: auto;
+      flex-direction: column;
+      gap: var(--spacing-xxxs);
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+      padding: var(--spacing-xxxs) var(--spacing-xxxl) 28px;
+
+      > * {
+        flex-shrink: 0;
+      }
+    }
+
+    // The main column's pieces join the body's flex: the title first, then the
+    // attributes (the aside), then the description and activity.
+    &__main {
+      display: contents;
+
+      > * {
+        order: 2;
+      }
+
+      > :first-child {
+        order: 0;
+      }
+    }
+
+    &__aside {
+      overflow: visible;
+      align-self: stretch;
+      order: 1;
+      min-height: auto;
+      max-height: none;
+      margin: var(--spacing-l) 0 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+}

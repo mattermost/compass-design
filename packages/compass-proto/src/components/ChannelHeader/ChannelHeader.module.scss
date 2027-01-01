@@ -3,9 +3,12 @@
   height: 56px;
   align-items: center;
   gap: var(--spacing-l);
-  padding: var(--spacing-m);
+  // Core's header: 56px with the 1px border inside, and 32px of content under 12px, so the
+  // 24px title row sits at y16 and the 32px buttons at y12.
+  padding: var(--spacing-m) var(--spacing-m) calc(var(--spacing-m) - 1px);
   background-color: var(--center-channel-bg, var(--color-neutral-0));
-  border-bottom: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+  border-bottom: 1px solid
+    rgba(var(--center-channel-color-rgb), var(--opacity-12));
 
   &--simple {
     gap: var(--spacing-xs);
@@ -19,10 +22,13 @@
     min-width: 0;
   }
 
+  // Core: the favourite 2px in, then 2px between it, the name and the stat icons.
   &__top-row {
     display: flex;
     align-items: center;
+    gap: var(--spacing-xxxxs);
     flex-shrink: 0;
+    margin-left: var(--spacing-xxxxs);
   }
 
   &__identity {
@@ -30,7 +36,8 @@
     align-items: center;
     gap: var(--spacing-xxxs);
     flex-shrink: 0;
-    margin-left: var(--spacing-xxxs);
+    // With the row's 2px gap, the avatar stays 4px after the favourite.
+    margin-left: var(--spacing-xxxxs);
   }
 
   &__bot-name-group {
@@ -66,11 +73,12 @@
     white-space: nowrap;
   }
 
+  // Core's channel name button: 4px 2px 4px 4px round a 16px line, the chevron right after the name.
   &__name-area {
     display: inline-flex;
     align-items: center;
-    gap: 1px;
-    padding: 0 var(--spacing-xxxs) 0 var(--spacing-xxs);
+    padding: var(--spacing-xxxs) var(--spacing-xxxxs) var(--spacing-xxxs)
+      var(--spacing-xxxs);
     border-radius: var(--radius-s);
     border: none;
     background: transparent;
@@ -83,18 +91,27 @@
     }
   }
 
+  // Core's <strong>: 16px on a 16px line.
   &__name {
+    margin-left: var(--spacing-xxxxs);
     font-family: var(--font-family-heading);
     font-size: var(--font-size-200);
     font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-200);
+    line-height: var(--line-height-75);
     color: var(--center-channel-color, var(--color-neutral-900));
     white-space: nowrap;
+  }
+
+  // Core's 16px chevron glyph (Icon's 16 draws an 18px glyph).
+  &__chevron {
+    display: inline-flex;
+    flex-shrink: 0;
   }
 
   &__stat-icons {
     display: flex;
     align-items: center;
+    gap: var(--spacing-xxxs);
     padding-right: var(--spacing-xs);
     flex-shrink: 0;
   }

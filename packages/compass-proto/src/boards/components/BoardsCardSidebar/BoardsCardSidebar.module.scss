@@ -1,0 +1,62 @@
+// .boards-card-modal.boards-card-sidebar in the plugin's styles/boards.scss: the card in core's
+// right-hand sidebar, under core's sidebar header.
+.boards-card-sidebar {
+  // Core keeps the sidebar at its width and shrinks the centre. The shared RightSidebar may
+  // shrink (min-width: 0), and beside a wide board the centre's auto basis squeezes it.
+  flex-shrink: 0;
+
+  // Core's expanded sidebar: over the centre channel, leaving a strip of it in view.
+  &--expanded {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the strip of the centre left in view; no token
+    width: calc(100% - 64px);
+  }
+
+  // Core's 56px sidebar header, measured on live: "Card" 17px in, the actions 16px from the
+  // right edge. Doubled to beat RightSidebarHeader's own padding whatever the stylesheet order.
+  &__header#{&}__header {
+    min-height: 56px;
+    padding-right: var(--spacing-l);
+    padding-left: var(--spacing-xs);
+  }
+
+  // Follow sits flush against Expand on live; only Close keeps the actions' 4px gap.
+  &__follow#{&}__follow {
+    margin-right: calc(-1 * var(--spacing-xxxs));
+  }
+
+  // The plugin's 0 24px 24px 32px: the left 32px keep the attribute grip clear of the resize handle.
+  // On live the content ends 30px from the right edge (values 213px wide at 400px), so 6px more.
+  &__content {
+    display: flex;
+    flex-direction: column;
+    padding: 0 calc(var(--spacing-xxl) + var(--spacing-xxs)) var(--spacing-xxl)
+      var(--spacing-xxxl);
+  }
+
+  // Card actions on the right, 12px down (the plugin's .boards-card-modal__topbar--rhs: 12px 16px 0).
+  &__topbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: calc(
+      var(--spacing-l) - var(--spacing-xxl) - var(--spacing-xxs)
+    );
+    padding-top: var(--spacing-m);
+  }
+
+  // Measured on live: the description divider 20px under "Add attribute" and the tab strip
+  // 32px under the reactions.
+  &__description#{&}__description,
+  &__activity#{&}__activity {
+    margin-top: var(--spacing-xl);
+  }
+
+  // Core's thread reply box, pinned under the scrolling card.
+  // Live: the box 24px in from each side, Help 4px off the bottom edge.
+  &__composer {
+    padding: 0 var(--spacing-xxl) var(--spacing-xxxs);
+  }
+}

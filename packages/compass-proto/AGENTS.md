@@ -17,6 +17,7 @@ Unpublished prototyping surface (root barrel only — no component subpaths):
 - `WithTooltip` (prototype tooltip host)
 - Oxide kit (`src/oxide/`): chrome of the Oxide mobile client; see [Oxide kit](#oxide-kit)
 - Conflux kit (`src/conflux/`): spaces and pages of the Conflux documentation plugin; see [Conflux kit](#conflux-kit)
+- Boards kit (`src/boards/`): boards, views and cards of the Boards plugin; see [Boards kit](#boards-kit)
 
 Published chrome that pairs with these (import from `@mattermost/compass-ui` subpaths): `RightSidebarHeader`, Message leaves, `Modal`, `ChannelSidebarItem`, `TourPoint`, `PopoverMenu` / `MenuItem`, etc.
 
@@ -88,3 +89,14 @@ import BellOutlineIcon from '@mattermost/compass-icons/components/bell-outline';
 - Measure against the live plugin (desktop, default theme) and use Compass tokens; raw values only for measured sizes with no token, with a comment.
 - Keep the fixture space consistent with the live test space (`CONFLUX_SPACE`, `CONFLUX_PAGES`, readable ids).
 - Do not add non-Conflux components to `src/conflux/`.
+
+## Boards kit
+
+`src/boards/` recreates Boards, the Mattermost boards plugin (`com.mattermost.boardsv2`), for prototypes: a board's view tabs and toolbar, its five views (kanban, table, calendar, gallery, timeline) and the card modal. It mirrors the plugin (`mattermost/mattermost-plugin-boards-v2`), not Compass patterns: when the plugin changes, the kit follows it. Component list and model: [src/boards/README.md](src/boards/README.md).
+
+- One folder per component under `src/boards/components/`: `Name/Name.tsx`, `Name/Name.module.scss`, `Name/index.ts`. Export it from `src/boards/index.ts` in the right section and list it in the README.
+- Every component and prop gets JSDoc that says what it is in Boards terms; name the plugin source when useful.
+- Pure props and `on*` callbacks; no store or platform code. Views are static with light interaction (switch views, open a card, fold groups, move the calendar and timeline); nothing edits. The card modal stages with `useOverlayStage` like `UserSettingsModal`.
+- Measure against the live plugin (desktop, default theme, en-GB dates as measured) and use Compass tokens; raw values only for the plugin's sizes with no token, with a comment.
+- Keep the fixture board consistent with the live test board (`BOARDS_PROJECT_TASKS`, readable ids). Never put a real account in the fixtures.
+- Do not add non-Boards components to `src/boards/`.

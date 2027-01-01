@@ -1,0 +1,20 @@
+// BoardViewBarActions in the plugin. The component renders a fragment, so this
+// block only names its buttons.
+@use '../../styles/dim-button' as *;
+
+.boards-bar-actions {
+  &__manage#{&}__manage {
+    @include boards-dim-button;
+  }
+
+  // "Exit full screen": a filled button with a white glyph, as live.
+  &__exit#{&}__exit {
+    background: var(--button-bg);
+    color: var(--button-color);
+
+    &:hover {
+      background: color-mix(in srgb, black 8%, var(--button-bg));
+      color: var(--button-color);
+    }
+  }
+}

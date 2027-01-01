@@ -1,0 +1,303 @@
+// The timeline (.boards-timeline__* in the plugin's styles/boards.scss).
+
+// The plugin's NAME_COLUMN_WIDTH.
+$name-width: 228px;
+
+.boards-timeline {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+
+  &__controls {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-m);
+    padding: var(--spacing-xs) var(--spacing-xl);
+  }
+
+  &__scroll {
+    position: relative;
+    overflow: auto;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  // As wide as its columns, so the sticky name column stays in view.
+  &__grid {
+    position: relative;
+    display: grid;
+    grid-auto-rows: auto;
+    align-content: start;
+    width: max-content;
+    min-width: 100%;
+    min-height: 100%;
+  }
+
+  // Transparent to the grid: a row's name and track cells share a grid row.
+  &__row {
+    display: contents;
+  }
+
+  &__head {
+    position: sticky;
+    z-index: 4;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    // The plugin's 48px header.
+    height: 48px;
+    border-top: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-12));
+    border-bottom: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-12));
+    background: var(--center-channel-bg);
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.08);
+
+    &--name {
+      z-index: 5;
+      left: 0;
+      justify-content: center;
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 11px.
+      padding: 0 11px;
+      border-right: 1px solid
+        rgba(var(--center-channel-color-rgb), var(--opacity-12));
+      color: var(--center-channel-color);
+      font-size: var(--font-size-100);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--line-height-100);
+    }
+  }
+
+  &__bands {
+    position: relative;
+    flex: 1 1 0;
+
+    &--top {
+      border-bottom: 1px solid
+        rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    }
+  }
+
+  &__band {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    color: var(--center-channel-color);
+    font-size: var(--font-size-50);
+    font-weight: var(--font-weight-semibold);
+    // The plugin's 0.11px.
+    letter-spacing: 0.11px;
+    line-height: var(--line-height-75);
+    white-space: nowrap;
+
+    &--sub {
+      border-right: 1px solid
+        rgba(var(--center-channel-color-rgb), var(--opacity-16));
+      color: var(--center-channel-color-muted);
+    }
+  }
+
+  &__name {
+    position: sticky;
+    z-index: 3;
+    left: 0;
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: var(--spacing-xs) var(--spacing-l) var(--spacing-xs)
+      var(--spacing-m);
+    border-right: 1px solid
+      rgba(var(--center-channel-color-rgb), var(--opacity-12));
+    background: var(--center-channel-bg);
+
+    // The plugin's 31px, so the add button's text lines up with the names.
+    &--add {
+      // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+      padding-left: 31px;
+    }
+
+    &--fill {
+      min-height: 0;
+      padding: 0;
+    }
+  }
+
+  &__name-button {
+    display: -webkit-box;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--center-channel-color);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-75);
+    overflow-wrap: anywhere;
+    text-align: left;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--button-bg);
+      outline-offset: 2px;
+    }
+  }
+
+  &__add-button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxs);
+    padding: var(--spacing-xxxs) var(--spacing-xxs);
+    border: 0;
+    border-radius: var(--radius-s);
+    background: none;
+    color: var(--center-channel-color-muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-75);
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+      color: var(--center-channel-color);
+    }
+  }
+
+  &__track {
+    position: relative;
+    z-index: 2;
+    min-height: 48px;
+  }
+
+  .boards-timeline__row:not(.boards-timeline__row--add):hover
+    > .boards-timeline__name,
+  .boards-timeline__row:not(.boards-timeline__row--add):hover
+    > .boards-timeline__track,
+  .boards-timeline__row:not(.boards-timeline__row--add):focus-within
+    > .boards-timeline__name,
+  .boards-timeline__row:not(.boards-timeline__row--add):focus-within
+    > .boards-timeline__track {
+    background-image: linear-gradient(
+      rgba(var(--center-channel-color-rgb), var(--opacity-4)),
+      rgba(var(--center-channel-color-rgb), var(--opacity-4))
+    );
+  }
+
+  // The plugin's .boards-icon-button handle with 2px padding, pulled into the cell.
+  &__grip {
+    display: inline-flex;
+    flex: 0 0 auto;
+    margin: 0 var(--spacing-xxxs) 0 calc(-1 * var(--spacing-xs));
+    padding: var(--spacing-xxxxs);
+    border-radius: var(--radius-s);
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
+    cursor: grab;
+    opacity: 0;
+
+    &:hover {
+      background: rgba(var(--center-channel-color-rgb), var(--opacity-8));
+    }
+
+    @media (hover: none) {
+      opacity: 1;
+    }
+  }
+
+  &__row:hover &__grip,
+  &__row:focus-within &__grip {
+    opacity: 1;
+  }
+
+  &__lines {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    bottom: 0;
+    left: $name-width;
+    pointer-events: none;
+  }
+
+  &__line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(var(--center-channel-color-rgb), var(--opacity-16));
+
+    &--dashed {
+      width: 0;
+      border-left: 1px dashed
+        rgba(var(--center-channel-color-rgb), var(--opacity-20));
+      background: none;
+    }
+  }
+
+  &__bar {
+    position: absolute;
+    top: calc(50% - 12px);
+    display: flex;
+    align-items: center;
+    height: 24px;
+    // stylelint-disable-next-line declaration-property-value-disallowed-list -- The plugin's 3px 10px.
+    padding: 3px 10px;
+    border-radius: var(--radius-s);
+    // No outline, only a darker bottom edge.
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+    cursor: pointer;
+    font-size: var(--font-size-75);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-75);
+
+    &:hover {
+      filter: brightness(1.08);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--center-channel-color);
+      outline-offset: 1px;
+    }
+
+    // A card without a colour: a white tile with the calendar cards' shadow.
+    &--neutral {
+      // stylelint-disable declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+      box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.16),
+        inset 0 0 0 1px rgba(var(--center-channel-color-rgb), var(--opacity-8));
+      // stylelint-enable declaration-property-value-disallowed-list
+
+      &:hover {
+        // stylelint-disable declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
+        box-shadow:
+          0 2px 4px rgba(0, 0, 0, 0.16),
+          inset 0 0 0 1px
+            rgba(var(--center-channel-color-rgb), var(--opacity-16));
+        // stylelint-enable declaration-property-value-disallowed-list
+        filter: none;
+      }
+    }
+  }
+
+  &__bar-title {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

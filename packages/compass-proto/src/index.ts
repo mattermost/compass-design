@@ -105,3 +105,6 @@ export * from './oxide/index';
 
 // Conflux kit: spaces and pages of the Conflux documentation plugin.
 export * from './conflux/index';
+
+// Boards kit: boards, views and cards of the Boards plugin.
+export * from './boards/index';

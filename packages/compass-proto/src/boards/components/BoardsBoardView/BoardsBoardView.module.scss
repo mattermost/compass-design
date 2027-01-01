@@ -1,0 +1,20 @@
+// .boards-view in the plugin's styles/boards.scss: the board fills its host and each view scrolls.
+.boards-board-view {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--center-channel-bg);
+  color: var(--center-channel-color);
+
+  // Full screen covers the shell frame it's portaled into (the overlay root), or
+  // else its positioned parent; never the window, so it stays under a host's own
+  // chrome. Under the card modal, which shares the frame.
+  &--full-screen {
+    position: absolute;
+    z-index: calc(var(--z-modal) - 1);
+    inset: 0;
+  }
+}

@@ -1,0 +1,7 @@
+// The plugin's quiet toolbar buttons (Group by, Filter, Today, Manage
+// attributes, …) rest at muted text (75%), the Compass text floor. The live
+// plugin rests them at 72%; the kit raises them to the floor.
+// Include under a doubled class so it beats `.button--emphasis-dim`.
+@mixin boards-dim-button {
+  --button-fg-rest: var(--center-channel-color-muted);
+}
