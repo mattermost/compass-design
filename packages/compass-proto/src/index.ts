@@ -18,6 +18,7 @@ export * from './components/EmojiPopover/index';
 export * from './components/GlobalHeader/index';
 export * from './components/OverlayRoot/index';
 export * from './components/PortalMenu/index';
+export * from './components/RuleTableEditor/index';
 export * from './components/SearchModal/index';
 export * from './components/SelectorMenu/index';
 export * from './components/SuggestionList/index';

@@ -5,8 +5,8 @@ table of rules: each row compares one attribute with one or more values, and
 a Match control above the table says whether a person must match all of the
 rules or any of them. It lives in the System Console, inside an admin panel.
 
-The editor is built from Compass pieces: a
-[Selector Menu](/components/selector-menu) in each cell, a
+Prototypes build it with `RuleTableEditor` from the prototyping kit. It is made
+of Compass pieces: a [Selector Menu](/components/selector-menu) in each cell, a
 [Chip](/components/chip) for each value when a cell holds several, and a
 [Segmented Control](/components/segmented-control) for Match.
 
@@ -32,6 +32,9 @@ The editor is built from Compass pieces: a
   attribute instead of a fixed value, such as the channel's own classification.
   It shows as an accent chip with the code brackets icon, so it can't be
   mistaken for a literal value, even without color.
+- <Num>6</Num> **Remove** — an icon button at the end of each row.
+- <Num>7</Num> **Add rule** — the last row of the table. It opens the attribute
+  menu; picking an attribute adds the rule.
 
 <Divider />
 
@@ -39,9 +42,14 @@ The editor is built from Compass pieces: a
 
 - Each cell is its own control. The cell shows the current value at rest, a
   light wash on hover, and a deeper wash while its menu is open.
+- Add rule starts from the attribute, the one choice every rule needs. The new
+  rule takes the attribute's first operator and no values, and focus moves to
+  its values cell.
 - Changing the attribute clears the values, since they belong to the old
-  attribute. Changing the operator from several values to one keeps the
-  first value.
+  attribute, and keeps the operator when the new attribute offers it.
+  Changing the operator from several values to one keeps the first value.
+- Removing a rule moves focus to the next rule, else the one before, else Add
+  rule. Nothing is saved until the page's own Save.
 - Unavailable options stay visible and focusable, with the reason under the
   label, so an admin learns why a choice is missing instead of wondering where
   it went.
@@ -59,8 +67,8 @@ The editor is built from Compass pieces: a
 
 - The rules are a real table with column headers.
 - Each cell trigger is named by its column and its value, for example
-  "Attribute Program": pass `aria-labelledby` with the column header's id and
-  the trigger's own id. Give each menu a short `menuLabel` such as "Attribute".
+  "Attribute Program". Each menu has a short name such as "Attribute".
+- Each remove button is named by its rule: "Remove rule on Program".
 - Match is a radio group named by its visible label.
 - Attribute references carry an icon as well as the accent color.
 
@@ -69,21 +77,31 @@ The editor is built from Compass pieces: a
 ## Implementation
 
 ```tsx
-<td>
-  <SelectorMenu
-    id={triggerId}
-    aria-labelledby={`${attributeHeaderId} ${triggerId}`}
-    menuLabel="Attribute"
-    searchable
-    groups={attributeGroups}
-    value={[rule.attribute]}
-    onSelect={(attribute) => updateRule(rule.id, { attribute, values: [] })}
-  >
-    {attributeLabel}
-  </SelectorMenu>
-</td>
+import { RuleTableEditor } from '@mattermost/compass-proto';
+
+<RuleTableEditor
+  aria-label="Rules"
+  rules={rules}
+  onRulesChange={setRules}
+  join={join}
+  onJoinChange={setJoin}
+  attributes={attributeGroups}
+  getOperators={(attribute) => operatorGroups(attribute)}
+  getValues={(rule) => valueGroups(rule)}
+  isMultiple={(operator) =>
+    operator === 'is-any-of' || operator === 'is-none-of'
+  }
+  renderValue={(value) =>
+    isReference(value) ? (
+      <Chip tone="accent" leadingIcon={<CodeBracketsIcon />}>
+        {referenceLabel(value)}
+      </Chip>
+    ) : undefined
+  }
+/>;
 ```
 
-The table is plain markup for now; it moves onto Compass's data table once
-that ships. For the full example, see the
-[Attribute Rule Editor specimen page](/patterns/attribute-rule-editor/specimen).
+The editor owns the table and its keyboard and focus behavior; the host owns
+the rules and the options. Every visible and accessible string has a
+`labels` entry with an English default. The table is plain markup for now; it
+moves onto Compass's data table once that ships.
