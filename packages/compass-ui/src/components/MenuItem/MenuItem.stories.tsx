@@ -435,6 +435,27 @@ export const Destructive: Story = {
   ),
 };
 
+/**
+ * `aria-disabled="true"` keeps a row focusable so keyboard and screen reader
+ * users can reach it and hear why it is unavailable; `disabled` removes it
+ * from the tab order. The host ignores activation of an aria-disabled row.
+ */
+export const UnavailableWithReason: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={menuDemoStyle}>
+      <MenuItem label="Program" leadingElement={false} />
+      <MenuItem
+        label="Clearance"
+        secondaryLabel="Only admins can use this attribute"
+        leadingElement={false}
+        aria-disabled
+      />
+      <MenuItem label="Disabled" leadingElement={false} disabled />
+    </div>
+  ),
+};
+
 export const AllVariants: Story = {
   parameters: {
     // a11y (todo): palette contrast (error red, warning/success/info fills, avatar fallbacks) is under 4.5:1; pending a design decision on the palette (#431).

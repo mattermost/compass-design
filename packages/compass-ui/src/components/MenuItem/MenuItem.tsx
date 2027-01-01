@@ -84,6 +84,10 @@ export type MenuItemPassthroughProps<
 /**
  * Menu Items are the rows inside a Menu — the smallest selectable unit in any dropdown,
  * kebab, or context menu. One label, optional supporting visuals, and a clear hit target.
+ *
+ * For an option that can't be picked but should still explain why, pass
+ * `aria-disabled` (not `disabled`) with the reason in `secondaryLabel`: the row stays
+ * focusable, the label dims and the reason stays readable. The host ignores its activation.
  */
 const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(function MenuItem(
   {

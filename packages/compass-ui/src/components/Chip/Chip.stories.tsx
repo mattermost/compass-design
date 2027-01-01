@@ -6,7 +6,7 @@ import EmoticonHappyOutlineIcon from '@mattermost/compass-icons/components/emoti
 import avatarLeonard from '@/assets/avatars/Leonard Riley.png';
 import Chip from './Chip';
 import ChipGroup from './ChipGroup';
-import type { ChipProps, ChipSize } from './Chip';
+import type { ChipProps, ChipSize, ChipTone } from './Chip';
 import {
   ICON_NONE,
   iconSelectArgType,
@@ -14,6 +14,7 @@ import {
 } from '../../storybook/icons';
 
 const SIZES: ChipSize[] = ['small', 'medium', 'large'];
+const TONES: ChipTone[] = ['default', 'accent'];
 
 type ChipStoryArgs = Omit<ChipProps, 'leadingIcon'> & {
   leadingIcon?: string;
@@ -26,6 +27,7 @@ const meta = {
   argTypes: {
     size: { control: 'select', options: SIZES },
     compact: { control: 'boolean' },
+    tone: { control: 'select', options: TONES },
     leadingIcon: iconSelectArgType({
       optional: true,
       description:
@@ -122,6 +124,15 @@ export const Colored: Story = {
     size: 'medium',
     colored: true,
     onRemove: fn(),
+  },
+};
+
+export const AccentTone: Story = {
+  args: {
+    children: 'User: Program',
+    size: 'medium',
+    tone: 'accent',
+    leadingIcon: 'code-brackets',
   },
 };
 

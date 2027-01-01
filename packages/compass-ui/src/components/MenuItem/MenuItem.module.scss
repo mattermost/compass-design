@@ -19,7 +19,7 @@
     box-shadow: inset 0 0 0 2px var(--sidebar-text-active-border);
   }
 
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled, [aria-disabled='true']) {
     background-color: rgba(var(--center-channel-color-rgb), 0.08);
 
     // Shortcut text steps up on the 8% hover tint to keep 4.5:1.
@@ -31,11 +31,11 @@
     }
   }
 
-  &:active:not(:disabled) {
+  &:active:not(:disabled, [aria-disabled='true']) {
     background-color: rgba(var(--button-bg-rgb), 0.08);
   }
 
-  &--active:not(:disabled) {
+  &--active:not(:disabled, [aria-disabled='true']) {
     background-color: rgba(var(--button-bg-rgb), 0.08);
 
     .menu-item__leading-visual,
@@ -44,11 +44,11 @@
     }
   }
 
-  &--active:hover:not(:disabled) {
+  &--active:hover:not(:disabled, [aria-disabled='true']) {
     background-color: rgba(var(--button-bg-rgb), 0.12);
   }
 
-  &--active:focus-visible:not(:disabled) {
+  &--active:focus-visible:not(:disabled, [aria-disabled='true']) {
     background-color: rgba(var(--button-bg-rgb), 0.08);
     box-shadow: inset 0 0 0 2px var(--sidebar-text-active-border);
   }
@@ -58,6 +58,19 @@
 
     .menu-item__content {
       opacity: 0.4;
+    }
+  }
+
+  // Unavailable but still focusable (`aria-disabled="true"`), so keyboard and
+  // screen reader users reach the row and hear why. The label and visuals dim;
+  // the secondary label (the reason) stays at the muted-text level.
+  &[aria-disabled='true'] {
+    cursor: not-allowed;
+
+    .menu-item__left,
+    .menu-item__top-row,
+    .menu-item__right {
+      opacity: var(--opacity-56);
     }
   }
 
@@ -220,7 +233,7 @@
       color: var(--error-text, var(--color-danger));
     }
 
-    &:hover:not(:disabled) {
+    &:hover:not(:disabled, [aria-disabled='true']) {
       background-color: var(--error-text, var(--color-danger));
       color: var(--button-color);
 
@@ -231,7 +244,7 @@
       }
     }
 
-    &:active:not(:disabled) {
+    &:active:not(:disabled, [aria-disabled='true']) {
       background:
         linear-gradient(
           0deg,

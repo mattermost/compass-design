@@ -9,7 +9,10 @@ import {
   type RefObject,
 } from 'react';
 import { createPortal } from 'react-dom';
-import { PopoverMenu } from '@mattermost/compass-ui/components/popover-menu';
+import {
+  PopoverMenu,
+  PopoverMenuScroll,
+} from '@mattermost/compass-ui/components/popover-menu';
 import { useOutsideClose } from '@mattermost/compass-ui/hooks/use-outside-close';
 import { useOverlayRoot } from '../OverlayRoot';
 import styles from './PortalMenu.module.scss';
@@ -20,7 +23,11 @@ export interface PortalMenuProps {
   anchorRef: RefObject<HTMLElement | null>;
   /** Which edge of the trigger the menu lines up with. Default: `start`. */
   align?: 'start' | 'end';
-  /** Open above the trigger when true (footer controls). Default: below. */
+  /**
+   * Open above the trigger when true (footer controls). Default: below. Either
+   * way the menu flips to the other side when it doesn't fit and that side
+   * has more room.
+   */
   above?: boolean;
   /**
    * Node to portal into. Defaults to the nearest shell frame (`useOverlayRoot`),
@@ -30,6 +37,18 @@ export interface PortalMenuProps {
   container?: HTMLElement | null;
   label: string;
   onClose: () => void;
+  /**
+   * Content above the rows, such as a search field. It sits on the menu
+   * surface but outside the `role="menu"` element, which may only hold menu
+   * rows, and it takes focus on open when it has an input.
+   */
+  header?: ReactNode;
+  /**
+   * Scroll the rows past this height (numbers are px), with any `header`
+   * staying put. The scroll region wraps the `role="menu"` element, since a
+   * menu may only hold menu rows.
+   */
+  maxHeight?: string | number;
   children: ReactNode;
 }
 
@@ -47,8 +66,13 @@ export default function PortalMenu({
   container,
   label,
   onClose,
+  header,
+  maxHeight,
   children,
 }: PortalMenuProps) {
+  // With a header or a scroll region, `role="menu"` moves from the surface to
+  // an inner element that holds only the rows.
+  const innerMenu = header != null || maxHeight != null;
   const root = useOverlayRoot();
   // `null` (frame still mounting) waits; `undefined` falls back to the body.
   const stage = container !== undefined ? container : root;
@@ -85,7 +109,14 @@ export default function PortalMenu({
       const originY = frame?.top ?? 0;
       const boundsW = frame?.width ?? window.innerWidth;
       const boundsH = frame?.height ?? window.innerHeight;
-      const top = above
+      // Flip to the other side when the menu doesn't fit on the asked-for
+      // side and the other has more room, so it never covers its trigger.
+      const roomBelow = boundsH - (rect.bottom - originY) - gap - margin;
+      const roomAbove = rect.top - originY - gap - margin;
+      const placeAbove = above
+        ? roomAbove >= height || roomAbove >= roomBelow
+        : roomBelow < height && roomAbove > roomBelow;
+      const top = placeAbove
         ? Math.max(margin, rect.top - originY - gap - height)
         : Math.min(
             rect.bottom - originY + gap,
@@ -96,7 +127,14 @@ export default function PortalMenu({
         Math.max(margin, edge),
         Math.max(margin, boundsW - width - margin),
       );
-      setStyle(frame ? { position: 'absolute', top, left } : { top, left });
+      // Scale from the corner toward the trigger.
+      const origin = `${placeAbove ? 'bottom' : 'top'} ${align === 'end' ? 'right' : 'left'}`;
+      const position = {
+        top,
+        left,
+        '--popover-transform-origin': origin,
+      } as CSSProperties;
+      setStyle(frame ? { ...position, position: 'absolute' } : position);
     };
     place();
     const ro = new ResizeObserver(place);
@@ -116,7 +154,11 @@ export default function PortalMenu({
     if (!open) return undefined;
     const layer = layerRef.current;
     const frame = requestAnimationFrame(() => {
-      layer?.querySelector<HTMLElement>('button')?.focus();
+      layer
+        ?.querySelector<HTMLElement>(
+          header != null ? 'input, button' : 'button',
+        )
+        ?.focus();
     });
     return () => {
       cancelAnimationFrame(frame);
@@ -160,12 +202,29 @@ export default function PortalMenu({
       onKeyDown={onKeyDown}
     >
       <PopoverMenu
-        role="menu"
-        aria-label={label}
+        role={innerMenu ? undefined : 'menu'}
+        aria-label={innerMenu ? undefined : label}
         open={open}
         onExited={() => setPresent(false)}
       >
-        {children}
+        {innerMenu ? (
+          <>
+            {header}
+            {maxHeight != null ? (
+              <PopoverMenuScroll maxHeight={maxHeight}>
+                <div role="menu" aria-label={label}>
+                  {children}
+                </div>
+              </PopoverMenuScroll>
+            ) : (
+              <div role="menu" aria-label={label}>
+                {children}
+              </div>
+            )}
+          </>
+        ) : (
+          children
+        )}
       </PopoverMenu>
     </div>,
     stage ?? document.body,

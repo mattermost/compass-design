@@ -94,6 +94,19 @@
     border-color: var(--error-text, var(--color-danger));
   }
 
+  // Accent: the link colour on a light accent wash. The wash stays at 8% in
+  // every state (no hover darkening): at 12% the link colour drops under 4.5:1
+  // in the dark themes (onyx 4.46:1). 8% keeps it at 4.68:1 or more.
+  &--tone-accent,
+  &--tone-accent:hover,
+  &--tone-accent:focus-within:not(:focus-visible) {
+    background-color: rgba(var(--button-bg-rgb), var(--opacity-8));
+  }
+
+  &--tone-accent {
+    color: var(--link-color);
+  }
+
   // ---------------------------------------------------------------------------
   // Size modifiers
   // ---------------------------------------------------------------------------

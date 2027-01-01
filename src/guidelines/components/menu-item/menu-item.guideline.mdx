@@ -71,14 +71,15 @@ Menu Items share their state model with other interactive list rows. Hover
 and focus surface the row; pressed gives quick feedback; disabled drops the
 opacity.
 
-| State    | Use when                                                              |
-| -------- | --------------------------------------------------------------------- |
-| Default  | Resting row.                                                          |
-| Hover    | Pointer is over the row.                                              |
-| Focus    | Keyboard focus has landed on the row.                                 |
-| Pressed  | Row is being clicked or tapped.                                       |
-| Selected | The current value in a single-select menu (paired with a check mark). |
-| Disabled | The action isn't available right now.                                 |
+| State       | Use when                                                                                                                                                                           |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default     | Resting row.                                                                                                                                                                       |
+| Hover       | Pointer is over the row.                                                                                                                                                           |
+| Focus       | Keyboard focus has landed on the row.                                                                                                                                              |
+| Pressed     | Row is being clicked or tapped.                                                                                                                                                    |
+| Selected    | The current value in a single-select menu (paired with a check mark).                                                                                                              |
+| Disabled    | The action isn't available right now.                                                                                                                                              |
+| Unavailable | The option can't be picked, and the row says why (`aria-disabled` with the reason as the secondary label). It stays focusable so keyboard and screen reader users hear the reason. |
 
 <Divider />
 

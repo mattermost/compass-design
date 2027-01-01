@@ -121,6 +121,7 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
         'search-input',
         'segmented-control',
         'select',
+        'selector-menu',
         'switch',
         'text-area',
         'text-input',
@@ -198,7 +199,7 @@ export const topicSections: Partial<Record<TopicCategory, SectionGroup[]>> = {
   patterns: [
     {
       label: 'Admin Console',
-      slugs: ['admin-panel', 'admin-console-sidebar'],
+      slugs: ['admin-panel', 'admin-console-sidebar', 'attribute-rule-editor'],
     },
     {
       label: 'Playbooks',

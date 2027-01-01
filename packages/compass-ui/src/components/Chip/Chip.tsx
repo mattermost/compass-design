@@ -18,6 +18,13 @@ import styles from './Chip.module.scss';
 export type ChipSize = 'small' | 'medium' | 'large';
 
 /**
+ * `default` is the neutral fill. `accent` uses the theme's accent (link)
+ * colour, to set a chip apart from the plain values beside it, for example an
+ * attribute reference among literal values in a rule.
+ */
+export type ChipTone = 'default' | 'accent';
+
+/**
  * Removable chips derive their accessible name from string children as
  * `{label}. Press Delete to remove.`; pass `aria-label` to localize it.
  */
@@ -45,6 +52,8 @@ export interface ChipProps extends Omit<
   error?: boolean;
   /** Adds a colored background overlay. */
   colored?: boolean;
+  /** Colour of the chip. Default: `default` (neutral). */
+  tone?: ChipTone;
   className?: string;
 }
 
@@ -123,6 +132,7 @@ export default function Chip({
   onRemove,
   error = false,
   colored = false,
+  tone = 'default',
   className = '',
   ...rest
 }: ChipProps) {
@@ -165,6 +175,7 @@ export default function Chip({
     compact && styles['chip--compact'],
     error && styles['chip--error'],
     colored && styles['chip--colored'],
+    tone !== 'default' && styles[`chip--tone-${toKebab(tone)}`],
     className,
   ]
     .filter(Boolean)

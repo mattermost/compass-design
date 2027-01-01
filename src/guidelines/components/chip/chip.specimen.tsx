@@ -91,6 +91,9 @@ export default function ChipLibrary() {
           <Chip size="medium" colored onRemove={() => {}}>
             Colored
           </Chip>
+          <Chip size="medium" tone="accent" onRemove={() => {}}>
+            Accent
+          </Chip>
         </div>
         <div className={styles['components__button-row']}>
           <span className={styles['components__instance-label']}>
