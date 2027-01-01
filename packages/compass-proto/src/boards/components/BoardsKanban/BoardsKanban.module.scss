@@ -109,7 +109,7 @@ $column-width: 272px;
     height: 24px;
     margin-right: calc(-1 * var(--spacing-xxxs));
     border-radius: var(--radius-s);
-    color: rgba(var(--center-channel-color-rgb), var(--opacity-56));
+    color: rgba(var(--center-channel-color-rgb), var(--opacity-64));
     cursor: grab;
     opacity: 0;
     // stylelint-disable-next-line declaration-property-value-disallowed-list -- the plugin's value (styles/boards.scss); no token
